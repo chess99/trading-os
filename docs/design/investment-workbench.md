@@ -68,9 +68,9 @@
 
 上市地、经营地域、融资币种、投资者准入渠道与税负分别记录。
 
-- **A 股（主板/创业板/科创板/北交所）**：全板块覆盖；分清不同板块公司成长阶段与估值方法匹配（成熟现金牛分红模型 vs 成长期终态盈利能力矩阵 vs 周期成本曲线），关注股权再融资稀释、治理与政策传导；个人持股满一年分红税按 0% 处理。
-- **港股（港股通口径）**：明确区分港币交易、人民币资产收益与美元利率资金面影响；A/H 双重上市发行人通过 [ah-southbound-bridge.json](../../research/markets/ah-southbound-bridge.json) 显式关联比价。港股通个人投资者H股及非居民红股默认按 20%、境内居民红筹按 28% 计提分红税（转让差价 0%）。
-- **美股（国内宽基 QDII + 全球对标）**：无美股个股直接交易权限，已退役美股个股覆盖（归档见 `archive/retired-us-single-stocks/`）。美股资产仅保留**国内场内外纳指100 / 标普500 QDII ETF**（[qdii-catalog.json](../../research/macro/us-broad-etf/qdii-catalog.json)）的指数估值、汇率与场内溢价框架，同时保留 **25 家全球行业龙头**（[global-leaders.json](../../research/benchmarks/global-leaders.json)）作为 A/H 行业供需与技术终局的产业参照。
+- **A 股（主板/创业板/科创板/北交所）**：全板块覆盖；分清不同板块公司成长阶段与估值方法匹配（成熟现金牛分红模型 vs 成长期终态盈利能力矩阵 vs 周期成本曲线），关注股权再融资稀释、解禁减持摩擦、治理与政策传导；个人持股满一年分红税按 0% 处理。
+- **港股（港股通口径与独立研究边界）**：明确区分港币交易、人民币资产收益与美元利率资金面影响；A/H 双重上市发行人通过 [ah-southbound-bridge.json](../../research/markets/ah-southbound-bridge.json) 显式关联比价。港股通个人投资者H股及非居民红股默认按 20%、境内居民红筹按 28% 计提分红税（转让差价 0%）。非港股通标的或人工点单的独立研究报告保留在 `research/companies/` 与 `coverage/` 并在研报库「独立研究」分类可读，但不纳入 `pool.json` 重点交易池与作战台实盘击球区。
+- **基金与跨资产工具箱**：无美股等境外个股直接交易权限，已退役美股个股覆盖（归档见 `archive/retired-us-single-stocks/`）。通过 [domestic-etf-catalog.json](../../research/markets/domestic-etf-catalog.json) 与 [qdii-catalog.json](../../research/macro/us-broad-etf/qdii-catalog.json) 维护国内可投宽基、国债/黄金/红利低波防守锚、跨境 QDII 及各行业赛道 ETF 备选，同时保留 **25 家全球行业龙头**（[global-leaders.json](../../research/benchmarks/global-leaders.json)）作为 A/H 行业供需与技术终局的产业参照。
 
 ## 报告更新和存档
 

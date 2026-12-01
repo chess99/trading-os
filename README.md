@@ -45,6 +45,7 @@ research/companies/{CN|HK}/{代码}/reports/YYYY-{FY|Q1|H1|Q3}.md 财报周期�
 screening/{cn-a|hk}/value-quality/pool.json                动态重点跟踪池（含可选 track / industry_topic）
 research/industries/catalog.json & topic-routes.json       34 个行业主题与公司行业确定性映射
 research/markets/ah-southbound-bridge.json                 15 对 A/H 发行人与港股通 20%/28% 红利税桥
+research/markets/domestic-etf-catalog.json                 国内跨资产宽基/国债/黄金/红利防守与赛道 ETF 目录
 research/macro/us-broad-etf/qdii-catalog.json              纳指100 / 标普500 国内 QDII ETF 目录
 research/benchmarks/global-leaders.json                    25 家全球产业龙头对标（不入库、不建队列）
 research/standards/registry.json                           公司研究展示标准
@@ -144,11 +145,12 @@ python -m trading_os research next --limit 4 --trigger-kind manual_rewrite
 
 ## 可视化研究与决策台
 
-`dashboard/` 从仓库确定性生成，构建同时产出 `decision-index.json`（慢变量 AI 决策索引）和 `global-benchmarks.json`：
+`dashboard/` 从仓库确定性生成，构建同时产出 `decision-index.json`（慢变量 AI 决策索引）和 `global-benchmarks.json`，并按**四层漏斗作战台**组织高层决策界面：
 
-- 顶部折叠**宏观与宽基环境条**，展示跨市场状态、主要指数估值状态及国内美股 QDII ETF 名录；
-- **最新周期模型**只展示按现行兼容标准完成的研究，按实时价格合成四年化 IRR、港股通税后 IRR、四情景不对称赔率，以及决策视角（核心防御 / 产业拐点 / 港股通与A-H）、轨道、行业周期和宏观顺逆风筛选；
-- 这些实时计算值不写回仓库，不触发自动任务，也不直接替代人工终审与实际交易。
+- **第 1 层 · 作战总览首页（默认视图）**：集成跨资产机会成本温度计（四大宽基 + 国内跨资产/防守 ETF 实时行情）、纯本地 `localStorage` 私有持仓体检（自动穿透 `exposure_tags` 与行业集中度预警，不写入 Git）、三栏击球区（底仓复利 / 产业拐点 / A-H 税后比价，自动剔除不可买标的）以及近期研究增量流；
+- **第 2 层 · 同赛道赛马卡（`/industries` 赛道赛马面板）**：把行业周期判断、25 家全球产业龙头天花板、国内场内赛道 ETF 备选与同行业已覆盖公司同屏横向 PK；
+- **第 3/4 层 · 1-Page IC Memo 与折叠审计底稿（`/reports`）**：区分**重点跟踪池（可交易）**与**独立研究（非池/非港股通个股完整报告保留归档）**；默认呈现预期差、可视化四情景价格尺、实盘交易制度/筹码摩擦体检与置顶改判红线，并支持一键切换“精简决策视图”折叠母子资金桥与法医审计章节；
+- **最新周期模型全表**：保留原有按现行兼容标准筛选、实时 IRR 与港股通税后 IRR 合成导出能力，不写回仓库、不自动触发交易指令。
 
 ```bash
 cd dashboard

@@ -38,7 +38,7 @@ test("quote refresh keeps the existing timing policy without historical requests
   assert.match(dashboard, /QUOTE_REFRESH_INTERVAL_MS = 5 \* 60 \* 1000/);
   assert.match(dashboard, /timeZone: "Asia\/Shanghai"/);
   assert.match(dashboard, /setInterval\(refreshIfDue, 60_000\)/);
-  assert.match(dashboard, /view !== "current"/);
+  assert.match(dashboard, /view !== "current" && view !== "war_room"/);
   assert.match(dashboard, /generation !== quoteGeneration\.current/);
   assert.match(dashboard, /clearQuoteSnapshot/);
 });

@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-01",
+  "purpose": "服务 A 股全板块 + 港股通 + 境内可投基金/ETF 的真实交易边界，提供跨资产机会成本参照与行业赛道 ETF 备选。",
+  "crossAssetBenchmarks": [
+    {
+      "symbol": "CN:510300",
+      "ticker": "510300",
+      "name": "华泰柏瑞沪深300ETF",
+      "category": "cn_broad",
+      "role": "A股大盘核心底仓",
+      "trackedIndex": "沪深300",
+      "currencyExposure": "CNY",
+      "checkNote": "对比沪深300盈利收益率与十年国债利差；流动性充裕。"
+    },
+    {
+      "symbol": "CN:512050",
+      "ticker": "512050",
+      "name": "华夏中证A500ETF",
+      "category": "cn_broad",
+      "role": "A股均衡核心宽基",
+      "trackedIndex": "中证A500",
+      "currencyExposure": "CNY",
+      "checkNote": "兼顾传统蓝筹与新兴产业龙头，作全市场权益机会成本标尺。"
+    },
+    {
+      "symbol": "CN:588000",
+      "ticker": "588000",
+      "name": "华夏科创50ETF",
+      "category": "cn_broad",
+      "role": "科创板硬科技贝塔",
+      "trackedIndex": "科创50",
+      "currencyExposure": "CNY",
+      "checkNote": "20%涨跌幅；半导体权重高，适合产业拐点阶段用篮子替代单票押注。"
+    },
+    {
+      "symbol": "CN:159915",
+      "ticker": "159915",
+      "name": "易方达创业板ETF",
+      "category": "cn_broad",
+      "role": "创业板成长核心宽基",
+      "trackedIndex": "创业板指",
+      "currencyExposure": "CNY",
+      "checkNote": "20%涨跌幅；新能源、医药与算力制造权重集中。"
+    },
+    {
+      "symbol": "CN:513180",
+      "ticker": "513180",
+      "name": "华夏恒生科技指数ETF",
+      "category": "hk_connect",
+      "role": "港股互联网与科技平台篮子",
+      "trackedIndex": "恒生科技指数",
+      "currencyExposure": "HKD（不锁汇）",
+      "checkNote": "纳入非港股通互联网平台，QDII框架交易T+0；实盘前核对IOPV溢价率。"
+    },
+    {
+      "symbol": "CN:513530",
+      "ticker": "513530",
+      "name": "华泰柏瑞港股通红利ETF",
+      "category": "hk_connect",
+      "role": "港股通高股息防守基准",
+      "trackedIndex": "中证港股通高股息投资指数",
+      "currencyExposure": "HKD（不锁汇）",
+      "checkNote": "场内公募基金对港股通红利同样受预提税影响，需对比税后股息率。"
+    },
+    {
+      "symbol": "CN:513100",
+      "ticker": "513100",
+      "name": "国泰纳斯达克100ETF",
+      "category": "global_qdii",
+      "role": "美股科技成长机会成本",
+      "trackedIndex": "纳斯达克100",
+      "currencyExposure": "USD（不锁汇）",
+      "checkNote": "实盘前必查场内IOPV溢价率、外汇额度限购状态及头部AI Capex估值。"
+    },
+    {
+      "symbol": "CN:513500",
+      "ticker": "513500",
+      "name": "博时标普500ETF",
+      "category": "global_qdii",
+      "role": "美股大盘综合机会成本",
+      "trackedIndex": "标普500",
+      "currencyExposure": "USD（不锁汇）",
+      "checkNote": "对比Shiller CAPE分位、ERP与场内实时溢价率，严防高溢价接盘。"
+    },
+    {
+      "symbol": "CN:513520",
+      "ticker": "513520",
+      "name": "华夏野村日经225ETF",
+      "category": "global_qdii",
+      "role": "日本股市跨境分散",
+      "trackedIndex": "日经225",
+      "currencyExposure": "JPY（不锁汇）",
+      "checkNote": "受日元汇率与场内溢价影响较大，下单前核对IOPV折溢价。"
+    },
+    {
+      "symbol": "CN:513030",
+      "ticker": "513030",
+      "name": "华安德国(DAX)ETF",
+      "category": "global_qdii",
+      "role": "欧洲工业制造跨境分散",
+      "trackedIndex": "德国DAX",
+      "currencyExposure": "EUR（不锁汇）",
+      "checkNote": "规模与场内流动性相对较小，需核查盘口深度与溢价。"
+    },
+    {
+      "symbol": "CN:511090",
+      "ticker": "511090",
+      "name": "鹏扬30年国债ETF",
+      "category": "defensive",
+      "role": "长久期无风险利率防守锚",
+      "trackedIndex": "中债-30年期国债财富指数",
+      "currencyExposure": "CNY",
+      "checkNote": "权益极贵或通缩尾部风险时作对冲资产，注意长端利率反弹久期波动。"
+    },
+    {
+      "symbol": "CN:511260",
+      "ticker": "511260",
+      "name": "国泰十年国债ETF",
+      "category": "defensive",
+      "role": "中长端利率锚与现金替代",
+      "trackedIndex": "上证10年期国债指数",
+      "currencyExposure": "CNY",
+      "checkNote": "T+0交易，作为全市场股债利差（ERP）的无风险收益率对比基座。"
+    },
+    {
+      "symbol": "CN:518880",
+      "ticker": "518880",
+      "name": "华安黄金ETF",
+      "category": "defensive",
+      "role": "法币购买力与地缘尾部对冲",
+      "trackedIndex": "上海黄金交易所Au99.99",
+      "currencyExposure": "CNY/USD黄金",
+      "checkNote": "T+0交易，对冲海外实际利率下行及地缘摩擦，不产生内生现金流。"
+    },
+    {
+      "symbol": "CN:512890",
+      "ticker": "512890",
+      "name": "华泰柏瑞红利低波ETF",
+      "category": "defensive",
+      "role": "A股类债高股息防守基准",
+      "trackedIndex": "中证红利低波动指数",
+      "currencyExposure": "CNY",
+      "checkNote": "检验个股税后预期IRR是否显著跑赢红利低波基准，跑不赢则不必承担个股集中风险。"
+    }
+  ],
+  "sectorEtfs": {
+    "semiconductors": [
+      {
+        "symbol": "CN:588200",
+        "ticker": "588200",
+        "name": "嘉实科创芯片ETF",
+        "focus": "科创板晶圆/设备/算力芯片全链",
+        "note": "当产业处于景气拐点但单家公司客户验证不确定性高时，优先用行业篮子替代单押。"
+      },
+      {
+        "symbol": "CN:512480",
+        "ticker": "512480",
+        "name": "国联安半导体ETF",
+        "focus": "A股跨主板与科创板半导体全产业链",
+        "note": "覆盖设计、封测与设备龙头，场内成交最活跃。"
+      }
+    ],
+    "medicines-rd-manufacturing": [
+      {
+        "symbol": "CN:159992",
+        "ticker": "159992",
+        "name": "银华创新药ETF",
+        "focus": "A股创新药与CXO",
+        "note": "适合分散单一临床管线失败风险。"
+      },
+      {
+        "symbol": "CN:513120",
+        "ticker": "513120",
+        "name": "广发港股创新药ETF",
+        "focus": "港股18A及生物科技龙头",
+        "note": "跨境QDII机制，覆盖部分非港股通或高波动港股创新药标的。"
+      }
+    ],
+    "medical-devices": [
+      {
+        "symbol": "CN:159883",
+        "ticker": "159883",
+        "name": "永赢医疗器械ETF",
+        "focus": "A股医疗设备、耗材与IVD",
+        "note": "适合对冲集采与医院招采节奏分歧。"
+      }
+    ],
+    "internet-content-platforms": [
+      {
+        "symbol": "CN:513050",
+        "ticker": "513050",
+        "name": "易方达中概互联网ETF",
+        "focus": "港美中概核心互联网平台",
+        "note": "若未开美股账户且部分平台不在港股通，可通过场内ETF获取一揽子敞口，核查IOPV溢价。"
+      },
+      {
+        "symbol": "CN:513180",
+        "ticker": "513180",
+        "name": "华夏恒生科技指数ETF",
+        "focus": "港股核心互联网与硬科技平台",
+        "note": "含部分港股通未覆盖/高集中度互联网平台。"
+      }
+    ],
+    "autos-batteries": [
+      {
+        "symbol": "CN:515030",
+        "ticker": "515030",
+        "name": "华夏新能源车ETF",
+        "focus": "整车、动力电池及上游材料",
+        "note": "全链条贝塔敞口。"
+      },
+      {
+        "symbol": "CN:159755",
+        "ticker": "159755",
+        "name": "广发电池ETF",
+        "focus": "动力与储能电芯及锂电设备",
+        "note": "聚焦电池制造与核心材料环节。"
+      }
+    ],
+    "grid-electrical-equipment": [
+      {
+        "symbol": "CN:561700",
+        "ticker": "561700",
+        "name": "广发电网设备ETF",
+        "focus": "特高压、变压器与电力自动化",
+        "note": "承接国内外电网资本开支与AI电力配套需求。"
+      }
+    ],
+    "renewable-storage-equipment": [
+      {
+        "symbol": "CN:515790",
+        "ticker": "515790",
+        "name": "华泰柏瑞光伏ETF",
+        "focus": "硅料组件、逆变器及辅材",
+        "note": "产能出清期仅作供给反转观察，严防落后产能拖累篮子。"
+      }
+    ],
+    "coal": [
+      {
+        "symbol": "CN:515220",
+        "ticker": "515220",
+        "name": "国泰煤炭ETF",
+        "focus": "动力煤与焦煤龙头",
+        "note": "高分红资源篮子，注意长协占比差异。"
+      }
+    ],
+    "nonferrous-metals": [
+      {
+        "symbol": "CN:512400",
+        "ticker": "512400",
+        "name": "南方有色金属ETF",
+        "focus": "铜、铝、稀土与贵金属",
+        "note": "分散单矿山品位与地缘停产风险。"
+      }
+    ],
+    "oil-gas-refining": [
+      {
+        "symbol": "CN:159697",
+        "ticker": "159697",
+        "name": "鹏华油气ETF",
+        "focus": "国内上游油气开采与炼化",
+        "note": "直接映射原油价格与高派息特征。"
+      }
+    ],
+    "chemicals-materials": [
+      {
+        "symbol": "CN:159870",
+        "ticker": "159870",
+        "name": "鹏华化工ETF",
+        "focus": "基础化工与新材料龙头",
+        "note": "用于布局化工顺周期供给约束修复。"
+      }
+    ],
+    "banking": [
+      {
+        "symbol": "CN:512800",
+        "ticker": "512800",
+        "name": "华宝银行ETF",
+        "focus": "A股国有大行、股份行与城商行",
+        "note": "分散区域不良与息差分化，对标港股通银行需计入港股20%红利税差异。"
+      }
+    ],
+    "insurance": [
+      {
+        "symbol": "CN:512070",
+        "ticker": "512070",
+        "name": "易方达非银ETF",
+        "focus": "保险与券商",
+        "note": "长端利率与权益市场双Beta工具。"
+      }
+    ],
+    "capital-markets": [
+      {
+        "symbol": "CN:512880",
+        "ticker": "512880",
+        "name": "国泰证券ETF",
+        "focus": "A股券商板块",
+        "note": "高成交额阶段交投活跃度的直接贝塔工具。"
+      }
+    ],
+    "baijiu": [
+      {
+        "symbol": "CN:512690",
+        "ticker": "512690",
+        "name": "鹏华酒ETF",
+        "focus": "高端与次高端白酒及啤酒",
+        "note": "适合行业底部均摊，龙头确定性高时仍可优选核心单票。"
+      }
+    ],
+    "food-beverage": [
+      {
+        "symbol": "CN:515170",
+        "ticker": "515170",
+        "name": "华夏食品饮料ETF",
+        "focus": "乳制品、调味品、饮料与大众食品",
+        "note": "内需消费防守篮子。"
+      }
+    ],
+    "home-appliances": [
+      {
+        "symbol": "CN:159996",
+        "ticker": "159996",
+        "name": "国泰家电ETF",
+        "focus": "白电、黑电及小家电龙头",
+        "note": "三大白电集中度高，通常优于买全篮子，作板块估值标尺。"
+      }
+    ],
+    "defense": [
+      {
+        "symbol": "CN:512660",
+        "ticker": "512660",
+        "name": "国泰军工ETF",
+        "focus": "航空、航天、信息化与军工电子",
+        "note": "军工单票订单与审价黑箱较强，常用ETF控制单点失真风险。"
+      }
+    ],
+    "telecom-networks": [
+      {
+        "symbol": "CN:515880",
+        "ticker": "515880",
+        "name": "国泰通信ETF",
+        "focus": "光模块、通信设备与运营商",
+        "note": "光互联景气上行但技术迭代快，可用篮子对冲单品技术路线切换。"
+      }
+    ],
+    "software-cloud-it": [
+      {
+        "symbol": "CN:515230",
+        "ticker": "515230",
+        "name": "国泰软件ETF",
+        "focus": "企业软件、信创与AI应用",
+        "note": "分散政企回款周期与AI商业化节奏差异。"
+      }
+    ],
+    "electronics-manufacturing": [
+      {
+        "symbol": "CN:159732",
+        "ticker": "159732",
+        "name": "华夏消费电子ETF",
+        "focus": "果链、穿戴与精密结构件",
+        "note": "跟踪换机周期与大客户供应链资本开支。"
+      }
+    ],
+    "power-gas-utilities": [
+      {
+        "symbol": "CN:561560",
+        "ticker": "561560",
+        "name": "华泰柏瑞电力ETF",
+        "focus": "水电、核电、火电与绿电运营",
+        "note": "长久期稳健现金流篮子，对冲单流域来水波动。"
+      }
+    ],
+    "machinery-automation-services": [
+      {
+        "symbol": "CN:562500",
+        "ticker": "562500",
+        "name": "华夏机器人ETF",
+        "focus": "工业自动化、伺服减速器与人形机器人链",
+        "note": "适合高赔率主题拐点阶段的分散化表达。"
+      }
+    ]
+  }
+}

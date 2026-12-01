@@ -42,7 +42,28 @@ try {
     await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ quotes: [] }) });
   });
   await page.goto(`${baseURL}/`);
-  await page.getByRole("tab", { name: /^最新周期模型/ }).waitFor();
+  await page.getByRole("tab", { name: /^作战总览/ }).waitFor();
+  await page.getByTestId("war-room-panel").waitFor();
+  const allowedWarRoomTickers = new Set([
+    ...qualified.map((company) => company.ticker),
+    ...(catalog.environment?.domesticEtfs?.crossAssetBenchmarks ?? []).map((etf) => etf.ticker),
+  ]);
+  for (const request of quoteRequests) {
+    for (const ticker of request) assert.ok(allowedWarRoomTickers.has(ticker), `War room quote ticker must stay qualified/ETF: ${ticker}`);
+  }
+  const coreBucketText = await page.getByTestId("bucket-core-defense").innerText();
+  const inflectionBucketText = await page.getByTestId("bucket-inflection-odds").innerText();
+  for (const banned of ["京东集团", "携程集团", "领展房产基金", "珩湾科技"]) {
+    assert.ok(!coreBucketText.includes(banned) && !inflectionBucketText.includes(banned), `Non-southbound ${banned} must not enter hitting zone`);
+  }
+  await page.getByRole("button", { name: "载入示例组合" }).click();
+  await page.getByText(/隐性共同风险敞口穿透/).waitFor();
+  await page.getByRole("button", { name: "清空" }).click();
+  await page.getByRole("button", { name: "收起编辑" }).click();
+  await page.screenshot({ path: fileURLToPath(new URL("war-room-desktop.png", output)), fullPage: true });
+
+  quoteRequests.length = 0;
+  await page.getByRole("tab", { name: /^最新周期模型/ }).click();
   assert.equal(await page.locator("tbody tr[data-symbol]").count(), Math.min(80, qualified.length));
   for (const row of await page.locator("tbody tr[data-symbol]").evaluateAll((rows) => rows.map((item) => item.dataset.symbol))) {
     assert.ok(qualified.some((company) => company.symbol === row));
@@ -54,7 +75,7 @@ try {
   await contextToggle.click();
   await page.getByText(/国内可投美股宽基 QDII ETF 名录/).waitFor();
   await contextToggle.click();
-  passed.push("默认核心池、当前列表、行情集合、宏观/QDII上下文条与资格一致");
+  passed.push("默认作战总览、私有持仓穿透、非港股通隔离与核心池行情集合一致");
   await page.getByRole("tab", { name: /^跟踪进度/ }).click();
   assert.equal(await page.getByRole("columnheader", { name: "合理价值", exact: true }).count(), 0);
   assert.equal(await page.locator("tbody tr[data-symbol]").count(), Math.min(80, catalog.scope.count));
@@ -106,7 +127,7 @@ try {
   passed.push("原大体积模型的源码和简明结果可下载，内容与仓库一致且符合文件预算");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${baseURL}/`);
-  await page.getByRole("tab", { name: /^最新周期模型/ }).waitFor();
+  await page.getByRole("tab", { name: /^作战总览/ }).waitFor();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
   assert.equal(overflow, false, "移动端不应产生全页横向溢出；表格内部可以滚动");
   await page.screenshot({ path: fileURLToPath(new URL("current-mobile.png", output)), fullPage: true });
@@ -126,6 +147,9 @@ try {
     assert.ok(hkCurrent.some((company) => company.symbol === symbol));
   }
   await page.goto(`${baseURL}/reports`);
+  await page.getByLabel("研报公司范围").selectOption("independent");
+  await page.locator(".standards-library-list button").filter({ hasText: "京东集团" }).waitFor();
+  await page.getByLabel("研报公司范围").selectOption("quality_pool");
   await page.getByLabel("研报市场").selectOption("HK");
   const hkReports = catalog.companies.filter((company) => company.market === "HK" && company.inQualityPool && company.reports.length);
   if (!hkReports.length) await page.getByText("该范围尚无已完成研报。", { exact:true }).waitFor();
@@ -135,6 +159,11 @@ try {
     await page.locator(".standards-library-list button").first().click();
     await page.locator(".markdown-document").waitFor();
   }
+  await page.goto(`${baseURL}/reports/000333`);
+  await page.getByTestId("scenario-price-ruler").waitFor();
+  await page.getByRole("button", { name: /精简决策视图/ }).click();
+  await page.getByTestId("concise-report-body").waitFor();
+  assert.ok(await page.locator(".ic-audit-details").count() >= 1);
   await page.goto(`${baseURL}/industries?region=archive`);
   await page.getByLabel("适用市场").selectOption("HK");
   if (publications.some((d) => d.kind === "industry" && d.type === "report" && d.regionId !== "cn" && d.markets.includes("HK"))) await page.locator(".research-document-body h1").waitFor();
@@ -235,7 +264,13 @@ try {
     assert.equal(await page.getByLabel("选择研究主题", { exact: true }).inputValue(), lastGroupTopics.at(-1).id);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), false);
     await page.screenshot({ path: fileURLToPath(new URL("china-industry-mobile.png", output)) });
-    passed.push("中国行业目录按来源大类与主题动态导航，移动选择与深链恢复；上市市场不改变经营地域");
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto(`${baseURL}/industries?topic=home-appliances&region=cn&view=report`);
+    await page.getByRole("button", { name: "赛道赛马", exact: true }).click();
+    await page.getByTestId("sector-playbook").waitFor();
+    await page.getByRole("button", { name: /^历史与海外/ }).click();
+    assert.equal(await page.getByRole("button", { name: "赛道赛马", exact: true }).count(), 0);
+    passed.push("中国行业目录按来源大类与主题动态导航、赛道赛马面板与移动深链恢复通过；上市市场不改变经营地域");
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(`${baseURL}/macro`);
@@ -342,6 +377,9 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), false);
       if (width === 390 || width === 1440) await page.screenshot({ path: fileURLToPath(new URL(`compact-${width}-${name}.png`, output)) });
     }
+    await page.getByRole("tab", { name: "作战总览", exact: true }).click();
+    await page.getByTestId("war-room-panel").waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), false);
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("tab", { name: "最新周期模型", exact: true }).click();
@@ -364,9 +402,10 @@ try {
   await page.getByRole("tab", { name: "跟踪进度", exact: true }).click();
   assert.equal(await page.locator(".standards-table-scroll").evaluate((node) => node.scrollLeft), 0);
   await page.keyboard.press("ArrowRight");
-  assert.equal(await page.getByRole("tab", { name: "最新周期模型", exact: true }).getAttribute("aria-selected"), "true");
+  assert.equal(await page.getByRole("tab", { name: "全部档案", exact: true }).getAttribute("aria-selected"), "true");
   await page.keyboard.press("Home");
-  assert.equal(await page.getByRole("tab", { name: "公司池", exact: true }).getAttribute("aria-selected"), "true");
+  assert.equal(await page.getByRole("tab", { name: "作战总览", exact: true }).getAttribute("aria-selected"), "true");
+  await page.getByTestId("war-room-panel").waitFor();
   passed.push("360–1440px视图切换导航稳定、首屏可见公司；手机筛选、研报入口、弹层与键盘操作通过");
   const reportPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const snapshots=["2026-09-30","2026-10-28"].map((date,index)=>({id:`test-${date}`,kind:"industry",type:"report",topic:"test",title:`测试判断 ${index}`,summary:"测试数据",publishedOn:date,revision:1,version:date,informationCutoff:date,markets:["CN"],regions:["中国"],status:index?"withdrawn":"published",withdrawalReason:index?"测试更正":null,sourcePath:`research/industries/test/reports/${date}.md`,path:`/data/documents/test-${date}.md`}));

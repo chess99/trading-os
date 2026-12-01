@@ -21,6 +21,9 @@ function validateIndustryState(state) {
   if (!Array.isArray(state.keyDrivers) || !state.keyDrivers.length || !state.keyDrivers.every(nonblank)) {
     throw new Error("行业状态 keyDrivers 必须为非空字符串数组");
   }
+  if (state.playbookNote !== undefined && !nonblank(state.playbookNote)) {
+    throw new Error("行业状态 playbookNote 不能为空");
+  }
 }
 function validateMacroState(state) {
   if (!state || typeof state !== "object" || Array.isArray(state)) throw new Error("宏观状态格式错误");

@@ -27,11 +27,17 @@ export interface IndustryState {
   macroTransmission: string;
   inflectionCandidate: boolean;
   keyDrivers: string[];
+  playbookNote?: string;
   topic?: string;
   label?: string;
   documentId?: string;
   publishedOn?: string;
   informationCutoff?: string | null;
+}
+export interface ExecutionNotes {
+  liquidity_tier?: "high" | "medium" | "low";
+  unlock_or_overhang_note?: string | null;
+  southbound_inclusion_risk?: "none" | "watch" | "unavailable" | null;
 }
 export interface DecisionProfile {
   track: ResearchTrack;
@@ -43,6 +49,64 @@ export interface DecisionProfile {
   downside_risk: "low" | "medium" | "high";
   exposure_tags: string[];
   thesis_breakers: string[];
+  variant_view?: string;
+  execution_notes?: ExecutionNotes;
+}
+export interface Tradability {
+  eligible: boolean;
+  channel: "cn_a_all" | "southbound_stock_connect" | "research_only";
+  board: "main" | "chinext" | "star" | "bse" | "hk_main" | "other";
+  dailyLimitLabel: string;
+}
+export interface ReviewHighlight {
+  previous: string;
+  actual: string;
+  change: string;
+  impact: string;
+}
+export interface CrossAssetEtf {
+  symbol: string;
+  ticker: string;
+  name: string;
+  category: "cn_broad" | "hk_connect" | "global_qdii" | "defensive";
+  role: string;
+  trackedIndex: string;
+  currencyExposure: string;
+  checkNote: string;
+}
+export interface SectorEtf {
+  symbol: string;
+  ticker: string;
+  name: string;
+  focus: string;
+  note: string;
+}
+export interface DomesticEtfCatalog {
+  schemaVersion: number;
+  updatedOn: string;
+  purpose: string;
+  crossAssetBenchmarks: CrossAssetEtf[];
+  sectorEtfs: Record<string, SectorEtf[]>;
+}
+export interface AhPair {
+  issuer: string;
+  name: string;
+  aSymbol: string;
+  hSymbol: string;
+  sharesRatio: number;
+  hShareStructure: string;
+  aDividendTaxRateOver1Y: number;
+  southboundDividendTaxRate: number;
+  taxNote: string;
+}
+export interface GlobalLeader {
+  symbol: string;
+  name: string;
+  sector: string;
+  industryTopic: string;
+  role: string;
+  keyEconomics: string;
+  ceilingReference: string;
 }
 export interface Scenarios {
   currency: "CNY" | "HKD";
@@ -103,6 +167,8 @@ export interface MacroEnvironment {
   macroRegime: { asOf: string; regimeSummary?: string; factors?: MacroFactor[]; documentId?: string; publishedOn?: string; informationCutoff?: string | null } | null;
   marketBenchmarks: { asOf: string; benchmarks?: MacroBenchmark[]; documentId?: string; publishedOn?: string; informationCutoff?: string | null } | null;
   qdiiCatalog: QdiiCatalog | null;
+  domesticEtfs?: DomesticEtfCatalog | null;
+  ahPairs?: AhPair[];
   globalBenchmarksCount: number;
 }
 export interface Company {
@@ -114,6 +180,8 @@ export interface Company {
   industryTopic?: string | null;
   industryState?: IndustryState | null;
   ahBridge?: AhBridge | null;
+  tradability?: Tradability;
+  reviewHighlights?: ReviewHighlight[];
   status: ResearchStatus; universeStatus: "active" | "inactive" | "unregistered";
   hasResearchState: boolean; inQualityPool: boolean; qualityTier: string | null;
   updatedAt: string | null; informationCutoff: string | null;
@@ -173,7 +241,8 @@ export async function loadCatalog(signal?: AbortSignal): Promise<Catalog> {
       returnModelNote: eligible ? company.returnModelNote ?? null : null,
       decisionProfile: eligible ? company.decisionProfile ?? null : null,
       scenarios: eligible ? company.scenarios ?? null : null,
-      capitalReturnProfile: eligible ? company.capitalReturnProfile ?? null : null };
+      capitalReturnProfile: eligible ? company.capitalReturnProfile ?? null : null,
+      reviewHighlights: eligible ? company.reviewHighlights ?? [] : [] };
   }) };
 }
 export async function loadQuotes(tickers: string[], signal?: AbortSignal): Promise<Quote[]> {

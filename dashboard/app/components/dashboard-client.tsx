@@ -9,8 +9,9 @@ import { CYCLE_STAGE_LABELS, MACRO_ALIGN_LABELS, QUALITY_LABELS, TRACK_LABELS,
   matchesDecisionLens, scenarioAsymmetry, southboundAfterTaxIrr } from "../lib/decision-metrics.mjs";
 import "../standards.css";
 import { ScreeningClient } from "./screening-client";
+import { WarRoomPanel } from "./war-room-panel";
 
-type View = "current" | "progress" | "market" | "pool";
+type View = "war_room" | "current" | "progress" | "market" | "pool";
 type Scope = "quality_pool" | "all_standard";
 type Sort = "ticker" | "updated" | "irr" | "value" | "odds" | "cycle";
 const QUOTE_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
@@ -26,7 +27,7 @@ function returnModelTitle(company: Company) {
 export function DashboardClient() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [view, setView] = useState<View>("current");
+  const [view, setView] = useState<View>("war_room");
   const [market, setMarket] = useState("all");
   const [scope, setScope] = useState<Scope>("quality_pool");
   const [query, setQuery] = useState("");
@@ -53,7 +54,7 @@ export function DashboardClient() {
       const params = new URLSearchParams(window.location.search);
       const requestedMarket = ({ "cn-a": "CN", hk: "HK" } as Record<string,string>)[params.get("market") ?? ""] ?? params.get("market");
       if (requestedMarket && requestedMarket in EQUITY_MARKET_LABELS) setMarket(requestedMarket);
-      if (["pool", "current", "progress", "market"].includes(params.get("view") ?? "")) setView(params.get("view") as View);
+      if (["war_room", "pool", "current", "progress", "market"].includes(params.get("view") ?? "")) setView(params.get("view") as View);
     }).catch((e: Error) => { if (e.name !== "AbortError") setError(e.message); });
     return () => controller.abort();
   }, []);
@@ -61,13 +62,16 @@ export function DashboardClient() {
   const accepted: Company[] = useMemo(() => currentResults(marketCompanies, scope), [marketCompanies, scope]);
   const scoped: Company[] = useMemo(() => scopedCompanies(marketCompanies, scope), [marketCompanies, scope]);
   const counts = useMemo(() => progressCounts(marketCompanies, scope), [marketCompanies, scope]);
+  const warRoomEtfs = useMemo(() => (catalog?.environment?.domesticEtfs?.crossAssetBenchmarks ?? []).map((etf) => etf.ticker), [catalog]);
   const refreshQuotes = useCallback(async (signal?: AbortSignal) => {
-    if (!catalog || view !== "current") return;
+    if (!catalog || (view !== "current" && view !== "war_room")) return;
     const generation = ++quoteGeneration.current; lastRequest.current = Date.now(); setQuoteRefreshing(true);
     const clearQuoteSnapshot = () => { setQuotes(new Map()); setQuoteAt(null); };
     try {
-      // Exactly the same eligible set as the current table; never fetch the old covered universe.
-      const rows = await loadQuotes(accepted.map((company) => company.ticker), signal);
+      // Exactly the same eligible set as the current table; war_room adds cross-asset ETF benchmarks.
+      const companyTickers = accepted.map((company) => company.ticker);
+      const tickers = view === "war_room" ? [...new Set([...companyTickers, ...warRoomEtfs])] : companyTickers;
+      const rows = await loadQuotes(tickers, signal);
       if (signal?.aborted || generation !== quoteGeneration.current) return;
       if (rows.length) {
         setQuotes(new Map(rows.map((quote) => [quote.ticker, quote])));
@@ -75,9 +79,9 @@ export function DashboardClient() {
       } else clearQuoteSnapshot();
     } catch (e) { if (generation === quoteGeneration.current && !(e instanceof Error && e.name === "AbortError")) clearQuoteSnapshot(); }
     finally { if (generation === quoteGeneration.current) setQuoteRefreshing(false); }
-  }, [catalog, view, accepted]);
+  }, [catalog, view, accepted, warRoomEtfs]);
   useEffect(() => {
-    if (!catalog || view !== "current") return;
+    if (!catalog || (view !== "current" && view !== "war_room")) return;
     const controller = new AbortController();
     const initial = window.setTimeout(() => void refreshQuotes(controller.signal), 0);
     const refreshIfDue = () => {
@@ -122,8 +126,8 @@ export function DashboardClient() {
     };
   }).sort((a, b) => compareResearchMapRows(a, b, view === "current" ? sort : "ticker")).map(({ company }) => company);
   const compared = view === "current" ? filtered.filter((company) => pricePosition(company, quotes.get(company.ticker)).lowRatio !== null) : [];
-  function changeView(next: View) {
-    setView(next); setIndustry("all"); setProgress("all"); setTrack("all"); setCycle("all"); setMacroAlign("all"); setLens("all"); setLimit(80);
+  function changeView(next: View, presetLens?: string) {
+    setView(next); setIndustry("all"); setProgress("all"); setTrack("all"); setCycle("all"); setMacroAlign("all"); setLens(presetLens ?? "all"); setLimit(80);
     const params = new URLSearchParams({ view: next });
     if (market !== "all") params.set("market", market);
     window.history.replaceState(null, "", `/?${params}`);
@@ -136,7 +140,7 @@ export function DashboardClient() {
   return <main className="standards-workspace research-console">
     <h1 className="sr-only">研究决策台</h1>
     <div className="research-viewbar"><div className="standards-tabs" role="tablist" aria-label="研究视图">
-      {([["pool", "公司池"], ["progress", "跟踪进度"], ["current", "最新周期模型"], ["market", "全部档案"]] as const).map(([id, label], index, tabs) =>
+      {([["war_room", "作战总览"], ["current", "最新周期模型"], ["pool", "公司池"], ["progress", "跟踪进度"], ["market", "全部档案"]] as const).map(([id, label], index, tabs) =>
         <button key={id} id={`view-${id}`} role="tab" aria-selected={view === id} aria-controls="company-research-panel" tabIndex={view === id ? 0 : -1}
           onClick={() => changeView(id)} onKeyDown={(event) => {
             const target = event.key === "ArrowRight" ? (index + 1) % tabs.length : event.key === "ArrowLeft" ? (index + tabs.length - 1) % tabs.length
@@ -144,7 +148,7 @@ export function DashboardClient() {
             if (target !== null) { event.preventDefault(); changeView(tabs[target][0]); document.getElementById(`view-${tabs[target][0]}`)?.focus(); }
           }}>{label}</button>)}</div></div>
     <section id="company-research-panel" role="tabpanel" aria-labelledby={`view-${view}`}>
-      {view !== "pool" && <div className="research-toolbar">
+      {view !== "pool" && view !== "war_room" && <div className="research-toolbar">
         <input ref={search} type="search" aria-label="搜索公司" placeholder="搜索公司、代码或标签" value={query} onChange={(event) => { setQuery(event.target.value); setLimit(80); }} />
         <select aria-label="研究市场" value={market} onChange={(e) => { setMarket(e.target.value); setIndustry("all"); setLimit(80); }}>{Object.entries(EQUITY_MARKET_LABELS).map(([id,label]) => <option key={id} value={id}>{label}</option>)}</select>
         <button className="research-filter-toggle" aria-expanded={filtersOpen} aria-controls="research-filters" onClick={() => setFiltersOpen(!filtersOpen)}>筛选{hasActiveFilters ? " ·" : ""}</button>
@@ -210,7 +214,16 @@ export function DashboardClient() {
           </div>
         </div>
       </details>}
-      {view === "pool" ? <ScreeningClient embedded initialMarket={({ CN: "cn-a", HK: "hk" } as Record<string,string>)[market] ?? "all"} onMarketChange={(value) => setMarket(({ "cn-a": "CN", hk: "HK" } as Record<string,string>)[value] ?? "all")} /> : <>
+      {view === "war_room" ? (
+        <WarRoomPanel
+          catalog={catalog}
+          quotes={quotes}
+          quoteAt={quoteAt}
+          quoteRefreshing={quoteRefreshing}
+          onRefreshQuotes={() => void refreshQuotes()}
+          onOpenCurrentTable={(presetLens) => changeView("current", presetLens)}
+        />
+      ) : view === "pool" ? <ScreeningClient embedded initialMarket={({ CN: "cn-a", HK: "hk" } as Record<string,string>)[market] ?? "all"} onMarketChange={(value) => setMarket(({ "cn-a": "CN", hk: "HK" } as Record<string,string>)[value] ?? "all")} /> : <>
       {view === "progress" && <div className="research-progress-summary" aria-label="选定范围研究进度">
         <span>跟踪 <strong>{counts.total}</strong></span><span>已研究 <strong>{counts.completed}</strong></span><span>待研究 <strong>{counts.pending}</strong></span>
         {counts.unpriced > 0 && <span>暂无法估值 <strong>{counts.unpriced}</strong></span>}{counts.review > 0 && <span>需复核 <strong>{counts.review}</strong></span>}

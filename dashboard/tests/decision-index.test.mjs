@@ -6,12 +6,17 @@ import test from "node:test";
 import { currentResults } from "../app/lib/display-policy.mjs";
 import { calculateIrrRange } from "../app/lib/irr.mjs";
 import {
+  analyzePortfolioExposure,
+  classifyWarRoomBuckets,
+  effectiveAnnualIrr,
+  isActionableCompany,
   matchesDecisionLens,
   scenarioAsymmetry,
+  scenarioRulerPositions,
   southboundAfterTaxIrr,
 } from "../app/lib/decision-metrics.mjs";
 import { compareResearchMapRows } from "../app/lib/opportunity-sort.mjs";
-import { buildResearchData, projectCompany } from "../scripts/build-research-data.mjs";
+import { buildResearchData, deriveTradability, extractReviewHighlights, projectCompany } from "../scripts/build-research-data.mjs";
 import { validateRegistry } from "../scripts/lib/research-standards.mjs";
 import { loadPublications } from "../scripts/lib/publications.mjs";
 
@@ -82,10 +87,21 @@ test("decision-index.json follows schema v1, covers active A+H only, and stays d
   assert.equal(index.globalBenchmarks.length, 25);
   assert.equal(index.ahPairs.length, 15);
   assert.equal(index.macro.qdiiCatalog.etfs.length, 6);
+  assert.ok(index.macro.domesticEtfs.crossAssetBenchmarks.length >= 10);
+  assert.ok(Object.keys(index.sectorEtfs).length >= 15);
+  assert.equal(index.coverageSummary.totalQualified, index.companies.length);
+  for (const nonSb of ["HK:00823", "HK:01523", "HK:09618", "HK:09961"]) {
+    const entry = index.companies.find((company) => company.symbol === nonSb);
+    assert.ok(entry, `${nonSb} stays readable as independent research`);
+    assert.equal(entry.inQualityPool, false);
+    assert.equal(entry.tradability.eligible, false);
+    assert.equal(isActionableCompany(entry), false);
+  }
   const expected = currentResults(catalog.companies, "all_standard");
   assert.equal(index.companies.length, expected.length);
   for (const company of index.companies) {
     assert.ok(["CN", "HK"].includes(company.market));
+    assert.ok(company.tradability && typeof company.tradability.eligible === "boolean");
     assert.ok(!("currentIrr" in company) && !("lastClose" in company) && !("price" in company));
     assert.ok(!JSON.stringify(company).includes("legacy/"));
   }
@@ -308,4 +324,85 @@ test("projectCompany prioritizes current pool track over historical report decis
   assert.equal(outsidePool.track, "inflection_growth");
   assert.equal(outsidePool.decisionProfile.track, "inflection_growth");
   assert.equal(typeof buildResearchData, "function");
+});
+
+test("war room helpers compute tradability, buckets, portfolio exposure, scenario ruler and review highlights", () => {
+  assert.equal(deriveTradability("CN:688608", null).board, "star");
+  assert.equal(deriveTradability("CN:300750", null).board, "chinext");
+  assert.equal(deriveTradability("CN:920018", null).board, "bse");
+  assert.equal(deriveTradability("HK:00700", { southboundDividendTaxRate: 0.2 }).eligible, true);
+  assert.equal(deriveTradability("HK:09618", { southboundUnavailableOn: "2026-11-27" }).eligible, false);
+
+  const md = [
+    "## 前次假设复盘",
+    "| 前次假设 | 本期实际 | 判断变化 | 估值影响 |",
+    "|---|---|---|---|",
+    "| 需求稳定 | 现金偏弱 | 下调利润 | 核心区间下调 |",
+  ].join("\n");
+  assert.equal(extractReviewHighlights(md).length, 1);
+  assert.equal(extractReviewHighlights(md)[0].change, "下调利润");
+
+  const core = makeQualifiedCompany({
+    symbol: "CN:000333",
+    ticker: "000333",
+    market: "CN",
+    quoteCurrency: "CNY",
+    valueRange: { low: 70, high: 90, currency: "CNY" },
+    returnModel: {
+      schema_version: 1,
+      method: "annual_common_equity_irr_v1",
+      currency: "CNY",
+      model_as_of: "2026-11-20T10:00:00+08:00",
+      base_case_distributions_per_share: [4, 4, 4, 4, 4],
+      base_case_terminal_equity_value_range_per_share: { year_5: { low: 90, high: 100 } },
+    },
+    scenarios: { currency: "CNY", structural_bear: 50, cyclical_bear: 65, base_low: 70, base_high: 90, bull: 100, horizon_note: "test" },
+    tradability: { eligible: true, channel: "cn_a_all", board: "main", dailyLimitLabel: "10% 主板" },
+    decisionProfile: {
+      track: "compounder",
+      valuation_framework: "dividend_dcf_v1",
+      industry_topic: "home-appliances",
+      business_quality: "A",
+      capital_allocation: "high",
+      predictability: "high",
+      downside_risk: "low",
+      exposure_tags: ["AI算力Capex", "国内消费"],
+      thesis_breakers: ["现金流恶化"],
+    },
+  });
+  const nonSb = makeQualifiedCompany({
+    symbol: "HK:09618",
+    ticker: "HK-09618",
+    inQualityPool: false,
+    tradability: { eligible: false, channel: "research_only", board: "hk_main", dailyLimitLabel: "非港股通" },
+    ahBridge: { southboundUnavailableOn: "2026-11-27", southboundDividendTaxRate: null },
+  });
+  const hkActionable = makeQualifiedCompany();
+  const quotes = new Map([
+    ["000333", { ticker: "000333", currency: "CNY", price: 64 }],
+    ["HK-00700", { ticker: "HK-00700", currency: "HKD", price: 400 }],
+  ]);
+
+  assert.equal(isActionableCompany(core), true);
+  assert.equal(isActionableCompany(nonSb), false);
+  const irrCn = effectiveAnnualIrr(core, quotes.get("000333"), 5);
+  const irrHk = effectiveAnnualIrr(hkActionable, quotes.get("HK-00700"), 5);
+  assert.equal(irrCn.afterTax, false);
+  assert.equal(irrHk.afterTax, true);
+
+  const buckets = classifyWarRoomBuckets([core, nonSb, hkActionable], quotes, [], 0.92);
+  assert.ok(buckets.coreDefense.some((row) => row.company.symbol === "CN:000333"));
+  assert.ok(!buckets.coreDefense.some((row) => row.company.symbol === "HK:09618"));
+
+  const exposure = analyzePortfolioExposure(
+    [{ symbol: "CN:000333", weightPct: 60 }, { symbol: "HK:00700", weightPct: 40 }],
+    new Map([["CN:000333", core], ["HK:00700", hkActionable]]),
+    new Map(),
+    quotes,
+  );
+  assert.equal(exposure.totalWeight, 100);
+  assert.ok(exposure.exposureTags.find((t) => t.tag === "AI算力Capex").warning);
+
+  const ruler = scenarioRulerPositions(core.scenarios, 64);
+  assert.ok(ruler && ruler.pricePct < ruler.cyclicalBearPct && ruler.baseHighPct < ruler.bullPct);
 });

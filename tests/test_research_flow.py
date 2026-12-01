@@ -604,3 +604,50 @@ def test_decision_profile_and_scenarios_reject_invalid_values(tmp_path):
     flow.state_path.write_text(json.dumps(row, ensure_ascii=False) + "\n", encoding="utf-8")
     with pytest.raises(StateCorruptionError, match="decision_profile.track"):
         flow.validate()
+
+
+def test_decision_profile_optional_variant_view_and_execution_notes(tmp_path):
+    flow = ResearchFlow(tmp_path)
+    task_id = _enqueue(flow, "CN:000001", "2026-H1")
+    profile = {
+        "track": "compounder",
+        "valuation_framework": "dividend_dcf_v1",
+        "industry_topic": "machinery-automation-services",
+        "business_quality": "A",
+        "capital_allocation": "high",
+        "predictability": "medium",
+        "downside_risk": "low",
+        "exposure_tags": ["制造出海"],
+        "thesis_breakers": ["连续两季海外核心客户削减订单"],
+        "variant_view": "市场按传统周期机械折价，忽视后市场服务现金流占比已过半。",
+        "execution_notes": {
+            "liquidity_tier": "high",
+            "unlock_or_overhang_note": "未来12个月无大额限售股解禁与转债强赎压力。",
+            "southbound_inclusion_risk": "none",
+        },
+    }
+    state = flow.apply_result(replace(_result("CN:000001"), decision_profile=profile), task_id=task_id, at=AT)
+    assert state["decision_profile"]["variant_view"] == profile["variant_view"]
+    assert state["decision_profile"]["execution_notes"] == profile["execution_notes"]
+    assert flow.validate().covered == 1
+
+    bad_variant = replace(
+        _result("CN:000001"),
+        decision_profile={**profile, "variant_view": "买入价低于50元即可重仓"},
+    )
+    with pytest.raises(ValidationError, match="security-price trigger"):
+        ResearchFlow._normalized_result(bad_variant)
+
+    bad_exec = replace(
+        _result("CN:000001"),
+        decision_profile={**profile, "execution_notes": {"liquidity_tier": "ultra"}},
+    )
+    with pytest.raises(ValidationError, match="liquidity_tier"):
+        ResearchFlow._normalized_result(bad_exec)
+
+    bad_risk = replace(
+        _result("CN:000001"),
+        decision_profile={**profile, "execution_notes": {"southbound_inclusion_risk": "maybe"}},
+    )
+    with pytest.raises(ValidationError, match="southbound_inclusion_risk"):
+        ResearchFlow._normalized_result(bad_risk)

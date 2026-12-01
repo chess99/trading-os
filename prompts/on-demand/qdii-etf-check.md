@@ -5,7 +5,7 @@
 ## 执行流程
 
 1. **读取仓库静态基线**：
-   - 读取 [qdii-catalog.json](../../research/macro/us-broad-etf/qdii-catalog.json) 获取目标指数与 6 只代表性场内 QDII ETF 清单；
+   - 读取 [qdii-catalog.json](../../research/macro/us-broad-etf/qdii-catalog.json) 与 [domestic-etf-catalog.json](../../research/markets/domestic-etf-catalog.json) 获取目标指数、国内跨资产宽基/国债/黄金/红利防守锚与 6 只代表性场内美股 QDII ETF 清单；
    - 读取 [us-broad-etf-qdii.md](../../research/macro/reference/us-broad-etf-qdii.md) 与最新 `research/macro/market-valuation/reports/` 报告作为历史估值参照。
 2. **拉取底层指数最新数据（须注明观察日期与口径）**：
    - **标普 500 & 纳斯达克 100**：最新点位、TTM PE、Forward PE、Shiller CAPE、股息率/盈利收益率 `E/P`、10 年期美债收益率与实时 `E/P - 10Y` 利差；

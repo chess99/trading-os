@@ -1,16 +1,51 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { loadCatalog, loadQuotes, formatDate, formatIrr, formatPrice, STATUS_META,
+import { loadCatalog, loadQuotes, formatDate, formatIrr, formatPrice, returnIrr, STATUS_META,
   EQUITY_MARKET_LABELS, currencyLabel, type Catalog, type Company, type Quote, type ReportVersion } from "../lib/research";
-import { CYCLE_STAGE_LABELS, MACRO_ALIGN_LABELS, QUALITY_LABELS, TRACK_LABELS,
-  scenarioAsymmetry, southboundAfterTaxIrr } from "../lib/decision-metrics.mjs";
+import { CYCLE_STAGE_LABELS, LIQUIDITY_TIER_LABELS, MACRO_ALIGN_LABELS, QUALITY_LABELS, TRACK_LABELS,
+  scenarioAsymmetry, scenarioRulerPositions, southboundAfterTaxIrr } from "../lib/decision-metrics.mjs";
 import { readingContext } from "../lib/display-policy.mjs";
 import { loadPublicationDirectory, type PublicationDirectory } from "../lib/publications";
 import { researchHeadings } from "../lib/research-headings.mjs";
 import { ResearchMarkdown } from "./research-markdown";
 import "../standards.css";
 
-type Scope = "quality_pool" | "all_standard";
+type Scope = "quality_pool" | "independent" | "all_standard";
+const AUDIT_SECTION_RE = /资本|权益桥|母子|法医|审计|复算|来源/u;
+
+function splitAuditSections(markdown: string) {
+  const lines = markdown.split(/\r?\n/u);
+  const sections: { title: string; body: string; isAudit: boolean }[] = [];
+  let currentTitle = "";
+  let buffer: string[] = [];
+  let inCode = false;
+  for (const line of lines) {
+    if (/^\s*```/u.test(line)) inCode = !inCode;
+    const match = !inCode ? /^##\s+(.+)$/u.exec(line) : null;
+    if (match) {
+      if (buffer.length) {
+        sections.push({
+          title: currentTitle,
+          body: buffer.join("\n"),
+          isAudit: Boolean(currentTitle) && AUDIT_SECTION_RE.test(currentTitle),
+        });
+      }
+      currentTitle = match[1].trim();
+      buffer = [line];
+    } else {
+      buffer.push(line);
+    }
+  }
+  if (buffer.length) {
+    sections.push({
+      title: currentTitle,
+      body: buffer.join("\n"),
+      isAudit: Boolean(currentTitle) && AUDIT_SECTION_RE.test(currentTitle),
+    });
+  }
+  return sections;
+}
+
 export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [publications, setPublications] = useState<PublicationDirectory>({ documents: [], companyReportPaths: [] });
@@ -20,6 +55,7 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
   const [version, setVersion] = useState<string | null>(null);
   const [market, setMarket] = useState("all");
   const [query, setQuery] = useState("");
+  const [readingMode, setReadingMode] = useState<"full" | "concise">("full");
   const [content, setContent] = useState<{ path: string; body: string } | null>(null);
   const [bodyError, setBodyError] = useState<{ path: string; message: string } | null>(null);
   const [quoteSnapshot, setQuoteSnapshot] = useState<{ ticker: string; quote: Quote } | null>(null);
@@ -31,8 +67,13 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
   useEffect(() => {
     const controller = new AbortController();
     loadCatalog(controller.signal).then((data) => {
-      const requestedVersion = new URLSearchParams(window.location.search).get("version");
+      const params = new URLSearchParams(window.location.search);
+      const requestedVersion = params.get("version");
+      const requestedScope = params.get("scope");
       setCatalog(data); setVersion(requestedVersion);
+      if (!initialTicker && (requestedScope === "quality_pool" || requestedScope === "independent" || requestedScope === "all_standard")) {
+        setScope(requestedScope);
+      }
       if (!initialTicker) {
         const rows = data.companies.filter((company) => company.inQualityPool && company.reports.length);
         setSelectedTicker(rows.sort((a, b) => a.ticker.localeCompare(b.ticker))[0]?.ticker ?? "");
@@ -64,14 +105,18 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
   const markdown = content?.path === path ? content.body : "";
   const quote = context.live && quoteSnapshot?.ticker === selectedTicker ? quoteSnapshot.quote : undefined;
   const asym = context.live && selected ? scenarioAsymmetry(selected, quote) : null;
+  const baseIrr = context.live && selected ? returnIrr(selected, quote, 5) : null;
   const afterTax = context.live && selected ? southboundAfterTaxIrr(selected, quote, 5) : null;
+  const ruler = context.live && selected?.scenarios ? scenarioRulerPositions(selected.scenarios, quote?.price) : null;
   const headings = useMemo(() => researchHeadings(markdown), [markdown]);
+  const conciseSections = useMemo(() => (readingMode === "concise" && markdown ? splitAuditSections(markdown) : []), [readingMode, markdown]);
   const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
   const rows = (catalog?.companies ?? []).filter((company) => company.reports.length
     && (market === "all" || company.market === market)
-    && (scope === "all_standard" || company.inQualityPool))
+    && (scope === "all_standard" || (scope === "independent" ? (!company.inQualityPool && company.display.eligible) : company.inQualityPool)))
     .filter((company) => [company.name, company.ticker, company.industry].join(" ").toLowerCase().includes(query.trim().toLowerCase()))
     .sort((a, b) => a.ticker.localeCompare(b.ticker));
+  const independentCount = useMemo(() => (catalog?.companies ?? []).filter((company) => company.reports.length && !company.inQualityPool && company.display.eligible).length, [catalog]);
   function choose(company: Company) {
     setSelectedTicker(company.ticker); setVersion(null); setQuoteSnapshot(null);
     window.history.replaceState({}, "", `/reports/${company.ticker}`);
@@ -80,45 +125,138 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
   return <main className="standards-workspace standards-reader">
     <aside className="standards-library"><h1>研报库</h1><p>每个财报周期保留一份完整研究，同周期重写直接更新原文件。</p>
       <label>市场<select aria-label="研报市场" disabled={!catalog} value={market} onChange={(e) => { setMarket(e.target.value); setSelectedTicker(""); setVersion(null); setQuoteSnapshot(null); }}>{Object.entries(EQUITY_MARKET_LABELS).map(([id,label]) => <option key={id} value={id}>{label}</option>)}</select></label>
-      <label>公司范围<select aria-label="研报公司范围" value={scope} onChange={(event) => setScope(event.target.value as Scope)}><option value="quality_pool">重点跟踪池 · {catalog?.scope.count ?? "—"}家</option><option value="all_standard">全市场</option></select></label>
+      <label>公司范围<select aria-label="研报公司范围" disabled={!catalog} value={scope} onChange={(event) => setScope(event.target.value as Scope)}><option value="quality_pool">重点跟踪池 · {catalog?.scope.count ?? "—"}家</option><option value="independent">独立研究与非池 · {independentCount}家</option><option value="all_standard">全部归档</option></select></label>
       <input aria-label="搜索研报" placeholder="公司、代码、行业" value={query} onChange={(event) => setQuery(event.target.value)} />
       <p>{rows.length} 家有研究报告</p>
       {catalog && !rows.length && <p>该范围尚无已完成研报。</p>}
-      <div className="standards-library-list">{rows.map((company) => <button key={company.symbol} aria-pressed={selectedTicker === company.ticker} onClick={() => choose(company)}><strong>{company.name}</strong><small>{company.ticker} · {company.industry}</small><span>最新 {company.latestReportPeriod}{company.reportUpdatedAt ? ` · 更新 ${formatDate(company.reportUpdatedAt)}` : ""} · 共 {company.reports.length} 个周期</span></button>)}</div>
+      <div className="standards-library-list">{rows.map((company) => <button key={company.symbol} aria-pressed={selectedTicker === company.ticker} onClick={() => choose(company)}><strong>{company.name}</strong><small>{company.ticker} · {company.industry}{!company.inQualityPool ? " · 独立研究" : ""}</small><span>最新 {company.latestReportPeriod}{company.reportUpdatedAt ? ` · 更新 ${formatDate(company.reportUpdatedAt)}` : ""} · 共 {company.reports.length} 个周期</span></button>)}</div>
     </aside>
     <section className="standards-reading" aria-label="所选报告">
-      {selected ? <><header><span className="section-eyebrow">{context.live ? "CURRENT STANDARD" : "RESEARCH ARCHIVE"}</span><h2>{selected.name}</h2>
+      {selected ? <><header><span className="section-eyebrow">{context.live ? "1-PAGE IC MEMO · CURRENT STANDARD" : "RESEARCH ARCHIVE"}</span><h2>{selected.name}</h2>
         {context.report ? <><p className="standards-meta">研究周期 {context.report.period}{context.report.periodEnd ? ` · 财务期末 ${context.report.periodEnd}` : ""} · 资料截止 {formatDate(context.report.informationCutoff)} · {context.report.standardLabel}</p>
           {context.report.sourcePath === selected.basisReportPath && <p className="standards-meta">报告更新 {formatDate(selected.reportUpdatedAt, true)} · 完成入库 {formatDate(context.report.acceptedAt, true)}</p>}</> : <p>{selected.reports.length ? "该研究周期不存在" : "尚无已完成研报"}</p>}
-        {context.live && <div className="standards-reader-price" data-testid="live-research-panel">
-          <span>{STATUS_META[selected.status].label}</span>
-          <strong>现价 {currencyLabel(quote?.currency ?? selected.quoteCurrency)}{formatPrice(quote?.price)}</strong>
-          <span>行情 {formatDate(quote?.quoteAt, true)}</span>
-          <p>{selected.summary}</p>
+        {context.live && <div className="standards-reader-price ic-memo-card" data-testid="live-research-panel">
+          <div className="ic-memo-top">
+            <span>{STATUS_META[selected.status].label}</span>
+            <strong>现价 {currencyLabel(quote?.currency ?? selected.quoteCurrency)}{formatPrice(quote?.price)}</strong>
+            {selected.valueRange && <span>基准区间 {currencyLabel(selected.valueRange.currency)}{formatPrice(selected.valueRange.low)}–{formatPrice(selected.valueRange.high)}</span>}
+            {baseIrr?.midpoint != null && <strong>5年基准IRR {formatIrr(baseIrr.midpoint)}</strong>}
+            {afterTax?.irr?.midpoint != null && <strong>港股通税后({Math.round(afterTax.taxRate * 100)}%) ≈ {formatIrr(afterTax.irr.midpoint)}</strong>}
+            <span>行情 {formatDate(quote?.quoteAt, true)}</span>
+          </div>
+
+          <p className="ic-memo-summary">{selected.summary}</p>
+          {selected.decisionProfile?.variant_view && (
+            <p className="ic-variant-view"><strong>核心预期差：</strong>{selected.decisionProfile.variant_view}</p>
+          )}
+
+          {selected.scenarios && ruler && (
+            <div className="ic-scenario-ruler" data-testid="scenario-price-ruler">
+              <div className="ic-ruler-head">
+                <strong>四情景价格尺（{currencyLabel(selected.scenarios.currency)}）</strong>
+                {asym && (
+                  <strong>
+                    {asym.downsideCovered ? "现价已覆盖周期底" : `赔率 ${asym.oddsRatio.toFixed(1)}×`}
+                    （乐观 {asym.bullUpside >= 0 ? "+" : ""}{(asym.bullUpside * 100).toFixed(0)}% / 周期底 {asym.cyclicalDownside >= 0 ? "+" : ""}{(asym.cyclicalDownside * 100).toFixed(0)}%）
+                  </strong>
+                )}
+              </div>
+              <div className="ic-ruler-track" aria-hidden="true">
+                {ruler.baseLowPct != null && ruler.baseHighPct != null && (
+                  <div className="ic-ruler-base-band" style={{ left: `${ruler.baseLowPct}%`, width: `${Math.max(2, ruler.baseHighPct - ruler.baseLowPct)}%` }} />
+                )}
+                {ruler.structuralBearPct != null && <span className="ic-ruler-dot is-struct" style={{ left: `${ruler.structuralBearPct}%` }} title={`结构不利 ${formatPrice(selected.scenarios.structural_bear)}`} />}
+                {ruler.cyclicalBearPct != null && <span className="ic-ruler-dot is-cyc" style={{ left: `${ruler.cyclicalBearPct}%` }} title={`周期底 ${formatPrice(selected.scenarios.cyclical_bear)}`} />}
+                {ruler.bullPct != null && <span className="ic-ruler-dot is-bull" style={{ left: `${ruler.bullPct}%` }} title={`乐观 ${formatPrice(selected.scenarios.bull)}`} />}
+                {ruler.pricePct != null && <span className="ic-ruler-price-pin" style={{ left: `${ruler.pricePct}%` }} title={`现价 ${formatPrice(quote?.price)}`}>现</span>}
+              </div>
+              <div className="ic-ruler-labels">
+                <span>结构底 {formatPrice(selected.scenarios.structural_bear)}</span>
+                <span>周期底 {formatPrice(selected.scenarios.cyclical_bear)}</span>
+                <span>基准 {formatPrice(selected.scenarios.base_low)}–{formatPrice(selected.scenarios.base_high)}</span>
+                <span>乐观 {formatPrice(selected.scenarios.bull)}</span>
+              </div>
+            </div>
+          )}
+
           <div className="decision-live-meta">
             <span>轨道：{TRACK_LABELS[selected.track ?? "compounder"]}</span>
-            {selected.industryState && <span>行业状态：{CYCLE_STAGE_LABELS[selected.industryState.cycleStage]} · {MACRO_ALIGN_LABELS[selected.industryState.macroAlignment]}</span>}
+            {selected.tradability && <span className={selected.tradability.eligible ? "" : "is-warn-text"}>交易通道：{selected.tradability.dailyLimitLabel}</span>}
+            {!selected.inQualityPool && <span className="is-warn-text">归属：独立研究（不进交易池）</span>}
+            {selected.industryState && (
+              <a href={`/industries?topic=${selected.industryTopic}&region=cn&panel=playbook`}>
+                行业坐标：{CYCLE_STAGE_LABELS[selected.industryState.cycleStage]} · {MACRO_ALIGN_LABELS[selected.industryState.macroAlignment]} →
+              </a>
+            )}
             {selected.decisionProfile && <span>质量评级：{QUALITY_LABELS[selected.decisionProfile.business_quality]}</span>}
             {selected.ahBridge?.southboundUnavailableOn && <span>港股独立研究 · 截至 {selected.ahBridge.southboundUnavailableOn} 无法通过港股通买入</span>}
-            {selected.ahBridge?.southboundDividendTaxRate != null && <span title={selected.ahBridge.taxNote}>港股通股息测算扣减 {Math.round(selected.ahBridge.southboundDividendTaxRate * 100)}%{selected.ahBridge.pairSymbol ? ` · 对应 ${selected.ahBridge.pairSymbol}` : ""}</span>}
-            {afterTax?.irr?.midpoint != null && <strong>港股通税后五年 IRR ≈ {formatIrr(afterTax.irr.midpoint)}</strong>}
+            {selected.ahBridge?.southboundDividendTaxRate != null && (
+              <span title={selected.ahBridge.taxNote}>
+                港股通红利税 {Math.round(selected.ahBridge.southboundDividendTaxRate * 100)}%
+                {selected.ahBridge.pairSymbol && (
+                  <> · 对照 <a href={`/reports/${selected.ahBridge.pairSymbol.startsWith("CN:") ? selected.ahBridge.pairSymbol.slice(3) : selected.ahBridge.pairSymbol.replace(":", "-")}`}>{selected.ahBridge.pairSymbol}</a></>
+                )}
+              </span>
+            )}
+            {selected.decisionProfile?.execution_notes?.liquidity_tier && (
+              <span>流动性：{LIQUIDITY_TIER_LABELS[selected.decisionProfile.execution_notes.liquidity_tier]}</span>
+            )}
+            {selected.decisionProfile?.execution_notes?.unlock_or_overhang_note && (
+              <span>筹码提示：{selected.decisionProfile.execution_notes.unlock_or_overhang_note}</span>
+            )}
           </div>
-          {selected.scenarios && <div className="decision-live-scenarios">
-            <span>四情景锚点({currencyLabel(selected.scenarios.currency)})：结构不利 {formatPrice(selected.scenarios.structural_bear)} · 周期弱 {formatPrice(selected.scenarios.cyclical_bear)} · 基准 {formatPrice(selected.scenarios.base_low)}–{formatPrice(selected.scenarios.base_high)} · 乐观 {formatPrice(selected.scenarios.bull)}</span>
-            {asym && <strong>{asym.downsideCovered ? "现价低于周期底" : `赔率 ${asym.oddsRatio.toFixed(1)}×`}（乐观 {asym.bullUpside >= 0 ? "+" : ""}{(asym.bullUpside * 100).toFixed(0)}% / 周期底 {asym.cyclicalDownside >= 0 ? "+" : ""}{(asym.cyclicalDownside * 100).toFixed(0)}%）</strong>}
-          </div>}
-          {selected.decisionProfile?.thesis_breakers?.length ? <ul className="decision-live-breakers">
-            {selected.decisionProfile.thesis_breakers.map((item) => <li key={item}>改判条件：{item}</li>)}
-          </ul> : null}
+
+          {selected.decisionProfile?.thesis_breakers?.length ? (
+            <div className="ic-kill-switches">
+              <strong>置顶改判条件（Kill-Switch）</strong>
+              <ul className="decision-live-breakers">
+                {selected.decisionProfile.thesis_breakers.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+          ) : null}
+
+          {selected.reviewHighlights?.length ? (
+            <details className="ic-review-highlights">
+              <summary>前次假设复盘摘要（{selected.reviewHighlights.length} 项）</summary>
+              <ul>
+                {selected.reviewHighlights.map((item, idx) => (
+                  <li key={`${item.previous}-${idx}`}>
+                    <strong>{item.previous}</strong> → 实际：{item.actual}；判断：{item.change}（估值影响：{item.impact}）
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
         </div>}
-        {selected.reports.length > 0 && <label>研究周期<select aria-label="研究周期" value={context.report?.period ?? ""} onChange={(event) => { setVersion(event.target.value); setQuoteSnapshot(null); window.history.replaceState({}, "", `/reports/${selected.ticker}?version=${event.target.value}`); }}>
-          {!context.report && <option value="" disabled>选择研究周期</option>}{selected.reports.map((report) => <option key={report.sourcePath} value={report.period}>{report.period} · {report.standardLabel}{report.sourcePath === selected.basisReportPath ? " · 状态依据" : ""}</option>)}</select></label>}
+        <div className="ic-toolbar-row">
+          {selected.reports.length > 0 && <label>研究周期<select aria-label="研究周期" value={context.report?.period ?? ""} onChange={(event) => { setVersion(event.target.value); setQuoteSnapshot(null); window.history.replaceState({}, "", `/reports/${selected.ticker}?version=${event.target.value}`); }}>
+            {!context.report && <option value="" disabled>选择研究周期</option>}{selected.reports.map((report) => <option key={report.sourcePath} value={report.period}>{report.period} · {report.standardLabel}{report.sourcePath === selected.basisReportPath ? " · 状态依据" : ""}</option>)}</select></label>}
+          {markdown && (
+            <div className="ic-reading-mode" role="group" aria-label="研报阅读层次">
+              <button type="button" aria-pressed={readingMode === "full"} onClick={() => setReadingMode("full")}>完整研报</button>
+              <button type="button" aria-pressed={readingMode === "concise"} onClick={() => setReadingMode("concise")}>精简决策视图（折叠审计底稿）</button>
+            </div>
+          )}
+        </div>
       </header>
       {context.historical && <div className="standards-history-note" data-testid="historical-notice"><strong>历史研究周期</strong><p>本报告保留该周期最后一次完整研究，不加载现价、不参与现行结果排序。</p></div>}
       {!context.report ? <div className="standards-empty"><strong>{selected.reports.length ? "所选研究周期不存在" : "尚无已完成研报"}</strong></div>
         : bodyError?.path === path ? <p role="alert">{bodyError.message}</p>
           : !markdown ? <p aria-busy="true">正在读取所选报告…</p>
-            : <article className="markdown-document"><ResearchMarkdown markdown={markdown} sourcePath={context.report.sourcePath} headings={headings} links={publications} /></article>}
+            : readingMode === "concise" && conciseSections.length ? (
+              <article className="markdown-document" data-testid="concise-report-body">
+                {conciseSections.map((section, idx) =>
+                  section.isAudit ? (
+                    <details key={`${section.title}-${idx}`} className="ic-audit-details">
+                      <summary>展开审计底稿：{section.title}</summary>
+                      <ResearchMarkdown markdown={section.body} sourcePath={context.report!.sourcePath} headings={researchHeadings(section.body)} links={publications} />
+                    </details>
+                  ) : (
+                    <ResearchMarkdown key={`${section.title}-${idx}`} markdown={section.body} sourcePath={context.report!.sourcePath} headings={researchHeadings(section.body)} links={publications} />
+                  ),
+                )}
+              </article>
+            ) : <article className="markdown-document"><ResearchMarkdown markdown={markdown} sourcePath={context.report.sourcePath} headings={headings} links={publications} /></article>}
       </> : <div className="standards-empty"><h2>{catalog ? "从左侧选择报告" : "正在读取研报库…"}</h2></div>}
     </section>
     <aside className="standards-toc"><h3>本期目录</h3><nav aria-label="本期目录">{toc.map((item, index) => <a key={`${item.id}-${index}`} href={`#${item.id}`} style={{ paddingLeft: item.depth === 3 ? 12 : 0 }}>{item.label}</a>)}</nav></aside>

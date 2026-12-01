@@ -107,6 +107,11 @@ _DECISION_PROFILE_FIELDS = frozenset(
         "thesis_breakers",
     }
 )
+_DECISION_PROFILE_OPTIONAL_FIELDS = frozenset({"variant_view", "execution_notes"})
+_EXECUTION_NOTES_FIELDS = frozenset(
+    {"liquidity_tier", "unlock_or_overhang_note", "southbound_inclusion_risk"}
+)
+_SOUTHBOUND_INCLUSION_RISKS = frozenset({"none", "watch", "unavailable"})
 _SCENARIO_ORDER = ("structural_bear", "cyclical_bear", "base_low", "base_high", "bull")
 _SCENARIO_FIELDS = frozenset({"currency", "horizon_note", *_SCENARIO_ORDER})
 _CAPITAL_RETURN_PROFILE_FIELDS = frozenset(
@@ -768,10 +773,48 @@ def _check_clean_decision_text(value: str, label: str) -> str:
     return cleaned
 
 
+def _execution_notes(value: object) -> dict[str, Any] | None:
+    if value is None:
+        return None
+    if not isinstance(value, Mapping) or not value or not set(value).issubset(_EXECUTION_NOTES_FIELDS):
+        raise ValidationError("decision_profile.execution_notes fields do not match contract")
+    parsed: dict[str, Any] = {}
+    if "liquidity_tier" in value:
+        tier = value["liquidity_tier"]
+        if not isinstance(tier, str) or tier not in _LEVELS:
+            raise ValidationError("decision_profile.execution_notes.liquidity_tier must be high, medium or low")
+        parsed["liquidity_tier"] = tier
+    if "unlock_or_overhang_note" in value:
+        note = value["unlock_or_overhang_note"]
+        if note is None:
+            parsed["unlock_or_overhang_note"] = None
+        else:
+            if not isinstance(note, str):
+                raise ValidationError("decision_profile.execution_notes.unlock_or_overhang_note must be a string")
+            parsed["unlock_or_overhang_note"] = _check_clean_decision_text(
+                note, "decision_profile.execution_notes.unlock_or_overhang_note"
+            )
+    if "southbound_inclusion_risk" in value:
+        risk = value["southbound_inclusion_risk"]
+        if risk is None:
+            parsed["southbound_inclusion_risk"] = None
+        else:
+            if not isinstance(risk, str) or risk not in _SOUTHBOUND_INCLUSION_RISKS:
+                raise ValidationError(
+                    "decision_profile.execution_notes.southbound_inclusion_risk must be none, watch or unavailable"
+                )
+            parsed["southbound_inclusion_risk"] = risk
+    return parsed
+
+
 def _decision_profile(value: object) -> dict[str, Any] | None:
     if value is None:
         return None
-    if not isinstance(value, Mapping) or set(value) != _DECISION_PROFILE_FIELDS:
+    if (
+        not isinstance(value, Mapping)
+        or not _DECISION_PROFILE_FIELDS.issubset(set(value))
+        or not set(value).issubset(_DECISION_PROFILE_FIELDS | _DECISION_PROFILE_OPTIONAL_FIELDS)
+    ):
         raise ValidationError("decision_profile fields do not match contract")
     track = _nonblank(str(value["track"]), "decision_profile.track") if isinstance(value["track"], str) else ""
     if track not in _TRACKS:
@@ -809,7 +852,7 @@ def _decision_profile(value: object) -> dict[str, Any] | None:
     breakers = [
         _check_clean_decision_text(item, "decision_profile.thesis_breakers") for item in breakers
     ]
-    return {
+    result: dict[str, Any] = {
         "track": track,
         "valuation_framework": framework,
         "industry_topic": topic,
@@ -818,6 +861,14 @@ def _decision_profile(value: object) -> dict[str, Any] | None:
         "exposure_tags": tags,
         "thesis_breakers": breakers,
     }
+    if "variant_view" in value and value["variant_view"] is not None:
+        raw_variant = value["variant_view"]
+        if not isinstance(raw_variant, str):
+            raise ValidationError("decision_profile.variant_view must be a string")
+        result["variant_view"] = _check_clean_decision_text(raw_variant, "decision_profile.variant_view")
+    if "execution_notes" in value and value["execution_notes"] is not None:
+        result["execution_notes"] = _execution_notes(value["execution_notes"])
+    return result
 
 
 def _scenarios(

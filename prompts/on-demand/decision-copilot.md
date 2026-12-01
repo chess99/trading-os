@@ -7,10 +7,12 @@
 ### 第 1 步：读取仓库慢变量投研底座
 1. 检查 `dashboard/public/data/decision-index.json` 是否存在且最新；若缺失或状态刚更新，先运行 `node dashboard/scripts/build-research-data.mjs` 生成。
 2. 完整读取 `decision-index.json` 中的：
-   - `macro`（跨市场宏观状态与宽基估值锚点）
+   - `macro`（跨市场宏观状态、宽基估值锚点、`qdiiCatalog` 及国内跨资产/防守锚 `domesticEtfs`）
    - `industries`（各中国行业 `cycleStage`、`profitPoolTrend`、`macroAlignment`、`inflectionCandidate`）
-   - `companies`（所有现行合格 A+H 标的的 `decisionProfile`、`scenarios`、`valueRange`、`returnModel`、`thesisBreakers`、`exposureTags`）
-   - `ahPairs` 与 `qdiiCatalog`。
+   - `sectorEtfs`（各行业对应的国内场内赛道 ETF 备选）
+   - `companies`（所有现行合格 A+H 标的的 `decisionProfile`（含可选 `variant_view` 与 `execution_notes`）、`scenarios`、`valueRange`、`returnModel`、`thesisBreakers`、`exposureTags`、`tradability`）
+   - `ahPairs`。
+   - **过滤实盘可买边界**：执行决策筛选时优先按 `tradability.eligible !== false` 与 `inQualityPool` 过滤，自动剔除仅作独立研究存档的非港股通标的。
 
 ### 第 2 步：拉取当前快变量（实时行情、汇率与宽基位置）
 1. 批量获取重点候选与用户提及标的的 A 股与港股实时价格（例如通过腾讯行情 `https://qt.gtimg.cn/q=...` 或公开交易所数据），并记录精确报价时间。

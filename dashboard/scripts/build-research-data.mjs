@@ -77,6 +77,49 @@ export async function exportModelArtifacts(root, output, market, ticker, period,
   }
 }
 
+export function extractReviewHighlights(markdown) {
+  if (typeof markdown !== "string" || !markdown.trim()) return [];
+  const lines = markdown.split(/\r?\n/u);
+  const expected = ["前次假设", "本期实际", "判断变化", "估值影响"];
+  for (let index = 0; index < lines.length; index += 1) {
+    const cells = lines[index].trim().replace(/^\|/u, "").replace(/\|$/u, "").split("|").map((cell) => cell.trim());
+    if (cells.length !== 4 || cells.some((cell, idx) => cell !== expected[idx])) continue;
+    if (index + 2 >= lines.length) return [];
+    const sep = lines[index + 1].trim().replace(/^\|/u, "").replace(/\|$/u, "").split("|").map((cell) => cell.trim());
+    if (sep.length !== 4 || !sep.every((cell) => /^:?-{3,}:?$/u.test(cell))) return [];
+    const rows = [];
+    for (let cursor = index + 2; cursor < lines.length && rows.length < 4; cursor += 1) {
+      const raw = lines[cursor].trim();
+      if (!raw.startsWith("|")) break;
+      const cols = raw.replace(/^\|/u, "").replace(/\|$/u, "").split("|").map((cell) => cell.trim());
+      if (cols.length !== 4 || cols.every((cell) => !cell)) break;
+      rows.push({ previous: cols[0], actual: cols[1], change: cols[2], impact: cols[3] });
+    }
+    return rows;
+  }
+  return [];
+}
+
+export function deriveTradability(symbol, ahBridge) {
+  const [market, code = ""] = String(symbol ?? "").split(":");
+  if (market === "CN") {
+    if (code.startsWith("30")) return { eligible: true, channel: "cn_a_all", board: "chinext", dailyLimitLabel: "20% 创业板" };
+    if (/^(?:688|689)/u.test(code)) return { eligible: true, channel: "cn_a_all", board: "star", dailyLimitLabel: "20% 科创板" };
+    if (/^(?:920|8|4)/u.test(code)) return { eligible: true, channel: "cn_a_all", board: "bse", dailyLimitLabel: "30% 北交所" };
+    return { eligible: true, channel: "cn_a_all", board: "main", dailyLimitLabel: "10% 主板" };
+  }
+  if (market === "HK") {
+    const unavailable = Boolean(ahBridge?.southboundUnavailableOn);
+    return {
+      eligible: !unavailable,
+      channel: unavailable ? "research_only" : "southbound_stock_connect",
+      board: "hk_main",
+      dailyLimitLabel: unavailable ? "非港股通 · 仅独立研究" : "港股通 T+0",
+    };
+  }
+  return { eligible: false, channel: "research_only", board: "other", dailyLimitLabel: "不可交易" };
+}
+
 async function collectReports(root, output, symbol, policy, state) {
   const [market, ticker] = symbol.split(":");
   const route = market === "CN" ? ticker : `${market}-${ticker}`;
@@ -88,19 +131,23 @@ async function collectReports(root, output, symbol, policy, state) {
     return match ? Number(match[1]) * 10 + order[match[2]] : -1;
   };
   try { files = (await readdir(directory)).filter((name) => /^(?:20\d{2})-(?:FY|Q1|H1|Q3)\.md$/u.test(name)).sort((a, b) => periodKey(b) - periodKey(a)); }
-  catch (error) { if (error.code === "ENOENT") return []; throw error; }
+  catch (error) { if (error.code === "ENOENT") return { reports: [], basisMarkdown: null }; throw error; }
   const destination = join(output, "reports", route);
   assertInside(output, destination);
   await mkdir(destination, { recursive: true });
-  return Promise.all(files.map(async (filename) => {
+  let basisMarkdown = null;
+  const reports = await Promise.all(files.map(async (filename) => {
     const sourcePath = `research/companies/${market}/${ticker}/reports/${filename}`;
     const body = await readFile(join(root, sourcePath));
+    const text = body.toString("utf8");
+    if (sourcePath === state?.basis_report_path) basisMarkdown = text;
     await copyFile(join(root, sourcePath), join(destination, filename));
-    await exportModelArtifacts(root, output, market, ticker, filename.replace(/\.md$/u, ""), body.toString("utf8"), sourcePath);
-    const title = /^#\s+(.+)$/mu.exec(body.toString("utf8"))?.[1] ?? ticker;
+    await exportModelArtifacts(root, output, market, ticker, filename.replace(/\.md$/u, ""), text, sourcePath);
+    const title = /^#\s+(.+)$/mu.exec(text)?.[1] ?? ticker;
     return { period: filename.replace(/\.md$/u, ""), path: `/data/reports/${route}/${filename}`, title,
       ...reportMetadata(sourcePath, body, policy, state) };
   }));
+  return { reports, basisMarkdown };
 }
 async function readOptionalJson(root, relativePath) {
   try { return JSON.parse(await readFile(join(root, relativePath), "utf8")); }
@@ -137,6 +184,8 @@ export function projectCompany(row, reports, member, policy, task = null, contex
     ?? member?.industry_topic ?? context.topicRoutes?.industryToTopic?.[industry] ?? null;
   const industryState = industryTopic ? (context.industryStates?.get(industryTopic) ?? null) : null;
   const ahBridge = resolveAhBridge(row.symbol, context.ahBridge);
+  const tradability = deriveTradability(row.symbol, ahBridge);
+  const reviewHighlights = display.eligible && context.basisMarkdown ? extractReviewHighlights(context.basisMarkdown) : [];
   return {
     symbol: row.symbol, ticker: row.symbol.startsWith("CN:") ? row.symbol.slice(3) : row.symbol.replace(":", "-"),
     code: row.symbol.slice(3), market: row.symbol.slice(0, 2),
@@ -144,7 +193,7 @@ export function projectCompany(row, reports, member, policy, task = null, contex
     issuer: member?.issuer ?? row.symbol, financialBasis: row.financial_basis ?? null,
     securityBasis: row.security_basis ?? null, name: row.name || reports[0]?.title || row.symbol,
     exchange: row.exchange ?? "—", industry,
-    track, industryTopic, industryState, ahBridge,
+    track, industryTopic, industryState, ahBridge, tradability, reviewHighlights,
     status: row.status, universeStatus: row.universe_status ?? "unregistered",
     hasResearchState: row.hasResearchState !== false,
     inQualityPool: Boolean(member), qualityTier: member?.tier ?? null,
@@ -242,13 +291,14 @@ export async function buildResearchData(root = repositoryRoot) {
       basis_report_path: null })), ...archiveSymbols.map((symbol) => ({ symbol, name: null,
       industry: "历史档案", status: "unregistered", universe_status: "inactive",
       hasResearchState: false, report_period: null, basis_report_path: null }))];
-  const [publications, industryCatalog, topicRoutes, ahBridge, qdiiCatalog, globalLeaders] = await Promise.all([
+  const [publications, industryCatalog, topicRoutes, ahBridge, qdiiCatalog, globalLeaders, domesticEtfs] = await Promise.all([
     loadPublications(root),
     loadIndustryCatalog(root),
     readOptionalJson(root, "research/industries/topic-routes.json"),
     readOptionalJson(root, "research/markets/ah-southbound-bridge.json"),
     readOptionalJson(root, "research/macro/us-broad-etf/qdii-catalog.json"),
     readOptionalJson(root, "research/benchmarks/global-leaders.json"),
+    readOptionalJson(root, "research/markets/domestic-etf-catalog.json"),
   ]);
   const industryTopicLabels = new Map((industryCatalog?.topics ?? []).map((item) => [item.id, item.label]));
   const industryStates = new Map();
@@ -281,9 +331,9 @@ export async function buildResearchData(root = repositoryRoot) {
   const companies = [];
   for (const row of rows) {
     if (!/^(?:CN:[0-9]{6}|HK:[0-9]{5})$/u.test(row.symbol)) throw new Error(`无效证券代码: ${row.symbol}`);
-    const reports = await collectReports(root, output, row.symbol, policy, row);
+    const { reports, basisMarkdown } = await collectReports(root, output, row.symbol, policy, row);
     companies.push(projectCompany(row, reports, members.get(row.symbol), policy,
-      tasksBySymbol.get(row.symbol) ?? null, projectContext));
+      tasksBySymbol.get(row.symbol) ?? null, { ...projectContext, basisMarkdown }));
   }
   await collectResearchDocuments(output, publications, companies, industryCatalog);
   const status = Object.fromEntries(["unseen", "ignore", "covered", "unregistered"]
@@ -294,7 +344,7 @@ export async function buildResearchData(root = repositoryRoot) {
     schemaVersion: 2, generatedAt: new Date().toISOString(), standard: policy.active,
     standards: policy.registry.standards,
     scope: { id: "quality_pool", label: "重点跟踪池", asOf: screening.pools.map((p) => p.asOf).sort().at(-1), count: members.size },
-    environment: { macroRegime, marketBenchmarks, qdiiCatalog, globalBenchmarksCount: globalLeaders?.leaders?.length ?? 0 },
+    environment: { macroRegime, marketBenchmarks, qdiiCatalog, domesticEtfs, ahPairs: ahBridge?.ahPairs ?? [], globalBenchmarksCount: globalLeaders?.leaders?.length ?? 0 },
     stats: { total: companies.length, researchStateRows: sourceStateCount,
       active: states.filter((row) => row.universe_status === "active").length,
       reports: companies.filter((company) => company.reports.length).length,
@@ -336,7 +386,11 @@ export async function buildResearchData(root = repositoryRoot) {
     scenarios: company.scenarios,
     capitalReturnProfile: company.capitalReturnProfile,
     ahBridge: company.ahBridge,
+    tradability: company.tradability,
   }));
+  const actionableCount = decisionCompanies.filter((company) => company.inQualityPool && company.tradability?.eligible !== false).length;
+  const independentResearchCount = decisionCompanies.filter((company) => !company.inQualityPool).length;
+  const scenariosCount = decisionCompanies.filter((company) => Boolean(company.scenarios)).length;
   await writeFile(join(output, "decision-index.json"), JSON.stringify({
     schemaVersion: 1,
     generatedAt: catalog.generatedAt,
@@ -347,14 +401,23 @@ export async function buildResearchData(root = repositoryRoot) {
       usChannel: "domestic_qdii_etf",
       taxRules: ahBridge?.taxRules ?? null,
     },
+    coverageSummary: {
+      totalQualified: decisionCompanies.length,
+      actionableCount,
+      independentResearchCount,
+      scenariosCount,
+      missingScenariosCount: decisionCompanies.length - scenariosCount,
+    },
     macro: {
       regime: macroRegime,
       marketBenchmarks,
       qdiiCatalog,
+      domesticEtfs,
     },
     industries: [...industryStates.values()].sort((a, b) => a.topic.localeCompare(b.topic)),
     globalBenchmarks: globalLeaders?.leaders ?? [],
     ahPairs: ahBridge?.ahPairs ?? [],
+    sectorEtfs: domesticEtfs?.sectorEtfs ?? {},
     companies: decisionCompanies,
   }, null, 2) + "\n", "utf8");
   await exportCurrent(output, catalog, "quality_pool", "current-research");
