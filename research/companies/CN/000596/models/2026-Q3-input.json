@@ -1,0 +1,307 @@
+{
+  "symbol": "CN:000596",
+  "report_period": "2026-Q3",
+  "cutoff": "2026-12-01T16:00:00+08:00",
+  "units": "金额为人民币亿元，股数为亿股，每股金额为人民币元。Y1为截止后首个十二个月，依次至Y5；基准上下界共用经营和派息路径。",
+  "facts": {
+    "a_shares": 4.086,
+    "b_shares": 1.2,
+    "issued_shares": 5.286,
+    "dilutive_shares": 0,
+    "book_common": 249.8689307567,
+    "minority_equity": 10.9451012469,
+    "cash_equivalents": 112.3525974456,
+    "financial_investments": 4.2225290186,
+    "debt_short": 1.290725725,
+    "debt_current": 0.7097227004,
+    "debt_long": 2.9105464446,
+    "lease_noncurrent": 0.6236654301,
+    "nine_month_operating_cash_spent": 134.693830977,
+    "h1_parent_cash": 89.0301133575,
+    "h1_parent_investments": 4.015369863,
+    "paid_july": 17.9724,
+    "parent_legal_profit_q3": 149.3848061168,
+    "approved_interim_per_share": 1.0,
+    "h1_construction_payables": 10.4454555612
+  },
+  "assumptions": {
+    "operating_cash_months": 2.0,
+    "parent_operating_buffer": 24,
+    "parent_profit_share": 0.8,
+    "minority_liquidity_reserve_fraction": 1.0,
+    "net_interest_on_excess": 0.012,
+    "cross_check": {
+      "five_year_roe": [
+        0.085,
+        0.1,
+        0.12,
+        0.135,
+        0.145
+      ],
+      "book_growth": 0.02,
+      "low": {
+        "terminal_roe": 0.135,
+        "g": 0.015,
+        "r": 0.1025
+      },
+      "high": {
+        "terminal_roe": 0.155,
+        "g": 0.02,
+        "r": 0.095
+      }
+    },
+    "open_construction_settlement": 10.0,
+    "project_basis": "中报PDF第107、112页。智能园预算82.90亿元、累计投入84.94%、进度99%；三项未投入预算约16.52亿元，约束后续新增项目投入。中报工程设备应付10.45亿元，三季度总应付账款较中报减少约0.55亿元，估计期初待偿10亿元，先从可用现金隔离；新增资本预算不含这部分旧账。",
+    "cutoff_bridge": "截至12月1日沿用9月30日合并财资。未披露的10—11月净变动以零为中性估计，母公司最新可分配利润已在中期分配预案补充披露。"
+  },
+  "paths": {
+    "structural_bear": {
+      "revenue": [
+        143,
+        134,
+        129,
+        126,
+        125
+      ],
+      "margin": [
+        0.085,
+        0.075,
+        0.068,
+        0.065,
+        0.065
+      ],
+      "capex": [
+        7,
+        6.5,
+        6,
+        6,
+        6
+      ],
+      "depreciation": [
+        7.8,
+        7.4,
+        7,
+        6.6,
+        6.2
+      ],
+      "working_capital_absorption": [
+        6,
+        5,
+        3,
+        2,
+        1.5
+      ],
+      "payout": [
+        0.45,
+        0.4,
+        0.4,
+        0.45,
+        0.5
+      ],
+      "parent_cash_conversion": 0.65,
+      "terminal_roic": 0.09,
+      "endpoints": [
+        [
+          0.12,
+          0.0
+        ]
+      ],
+      "completion_capex": [
+        2,
+        1.5,
+        1,
+        0.5,
+        0.5
+      ]
+    },
+    "cyclical_bear": {
+      "revenue": [
+        145,
+        143,
+        146,
+        151,
+        158
+      ],
+      "margin": [
+        0.095,
+        0.095,
+        0.11,
+        0.127,
+        0.14
+      ],
+      "capex": [
+        7,
+        7,
+        7.2,
+        7.6,
+        8
+      ],
+      "depreciation": [
+        7.9,
+        7.8,
+        7.6,
+        7.5,
+        7.5
+      ],
+      "working_capital_absorption": [
+        4.5,
+        4,
+        3,
+        2.5,
+        2.5
+      ],
+      "payout": [
+        0.5,
+        0.5,
+        0.52,
+        0.55,
+        0.58
+      ],
+      "parent_cash_conversion": 0.72,
+      "terminal_roic": 0.14,
+      "endpoints": [
+        [
+          0.108,
+          0.012
+        ]
+      ],
+      "completion_capex": [
+        2.5,
+        2.2,
+        2,
+        1.5,
+        1.5
+      ]
+    },
+    "base": {
+      "revenue": [
+        150,
+        155,
+        162,
+        170,
+        177
+      ],
+      "margin": [
+        0.11,
+        0.125,
+        0.14,
+        0.155,
+        0.165
+      ],
+      "capex": [
+        8,
+        8.1,
+        8.4,
+        8.6,
+        8.9
+      ],
+      "depreciation": [
+        7.9,
+        7.9,
+        8.0,
+        8.1,
+        8.2
+      ],
+      "working_capital_absorption": [
+        3.5,
+        3,
+        3,
+        3,
+        3
+      ],
+      "payout": [
+        0.58,
+        0.58,
+        0.6,
+        0.62,
+        0.64
+      ],
+      "parent_cash_conversion": 0.8,
+      "terminal_roic": 0.18,
+      "endpoints": [
+        [
+          0.1025,
+          0.015
+        ],
+        [
+          0.095,
+          0.0225
+        ]
+      ],
+      "completion_capex": [
+        3.5,
+        3.5,
+        3,
+        2.5,
+        2.5
+      ]
+    },
+    "bull": {
+      "revenue": [
+        156,
+        167,
+        180,
+        193,
+        207
+      ],
+      "margin": [
+        0.125,
+        0.15,
+        0.175,
+        0.19,
+        0.2
+      ],
+      "capex": [
+        8.5,
+        9,
+        9.5,
+        10.5,
+        11
+      ],
+      "depreciation": [
+        7.9,
+        8,
+        8.3,
+        8.5,
+        9.0
+      ],
+      "working_capital_absorption": [
+        3.8,
+        4,
+        4.5,
+        4.8,
+        5
+      ],
+      "payout": [
+        0.58,
+        0.6,
+        0.62,
+        0.64,
+        0.65
+      ],
+      "parent_cash_conversion": 0.85,
+      "terminal_roic": 0.22,
+      "endpoints": [
+        [
+          0.093,
+          0.0275
+        ]
+      ],
+      "completion_capex": [
+        3.8,
+        3.7,
+        3.5,
+        3,
+        2.5
+      ]
+    }
+  },
+  "source_map": {
+    "quarter": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225642369.PDF 第2、6–12页，合并股本、权益、借款、现金及现金等价物与经营现金支出。前三季累计利息收入3.24亿元。",
+    "interim": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225524329.PDF 第7、9–15、27、35–44、95、122页，核对A/B股本、母公司资金、受限资产及折旧。2026上半年折旧3.99亿元，是基准首年折旧7.9亿元的近似依据。",
+    "annual": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225237594.PDF 第7–8、17、64–65页。2025收入188.32亿元、归母净利35.49亿元，资本支出16.63亿元。",
+    "paid": "https://static.cninfo.com.cn/finalpage/2026-07-10/1225417834.PDF 第1–3页，2025年度余下每股3.40元于2026年7月派发。",
+    "approved": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225642372.PDF 第1页，母公司法定利润与每股1元。https://static.cninfo.com.cn/finalpage/2026-11-27/1225689670.PDF 第2页，11月26日通过。",
+    "assumption_basis": "预测按剔除金融收益、少数权益和债务利息后的普通股经营净利率。利息只加在未分配净余款。前三季薪酬、税费、供应商及经营支付支持按两个月全集团支出作流动性底线。销量/成交结构及经销维护费影响收入与利润率；半成品酒增加使弱情景需要更多周转资金。销售费用已在经营利润率中扣除。两端折现率是人民币普通股必要回报假设，不取自写作日股价。"
+  }
+}

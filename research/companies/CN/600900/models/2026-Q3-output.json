@@ -1,32 +1,232 @@
 {
   "symbol": "CN:600900",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-30T23:11:24.100682+00:00",
-  "valuation_note": "主方法为有限50年经营现金DCF与完整普通股桥：正常发电2950—3050亿度、净价0.245—0.249元、维护80—90亿元，经营折现5.0—5.5%，资产群折旧与税率逐年传导；不计永久水量增长。辅助正常化所有者盈利资本化21.10—25.63元，股权成本6.5—7.2%，不同资本政策但相同经营与权益边界；两法中点差约6.6%，不据此上调主区间。",
-  "return_model_note": "未来五个周年现金分配按2026约325亿元归母及以后实际模型利润70%预算；母公司法定利润、到账现金及借款能力约束同时检验。已付历史1.00元不重复纳入。基准第五年债务2512.02亿元、经营现金80亿元，两端终值均使用同一基准前五年实际现金与债务，再研究未来45年经营、继续建设、参股及少数权益；不重复加留存、在建资产或已分红现金。最终股数244.68217716亿股，无回购分配及第三年终值。",
-  "schema": "trading_os_research_result_v1",
   "value_range": {
-    "low": 19.1,
-    "high": 24.74,
+    "low": 18.11,
+    "high": 21.4,
     "currency": "CNY"
   },
+  "valuation_note": "以普通股实际现金分配折现为主。前五年按已批准的分红规划并核对母公司资金能力，第六至十年继续扣除工程款和偿债需求，核心上下限的权益成本为6.6%与5.9%。正常化经营现金收益资本化作交叉检验。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-30T23:11:24.100682+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      0.9297775695825837,
-      1.0075319475310567,
-      1.0103752295781983,
-      1.0137594291534242,
-      1.023604709032609
+      0.9192,
+      0.9427,
+      0.949,
+      0.9532,
+      0.9576
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 22.06379135513881,
-        "high": 27.4733122590279
+        "low": 19.55,
+        "high": 23.2
       }
+    }
+  },
+  "return_model_note": "2026—2030年利润对应的2027—2031年税前现金分配按年度收取。统一使用244.68亿股，扣除少数股东、建设付款并检验母公司可分配利润与上划现金。第五年末价值来自之后五年分配与稳态现金，股东可交换债按存量股份换手处理。",
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 8.44,
+    "cyclical_bear": 16.81,
+    "base_low": 18.11,
+    "base_high": 21.4,
+    "bull": 27.37,
+    "horizon_note": "各端点均为截止日每股人民币现值。结构压力长期压低送电价格和分红上划并提高融资与工程成本；周期偏弱前三年承受枯水、再融资和工期压力后恢复；较乐观路径提高利用小时、投资回报和子公司分配。"
+  },
+  "normalized_cash_check": {
+    "low": {
+      "cash": 277.98,
+      "per_share": 19.59
+    },
+    "high": {
+      "cash": 334.98,
+      "per_share": 25.83
+    }
+  },
+  "year5_terminal_pv_percent": {
+    "base_low": 78.4,
+    "base_high": 81.4
+  },
+  "central_value": 19.61,
+  "one_factor_delta": {
+    "发电量长期少5%": -1.67,
+    "含税电价长期少10元每兆瓦时": -1.2,
+    "2031年后西部优惠延续": 0.89,
+    "成熟维护每年多15亿元": -0.16,
+    "50年后无经营残值并清偿剩余债务": -1.98
+  },
+  "base_years_1_5": [
+    {
+      "profit": 321.31,
+      "dividend": 224.92,
+      "dps": 0.92,
+      "interest": 83,
+      "capex": 157.91,
+      "lock": 23.91,
+      "group_cash": 334.4,
+      "parent_cash": 276.91,
+      "parent_receipts": 205,
+      "legal_pool": 610.92,
+      "net_debt_repaid": 89.71,
+      "ending_debt": 2817.8,
+      "incremental_project_profit": 0.0
+    },
+    {
+      "profit": 329.51,
+      "dividend": 230.66,
+      "dps": 0.94,
+      "interest": 81.72,
+      "capex": 175.09,
+      "lock": 31.09,
+      "group_cash": 325.42,
+      "parent_cash": 265.65,
+      "parent_receipts": 197.71,
+      "legal_pool": 666.09,
+      "net_debt_repaid": 100.51,
+      "ending_debt": 2717.3,
+      "incremental_project_profit": 0.0
+    },
+    {
+      "profit": 331.73,
+      "dividend": 232.21,
+      "dps": 0.95,
+      "interest": 78.8,
+      "capex": 189.87,
+      "lock": 35.87,
+      "group_cash": 312.86,
+      "parent_cash": 264.01,
+      "parent_receipts": 199.04,
+      "legal_pool": 717.4,
+      "net_debt_repaid": 82.2,
+      "ending_debt": 2635.09,
+      "incremental_project_profit": 0.0
+    },
+    {
+      "profit": 333.2,
+      "dividend": 233.24,
+      "dps": 0.95,
+      "interest": 76.42,
+      "capex": 197.26,
+      "lock": 38.26,
+      "group_cash": 306.93,
+      "parent_cash": 263.81,
+      "parent_receipts": 199.92,
+      "legal_pool": 768.41,
+      "net_debt_repaid": 74.72,
+      "ending_debt": 2560.37,
+      "incremental_project_profit": 0.6
+    },
+    {
+      "profit": 334.74,
+      "dividend": 234.32,
+      "dps": 0.96,
+      "interest": 74.25,
+      "capex": 197.26,
+      "lock": 38.26,
+      "group_cash": 308.48,
+      "parent_cash": 265.95,
+      "parent_receipts": 200.84,
+      "legal_pool": 819.7,
+      "net_debt_repaid": 75.24,
+      "ending_debt": 2485.13,
+      "incremental_project_profit": 1.45
+    }
+  ],
+  "sensitivity_and_terminal": {
+    "structural_bear": {
+      "value": 8.4429,
+      "terminal5": 8.4569,
+      "terminal5_pv_weight": 0.6945,
+      "terminal10_pv_weight": 0.5148
+    },
+    "cyclical_bear": {
+      "value": 16.8136,
+      "terminal5": 18.2997,
+      "terminal5_pv_weight": 0.787,
+      "terminal10_pv_weight": 0.6075
+    },
+    "base_low": {
+      "value": 18.1137,
+      "terminal5": 19.553,
+      "terminal5_pv_weight": 0.7842,
+      "terminal10_pv_weight": 0.615
+    },
+    "base_high": {
+      "value": 21.404,
+      "terminal5": 23.2014,
+      "terminal5_pv_weight": 0.8138,
+      "terminal10_pv_weight": 0.6629
+    },
+    "bull": {
+      "value": 27.3746,
+      "terminal5": 30.3766,
+      "terminal5_pv_weight": 0.841,
+      "terminal10_pv_weight": 0.6917
+    }
+  },
+  "year5_paths": {
+    "base": {
+      "profit": 334.74,
+      "dividend": 234.32,
+      "dps": 0.96,
+      "interest": 74.25,
+      "capex": 197.26,
+      "lock": 38.26,
+      "group_cash": 308.48,
+      "parent_cash": 265.95,
+      "parent_receipts": 200.84,
+      "legal_pool": 819.7,
+      "net_debt_repaid": 75.24,
+      "ending_debt": 2485.13,
+      "incremental_project_profit": 1.45
+    },
+    "structural_bear": {
+      "profit": 218.14,
+      "dividend": 121.14,
+      "dps": 0.5,
+      "interest": 108.76,
+      "capex": 223.48,
+      "lock": 48.48,
+      "group_cash": 165.67,
+      "parent_cash": 121.14,
+      "parent_receipts": 104.71,
+      "legal_pool": 535.22,
+      "net_debt_repaid": 41.14,
+      "ending_debt": 2747.59,
+      "incremental_project_profit": 0.79
+    },
+    "cyclical_bear": {
+      "profit": 326.12,
+      "dividend": 228.29,
+      "dps": 0.93,
+      "interest": 84.75,
+      "capex": 203.39,
+      "lock": 40.39,
+      "group_cash": 293.73,
+      "parent_cash": 244.25,
+      "parent_receipts": 185.89,
+      "legal_pool": 748.31,
+      "net_debt_repaid": 75.33,
+      "ending_debt": 2573.08,
+      "incremental_project_profit": 1.44
+    },
+    "bull": {
+      "profit": 375.94,
+      "dividend": 263.15,
+      "dps": 1.08,
+      "interest": 67.56,
+      "capex": 203.26,
+      "lock": 38.26,
+      "group_cash": 343.67,
+      "parent_cash": 329.72,
+      "parent_receipts": 251.88,
+      "legal_pool": 996.3,
+      "net_debt_repaid": 82.84,
+      "ending_debt": 2419.34,
+      "incremental_project_profit": 2.23
     }
   }
 }

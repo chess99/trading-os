@@ -1,32 +1,256 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:300760",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-29T11:00:00+00:00",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": {
-    "low": 106.1965179385643,
-    "high": 129.52725267175808,
+    "low": 115.39,
+    "high": 128.29,
     "currency": "CNY"
   },
-  "valuation_note": "主方法为产品收入—利润—资本—实体可分现金；核心10%/9.5%/9%要求回报。辅方法独立以正常化核心利润与新增资本回报建立经营入口，118.47元，不平均。180/720年真实延长尾期，无末年清算；结构压力49.10元另列，不用行情或倍数。",
+  "valuation_note": "以境内外收入和扣除少数权益、富余利息的利润推算普通股现金，主法折现五年股息与其后经营现金，辅以第五年正常化盈利倍数。基准前五年共用经营路径，以长期增长2.2%至3.5%决定区间。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-29T11:00:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      4.5,
-      4.9,
-      5.3,
-      5.7,
-      6.1
+      4.5509,
+      4.9946,
+      5.4897,
+      6.0005,
+      6.3968
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 139.1372041052373,
-        "high": 167.98604442815184
+        "low": 145.1879,
+        "high": 165.0334
       }
     }
   },
-  "return_model_note": "五个周年截至2027—2031-10-29，实际每股现金4.5/4.9/5.3/5.7/6.1；Y5持续权益139.14—167.99来自同一路径后续分配，已付现金不再保留。1,211,799,431普通股；惠泰未来认款、参与分母和少数同步变化。接口method名称沿标准，无证券行情或IRR计算。"
+  "return_model_note": "股息按归属普通股经营利润的65%预算，并受母公司可动用现金和可分配利润约束。使用12.11799431亿股，第五年终值含其后经营现金与未分配余额的可回收价值，已付三次中期分红均排除在未来分配之外。",
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 35.79,
+    "cyclical_bear": 76.83,
+    "base_low": 115.39,
+    "base_high": 128.29,
+    "bull": 207.01,
+    "horizon_note": "四条路径均将未来普通股现金折回资料截止日。境内采购、境外复购、利润率、购建支出、周转、资金上划与资本成本随经营条件变化；基准两端共享五年分红。"
+  },
+  "capital_return_profile": {
+    "annual_net_buyback_per_share": 0.0,
+    "southbound_dividend_tax_rate": null,
+    "note": "按A股普通股税前股息，过去一次库存股注销已计入期末股数，未来净注销预算为零。"
+  },
+  "decision_profile": {
+    "track": "compounder",
+    "valuation_framework": "dividend_dcf_v1",
+    "industry_topic": "medical-devices",
+    "business_quality": "A",
+    "capital_allocation": "medium",
+    "predictability": "medium",
+    "downside_risk": "medium",
+    "exposure_tags": [
+      "公立医院预算",
+      "试剂集采",
+      "境外注册与本地服务",
+      "人民币汇率",
+      "医疗器械并购"
+    ],
+    "thesis_breakers": [
+      "连续两个半年国内体外诊断收入同比下降，且披露的大客户试剂贡献占比从48%回落至45%以下。",
+      "连续两个完整年度境外收入人民币增速低于5%，同时存货及应收合计增速均超过集团收入增速。",
+      "连续两个完整年度经营现金净额扣购建支出低于归母利润的65%，同时常规现金分红比例降至50%以下。"
+    ],
+    "variant_view": "部分卖方预计2027年收入提速并伴随利润率回升。医院采购回暖和大客户试剂贡献提高均有依据，但试剂净价与付现成本约束利润恢复，基准首年国内收入只增2.5%。",
+    "execution_notes": {
+      "liquidity_tier": "high",
+      "unlock_or_overhang_note": "截至11月10日控股股东及一致行动人合计持股51.58%，质押占总股本5.08%，本次解押550万股。质押未触发处置，后续追加质押或被动处置会影响流通供给。",
+      "southbound_inclusion_risk": "none"
+    }
+  },
+  "paths": {
+    "structural_bear": {
+      "value": [
+        35.79,
+        35.79
+      ],
+      "dividend": [
+        2.3922,
+        2.19,
+        2.0909,
+        2.0645,
+        2.0897
+      ],
+      "year5": [
+        46.7273,
+        46.7273
+      ],
+      "terminal_pv_share": [
+        0.37,
+        0.37
+      ],
+      "year5_pv_share": [
+        0.775,
+        0.775
+      ],
+      "alternate": [
+        39.29,
+        42.05
+      ],
+      "year5_revenue": 340.43,
+      "year5_domestic": 129.81,
+      "year5_overseas": 210.62,
+      "year5_owner_cash": 53.53,
+      "year5_cash_value": 134.55,
+      "year6_option_payment": 6.57,
+      "year6_acquired_stake_value": 2.96,
+      "five_year_capex": 83.55,
+      "y1_to_y5_incremental_capital": 9.73,
+      "y1_to_y5_incremental_profit": -6.72,
+      "y1_to_y5_incremental_return": -0.69
+    },
+    "cyclical_bear": {
+      "value": [
+        76.83,
+        76.83
+      ],
+      "dividend": [
+        3.4275,
+        3.5874,
+        3.9316,
+        4.3013,
+        4.6814
+      ],
+      "year5": [
+        99.7692,
+        99.7692
+      ],
+      "terminal_pv_share": [
+        0.502,
+        0.502
+      ],
+      "year5_pv_share": [
+        0.806,
+        0.806
+      ],
+      "alternate": [
+        81.87,
+        91.89
+      ],
+      "year5_revenue": 424.7,
+      "year5_domestic": 167.01,
+      "year5_overseas": 257.69,
+      "year5_owner_cash": 87.61,
+      "year5_cash_value": 135.47,
+      "year6_option_payment": 6.57,
+      "year6_acquired_stake_value": 4.6,
+      "five_year_capex": 110.9,
+      "y1_to_y5_incremental_capital": 44.92,
+      "y1_to_y5_incremental_profit": 29.34,
+      "y1_to_y5_incremental_return": 0.653
+    },
+    "base": {
+      "value": [
+        115.39,
+        128.29
+      ],
+      "dividend": [
+        4.5509,
+        4.9946,
+        5.4897,
+        6.0005,
+        6.3968
+      ],
+      "year5": [
+        145.1879,
+        165.0334
+      ],
+      "terminal_pv_share": [
+        0.56,
+        0.607
+      ],
+      "year5_pv_share": [
+        0.818,
+        0.836
+      ],
+      "alternate": [
+        117.27,
+        142.85
+      ],
+      "year5_revenue": 486.16,
+      "year5_domestic": 189.95,
+      "year5_overseas": 296.21,
+      "year5_owner_cash": 103.93,
+      "year5_cash_value": 125.69,
+      "year6_option_payment": 6.57,
+      "year6_acquired_stake_value": 5.59,
+      "five_year_capex": 144.99,
+      "y1_to_y5_incremental_capital": 73.43,
+      "y1_to_y5_incremental_profit": 37.21,
+      "y1_to_y5_incremental_return": 0.507
+    },
+    "bull": {
+      "value": [
+        207.01,
+        207.01
+      ],
+      "dividend": [
+        5.1992,
+        6.0299,
+        6.9768,
+        7.904,
+        8.7349
+      ],
+      "year5": [
+        270.8431,
+        270.8431
+      ],
+      "terminal_pv_share": [
+        0.677,
+        0.677
+      ],
+      "year5_pv_share": [
+        0.87,
+        0.87
+      ],
+      "alternate": [
+        190.02,
+        216.03
+      ],
+      "year5_revenue": 573.86,
+      "year5_domestic": 224.07,
+      "year5_overseas": 349.79,
+      "year5_owner_cash": 133.44,
+      "year5_cash_value": 128.7,
+      "year6_option_payment": 6.57,
+      "year6_acquired_stake_value": 6.57,
+      "five_year_capex": 183.65,
+      "y1_to_y5_incremental_capital": 115.15,
+      "y1_to_y5_incremental_profit": 68.45,
+      "y1_to_y5_incremental_return": 0.594
+    }
+  },
+  "sensitivity": {
+    "margin_minus_2pp": [
+      105.67,
+      117.52
+    ],
+    "intl_growth_minus_3pp": [
+      105.22,
+      116.69
+    ],
+    "discount_plus_1pp": [
+      99.3,
+      107.66
+    ]
+  },
+  "opening": {
+    "regional_ttm_sales": [
+      154.667,
+      190.785
+    ],
+    "parent_excess_cash": 43.823,
+    "parent_distributable_earnings": 297.835
+  }
 }

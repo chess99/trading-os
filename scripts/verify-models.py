@@ -6,6 +6,8 @@ import argparse
 import json
 import math
 import os
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -28,6 +30,30 @@ def same(actual, expected):
             same(a, b) for a, b in zip(actual, expected, strict=True)
         )
     return type(actual) is type(expected) and actual == expected
+
+
+def copy_issuer_inputs(root, isolated_root, symbol, period, target):
+    """香港证券可以声明对同一期已登记 A 股发行人源码和输入的依赖。"""
+    config = target / f"{period}-input.json"
+    if not symbol.startswith("HK:") or not config.is_file():
+        return
+    data = json.loads(config.read_text(encoding="utf-8"))
+    issuer = data.get("issuer_model_symbol") if isinstance(data, dict) else None
+    if issuer is None:
+        return
+    if not isinstance(issuer, str) or not re.fullmatch(r"CN:[0-9]{6}", issuer):
+        raise ValueError(f"{symbol}: 无效的共享模型发行人")
+    bridge = json.loads((root / "research/markets/ah-southbound-bridge.json").read_text(encoding="utf-8"))
+    if not any(pair["aSymbol"] == issuer and pair["hSymbol"] == symbol for pair in bridge["ahPairs"]):
+        raise ValueError(f"{symbol}: 共享模型未在 A/H 同一发行人表登记")
+    relative = Path("research", "companies", "CN", issuer[3:], "models")
+    destination = isolated_root / relative
+    destination.mkdir(parents=True, exist_ok=True)
+    for name in (f"{period}.py", f"{period}-input.json"):
+        source = root / relative / name
+        if source.resolve() != source or not source.is_file():
+            raise ValueError(f"{symbol}: 缺少同一期可直接读取的发行人模型 {name}")
+        shutil.copyfile(source, destination / name)
 
 
 def verify(root, period, *, recompute=False, symbols=None, timeout=120):
@@ -81,8 +107,6 @@ def verify(root, period, *, recompute=False, symbols=None, timeout=120):
                 raise ValueError(f"{symbol}: 非空估值缺少当前计算入口")
             with tempfile.TemporaryDirectory(prefix=f"{period}-{ticker}-") as temporary:
                 # Ordinary source/input files only. No Git history or hidden archive restoration.
-                import shutil
-
                 isolated_root = Path(temporary)
                 target = isolated_root / "research/companies" / market / ticker / "models"
                 target.mkdir(parents=True)
@@ -105,6 +129,7 @@ def verify(root, period, *, recompute=False, symbols=None, timeout=120):
                         destination = target / source.relative_to(directory)
                         destination.parent.mkdir(parents=True, exist_ok=True)
                         shutil.copyfile(source, destination)
+                copy_issuer_inputs(root, isolated_root, symbol, period, target)
                 (target / saved.name).unlink(missing_ok=True)
                 completed = subprocess.run(
                     [sys.executable, "-B", str(target / producer.name)],

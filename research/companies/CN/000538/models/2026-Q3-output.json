@@ -1,32 +1,489 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:000538",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-29T11:13:00+00:00",
   "value_range": {
-    "low": 37.6,
-    "high": 48.7,
+    "low": 36.9,
+    "high": 42.85,
     "currency": "CNY"
   },
-  "valuation_note": "主法产品贡献及母子实际分配DCF，基准42.8536元；核心端点37.5606/48.6854元。辅助独立工业/商业毛利费用入口的普通股剩余收益约42.0650元，不平均。增长Y6—Y15收敛2%，工业15%核心以2030年后政策续期及企业资格持续为条件，另完整测算届期25%，参股ROE与分红/留存相容，完整长尾保留600年状态。经营、母子现金与初始法律额度为明确预算而非认证。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-29T11:13:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      3.0905,
-      3.1447,
-      3.1971,
-      3.2523,
-      3.3129
+      2.1045,
+      2.1901,
+      2.2743,
+      2.3743,
+      2.4039
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 41.45,
-        "high": 52.85
+        "low": 44.23,
+        "high": 50.53
       }
     }
   },
-  "return_model_note": "五个未来周年期真实普通股每股现金预算[3.0905, 3.1447, 3.1971, 3.2523, 3.3129]，已付1.038元特别分红不重复。完全稀释分母17.84262603亿股，现金/理财、借款与租赁、职工受限账户、联营和少数权益均按年度延续。第五年终值41.45—52.85元由同一基准前五年现金和权益状态继续推演，不复制当前区间；母法定留存与现金不足会削减分红。"
+  "scenarios": {
+    "structural_bear": 14.23,
+    "cyclical_bear": 27.73,
+    "bull": 59.26,
+    "currency": "CNY",
+    "base_low": 36.9,
+    "base_high": 42.85,
+    "horizon_note": "四条路径均将未来五年股息及第五年末普通股权益折现至资料截止日。结构受损压低工业毛利与子公司资金上划；周期偏弱的销量先降后升；上行需要新品复购、费用效率和回款同时改善。"
+  },
+  "valuation_note": "基准工业销量年增3.0%–3.6%，净价与品类结构合计年增0.3%–0.5%。经营分配按8.3%–9.4%折现，上海医药持股和结余资金单计，核心价值每股36.90—42.85元。扣非盈利分部倍数交叉检验为39.17—48.56元。",
+  "return_model_note": "以17.8426亿股计，五年税前每股现金分配为2.10、2.19、2.27、2.37、2.40元，受母公司利润、资金上划和集团融资约束。第五年末每股44.23—50.53元，含持续经营、上海医药股权和折减后的留存资金。2026年9月已付特别股息不计入。",
+  "sensitivity": {
+    "税惠延续": {
+      "low": 37.82,
+      "high": 44.0,
+      "first_dividend": 2.1
+    },
+    "2031年起按25%纳税": {
+      "low": 35.72,
+      "high": 41.38,
+      "first_dividend": 2.1
+    },
+    "子公司现金结算比例降至六成": {
+      "low": 35.47,
+      "high": 41.25,
+      "first_dividend": 1.85
+    },
+    "工业毛利率持续低两个百分点": {
+      "low": 35.03,
+      "high": 40.61,
+      "first_dividend": 2.02
+    }
+  },
+  "core_earnings_crosscheck": 40.183,
+  "crosscheck_value": [
+    39.17,
+    48.56
+  ],
+  "paths": {
+    "base": {
+      "opening_excess": 71.399,
+      "dividends": [
+        2.1045,
+        2.1901,
+        2.2743,
+        2.3743,
+        2.4039
+      ],
+      "years": [
+        {
+          "core": 42.837,
+          "industrial": 171.826,
+          "trade": 269.86,
+          "incremental_capital": 4.106,
+          "core_cash": 38.081,
+          "group_cash": 41.077,
+          "associate_profit": 9.0,
+          "associate_dividend": 2.995,
+          "parent_cash": 37.55,
+          "parent_profit": 48.444,
+          "payout": 37.55,
+          "closing_excess": 74.925,
+          "legal_balance": 19.359,
+          "parent_liquid_balance": 0.0
+        },
+        {
+          "core": 44.458,
+          "industrial": 178.551,
+          "trade": 276.606,
+          "incremental_capital": 4.042,
+          "core_cash": 39.767,
+          "group_cash": 42.837,
+          "associate_profit": 9.225,
+          "associate_dividend": 3.07,
+          "parent_cash": 39.077,
+          "parent_profit": 50.184,
+          "payout": 39.077,
+          "closing_excess": 78.686,
+          "legal_balance": 30.466,
+          "parent_liquid_balance": 0.0
+        },
+        {
+          "core": 46.224,
+          "industrial": 185.904,
+          "trade": 283.522,
+          "incremental_capital": 4.28,
+          "core_cash": 41.294,
+          "group_cash": 44.441,
+          "associate_profit": 9.456,
+          "associate_dividend": 3.147,
+          "parent_cash": 40.58,
+          "parent_profit": 52.068,
+          "payout": 40.58,
+          "closing_excess": 82.547,
+          "legal_balance": 41.955,
+          "parent_liquid_balance": 0.0
+        },
+        {
+          "core": 47.87,
+          "industrial": 192.812,
+          "trade": 289.192,
+          "incremental_capital": 3.774,
+          "core_cash": 43.446,
+          "group_cash": 46.672,
+          "associate_profit": 9.692,
+          "associate_dividend": 3.226,
+          "parent_cash": 42.365,
+          "parent_profit": 53.851,
+          "payout": 42.365,
+          "closing_excess": 86.854,
+          "legal_balance": 53.441,
+          "parent_liquid_balance": 0.0
+        },
+        {
+          "core": 47.571,
+          "industrial": 199.589,
+          "trade": 294.976,
+          "incremental_capital": 3.768,
+          "core_cash": 43.153,
+          "group_cash": 46.459,
+          "associate_profit": 9.934,
+          "associate_dividend": 3.306,
+          "parent_cash": 42.892,
+          "parent_profit": 54.635,
+          "payout": 42.892,
+          "closing_excess": 90.42,
+          "legal_balance": 65.184,
+          "parent_liquid_balance": 0.0
+        }
+      ],
+      "endpoints": [
+        {
+          "rate": 0.094,
+          "value": 36.90459,
+          "terminal": 44.2263,
+          "core_terminal": 602.83548,
+          "stake_terminal": 104.89946,
+          "group_cash_terminal": 81.37842,
+          "terminal_pv_share": 0.76474
+        },
+        {
+          "rate": 0.083,
+          "value": 42.85359,
+          "terminal": 50.52549,
+          "core_terminal": 715.22959,
+          "stake_terminal": 104.89946,
+          "group_cash_terminal": 81.37842,
+          "terminal_pv_share": 0.79137
+        }
+      ]
+    },
+    "structural_bear": {
+      "opening_excess": 52.535,
+      "dividends": [
+        1.2464,
+        1.1031,
+        1.0444,
+        1.049,
+        1.0311
+      ],
+      "years": [
+        {
+          "core": 30.632,
+          "industrial": 156.185,
+          "trade": 262,
+          "incremental_capital": 0.0,
+          "core_cash": 29.982,
+          "group_cash": 32.018,
+          "associate_profit": 6.682,
+          "associate_dividend": 2.037,
+          "parent_cash": 22.239,
+          "parent_profit": 30.772,
+          "payout": 22.239,
+          "closing_excess": 62.315,
+          "legal_balance": 16.998,
+          "parent_liquid_balance": 0.0
+        },
+        {
+          "core": 26.028,
+          "industrial": 149.54,
+          "trade": 262,
+          "incremental_capital": 0.0,
+          "core_cash": 25.378,
+          "group_cash": 27.415,
+          "associate_profit": 6.682,
+          "associate_dividend": 2.037,
+          "parent_cash": 19.682,
+          "parent_profit": 28.064,
+          "payout": 19.682,
+          "closing_excess": 70.048,
+          "legal_balance": 25.38,
+          "parent_liquid_balance": 0.0
+        },
+        {
+          "core": 25.227,
+          "industrial": 148.343,
+          "trade": 264.62,
+          "incremental_capital": 1.179,
+          "core_cash": 23.398,
+          "group_cash": 25.435,
+          "associate_profit": 6.682,
+          "associate_dividend": 2.037,
+          "parent_cash": 18.635,
+          "parent_profit": 27.59,
+          "payout": 18.635,
+          "closing_excess": 76.848,
+          "legal_balance": 34.335,
+          "parent_liquid_balance": 0.0
+        },
+        {
+          "core": 25.608,
+          "industrial": 149.085,
+          "trade": 267.266,
+          "incremental_capital": 1.443,
+          "core_cash": 23.515,
+          "group_cash": 25.552,
+          "associate_profit": 6.682,
+          "associate_dividend": 2.037,
+          "parent_cash": 18.718,
+          "parent_profit": 27.825,
+          "payout": 18.718,
+          "closing_excess": 83.682,
+          "legal_balance": 43.443,
+          "parent_liquid_balance": 0.0
+        },
+        {
+          "core": 25.031,
+          "industrial": 150.129,
+          "trade": 269.939,
+          "incremental_capital": 1.558,
+          "core_cash": 22.823,
+          "group_cash": 24.86,
+          "associate_profit": 6.682,
+          "associate_dividend": 2.037,
+          "parent_cash": 18.397,
+          "parent_profit": 27.587,
+          "payout": 18.397,
+          "closing_excess": 90.145,
+          "legal_balance": 52.632,
+          "parent_liquid_balance": 0.0
+        }
+      ],
+      "endpoints": [
+        {
+          "rate": 0.111,
+          "value": 14.22745,
+          "terminal": 17.18494,
+          "core_terminal": 178.48574,
+          "stake_terminal": 75.85476,
+          "group_cash_terminal": 52.28394,
+          "terminal_pv_share": 0.71359
+        }
+      ]
+    },
+    "cyclical_bear": {
+      "opening_excess": 63.295,
+      "dividends": [
+        1.7032,
+        1.6837,
+        1.712,
+        1.7797,
+        1.8095
+      ],
+      "years": [
+        {
+          "core": 36.308,
+          "industrial": 162.697,
+          "trade": 264.62,
+          "incremental_capital": 0.996,
+          "core_cash": 34.662,
+          "group_cash": 37.358,
+          "associate_profit": 8.182,
+          "associate_dividend": 2.696,
+          "parent_cash": 30.39,
+          "parent_profit": 40.42,
+          "payout": 30.39,
+          "closing_excess": 70.263,
+          "legal_balance": 18.495,
+          "parent_liquid_balance": 0.0
+        },
+        {
+          "core": 35.636,
+          "industrial": 161.883,
+          "trade": 267.266,
+          "incremental_capital": 1.006,
+          "core_cash": 33.981,
+          "group_cash": 36.725,
+          "associate_profit": 8.329,
+          "associate_dividend": 2.744,
+          "parent_cash": 30.041,
+          "parent_profit": 40.156,
+          "payout": 30.041,
+          "closing_excess": 76.947,
+          "legal_balance": 28.61,
+          "parent_liquid_balance": 0.0
+        },
+        {
+          "core": 38.16,
+          "industrial": 165.93,
+          "trade": 272.077,
+          "incremental_capital": 3.123,
+          "core_cash": 34.387,
+          "group_cash": 37.18,
+          "associate_profit": 8.479,
+          "associate_dividend": 2.794,
+          "parent_cash": 30.547,
+          "parent_profit": 41.935,
+          "payout": 30.547,
+          "closing_excess": 83.58,
+          "legal_balance": 39.999,
+          "parent_liquid_balance": 0.0
+        },
+        {
+          "core": 40.741,
+          "industrial": 171.749,
+          "trade": 278.063,
+          "incremental_capital": 4.136,
+          "core_cash": 35.954,
+          "group_cash": 38.798,
+          "associate_profit": 8.632,
+          "associate_dividend": 2.844,
+          "parent_cash": 31.755,
+          "parent_profit": 43.894,
+          "payout": 31.755,
+          "closing_excess": 90.624,
+          "legal_balance": 52.138,
+          "parent_liquid_balance": 0.0
+        },
+        {
+          "core": 41.175,
+          "industrial": 178.293,
+          "trade": 284.18,
+          "incremental_capital": 4.419,
+          "core_cash": 36.106,
+          "group_cash": 39.001,
+          "associate_profit": 8.787,
+          "associate_dividend": 2.895,
+          "parent_cash": 32.286,
+          "parent_profit": 44.823,
+          "payout": 32.286,
+          "closing_excess": 97.339,
+          "legal_balance": 64.675,
+          "parent_liquid_balance": 0.0
+        }
+      ],
+      "endpoints": [
+        {
+          "rate": 0.098,
+          "value": 27.72764,
+          "terminal": 33.71918,
+          "core_terminal": 430.98755,
+          "stake_terminal": 90.83303,
+          "group_cash_terminal": 79.8181,
+          "terminal_pv_share": 0.762
+        }
+      ]
+    },
+    "bull": {
+      "opening_excess": 73.951,
+      "dividends": [
+        2.3733,
+        2.5772,
+        2.8076,
+        3.0076,
+        3.1202
+      ],
+      "years": [
+        {
+          "core": 45.711,
+          "industrial": 177.582,
+          "trade": 272.48,
+          "incremental_capital": 7.313,
+          "core_cash": 37.748,
+          "group_cash": 40.923,
+          "associate_profit": 10.091,
+          "associate_dividend": 3.175,
+          "parent_cash": 42.346,
+          "parent_profit": 53.729,
+          "payout": 42.346,
+          "closing_excess": 72.528,
+          "legal_balance": 19.849,
+          "parent_liquid_balance": 0.0
+        },
+        {
+          "core": 50.036,
+          "industrial": 190.872,
+          "trade": 282.017,
+          "incremental_capital": 7.646,
+          "core_cash": 41.741,
+          "group_cash": 45.027,
+          "associate_profit": 10.444,
+          "associate_dividend": 3.286,
+          "parent_cash": 45.984,
+          "parent_profit": 57.809,
+          "payout": 45.984,
+          "closing_excess": 71.571,
+          "legal_balance": 31.674,
+          "parent_liquid_balance": 0.0
+        },
+        {
+          "core": 54.574,
+          "industrial": 203.786,
+          "trade": 290.477,
+          "incremental_capital": 7.187,
+          "core_cash": 46.736,
+          "group_cash": 50.137,
+          "associate_profit": 10.81,
+          "associate_dividend": 3.401,
+          "parent_cash": 50.095,
+          "parent_profit": 61.967,
+          "payout": 50.095,
+          "closing_excess": 71.613,
+          "legal_balance": 43.546,
+          "parent_liquid_balance": 0.0
+        },
+        {
+          "core": 58.229,
+          "industrial": 216.116,
+          "trade": 298.32,
+          "incremental_capital": 6.791,
+          "core_cash": 50.788,
+          "group_cash": 54.308,
+          "associate_profit": 11.188,
+          "associate_dividend": 3.52,
+          "parent_cash": 53.663,
+          "parent_profit": 65.621,
+          "payout": 53.663,
+          "closing_excess": 72.258,
+          "legal_balance": 55.504,
+          "parent_liquid_balance": 0.0
+        },
+        {
+          "core": 58.989,
+          "industrial": 227.647,
+          "trade": 305.778,
+          "incremental_capital": 6.389,
+          "core_cash": 51.95,
+          "group_cash": 55.593,
+          "associate_profit": 11.58,
+          "associate_dividend": 3.643,
+          "parent_cash": 55.673,
+          "parent_profit": 67.72,
+          "payout": 55.673,
+          "closing_excess": 72.178,
+          "legal_balance": 67.551,
+          "parent_liquid_balance": 0.0
+        }
+      ],
+      "endpoints": [
+        {
+          "rate": 0.081,
+          "value": 59.2551,
+          "terminal": 71.32039,
+          "core_terminal": 1067.93399,
+          "stake_terminal": 135.31775,
+          "group_cash_terminal": 69.29125,
+          "terminal_pv_share": 0.81538
+        }
+      ]
+    }
+  }
 }

@@ -1,32 +1,220 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:600406",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-03T00:00:00+00:00",
   "value_range": {
-    "low": 14.318001005928949,
-    "high": 20.26142411033879,
+    "low": 14.2,
+    "high": 17.33,
     "currency": "CNY"
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 4.54,
+    "cyclical_bear": 10.43,
+    "base_low": 14.2,
+    "base_high": 17.33,
+    "bull": 25.07,
+    "horizon_note": "结构受损、阶段延期、基准交付、较乐观复制四条路径共用期初现金与稀释股本。锚点为截至资料日的经济现值，第五年终值另计。"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-11-03T00:00:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      0.7583190357072787,
-      0.7886041460241744,
-      0.8228137554337605,
-      0.8684284769921156,
-      0.9284206588110497
+      0.5847,
+      0.6427,
+      0.704,
+      0.7612,
+      0.8132
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 18.472336674002282,
-        "high": 24.40866101744834
+        "low": 17.8914,
+        "high": 21.8418
       }
     }
   },
-  "valuation_note": "主法分来源普通股持有人现金折现，核心14.32—20.26元，辅助13.58—18.30元。保持原60年经营缓存和分配政策；原100/160年检验属历史。新增已付50,082,630.40元等额减少未来计划余款，退款仅保留本金1,742,007.60元；发行人约1,744,300元、差2,292.40元及条件利息未决。",
-  "return_model_note": "五个连续12个月现金分配为税前普通股现金，按完全稀释80.31756156亿股；9月29日已付0.153元不再计未来分配。回购现金扣除且不按注销减股，金融收益与本金不双计。第五年末价值从完全相同的基准前五年分配及现金状态继续独立推演后续核心参数，非复制当前价值。来源法定留存、未公开存单与内部结算为有范围敏感的经济预算；关键亏损来源单独弥补，父公司资金不足先减分配。无第三年终值。 信息版本为2026-11-03T00:00:00Z，经营及PV时间起点仍为2026-10-28T21:00:00+08:00；机器D5及同base第五年端点保持保存原值全精度，未重新定时。"
+  "return_model_note": "年度分配含上年末期和当年中期红利，受母公司可分利润、上划现金和集团归母资金三项限制。五年末普通股价值含后续五年过渡分配、扣增长再投资的持续经营价值及只计一次的留存资金。按80.32亿股完全稀释，不计激励库存股增厚。",
+  "opening_bridge_100m_CNY": {
+    "common_fraction": 0.9332,
+    "earmarked_cash": 5.45,
+    "gross_liquid": 202.069,
+    "obligations": 12.0358,
+    "post_quarter_payment": 0.6989,
+    "balance_of_repurchase_plan": 7.9884,
+    "incentive_cash_with_refund": 8.7047,
+    "stub_cash": 8.76,
+    "common_cash": 118.1769,
+    "sales_reference": 728.7958,
+    "payout_earnings_reference": 81.0165
+  },
+  "sensitivity_CNY": {
+    "归母经营利润率永久少1个百分点": 14.09,
+    "增量销售周转资本多10个百分点": 15.18,
+    "稳态上划再迟两年": 14.23
+  },
+  "case_diagnostics": {
+    "structural_bear": {
+      "present_value": 4.5403,
+      "distributions": [
+        0.357,
+        0.329,
+        0.3153,
+        0.3201,
+        0.3279
+      ],
+      "terminal_year5": 5.587,
+      "terminal_year5_pv_fraction": 0.7303,
+      "terminal_year10_pv_fraction": 0.531,
+      "year5_operating_common_profit": 60.0404,
+      "year5_common_cash": 249.4213,
+      "year1_to_year5_incremental_return": -0.1916,
+      "net_capital_investment_year1_to_5": [
+        18.8024,
+        13.0642,
+        9.1978,
+        9.1547,
+        9.3378
+      ],
+      "auxiliary": [
+        8.0503,
+        9.3812
+      ]
+    },
+    "cyclical_bear": {
+      "present_value": 10.4269,
+      "distributions": [
+        0.4717,
+        0.4604,
+        0.4957,
+        0.5586,
+        0.6183
+      ],
+      "terminal_year5": 13.4463,
+      "terminal_year5_pv_fraction": 0.8117,
+      "terminal_year10_pv_fraction": 0.6195,
+      "year5_operating_common_profit": 100.9325,
+      "year5_common_cash": 247.6333,
+      "year1_to_year5_incremental_return": 0.4097,
+      "net_capital_investment_year1_to_5": [
+        22.5041,
+        15.2618,
+        18.4,
+        21.6241,
+        20.0478
+      ],
+      "auxiliary": [
+        13.6519,
+        16.0249
+      ]
+    },
+    "base": {
+      "present_value": 15.5922,
+      "distributions": [
+        0.5847,
+        0.6427,
+        0.704,
+        0.7612,
+        0.8132
+      ],
+      "terminal_year5": 19.6493,
+      "terminal_year5_pv_fraction": 0.8266,
+      "terminal_year10_pv_fraction": 0.6503,
+      "year5_operating_common_profit": 116.4131,
+      "year5_common_cash": 221.8445,
+      "year1_to_year5_incremental_return": 0.2924,
+      "net_capital_investment_year1_to_5": [
+        35.4354,
+        29.5154,
+        25.8998,
+        25.4615,
+        22.491
+      ],
+      "auxiliary": [
+        16.5209,
+        19.373
+      ]
+    },
+    "bull": {
+      "present_value": 25.0675,
+      "distributions": [
+        0.6303,
+        0.7338,
+        0.8327,
+        0.9248,
+        1.0066
+      ],
+      "terminal_year5": 32.0739,
+      "terminal_year5_pv_fraction": 0.8708,
+      "terminal_year10_pv_fraction": 0.7194,
+      "year5_operating_common_profit": 140.0676,
+      "year5_common_cash": 204.6126,
+      "year1_to_year5_incremental_return": 0.3289,
+      "net_capital_investment_year1_to_5": [
+        43.9214,
+        39.9471,
+        36.9517,
+        33.5645,
+        31.2709
+      ],
+      "auxiliary": [
+        20.1904,
+        23.7511
+      ]
+    },
+    "base_low": {
+      "present_value": 14.1963,
+      "distributions": [
+        0.5847,
+        0.6427,
+        0.704,
+        0.7612,
+        0.8132
+      ],
+      "terminal_year5": 17.8914,
+      "terminal_year5_pv_fraction": 0.8116,
+      "terminal_year10_pv_fraction": 0.6241,
+      "year5_operating_common_profit": 116.4131,
+      "year5_common_cash": 221.8445,
+      "year1_to_year5_incremental_return": 0.2924,
+      "net_capital_investment_year1_to_5": [
+        35.4354,
+        29.5154,
+        25.8998,
+        25.4615,
+        22.491
+      ],
+      "auxiliary": [
+        16.2245,
+        19.0247
+      ]
+    },
+    "base_high": {
+      "present_value": 17.3267,
+      "distributions": [
+        0.5847,
+        0.6427,
+        0.704,
+        0.7612,
+        0.8132
+      ],
+      "terminal_year5": 21.8418,
+      "terminal_year5_pv_fraction": 0.8422,
+      "terminal_year10_pv_fraction": 0.6783,
+      "year5_operating_common_profit": 116.4131,
+      "year5_common_cash": 221.8445,
+      "year1_to_year5_incremental_return": 0.2924,
+      "net_capital_investment_year1_to_5": [
+        35.4354,
+        29.5154,
+        25.8998,
+        25.4615,
+        22.491
+      ],
+      "auxiliary": [
+        16.8243,
+        19.7294
+      ]
+    }
+  }
 }

@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "topic": "telecom-networks",
+  "title": "通信使用量与收费",
+  "scopeNote": "工信部全国通信业运行统计。收入、业务量和流量为年初累计同比，户均流量为当月水平。",
+  "checkedOn": "2026-12-01",
+  "reviewAfter": "2026-12-29",
+  "releaseLinks": [
+    "miit-10",
+    "miit-9",
+    "miit-8",
+    "miit-7"
+  ],
+  "headlines": [
+    "service-revenue-yoy",
+    "constant-volume-yoy",
+    "data-traffic-yoy",
+    "monthly-dou"
+  ],
+  "series": [
+    {
+      "id": "service-revenue-yoy",
+      "label": "电信业务收入累计同比",
+      "unit": "%",
+      "frequency": "ytd",
+      "valueType": "change",
+      "definition": "电信业务累计名义收入同比增速。",
+      "interpretation": "同时受定价、税制及业务结构影响。",
+      "points": [
+        {
+          "period": "2026-07",
+          "value": -2.1,
+          "sourceId": "miit-7"
+        },
+        {
+          "period": "2026-08",
+          "value": -2.2,
+          "sourceId": "miit-8"
+        },
+        {
+          "period": "2026-09",
+          "value": -2.5,
+          "sourceId": "miit-9"
+        },
+        {
+          "period": "2026-10",
+          "value": -2.6,
+          "sourceId": "miit-10"
+        }
+      ]
+    },
+    {
+      "id": "constant-volume-yoy",
+      "label": "不变价业务总量累计同比",
+      "unit": "%",
+      "frequency": "ytd",
+      "valueType": "change",
+      "definition": "按上年不变价计算的电信业务总量同比增速。",
+      "interpretation": "与名义收入对照，观察使用量转化为收费的程度。",
+      "points": [
+        {
+          "period": "2026-07",
+          "value": 7.7,
+          "sourceId": "miit-7"
+        },
+        {
+          "period": "2026-08",
+          "value": 7.6,
+          "sourceId": "miit-8"
+        },
+        {
+          "period": "2026-09",
+          "value": 7.3,
+          "sourceId": "miit-9"
+        },
+        {
+          "period": "2026-10",
+          "value": 7.2,
+          "sourceId": "miit-10"
+        }
+      ]
+    },
+    {
+      "id": "data-traffic-yoy",
+      "label": "移动互联网接入流量累计同比",
+      "unit": "%",
+      "frequency": "ytd",
+      "valueType": "change",
+      "definition": "移动互联网累计接入流量同比增速。",
+      "interpretation": "流量上升会提高网络负荷，服务收入需独立核验。",
+      "points": [
+        {
+          "period": "2026-07",
+          "value": 17.6,
+          "sourceId": "miit-7"
+        },
+        {
+          "period": "2026-08",
+          "value": 17.3,
+          "sourceId": "miit-8"
+        },
+        {
+          "period": "2026-09",
+          "value": 17,
+          "sourceId": "miit-9"
+        },
+        {
+          "period": "2026-10",
+          "value": 16.8,
+          "sourceId": "miit-10"
+        }
+      ]
+    },
+    {
+      "id": "monthly-dou",
+      "label": "当月户均移动互联网接入流量",
+      "unit": "GB/户·月",
+      "frequency": "monthly",
+      "valueType": "level",
+      "definition": "当月移动互联网接入流量按当期用户统计。",
+      "interpretation": "结合套餐单价、网络投资和季节性解释单户用量。",
+      "points": [
+        {
+          "period": "2026-07",
+          "value": 23.81,
+          "sourceId": "miit-7"
+        },
+        {
+          "period": "2026-08",
+          "value": 23.45,
+          "sourceId": "miit-8"
+        },
+        {
+          "period": "2026-09",
+          "value": 23.89,
+          "sourceId": "miit-9"
+        },
+        {
+          "period": "2026-10",
+          "value": 25.28,
+          "sourceId": "miit-10"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "miit-7",
+      "title": "前7个月通信业经济运行情况",
+      "shortTitle": "7月运行",
+      "publisher": "工业和信息化部运行监测协调局",
+      "url": "https://www.miit.gov.cn/gxsj/tjfx/txy/art/2026/art_d78fc2fbd1d9467286f9a71986bdafe7.html",
+      "publishedOn": "2026-08-28"
+    },
+    {
+      "id": "miit-8",
+      "title": "前8个月通信业经济运行情况",
+      "shortTitle": "8月运行",
+      "publisher": "工业和信息化部运行监测协调局",
+      "url": "https://www.miit.gov.cn/gxsj/tjfx/txy/art/2026/art_1acd94e1e4a34d3f82d00a99d34ab2ee.html",
+      "publishedOn": "2026-09-28"
+    },
+    {
+      "id": "miit-9",
+      "title": "前9个月通信业经济运行情况",
+      "shortTitle": "9月运行",
+      "publisher": "工业和信息化部运行监测协调局",
+      "url": "https://www.miit.gov.cn/gxsj/tjfx/txy/art/2026/art_0aca34338a6441109803d8b663df7d52.html",
+      "publishedOn": "2026-10-28"
+    },
+    {
+      "id": "miit-10",
+      "title": "前10个月通信业经济运行情况",
+      "shortTitle": "10月运行",
+      "publisher": "工业和信息化部运行监测协调局",
+      "url": "https://wap.miit.gov.cn/gxsj/tjfx/txy/art/2026/art_1ca88d5a18ed4b4f8a663bb0f9682514.html",
+      "publishedOn": "2026-11-27"
+    }
+  ],
+  "rankings": []
+}

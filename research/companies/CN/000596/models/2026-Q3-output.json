@@ -1,32 +1,75 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:000596",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-29T12:15:00+00:00",
   "value_range": {
-    "low": 44.2,
-    "high": 58.1,
+    "low": 54.55,
+    "high": 62.31,
     "currency": "CNY"
   },
-  "valuation_note": "产品量价形成主营现金DCF为主；独立地区渠道预算形成剩余收益估值为辅，不机械平均。核心有限修复、长期增长1.25%—1.75%、权益成本10%—11%；结构压力单列。主体缺少Q3明细以明确预算和敏感性约束，未认证法律可分配余额。",
+  "valuation_note": "主法将五年实际股利和期末普通股经营价值、留存现金折现，基准收入由150亿元恢复到177亿元，剔除财资收益的普通股经营净利率由11%升至16.5%。剩余收益法交叉估值58.00—70.24元。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-29T12:15:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      2.8,
-      2.9,
-      3.1,
-      3.3,
-      3.5
+      1.8897,
+      2.2053,
+      2.6588,
+      3.1821,
+      3.6367
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 61.2,
-        "high": 67.3
+        "low": 72.735,
+        "high": 82.1671
       }
     }
   },
-  "return_model_note": "五年每股实际分配预算2.8/2.9/3.1/3.3/3.5元；A/B同权5.286亿股人民币，股数不变。Y5值61.20—67.30基于同一基准后续全部现金状态，资本成本11%—10%，非复制当前价值。金融本金、受限收益、内部融资、工程义务及少数均在递推内，已付股息不再列入。"
+  "return_model_note": "五年按预测普通股经营利润及少量余款利息预算派息，受集团可用现金、母公司现金与法定利润约束。首年包含已获股东会通过的每股1元中期股利，7月已派股利不再计入。终值含扣除增长投入后的经营价值和已扣历年分配的余款，A/B总股本5.286亿股，无额外回购增厚。",
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 17.81,
+    "cyclical_bear": 39.27,
+    "base_low": 54.55,
+    "base_high": 62.31,
+    "bull": 91.78,
+    "horizon_note": "以截止后五年的派息和第五年末经营价值、留存净现金折至当期。结构情景下费用难降、积酒继续占款；周期情景的补货修复推迟；乐观情景同步增加产线和周转投入。A/B股共5.286亿股。"
+  },
+  "cash_bridge_cny_100m": {
+    "debt": 5.535,
+    "operating_buffer": 29.932,
+    "minority_buffer": 10.945,
+    "existing_construction_settlement": 10.0,
+    "common_surplus": 60.163,
+    "parent_headroom_proxy": 51.073
+  },
+  "cross_check_value_per_share": [
+    58.0,
+    70.24
+  ],
+  "base_end_surplus_cny_100m": 73.93,
+  "terminal_pv_fraction": [
+    0.819,
+    0.838
+  ],
+  "base_operating_profit_cny_100m": [
+    16.5,
+    19.375,
+    22.68,
+    26.35,
+    29.205
+  ],
+  "base_reinvestment_cny_100m": [
+    7.1,
+    6.7,
+    6.4,
+    6.0,
+    6.2
+  ],
+  "lowest_base_parent_cash_headroom_cny_100m": 47.738,
+  "y5_margin_minus_one_pt_per_share": [
+    52.16,
+    59.47
+  ]
 }
