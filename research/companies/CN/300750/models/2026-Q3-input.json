@@ -1,251 +1,587 @@
 {
   "symbol": "CN:300750",
-  "information_cutoff": "2026-11-03T07:30:00+00:00",
-  "valuation_note": "当前主法基准252.025810092516元，核心端点来自models/volume/core_low, models/volume/core_high；辅助当前值为220.691987976697, 240.334624589615, 265.258841833363元。主法销量/单位盈利与必要投入，辅助正常盈利入口；原资本成本9%—10%、长期增长2%—3%保持。六条机器值须用同事件完整Fraction证书证明的两位nearest-even包络读取，不称原远期固定D精确可行。",
-  "return_model_note": "本次实际新增回购事件下的数值近似；原机器远期现金并非精确全可行，另由绑定同一raw的六条Fraction主体影子链证明Y28–480下调分配后的现金/法律预算可行与两位nearest-even价值包络。Y27为已存精确锚，不是Y1–27新高精度重算。D1–5同volume/base，Y5采用其相同前五经营/现金状态下core_low/high的续期；资金来源池仍为原经济归属预算，未来续作及股份结算有条件。 信息版本为2026年11月3日，原金融预算锚为2026-10-29T19:40:29+08:00；原年度窗口与日期滚存保留，不宣称重新估算至新日期。",
-  "financial_inputs": {
-    "code": "300750",
-    "event": {
-      "unit": "1000000000",
-      "event_date": "2026-11-02",
-      "announcement": "1225654454",
-      "new_paid": "9995049",
-      "new_shares": "41200",
-      "registered": "4627249686",
-      "old_employee_treasury": "28319044",
-      "old_pending_cancellation": "19605919",
-      "new_kind": "pending_cancellation",
-      "old_future": "0",
-      "new_future": "0",
-      "same_plan_offset": false,
-      "event_fee_budget_rate": "0.001",
-      "future_fee_budget_rate": "0",
-      "fee_fact": "New trade fee treatment unspecified; 0.1% is an explicitly conditional inherited model budget, not paid actual fees.",
-      "old_total_consideration": null
-    },
-    "cases": [
+  "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
+  "units": "货币除每股及逐笔回购外均为十亿元人民币。销量为GWh，单位盈利和净投入为人民币元/Wh。1 GWh × 1 元/Wh = 1 十亿元。",
+  "sources": {
+    "q3": "https://static.cninfo.com.cn/finalpage/2026-10-21/1225613175.PDF",
+    "h1": "https://static.cninfo.com.cn/finalpage/2026-07-25/1225441586.PDF",
+    "annual": "https://static.cninfo.com.cn/finalpage/2026-03-10/1225002214.PDF",
+    "q1": "https://static.cninfo.com.cn/finalpage/2026-04-16/1225107946.PDF",
+    "sne": "https://www.sneresearch.com/en/insight/release_view/763/page/0",
+    "ir": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESZ_STOCK/2026/2026-10/2026-10-21/12651293.PDF",
+    "hungary": "https://www.catl.com/en/news/7000.html",
+    "second_source": "https://static.cninfo.com.cn/finalpage/2026-09-05/1225549478.PDF",
+    "consumption": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5251171/content.html",
+    "export": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5246745/content.html",
+    "register": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1102/2026110203725.pdf",
+    "repurchase": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1126/2026112601314.pdf",
+    "plan": "https://static.cninfo.com.cn/finalpage/2026-07-24/1225441976.PDF",
+    "employee": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1102/2026110203939.pdf",
+    "fund": "https://static.cninfo.com.cn/finalpage/2026-11-27/1225693283.PDF",
+    "dividend": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0726/2026072600019.pdf",
+    "fx": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/fx/ccpr.json"
+  },
+  "actuals": {
+    "period_end": "2026-09-30",
+    "published_on": "2026-10-21",
+    "source_pages": "Q3 物理页1—5、6—12；H1经营与产能页13—17，母公司、现金和资本承诺页75—83、172—173；10月证券月报页1—4，11月26日翌日表页1—4及7。",
+    "q3_ytd_revenue": 442.137424,
+    "q3_ytd_parent_profit": 64.530063,
+    "q3_ytd_recurring_profit": 57.875782,
+    "q3_ytd_cfo": 61.625487,
+    "q3_ytd_capex": 42.167472,
+    "h1_cfo": 60.216851,
+    "h1_capex": 25.072772,
+    "q3_cash_equivalents": 333.397571,
+    "q3_trading_assets": 62.779978,
+    "q3_other_equity": 13.148849,
+    "q3_other_financial_assets": 11.824729,
+    "q3_derivative_assets": 0.629346,
+    "q3_derivative_debt": 1.646355,
+    "q3_short_debt": 39.897579,
+    "q3_current_maturities": 16.8711,
+    "q3_long_debt": 76.354823,
+    "q3_bonds": 52.737747,
+    "q3_leases": 4.064886,
+    "q3_long_payable": 1.632147,
+    "q3_parent_equity": 386.88099,
+    "q3_total_equity": 423.216766,
+    "h1_parent_retained": 145.440692,
+    "h1_parent_reserve": 2.313325,
+    "h1_dividend_budget": 6.4926,
+    "h1_signed_capital": 9.880117,
+    "registered_a": 4408949386,
+    "registered_h": 218300300,
+    "employee_treasury": 28319044,
+    "outstanding_options": [
+      121445,
+      398293
+    ],
+    "fund_commitment_usd_bn": 0.298701,
+    "usd_cny": 6.7069,
+    "repurchase_minimum": 20,
+    "actual_repurchases": [
       {
-        "key": "models/volume/base",
-        "method": "volume",
-        "parameters": {
-          "buy_price": null,
-          "buyback": 0.0,
-          "cancel_year": 1,
-          "cutday": 29,
-          "cycle": false,
-          "employee_transfer": true,
-          "exercise": true,
-          "extra": 0.0,
-          "fee_rate": 0.001,
-          "first_maturity": null,
-          "friction": 0.02,
-          "fund_end": 11,
-          "fund_recovery": 0.8,
-          "g": 0.025,
-          "loan_allowance": 0.0,
-          "loan_repay": 0.5,
-          "matched_fee": 0.0,
-          "matched_locked": 0.0,
-          "matched_recovery": 1.0,
-          "matched_unlock_year": 6,
-          "n_years": 480,
-          "parent_earn": 0.55,
-          "parent_start": 100.0,
-          "r": 0.095,
-          "recovery": 0.8,
-          "refinance": 1.0,
-          "scale": 1.0,
-          "source_profit_access": 1.0,
-          "trade_through": 29,
-          "upstream": 0.75,
-          "voluntary": 0.0
-        }
+        "date": "2026-09-11",
+        "shares": 604293,
+        "average_cny": 330.93
       },
       {
-        "key": "models/volume/core_low",
-        "method": "volume",
-        "parameters": {
-          "buy_price": null,
-          "buyback": 0.0,
-          "cancel_year": 1,
-          "cutday": 29,
-          "cycle": false,
-          "employee_transfer": true,
-          "exercise": true,
-          "extra": 0.0,
-          "fee_rate": 0.001,
-          "first_maturity": null,
-          "friction": 0.02,
-          "fund_end": 11,
-          "fund_recovery": 0.8,
-          "g": 0.02,
-          "loan_allowance": 0.0,
-          "loan_repay": 0.5,
-          "matched_fee": 0.0,
-          "matched_locked": 0.0,
-          "matched_recovery": 1.0,
-          "matched_unlock_year": 6,
-          "n_years": 480,
-          "parent_earn": 0.55,
-          "parent_start": 100.0,
-          "r": 0.1,
-          "recovery": 0.8,
-          "refinance": 1.0,
-          "scale": 1.0,
-          "source_profit_access": 1.0,
-          "trade_through": 29,
-          "upstream": 0.75,
-          "voluntary": 0.0
-        }
+        "date": "2026-09-16",
+        "shares": 3098257,
+        "average_cny": 305.65
       },
       {
-        "key": "models/volume/core_high",
-        "method": "volume",
-        "parameters": {
-          "buy_price": null,
-          "buyback": 0.0,
-          "cancel_year": 1,
-          "cutday": 29,
-          "cycle": false,
-          "employee_transfer": true,
-          "exercise": true,
-          "extra": 0.0,
-          "fee_rate": 0.001,
-          "first_maturity": null,
-          "friction": 0.02,
-          "fund_end": 11,
-          "fund_recovery": 0.8,
-          "g": 0.03,
-          "loan_allowance": 0.0,
-          "loan_repay": 0.5,
-          "matched_fee": 0.0,
-          "matched_locked": 0.0,
-          "matched_recovery": 1.0,
-          "matched_unlock_year": 6,
-          "n_years": 480,
-          "parent_earn": 0.55,
-          "parent_start": 100.0,
-          "r": 0.09,
-          "recovery": 0.8,
-          "refinance": 1.0,
-          "scale": 1.0,
-          "source_profit_access": 1.0,
-          "trade_through": 29,
-          "upstream": 0.75,
-          "voluntary": 0.0
-        }
+        "date": "2026-09-18",
+        "shares": 1512610,
+        "average_cny": 301.7
       },
       {
-        "key": "models/earnings/base",
-        "method": "earnings",
-        "parameters": {
-          "buy_price": null,
-          "buyback": 0.0,
-          "cancel_year": 1,
-          "cutday": 29,
-          "cycle": false,
-          "employee_transfer": true,
-          "exercise": true,
-          "extra": 0.0,
-          "fee_rate": 0.001,
-          "first_maturity": null,
-          "friction": 0.02,
-          "fund_end": 11,
-          "fund_recovery": 0.8,
-          "g": 0.025,
-          "loan_allowance": 0.0,
-          "loan_repay": 0.5,
-          "matched_fee": 0.0,
-          "matched_locked": 0.0,
-          "matched_recovery": 1.0,
-          "matched_unlock_year": 6,
-          "n_years": 480,
-          "parent_earn": 0.55,
-          "parent_start": 100.0,
-          "r": 0.095,
-          "recovery": 0.8,
-          "refinance": 1.0,
-          "scale": 1.0,
-          "source_profit_access": 1.0,
-          "trade_through": 29,
-          "upstream": 0.75,
-          "voluntary": 0.0
-        }
+        "date": "2026-09-21",
+        "shares": 3687462,
+        "average_cny": 298.27
       },
       {
-        "key": "models/earnings/core_low",
-        "method": "earnings",
-        "parameters": {
-          "buy_price": null,
-          "buyback": 0.0,
-          "cancel_year": 1,
-          "cutday": 29,
-          "cycle": false,
-          "employee_transfer": true,
-          "exercise": true,
-          "extra": 0.0,
-          "fee_rate": 0.001,
-          "first_maturity": null,
-          "friction": 0.02,
-          "fund_end": 11,
-          "fund_recovery": 0.8,
-          "g": 0.02,
-          "loan_allowance": 0.0,
-          "loan_repay": 0.5,
-          "matched_fee": 0.0,
-          "matched_locked": 0.0,
-          "matched_recovery": 1.0,
-          "matched_unlock_year": 6,
-          "n_years": 480,
-          "parent_earn": 0.55,
-          "parent_start": 100.0,
-          "r": 0.1,
-          "recovery": 0.8,
-          "refinance": 1.0,
-          "scale": 1.0,
-          "source_profit_access": 1.0,
-          "trade_through": 29,
-          "upstream": 0.75,
-          "voluntary": 0.0
-        }
+        "date": "2026-09-23",
+        "shares": 665060,
+        "average_cny": 300.71
       },
       {
-        "key": "models/earnings/core_high",
-        "method": "earnings",
-        "parameters": {
-          "buy_price": null,
-          "buyback": 0.0,
-          "cancel_year": 1,
-          "cutday": 29,
-          "cycle": false,
-          "employee_transfer": true,
-          "exercise": true,
-          "extra": 0.0,
-          "fee_rate": 0.001,
-          "first_maturity": null,
-          "friction": 0.02,
-          "fund_end": 11,
-          "fund_recovery": 0.8,
-          "g": 0.03,
-          "loan_allowance": 0.0,
-          "loan_repay": 0.5,
-          "matched_fee": 0.0,
-          "matched_locked": 0.0,
-          "matched_recovery": 1.0,
-          "matched_unlock_year": 6,
-          "n_years": 480,
-          "parent_earn": 0.55,
-          "parent_start": 100.0,
-          "r": 0.09,
-          "recovery": 0.8,
-          "refinance": 1.0,
-          "scale": 1.0,
-          "source_profit_access": 1.0,
-          "trade_through": 29,
-          "upstream": 0.75,
-          "voluntary": 0.0
-        }
+        "date": "2026-09-24",
+        "shares": 680400,
+        "average_cny": 293.94
+      },
+      {
+        "date": "2026-09-29",
+        "shares": 697080,
+        "average_cny": 286.89
+      },
+      {
+        "date": "2026-10-08",
+        "shares": 697833,
+        "average_cny": 286.57
+      },
+      {
+        "date": "2026-10-15",
+        "shares": 689500,
+        "average_cny": 279.01
+      },
+      {
+        "date": "2026-10-16",
+        "shares": 222000,
+        "average_cny": 274.86
+      },
+      {
+        "date": "2026-10-19",
+        "shares": 186700,
+        "average_cny": 267.78
+      },
+      {
+        "date": "2026-10-21",
+        "shares": 3488624,
+        "average_cny": 229.32
+      },
+      {
+        "date": "2026-10-22",
+        "shares": 2271000,
+        "average_cny": 220.14
+      },
+      {
+        "date": "2026-10-28",
+        "shares": 871300,
+        "average_cny": 229.52
+      },
+      {
+        "date": "2026-10-29",
+        "shares": 233800,
+        "average_cny": 229.57
+      },
+      {
+        "date": "2026-11-02",
+        "shares": 41200,
+        "average_cny": 242.6
+      },
+      {
+        "date": "2026-11-11",
+        "shares": 121400,
+        "average_cny": 246.92
+      },
+      {
+        "date": "2026-11-12",
+        "shares": 290900,
+        "average_cny": 240.51
+      },
+      {
+        "date": "2026-11-17",
+        "shares": 625040,
+        "average_cny": 239.95
+      },
+      {
+        "date": "2026-11-19",
+        "shares": 850473,
+        "average_cny": 235.14
+      },
+      {
+        "date": "2026-11-20",
+        "shares": 657584,
+        "average_cny": 228.08
+      },
+      {
+        "date": "2026-11-23",
+        "shares": 46900,
+        "average_cny": 224.63
+      },
+      {
+        "date": "2026-11-25",
+        "shares": 474400,
+        "average_cny": 210.79
+      },
+      {
+        "date": "2026-11-26",
+        "shares": 147700,
+        "average_cny": 203.04
       }
     ]
+  },
+  "budget": {
+    "operating_cash_reserve": 65,
+    "portfolio_recovery": 0.8,
+    "additional_sale_fee_rate": 0.0,
+    "parent_cash_share": 0.6,
+    "parent_operating_share": 0.6,
+    "net_cash_yield": 0.02,
+    "upstream_delay_years": 2,
+    "terminal_portfolio_delay_years": 3,
+    "fund_call_weights": [
+      0.4,
+      0.3,
+      0.3
+    ],
+    "aux_terminal_pe": [
+      13,
+      16
+    ],
+    "note": "净投入已扣折旧，研发、维修和正常质保已计入经营利润。经营准备金另留于现金等价物，非现金等价的存款未单列增值。少数按账面权益份额估计金融余额归属。期后仅以有公告的成交调现金。"
+  },
+  "paths": {
+    "structural_bear": {
+      "volume_gwh": [
+        920,
+        950,
+        980,
+        1030,
+        1100
+      ],
+      "profit_cny_per_wh": [
+        0.046,
+        0.042,
+        0.041,
+        0.04,
+        0.04
+      ],
+      "other_profit_bn": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "net_plant_cny_per_wh": [
+        0.021,
+        0.02,
+        0.019,
+        0.018,
+        0.017
+      ],
+      "working_capital_cny_per_wh": [
+        0.014,
+        0.013,
+        0.013,
+        0.012,
+        0.011
+      ],
+      "additional_capital_bn": [
+        5,
+        3,
+        2,
+        1,
+        0.5
+      ],
+      "payout": 0.32,
+      "remit_fraction": 0.55,
+      "transition_growth": [
+        0.035,
+        0.03,
+        0.025,
+        0.02,
+        0.015
+      ],
+      "transition_incremental_return": [
+        0.115,
+        0.11,
+        0.105,
+        0.1,
+        0.095
+      ],
+      "stable_incremental_return": 0.095,
+      "discount_rate": 0.112,
+      "perpetual_growth": 0.012
+    },
+    "cyclical_bear": {
+      "volume_gwh": [
+        970,
+        1070,
+        1250,
+        1400,
+        1540
+      ],
+      "profit_cny_per_wh": [
+        0.051,
+        0.053,
+        0.058,
+        0.06,
+        0.06
+      ],
+      "other_profit_bn": [
+        6,
+        6.5,
+        7.5,
+        8,
+        9
+      ],
+      "net_plant_cny_per_wh": [
+        0.027,
+        0.026,
+        0.025,
+        0.023,
+        0.022
+      ],
+      "working_capital_cny_per_wh": [
+        0.016,
+        0.014,
+        0.012,
+        0.011,
+        0.01
+      ],
+      "additional_capital_bn": [
+        2,
+        1.5,
+        1,
+        0.5,
+        0.4
+      ],
+      "payout": 0.4,
+      "remit_fraction": 0.65,
+      "transition_growth": [
+        0.065,
+        0.055,
+        0.045,
+        0.035,
+        0.03
+      ],
+      "transition_incremental_return": [
+        0.16,
+        0.15,
+        0.14,
+        0.13,
+        0.12
+      ],
+      "stable_incremental_return": 0.115,
+      "discount_rate": 0.103,
+      "perpetual_growth": 0.02
+    },
+    "base_low": {
+      "volume_gwh": [
+        1100,
+        1230,
+        1380,
+        1520,
+        1660
+      ],
+      "profit_cny_per_wh": [
+        0.064,
+        0.0635,
+        0.0625,
+        0.062,
+        0.061
+      ],
+      "other_profit_bn": [
+        7,
+        7.5,
+        8,
+        8.5,
+        9.5
+      ],
+      "net_plant_cny_per_wh": [
+        0.024,
+        0.0235,
+        0.023,
+        0.022,
+        0.021
+      ],
+      "working_capital_cny_per_wh": [
+        0.012,
+        0.0115,
+        0.011,
+        0.0105,
+        0.01
+      ],
+      "additional_capital_bn": [
+        1.5,
+        1,
+        0.8,
+        0.4,
+        0.4
+      ],
+      "payout": 0.47,
+      "remit_fraction": 0.8,
+      "transition_growth": [
+        0.07,
+        0.06,
+        0.05,
+        0.04,
+        0.03
+      ],
+      "transition_incremental_return": [
+        0.18,
+        0.165,
+        0.15,
+        0.14,
+        0.13
+      ],
+      "stable_incremental_return": 0.12,
+      "discount_rate": 0.1,
+      "perpetual_growth": 0.02
+    },
+    "base": {
+      "volume_gwh": [
+        1100,
+        1230,
+        1380,
+        1520,
+        1660
+      ],
+      "profit_cny_per_wh": [
+        0.064,
+        0.0635,
+        0.0625,
+        0.062,
+        0.061
+      ],
+      "other_profit_bn": [
+        7,
+        7.5,
+        8,
+        8.5,
+        9.5
+      ],
+      "net_plant_cny_per_wh": [
+        0.024,
+        0.0235,
+        0.023,
+        0.022,
+        0.021
+      ],
+      "working_capital_cny_per_wh": [
+        0.012,
+        0.0115,
+        0.011,
+        0.0105,
+        0.01
+      ],
+      "additional_capital_bn": [
+        1.5,
+        1,
+        0.8,
+        0.4,
+        0.4
+      ],
+      "payout": 0.47,
+      "remit_fraction": 0.8,
+      "transition_growth": [
+        0.07,
+        0.06,
+        0.05,
+        0.04,
+        0.03
+      ],
+      "transition_incremental_return": [
+        0.18,
+        0.165,
+        0.15,
+        0.14,
+        0.13
+      ],
+      "stable_incremental_return": 0.12,
+      "discount_rate": 0.095,
+      "perpetual_growth": 0.025
+    },
+    "base_high": {
+      "volume_gwh": [
+        1100,
+        1230,
+        1380,
+        1520,
+        1660
+      ],
+      "profit_cny_per_wh": [
+        0.064,
+        0.0635,
+        0.0625,
+        0.062,
+        0.061
+      ],
+      "other_profit_bn": [
+        7,
+        7.5,
+        8,
+        8.5,
+        9.5
+      ],
+      "net_plant_cny_per_wh": [
+        0.024,
+        0.0235,
+        0.023,
+        0.022,
+        0.021
+      ],
+      "working_capital_cny_per_wh": [
+        0.012,
+        0.0115,
+        0.011,
+        0.0105,
+        0.01
+      ],
+      "additional_capital_bn": [
+        1.5,
+        1,
+        0.8,
+        0.4,
+        0.4
+      ],
+      "payout": 0.47,
+      "remit_fraction": 0.8,
+      "transition_growth": [
+        0.07,
+        0.06,
+        0.05,
+        0.04,
+        0.03
+      ],
+      "transition_incremental_return": [
+        0.18,
+        0.165,
+        0.15,
+        0.14,
+        0.13
+      ],
+      "stable_incremental_return": 0.12,
+      "discount_rate": 0.09,
+      "perpetual_growth": 0.03
+    },
+    "bull": {
+      "volume_gwh": [
+        1190,
+        1370,
+        1550,
+        1750,
+        1940
+      ],
+      "profit_cny_per_wh": [
+        0.066,
+        0.066,
+        0.065,
+        0.064,
+        0.064
+      ],
+      "other_profit_bn": [
+        7.5,
+        8.5,
+        9.5,
+        10.5,
+        11.5
+      ],
+      "net_plant_cny_per_wh": [
+        0.025,
+        0.024,
+        0.023,
+        0.022,
+        0.021
+      ],
+      "working_capital_cny_per_wh": [
+        0.011,
+        0.0105,
+        0.01,
+        0.0095,
+        0.009
+      ],
+      "additional_capital_bn": [
+        2,
+        1.5,
+        1.2,
+        0.7,
+        0.5
+      ],
+      "payout": 0.48,
+      "remit_fraction": 0.85,
+      "transition_growth": [
+        0.085,
+        0.07,
+        0.055,
+        0.045,
+        0.035
+      ],
+      "transition_incremental_return": [
+        0.2,
+        0.19,
+        0.17,
+        0.16,
+        0.145
+      ],
+      "stable_incremental_return": 0.135,
+      "discount_rate": 0.09,
+      "perpetual_growth": 0.032
+    }
   }
 }

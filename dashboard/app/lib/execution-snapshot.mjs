@@ -56,7 +56,7 @@ export function fundExecution(snapshot, symbol, quote, now = Date.now()) {
     && recentQuote(quote, "CNY", now) && tradingDate(timestamp(quote.quoteAt)) === tradingDate(now)
     && Math.abs(timestamp(quote.quoteAt) - timestamp(iopv.observedAt)) <= 300_000;
   const premium = comparable ? quote.price / iopv.value - 1 : null;
-  const quota = row?.subscription;
+  const quota = sourcedToday(row?.subscription, now) ? row.subscription : snapshot?.subscriptions?.[symbol];
   const validQuota = sourcedToday(quota, now) && ["etf_primary", "fund_otc"].includes(quota.channel)
     && (["open", "suspended"].includes(quota.status) || (quota.status === "limited" && typeof quota.limit === "string" && quota.limit.trim()));
   const subscription = validQuota ? quota : null;
@@ -85,5 +85,5 @@ export async function loadExecutionSnapshot(signal) {
     }
   }
   const [extra, volumes] = await Promise.all([read("/market-observations.json"), read("/market-turnover.json")]);
-  return { ...extra, hkdCny: extra?.hkdCny ?? volumes?.hkdCny, turnover: volumes?.turnover };
+  return { ...extra, hkdCny: extra?.hkdCny ?? volumes?.hkdCny, turnover: volumes?.turnover, subscriptions: volumes?.subscriptions };
 }

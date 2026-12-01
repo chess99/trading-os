@@ -1,51 +1,53 @@
 {
   "symbol": "HK:06690",
   "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": {
     "currency": "HKD",
-    "low": 21.58,
-    "high": 25.08
+    "low": 21.74,
+    "high": 25.23
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "HKD",
-    "model_as_of": "2026-11-27T19:00:00+08:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      1.057185,
-      1.36353,
-      1.420444,
-      1.48141,
-      1.535617
+      1.18426,
+      1.335509,
+      1.400106,
+      1.467089,
+      1.529119
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 25.807214,
-        "high": 29.690792
+        "low": 25.953151,
+        "high": 29.830985
       }
     }
   },
   "scenarios": {
     "currency": "HKD",
-    "structural_bear": 12.31,
-    "cyclical_bear": 21.06,
-    "base_low": 21.58,
-    "base_high": 25.08,
-    "bull": 25.62
+    "structural_bear": 7.8,
+    "cyclical_bear": 16.54,
+    "base_low": 21.74,
+    "base_high": 25.23,
+    "bull": 32.65,
+    "horizon_note": "按资料日每股港元计。结构受损持续压低利润和资本回报，周期偏弱路径包含前三年周转压力，较乐观路径先投入本地制造。四条路径适用相同的普通股权益、汇率及税前口径。"
   },
-  "equity_bridge": {
-    "eligible_now": 9142158215,
-    "diluted_after_employee_delivery": 9216650204,
-    "a_inventory": 74491989,
-    "a_remaining_cny": 571993451.94,
-    "a_nov_paid_cny": 92110324.14,
-    "h_pending_shares": 1630000,
-    "h_paid_hkd": 34406704,
-    "h_paid_cny_estimate": 29445257.2832,
-    "d_tender_cny_estimate": 1112512862.88989,
-    "d_embedded_y1_cny": 1187709735.52
+  "valuation_note": "发行人普通股现金折现为主，核心两端年折现率9.5%、8.5%；剩余收益法中枢22.78港元。人民币每股金额按一股H股对应一股普通股、每港元兑人民币0.85603元换算。",
+  "return_model_note": "五年分配按H股税前港元列示，受母公司单体现金和可分配储备限制。第五年终值来自第六年起的经济利益。内地个人通过港股通的20%股息税单独作用于现金分红。",
+  "auxiliary_book_value": {
+    "low": 21.25,
+    "central": 22.78,
+    "high": 24.53
   },
-  "central_value_hkd": 23.212426118809027,
-  "product_value_hkd": 24.627789563815394,
-  "terminal_share": 0.7733150462506541
+  "share_counts": {
+    "registered": 9298538164,
+    "diluted": 9216650204,
+    "dividend_eligible_now": 9142158215,
+    "h_pending": 1630000,
+    "d_pending": 80257960
+  },
+  "cny_per_hkd": 0.85603
 }

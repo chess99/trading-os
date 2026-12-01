@@ -1,11 +1,200 @@
 {
   "symbol": "CN:300705",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-28T13:00:00+00:00",
   "value_range": null,
-  "valuation_note": "主法为经营路径经法律分配传至持有人折现，辅法为独立分部正常化贡献再经同一权益付款模块；完整条件模型可复算，但单品新价下净贡献、重要资本回报和逐主体可分配资金未获约束，条件结果不采纳为核心合理价值。",
   "return_model": null,
-  "return_model_note": "未冻结五年正式输入。真实母公司H1现金及利润不足支持把集团CFO直接视为股利；子公司上划、少数回购与可转债须联合预算。附件提供条件五年DPS、独立第五年剩余权益、30年现金与金融资产有限回收桥，但逐实体现金/法定储备部分仅为条件性可行性实验，不能当作披露事实或可靠持有人路径。",
-  "schema": "trading_os_research_result_v1",
-  "calculation_scope": "numeric_model_unavailable"
+  "valuation_note": "两季完整集采期的毛利扣销售和管理后占收入比例从24.7%降至21.1%。新品净贡献与2028年采购期后的利润留存无法收窄，终态现金折现仅作条件检验。",
+  "return_model_note": "未确立持续经营利润基准。母公司及主要子公司的季末可上划现金、诺纳回购状态和债券兑付资金也未同时确定，历史分红与合并自由现金不足以给出五次普通股现金分配及独立第五年权益终值。",
+  "scenarios": {
+    "structural_bear": 0.69,
+    "cyclical_bear": 2.81,
+    "bull": 7.26,
+    "currency": "CNY",
+    "base_low": null,
+    "base_high": null,
+    "horizon_note": "条件实验，人民币元/股，五年显性经营期并折回资料截止日。持续压价、短期去库存及新品增长三条路径分别计入研发、资本投入与少数权益。中间路径未获采纳，基准两端留空。"
+  },
+  "quarter_facts": {
+    "2026Q1": {
+      "sales": 5.95244013,
+      "gross_margin": 0.66845478,
+      "commercial_margin": 0.1729325,
+      "contribution": 1.02937038,
+      "reported_rd": 0.34194794,
+      "surtax": 0.07548073
+    },
+    "2026Q2": {
+      "sales": 6.91595458,
+      "gross_margin": 0.62038019,
+      "commercial_margin": 0.24744187,
+      "contribution": 1.71129677,
+      "reported_rd": 0.4300004,
+      "surtax": 0.07350379
+    },
+    "2026Q3": {
+      "sales": 7.61883649,
+      "gross_margin": 0.57766154,
+      "commercial_margin": 0.21136338,
+      "contribution": 1.61034302,
+      "reported_rd": 0.39325446,
+      "surtax": 0.09196417
+    },
+    "2025Q4": {
+      "sales": 8.42862946,
+      "gross_margin": 0.68827813,
+      "commercial_margin": 0.18567175,
+      "contribution": 1.56495838,
+      "reported_rd": 0.44258502,
+      "surtax": 0.09397108
+    }
+  },
+  "conditional_paths": {
+    "structural_bear": {
+      "per_share": 0.68778246,
+      "shares": 4.94114104,
+      "enterprise_pv": 6.22593449,
+      "terminal_pv_share_of_enterprise": 0.51527243,
+      "year5_operating_terminal": 5.91062858,
+      "group_cash_above_buffer_minimum": 3.65332587,
+      "year1": {
+        "sales": 25.8792416,
+        "nopat": 1.8462251,
+        "extra_upkeep": 0.41406787,
+        "incremental_fixed": 0.038456,
+        "incremental_wc": 0.468216,
+        "fcff": 0.92548523
+      },
+      "year5": {
+        "sales": 24.34669566,
+        "nopat": 1.15792885,
+        "extra_upkeep": 0.38954713,
+        "incremental_fixed": 0.16015371,
+        "incremental_wc": 0.07586228,
+        "fcff": 0.53236573
+      },
+      "equity_bridge": {
+        "cash_assets": 7.79550692,
+        "bank_and_leases": 5.67774311,
+        "bond_contract_pv": 2.0895824,
+        "noncore_investments_pv": 1.02929294,
+        "other_minority_claim": 0.32788491,
+        "nona_outside_claim": 1.3570938,
+        "net_adjustment": -2.82750437
+      }
+    },
+    "cyclical_bear": {
+      "per_share": 2.80575515,
+      "shares": 4.94114104,
+      "enterprise_pv": 16.00107199,
+      "terminal_pv_share_of_enterprise": 0.69466549,
+      "year5_operating_terminal": 19.15574908,
+      "group_cash_above_buffer_minimum": 5.19197058,
+      "year1": {
+        "sales": 26.93840468,
+        "nopat": 1.98805427,
+        "extra_upkeep": 0.26938405,
+        "incremental_fixed": 0.14679303,
+        "incremental_wc": 0.36138618,
+        "fcff": 1.21049101
+      },
+      "year5": {
+        "sales": 29.49491354,
+        "nopat": 2.51532623,
+        "extra_upkeep": 0.29494914,
+        "incremental_fixed": 0.55076641,
+        "incremental_wc": 0.2303205,
+        "fcff": 1.43929019
+      },
+      "equity_bridge": {
+        "cash_assets": 7.79550692,
+        "bank_and_leases": 5.67774311,
+        "bond_contract_pv": 2.12815186,
+        "noncore_investments_pv": 1.41527779,
+        "other_minority_claim": 0.32788491,
+        "nona_outside_claim": 1.31444491,
+        "net_adjustment": -2.13744007
+      }
+    },
+    "conditional_middle": {
+      "per_share": 4.42580574,
+      "shares": 4.94114104,
+      "enterprise_pv": 23.59584812,
+      "terminal_pv_share_of_enterprise": 0.70401207,
+      "year5_operating_terminal": 27.67797879,
+      "group_cash_above_buffer_minimum": 6.09550692,
+      "year1": {
+        "sales": 28.15237906,
+        "nopat": 2.63168439,
+        "extra_upkeep": 0.22521903,
+        "incremental_fixed": 0.45147823,
+        "incremental_wc": 0.32557487,
+        "fcff": 1.62941227
+      },
+      "year5": {
+        "sales": 32.08776531,
+        "nopat": 3.15743611,
+        "extra_upkeep": 0.25670212,
+        "incremental_fixed": 0.57086016,
+        "incremental_wc": 0.22200118,
+        "fcff": 2.10787264
+      },
+      "equity_bridge": {
+        "cash_assets": 7.79550692,
+        "bank_and_leases": 5.67774311,
+        "bond_contract_pv": 2.15630314,
+        "noncore_investments_pv": 1.67260103,
+        "other_minority_claim": 0.32788491,
+        "nona_outside_claim": 1.33349454,
+        "net_adjustment": -1.72731775
+      }
+    },
+    "bull": {
+      "per_share": 7.25657601,
+      "shares": 4.94114104,
+      "enterprise_pv": 37.16749412,
+      "terminal_pv_share_of_enterprise": 0.81203974,
+      "year5_operating_terminal": 48.60757906,
+      "group_cash_above_buffer_minimum": 6.09550692,
+      "year1": {
+        "sales": 29.07319035,
+        "nopat": 3.02768204,
+        "extra_upkeep": 0.17443914,
+        "incremental_fixed": 1.01899161,
+        "incremental_wc": 0.52408288,
+        "fcff": 1.31016842
+      },
+      "year5": {
+        "sales": 37.61905352,
+        "nopat": 4.62714358,
+        "extra_upkeep": 0.22571432,
+        "incremental_fixed": 1.3738236,
+        "incremental_wc": 0.54479212,
+        "fcff": 2.48281355
+      },
+      "equity_bridge": {
+        "cash_assets": 7.79550692,
+        "bank_and_leases": 5.67774311,
+        "bond_contract_pv": 2.18496898,
+        "noncore_investments_pv": 1.92992426,
+        "other_minority_claim": 0.32788491,
+        "nona_outside_claim": 1.1465628,
+        "net_adjustment": -1.31172861
+      }
+    }
+  },
+  "conditional_middle_sensitivity": {
+    "discount_endpoints": [
+      4.04299989,
+      4.87721973
+    ],
+    "commercial_margin_down_2pp": 3.44726687,
+    "rd_up_2pp": 3.44726687,
+    "bond_conversion_instead_of_cash": 4.72726322,
+    "treasury_delivered": 4.37112795
+  },
+  "no_growth_cross_check": {
+    "annual_sales": 29.06958215,
+    "annual_cash": 2.84595425,
+    "per_share": 5.00829162
+  }
 }

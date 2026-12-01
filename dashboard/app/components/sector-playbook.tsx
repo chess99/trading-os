@@ -201,6 +201,7 @@ export function SectorPlaybook({ topic, label, scopeText, industryState, indicat
                       </span>
                     </div>
                     <p>{etf.focus}</p>
+                    {etf.trackedIndex && <small>跟踪指数 · {etf.trackedIndex}</small>}
                     {turnover ? <a href={turnover.source}>20 日均成交 {(turnover.amount / 1e4).toFixed(0)} 万元 · {turnover.periodEnd}</a> : <small>20 日均成交额待核</small>}
                     {etf.annualFee && /^https?:\/\//u.test(etf.annualFee.source) ? <a href={etf.annualFee.source}>管理费 {etf.annualFee.managementPct}% + 托管费 {etf.annualFee.custodyPct}%/年 · {etf.annualFee.asOf}</a> : <small>管理费与托管费待核</small>}
                     <small>{etf.note}</small>

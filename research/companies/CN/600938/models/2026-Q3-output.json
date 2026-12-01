@@ -1,30 +1,251 @@
 {
+  "sensitivities": {
+    "base_low": {
+      "oil_up_5_dollars": 11.9,
+      "release_extra_10_percent": 12.47
+    },
+    "base_high": {
+      "oil_up_5_dollars": 15.46,
+      "release_extra_10_percent": 15.9
+    }
+  },
+  "q3_parent_book_value_per_share": 17.83,
+  "fy_standardized_reserve_pv_per_share": 16.15,
   "symbol": "CN:600938",
   "report_period": "2026-Q3",
-  "valuation_note": "核心采用A有限资源现金与剩余金融资产权益估价，明确采纳普通资本计划/分配延续。研究的未来五年公司口径产量预算（非管理层五年指引）805/821/837/854/871百万boe、实现油价78/73/70/70/71美元、资源现金1300/1350/1380/1420/1450亿元；十年付费寻找与开发。低端第五年后寻找/开发45/165元每boe、尾部递减12%、股权成本10%；高端35/135元、9%、8.5%，并分别采用较慢/较快有成本金融资产访问。长期子55%宣派、母45%意向、1.5%留存回报为有依据而可改判预算，不是2027年后承诺；资产边界折至Y5约占Y5价值45.1%/51.8%。A/B纯政策配对当前值相差约1.79/1.81元，未拆权益局部价差仅约0.029/0.063元。正常现金法13.60—21.27元为独立辅助，不是法律上限，不平均并入核心。PUD0/100、永久弱、资源效率弱和十五年寻找均保留完整不同结果。",
-  "return_model_note": "基准为同一普通股持有人、人民币投资者税前、47,529,953,984股，无新增稀释或回购假设；A/H属于同一香港发行人普通股，已在研究日前除息的2026中期股息不计未来D，初始现金扣旧应付股利。年度经营大约对应2027—2031，年度实付现金预算在期末折现，并非逐笔还原一年两次实际派息日历；2027后45%政策延续、子55%宣派及80%当期收款为研究预算。五期D从母和集团现金同时扣除。Y5值为之后普通分配现值与有限资源/债务/ARO结清边界剩余金融权益的折现，不直接复制当前值，不与B或正常现金法拼接。Y5仍有约398.43亿元债务及1597.40亿元ARO，后续在同链实际支付；基金与投资本金/收益不重复，资源结束不等于法体清算。首五年继续按10%提公积的有界比较仅改变合法利润分类，D与一般现金不变，不推及新A尾部。",
   "value_range": {
-    "low": 10.38,
-    "high": 13.93,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 10.72,
+    "high": 14.05
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T05:35:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      1.196595961211392,
-      1.0343550006645092,
-      0.9209296243744822,
-      0.9006930246631395,
-      0.9086368668448187
+      1.272637,
+      1.072126,
+      0.912038,
+      0.893241,
+      0.902412
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 10.568511289254884,
-        "high": 14.99406465016403
+        "low": 10.990114,
+        "high": 15.042855
       }
+    }
+  },
+  "scenarios": {
+    "structural_bear": 3.71,
+    "cyclical_bear": 9.59,
+    "base_low": 10.72,
+    "base_high": 14.05,
+    "bull": 16.91,
+    "currency": "CNY",
+    "horizon_note": "按五期实际股东分配和有限资源剩余权益折至资料日。结构受损延续高单桶资本成本与较慢上划，周期偏弱在第三年恢复投资，较乐观情景配对新增资本、产量和额外返还。"
+  },
+  "valuation_note": "主方法按全周期油价、付费增储及弃置后的可派现金估值，根据信用、资产寿命及汇回时点计普通股剩余权益。基准前五年实现油价82、75、70、70、71美元/桶，低端按10%、高端按8.5%折现。正常化经营现金有限年限资本化作辅助，差异来自项目范围和返还时点。",
+  "return_model_note": "按475.30亿股等权普通股、人民币税前、未来五个期末实付估算。两端共用前五年付款，终值为期后实际分配及清偿融资和弃置后尚存金融权益的当时价值。2026中期股息已除息。子公司实际汇回、母公司现金与可分利润均限制分配，未计净注销。",
+  "opening_resource_mmboe": 6694.6,
+  "opening_general_cash_rmb_mn": 319773,
+  "issued_ordinary_shares": 47529953984,
+  "paths": {
+    "structural_bear": {
+      "distributions": [
+        0.400503,
+        0.345302,
+        0.382486,
+        0.33518,
+        0.287212
+      ],
+      "year5": 4.046611,
+      "discount": 0.11,
+      "terminal_pv_share": 0.6467,
+      "production_mmboe": [
+        768.7,
+        763.8,
+        758.0,
+        743.3,
+        733.6
+      ],
+      "resource_investment_rmb_mn": [
+        110000,
+        110000,
+        110000,
+        110000,
+        110000
+      ],
+      "operating_cash_after_resource_investment_rmb_mn": [
+        63139,
+        62870,
+        71165,
+        67896,
+        64587
+      ],
+      "year_5_general_cash_rmb_mn": 530541,
+      "year_5_aro_rmb_mn": 149862,
+      "year_5_debt_rmb_mn": 39843,
+      "resource_end": 21
+    },
+    "cyclical_bear": {
+      "distributions": [
+        0.631273,
+        0.717474,
+        0.86582,
+        0.888789,
+        0.891458
+      ],
+      "year5": 10.651878,
+      "discount": 0.1,
+      "terminal_pv_share": 0.6895,
+      "production_mmboe": [
+        786.5,
+        801.2,
+        815.5,
+        831.6,
+        848.0
+      ],
+      "resource_investment_rmb_mn": [
+        115000,
+        120000,
+        138000,
+        142000,
+        145000
+      ],
+      "operating_cash_after_resource_investment_rmb_mn": [
+        85558,
+        99103,
+        105528,
+        113512,
+        117047
+      ],
+      "year_5_general_cash_rmb_mn": 614730,
+      "year_5_aro_rmb_mn": 157899,
+      "year_5_debt_rmb_mn": 39843,
+      "resource_end": 23
+    },
+    "base_low": {
+      "distributions": [
+        1.272637,
+        1.072126,
+        0.912038,
+        0.893241,
+        0.902412
+      ],
+      "year5": 10.990114,
+      "discount": 0.1,
+      "terminal_pv_share": 0.6364,
+      "production_mmboe": [
+        782.1,
+        798.7,
+        815.1,
+        831.6,
+        848.0
+      ],
+      "resource_investment_rmb_mn": [
+        130000,
+        135000,
+        138000,
+        142000,
+        145000
+      ],
+      "operating_cash_after_resource_investment_rmb_mn": [
+        138313,
+        122631,
+        112126,
+        113485,
+        116731
+      ],
+      "year_5_general_cash_rmb_mn": 647513,
+      "year_5_aro_rmb_mn": 160439,
+      "year_5_debt_rmb_mn": 39843,
+      "resource_end": 23
+    },
+    "base_high": {
+      "distributions": [
+        1.272637,
+        1.072126,
+        0.912038,
+        0.893241,
+        0.902412
+      ],
+      "year5": 15.042855,
+      "discount": 0.085,
+      "terminal_pv_share": 0.7122,
+      "production_mmboe": [
+        782.1,
+        798.7,
+        815.1,
+        831.6,
+        848.0
+      ],
+      "resource_investment_rmb_mn": [
+        130000,
+        135000,
+        138000,
+        142000,
+        145000
+      ],
+      "operating_cash_after_resource_investment_rmb_mn": [
+        138313,
+        122631,
+        112126,
+        113485,
+        116731
+      ],
+      "year_5_general_cash_rmb_mn": 647513,
+      "year_5_aro_rmb_mn": 160439,
+      "year_5_debt_rmb_mn": 39843,
+      "resource_end": 21
+    },
+    "bull": {
+      "distributions": [
+        1.361303,
+        1.207855,
+        1.153102,
+        1.166815,
+        1.200527
+      ],
+      "year5": 18.175614,
+      "discount": 0.085,
+      "terminal_pv_share": 0.7148,
+      "production_mmboe": [
+        786.7,
+        807.1,
+        827.0,
+        851.5,
+        871.0
+      ],
+      "resource_investment_rmb_mn": [
+        130000,
+        135000,
+        143000,
+        147000,
+        150000
+      ],
+      "operating_cash_after_resource_investment_rmb_mn": [
+        145105,
+        130941,
+        122205,
+        123581,
+        125170
+      ],
+      "year_5_general_cash_rmb_mn": 639936,
+      "year_5_aro_rmb_mn": 161642,
+      "year_5_debt_rmb_mn": 39843,
+      "resource_end": 20
+    }
+  },
+  "normal_cash_crosscheck": {
+    "low": {
+      "value": 13.68,
+      "normalized_annual_cash_rmb_mn": 92007
+    },
+    "high": {
+      "value": 21.39,
+      "normalized_annual_cash_rmb_mn": 112005
     }
   }
 }

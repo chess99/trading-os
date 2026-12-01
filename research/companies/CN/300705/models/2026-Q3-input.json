@@ -1,0 +1,74 @@
+{
+  "symbol": "CN:300705", "report_period": "2026-Q3", "as_of": "2026-12-01T16:00:00+08:00",
+  "units": "人民币亿元，股数亿股。分部收入为近似数；财报数按元换算。各情景为研究假设，不是预测。",
+  "financials": {
+    "period_columns": ["revenue","cost","selling","admin","rd_expensed","surtax"],
+    "2026Q1": [5.952440128,1.9735030442,2.4025533409,0.5470133659,0.3419479402,0.0754807272],
+    "2026H1": [12.8683947127,4.5989363981,4.469601937,1.059189231,0.7719483368,0.1489845139],
+    "2026M9": [20.4872312008,7.8166640325,6.9064377006,1.413119302,1.1652027979,0.2409486835],
+    "2025M9": [22.680373087,5.7894469044,9.5673764964,0.8990224925,1.7415108041,0.2739674415],
+    "2025FY": [31.1090025423,8.4168350707,13.05742567,1.6452562272,2.1840958201,0.3679385215],
+    "nine_month_topicals": 8.06, "nine_month_ingredients": 5.06,
+    "half_year_topicals": 5.10, "half_year_ingredients": 2.90,
+    "nine_month_cfo": 4.8030929773, "nine_month_fixed_asset_cash": 2.2820013282,
+    "half_year_cfo": 3.0745075423, "half_year_fixed_asset_cash": 1.6821256053,
+    "rd_spend_2023_2024_2025": [2.6892520053,2.6108464401,2.3740877695],
+    "sector_order": ["外用制剂","其余业务（主要为口服制剂）","原辅料及提取物"]
+  },
+  "capital": {
+    "cash_equivalents": 5.2920261284, "liquid_investments": 1.8034807948, "deposit": 0.70,
+    "associates": 1.5845492372, "other_equities": 0.9886831149,
+    "short_debt": 1.9166021379, "current_long_term_liabilities": 0.6997201786,
+    "long_debt": 3.0568918, "leases": 0.0045289934,
+    "minority_book": 1.4744477136, "nona_H1_equity": 3.821876, "nona_outside_fraction": 0.30,
+    "nona_put_Q3_carrying": 1.3012916667, "shares_issued": 5.00294904, "treasury": 0.061808,
+    "convertible_face": 2.052212, "conversion_price": 14.55,
+    "coupon_to_maturity": [0.015,0.025,1.13], "payment_times": [0.79,1.79,2.79]
+  },
+  "assumptions": {
+    "tax": 0.18, "surtax_fraction": 0.012, "revenue_scale": 1.3333333333333333,
+    "capital_note": "日常折旧、摊销等额留作产能和存量权益维护，另列超额维护和新增固定/周转资本；不把已计入研发的资本化支出再算入资本预算。",
+    "case_note": "销售和管理后的贡献率取自合并报表，不强拆产品毛利。增售资本含固定资产、营运资金和随营收扩大的现金底线。收入下降不假定腾出厂房或存货资金。集团现金压力测试假定银行按原额续作，债券按约付息兑付。各年自由现金均只进入经营价值一次。",
+    "scenarios": {
+      "structural_bear": {
+        "early_growth": [-0.14,0,0.01], "later_growth": [-0.05,0.01,0.025],
+        "commercial_margin": [0.194,0.165], "rd_share": 0.095, "extra_upkeep": 0.016,
+        "fixed_per_increment": 0.57, "wc_per_increment": 0.27, "working_capital_drag_y1": 0.45,
+        "wacc": 0.13, "debt_rate": 0.052, "steady_growth": 0, "steady_roic": 0.085,
+        "cash_buffer": 2.20, "noncore_pv_fraction": 0.40, "put_payment_y3": 1.58
+      },
+      "cyclical_bear": {
+        "early_growth": [-0.06,0.01,0.025], "later_growth": [0.018,0.04,0.05],
+        "commercial_margin": [0.193,0.207], "rd_share": 0.091, "extra_upkeep": 0.010,
+        "fixed_per_increment": 0.55, "wc_per_increment": 0.23, "working_capital_drag_y1": 0.30,
+        "wacc": 0.115, "debt_rate": 0.045, "steady_growth": 0.008, "steady_roic": 0.095,
+        "cash_buffer": 1.90, "noncore_pv_fraction": 0.55, "put_payment_y3": 1.50
+      },
+      "conditional_middle": {
+        "early_growth": [0.005,0.035,0.065], "later_growth": [0.02,0.04,0.045],
+        "commercial_margin": [0.211,0.217], "rd_share": 0.085, "extra_upkeep": 0.008,
+        "fixed_per_increment": 0.54, "wc_per_increment": 0.21, "working_capital_drag_y1": 0.15,
+        "wacc": 0.1075, "debt_rate": 0.04, "steady_growth": 0.015, "steady_roic": 0.115,
+        "cash_buffer": 1.70, "noncore_pv_fraction": 0.65, "put_payment_y3": 1.50
+      },
+      "bull": {
+        "early_growth": [0.055,0.05,0.10], "later_growth": [0.075,0.06,0.065],
+        "commercial_margin": [0.227,0.25], "rd_share": 0.088, "extra_upkeep": 0.006,
+        "fixed_per_increment": 0.58, "wc_per_increment": 0.23, "working_capital_drag_y1": 0.12,
+        "wacc": 0.10, "debt_rate": 0.035, "steady_growth": 0.022, "steady_roic": 0.14,
+        "cash_buffer": 1.70, "noncore_pv_fraction": 0.75, "put_payment_y3": 0
+      }
+    },
+    "middle_discount_endpoints": [0.115,0.10]
+  },
+  "source_locations": {
+    "季度利润、季末权益与现金": "2026三季报第2—3、5—10页 https://static.cninfo.com.cn/finalpage/2026-10-29/1225633861.PDF",
+    "一季度利润": "2026一季报合并利润表 https://static.cninfo.com.cn/finalpage/2026-04-25/1225179537.PDF",
+    "上半年经营、母公司和资本": "2026半年报第29、35、64、69—70、133、136—138、141—144页 https://static.cninfo.com.cn/finalpage/2026-08-22/1225490435.PDF",
+    "历史研发及集中度": "2025年报第33、38页及合并利润表 https://static.cninfo.com.cn/finalpage/2026-04-25/1225179526.PDF",
+    "Q3产品组收入": "九典制药2026-14投资者关系记录第2—3页 https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12689745&stockid=300705",
+    "H1产品组收入": "九典制药2026-13投资者关系记录第1、3页 https://static.cninfo.com.cn/finalpage/2026-09-11/1225559290.PDF",
+    "转股余额与赎价": "三季度转股公告第1—2页 https://static.cninfo.com.cn/finalpage/2026-10-08/1225597301.PDF ；募集说明书摘要可转债条款 https://static.cninfo.com.cn/finalpage/2023-09-13/1217835212.PDF",
+    "期后担保": "2026-054担保进展公告第1—3页 https://static.cninfo.com.cn/finalpage/2026-11-30/1225697968.PDF"
+  }
+}

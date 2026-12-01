@@ -1,0 +1,73 @@
+{
+  "symbol": "CN:600885",
+  "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
+  "units": "人民币百万元，股数百万股，每股人民币元；股利均为税前。Y1–Y5是自估值日起连续十二个月末，财年取近似。",
+  "sources": {
+    "Q3": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225638853.PDF",
+    "H1": "https://static.cninfo.com.cn/finalpage/2026-07-30/1225446608.PDF",
+    "FY": "https://static.cninfo.com.cn/finalpage/2026-04-02/1225071093.PDF",
+    "DIV": "https://static.cninfo.com.cn/finalpage/2026-05-07/1225279052.PDF",
+    "NOV": "https://static.cninfo.com.cn/finalpage/2026-11-25/1225685390.PDF"
+  },
+  "quarter": {
+    "source": "Q3第1、6–12页，本期累计、期末",
+    "sales": 17339.612026, "cost": 11629.934692, "total_cost": 14712.465757, "finance_cost": 147.275418,
+    "credit_loss": 75.438614, "impairment": 44.148947, "group_profit": 2375.804636, "common_profit": 1810.030152,
+    "cfo": 806.832627, "capex": 1125.322068, "cash_equivalents": 1363.072232, "monetary_funds": 2639.526235, "financial_assets": 512.965383,
+    "bills_receivable": 2131.563540, "receivable": 6215.765112, "inventory": 5419.404426, "prepayment": 271.705403,
+    "bills_payable": 2190.274586, "payable": 3041.930846, "customer_advances": 135.319968,
+    "ppe": 6199.788940, "cip": 612.225942, "rou": 87.193103, "intangible": 517.575674, "deferred_costs": 476.461245,
+    "short_debt": 761.106946, "long_debt": 204.436471, "current_maturities": 52.919256, "lease_debt": 62.902816,
+    "minority_payable": 181.039607, "common_equity": 13863.641277, "minority_equity": 3860.080413,
+    "shares": 1547.594313
+  },
+  "parent": {
+    "source": "H1第44–46、48–53、168、188–191页。Q3无母表，母公司余额承接H1，不推测三季度母公司宣派或收款。",
+    "cash": 0.286201, "retained_profit": 8.443941, "reserve": 419.916935, "capital": 1547.594313, "liability": 0.603501,
+    "old_dividend_due": 462.041287, "intercompany_loan": 770.251967, "opco_stake": 0.799999
+  },
+  "annual": {
+    "source": "FY第8–9、21–22、92–93、现金流量表补充资料及母公司投资收益附注；H1第161–163页",
+    "sales_q4": 4288.363047, "profit_q4": 287.749132, "last_parent_subdividend": 665.599168, "prior_parent_subdividend": 661.599173,
+    "fy_cfo": 2968.662719, "fy_capex": 1182.866508, "cash_dividend_per_share": 0.347,
+    "h1_depreciation": 504.091154, "h1_rou_amort": 11.077699, "h1_intangible_amort": 15.118516, "h1_deferred_amort": 57.815186
+  },
+  "assumptions": {
+    "start_q4_sales_growth": 0.27, "tax": 0.16, "parent_tax": 0.25, "parent_overhead": 4, "parent_loan_rate": 0.021,
+    "cash_yield": 0.006, "deposit_yield": 0.017, "opco_reserve_fraction": 0.10, "fixed_cash_floor": 0.05,
+    "long_growth": 0.02, "depreciation_sales": 0.052, "repay_loan_years": 5, "deposit_release_year": 2,
+    "cash_treatment": "Q3货币资金减现金等价物12.76亿元按第2年释放。H1有8.3亿元存单，但Q3期限、结构未知。理财按第1年赎回；均已含在集团期初资产。"
+  },
+  "paths": {
+    "base": {
+      "growth": [0.14,0.11,0.09,0.07,0.055], "margins": [0.156,0.158,0.16,0.16,0.16],
+      "working_capital": 0.36, "productive_capital": 0.32, "extra_days": [0,0,0,0,0], "effective_lower_minority": 0.05,
+      "interest_rate": 0.035, "remittance_growth": 0.15, "pay_fraction": 0.30, "delay": 0, "normalization_years": 10
+    },
+    "structural_bear": {
+      "growth": [0.02,0.01,0.015,0.02,0.02], "margins": [0.132,0.124,0.115,0.11,0.108],
+      "working_capital": 0.43, "productive_capital": 0.38, "extra_days": [12,14,15,15,15], "effective_lower_minority": 0.075,
+      "interest_rate": 0.052, "remittance_growth": 0.01, "pay_fraction": 0.20, "delay": 2, "normalization_years": 18,
+      "rate": 0.105, "steady_margin": 0.105, "steady_growth": 0.01
+    },
+    "cyclical_bear": {
+      "growth": [-0.015,0.03,0.09,0.10,0.075], "margins": [0.133,0.14,0.148,0.153,0.157],
+      "working_capital": 0.39, "productive_capital": 0.34, "extra_days": [12,15,9,5,0], "effective_lower_minority": 0.052,
+      "interest_rate": 0.043, "remittance_growth": 0.09, "pay_fraction": 0.27, "delay": 1, "normalization_years": 12,
+      "rate": 0.095, "steady_margin": 0.145, "steady_growth": 0.02
+    },
+    "bull": {
+      "growth": [0.18,0.16,0.13,0.10,0.08], "margins": [0.165,0.17,0.175,0.178,0.178],
+      "working_capital": 0.31, "productive_capital": 0.29, "extra_days": [0,0,0,0,0], "effective_lower_minority": 0.04,
+      "interest_rate": 0.032, "remittance_growth": 0.22, "pay_fraction": 0.32, "delay": 0, "normalization_years": 8,
+      "rate": 0.086, "steady_margin": 0.162, "steady_growth": 0.025
+    }
+  },
+  "base_endpoints": {
+    "base_low":{"rate":0.095,"steady_margin":0.140,"steady_growth":0.02},
+    "base_high":{"rate":0.085,"steady_margin":0.153,"steady_growth":0.023}
+  },
+  "crosscheck": {"initial_sales_growth":0.1, "new_capital_returns":[0.15,0.18],"long_capital_return":0.11,"incumbent_annual_fade":0.004},
+  "rationale":"九个月核心营业利润率约15.3%，销量、毛利率、原料成本及新领域量产相互制约。基准五年增速回落；新增营运和长期资本分别占新增收入36%、32%，与九月底存量和FY购建额比较。低高两端前五年共用经营与付款历史，第六年起利润率与增长在五步内收敛。上划增长自2025年度母公司子股息6.66亿元起算，过渡期按逐步开放的现金和累计新利润支付。子层未知旧利润不放开，计入10%留存缓冲，仅作经济估计。"
+}

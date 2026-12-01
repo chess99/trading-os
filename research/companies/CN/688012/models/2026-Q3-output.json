@@ -1,8 +1,120 @@
 {
   "symbol": "CN:688012",
   "report_period": "2026-Q3",
-  "valuation_note": "核心暂不估值的决定性原因，是现有源证不能合理分离维持相同客户收入与工艺覆盖的持续竞争/迭代投入，以及可取消的新门类投入及其现金回报。平台复用、开发周期缩短与新项目持续吸收节省同时有证据，历史窄组合成本不可直接移植。平台条件可作为经营参考，但5.13–9.71元端点仅改变资本成本、金融回收及存量权利，未约束主经营关系；同收入资源对照中央经营EV差108.23亿元只是其重要性的量级说明，并非单凭差异大就留空。主方法为完整研发及再投资后的经营现金现值加互斥当前NFA，辅助为当前能力正常化EPV；不把较高EPV作可实现底价，也不把负固定策略剩余当普通股零值。没有经核现价，不作价格吸引力或共识判断。",
-  "return_model_note": "尚未选定可依赖的第五年经营、持续资源和资本配置状态，无法赋予一股普通股稳妥的延续终值；这独立于当前value_range是否为空。母体H1现金、利润和法定公积足以支持有条件分红预算，未来分红未承诺或小额公积精度不是空值主因。集团年度付款条件不等于母体每股D，未来权益报酬改善支付却不免除旧股东服务成本，2031现金与经营资产不能全额加总为可分配权利，当前7.18元也不能复制为Y5。未将企业DCF当法律最大分红上限。",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": null,
-  "return_model": null
+  "return_model": null,
+  "scenarios": null,
+  "valuation_note": "客户量产和重复订单支持扩大交付，但验收时滞、尾款回收与维持同一工艺份额所需的研发尚未形成可交叉验证的窄区间。五年发货与验收模型、现金折现及维持现有收入的盈利能力法仅列条件结果，普通股核心合理价值留空。",
+  "return_model_note": "母公司半年末有可分配利润，集团仍为研发、备货、客户验证及员工股份回购付款。第五年可持续研发率与资金周转缺少独立约束，不能可靠计算独立第五年普通股终值或五年分配。条件实验中的经营自由现金不作为股东分红。",
+  "conditional_scenarios": {
+    "horizon_note": "前五年模拟发货和验收，后五年增速收敛，第十一年衔接跨年验收，第十二年起资本化稳态现金。所有实验折回资料日；缺少独立可采信的经营锚，正式基准及情景每股值留空。",
+    "paths": {
+      "structural_bear": {
+        "currency": "CNY",
+        "discount_rate": 0.13,
+        "year5_sales": 133.93,
+        "year1_5_fcff": [
+          -18.76,
+          7.0,
+          3.28,
+          0.83,
+          0.42
+        ],
+        "year5_operating_continuation": 2.06,
+        "year5_continuation_pv_fraction_of_operating_value": null,
+        "incremental_nopat_y1_to_y5": -0.83,
+        "incremental_capital_y1_to_y5": -7.67,
+        "incremental_return_y1_to_y5": null,
+        "minimum_cash_above_operating_reserve_before_asset_sales_through_year10": 9.81,
+        "minimum_cash_above_reserve_after_asset_sales_through_year10": 16.12,
+        "operating_pv": -6.99,
+        "financial_bridge": 81.14,
+        "current_conditional_cny_per_share": 7.59
+      },
+      "cyclical_bear": {
+        "currency": "CNY",
+        "discount_rate": 0.12,
+        "year5_sales": 199.81,
+        "year1_5_fcff": [
+          -20.03,
+          3.5,
+          -0.84,
+          -2.42,
+          4.19
+        ],
+        "year5_operating_continuation": 38.36,
+        "year5_continuation_pv_fraction_of_operating_value": 3.147,
+        "incremental_nopat_y1_to_y5": 6.28,
+        "incremental_capital_y1_to_y5": 15.89,
+        "incremental_return_y1_to_y5": 0.395,
+        "minimum_cash_above_operating_reserve_before_asset_sales_through_year10": 8.55,
+        "minimum_cash_above_reserve_after_asset_sales_through_year10": 18.48,
+        "operating_pv": 6.92,
+        "financial_bridge": 86.94,
+        "current_conditional_cny_per_share": 9.61
+      },
+      "reference": {
+        "currency": "CNY",
+        "discount_rate": 0.11,
+        "year5_sales": 293.2,
+        "year1_5_fcff": [
+          -35.76,
+          -12.19,
+          -14.67,
+          -6.63,
+          1.85
+        ],
+        "year5_operating_continuation": 127.42,
+        "year5_continuation_pv_fraction_of_operating_value": 3.876,
+        "incremental_nopat_y1_to_y5": 15.2,
+        "incremental_capital_y1_to_y5": 74.03,
+        "incremental_return_y1_to_y5": 0.205,
+        "minimum_cash_above_operating_reserve_before_asset_sales_through_year10": -40.67,
+        "minimum_cash_above_reserve_after_asset_sales_through_year10": 7.47,
+        "operating_pv": 19.51,
+        "financial_bridge": 87.97,
+        "current_conditional_cny_per_share": 11.0
+      },
+      "bull": {
+        "currency": "CNY",
+        "discount_rate": 0.1,
+        "year5_sales": 382.99,
+        "year1_5_fcff": [
+          -31.78,
+          -13.32,
+          -18.84,
+          -2.41,
+          17.33
+        ],
+        "year5_operating_continuation": 459.83,
+        "year5_continuation_pv_fraction_of_operating_value": 1.187,
+        "incremental_nopat_y1_to_y5": 35.57,
+        "incremental_capital_y1_to_y5": 103.76,
+        "incremental_return_y1_to_y5": 0.343,
+        "minimum_cash_above_operating_reserve_before_asset_sales_through_year10": -37.77,
+        "minimum_cash_above_reserve_after_asset_sales_through_year10": 14.19,
+        "operating_pv": 240.58,
+        "financial_bridge": 95.69,
+        "current_conditional_cny_per_share": 34.42
+      }
+    }
+  },
+  "reference_sensitivity": {
+    "ongoing_rd_31_2pct": 2.34,
+    "receivable_ratio_32pct": 8.27
+  },
+  "current_capacity_epv": {
+    "normal_cash": 4.98,
+    "rate": 0.11,
+    "conditional_cny_per_share": 13.64
+  },
+  "opening": {
+    "trailing_revenue": 146.48,
+    "debt": 14.02,
+    "trade_capital": 71.63,
+    "conditional_diluted_shares": 9.76999,
+    "adjusted_cash_after_capital_payments_9m": -20.57,
+    "same_measure_fy25": 4.21
+  }
 }

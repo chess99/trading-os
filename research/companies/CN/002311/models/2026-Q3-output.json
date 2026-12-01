@@ -1,32 +1,132 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:002311",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-26T11:15:00+00:00",
   "value_range": {
-    "low": 28.62,
-    "high": 33.29,
+    "low": 25.41,
+    "high": 29.63,
     "currency": "CNY"
   },
-  "valuation_note": "核心方法为实际普通股分配折现，股权成本10.5%/9.5%，第6—12年增长衰减至2%；实际付款母公司法律利润及现金、来源经济上划能力、少数及有限融资分别约束。来源非独立法人。辅助剩余收益法15%—17%ROE及20年超额回报衰减得22.98—29.60元，不机械平均。税惠消退及跨层摩擦独立于同预算方法修正。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-26T11:15:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      1.3230176608101327,
-      1.4268320635881708,
-      1.538795712398031,
-      1.6578113526839977,
-      1.7927809003178925
+      0.89085,
+      1.20096,
+      1.32456,
+      1.40737,
+      1.4839
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 37.74523969484022,
-        "high": 43.171994061467494
+        "low": 34.24902,
+        "high": 39.18012
       }
     }
   },
-  "return_model_note": "五年D为1.323018/1.426832/1.538796/1.657811/1.792781元；9月已付0.15元不再计。完全稀释经济股数16.60018183亿，剩余期权0.7954106238亿元Y1到账一次。母现金30亿元、来源经济现金43.5亿元；母法律留存25亿元、法定公积8.31874985亿元。注册以H1已满政策所证16.6374997亿元上界建容量边界，不冒称Q3工商登记；期权登记后补提上界0.01477909亿元。来源不设虚构法律余额，新宣派与旧应收区分、20%延付、5%少数经济近似；金融现金逐步释放，普通与特别分配共用母法律额度。TV5为37.745240—43.171994元，来自Y5以后实际付款折现；不直接加回期末现金或本金。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 6.68,
+    "cyclical_bear": 17.02,
+    "base_low": 25.41,
+    "base_high": 29.63,
+    "bull": 42.27,
+    "horizon_note": "人民币每股，四条十年经营路径均折回资料日。外销吨数、单位贡献、养殖盈亏、资本占用、少数权益和可汇回现金共同变化。第五年末终值包含后五年过渡及成熟期现金。"
+  },
+  "valuation_note": "主法将归属于普通股的饲料、养殖及其他盈利扣除增量固定与周转资本，经母公司支付约束折现。基准两端股权成本为10.5%和9.5%，净资产与正常ROE法作交叉检验。",
+  "return_model_note": "五年股利受经营余钱、子公司上划及母公司法定可分配利润共同约束。第五年终值另计第六至十年的股利及其后成熟期价值。采用11月注销后股本并计入剩余期权，历史分红和回购不重复进入预测。",
+  "capital_bridge": {
+    "diluted_shares_100m": 16.60018183,
+    "post_september_exercise_cash_100m": 0.142473,
+    "prospective_exercise_cash_100m": 0.652938
+  },
+  "base_financials": {
+    "common_income_100m": [
+      38.0285,
+      42.4175,
+      46.78275,
+      49.7078,
+      52.41055
+    ],
+    "net_investment_100m": [
+      14.875,
+      14.25,
+      13.75,
+      12.875,
+      11.125
+    ],
+    "remitted_after_cost_100m": [
+      10.59281,
+      18.04834,
+      24.01231,
+      28.73388,
+      33.24637
+    ],
+    "matched_incremental_common_return": 0.27658,
+    "terminal_5_pv_share": [
+      0.8183,
+      0.83986
+    ]
+  },
+  "book_roe_check": [
+    24.25,
+    32.15
+  ],
+  "scenario_financials": {
+    "structural_bear": {
+      "year_1_and_5_income": [
+        17.70178,
+        19.61596
+      ],
+      "five_year_net_investment": 19.0,
+      "year_1_and_5_dps": [
+        0.31991,
+        0.3545
+      ]
+    },
+    "cyclical_bear": {
+      "year_1_and_5_income": [
+        23.67888,
+        42.48266
+      ],
+      "five_year_net_investment": 54.4,
+      "year_1_and_5_dps": [
+        0.57057,
+        1.02367
+      ]
+    },
+    "base": {
+      "year_1_and_5_income": [
+        38.0285,
+        52.41055
+      ],
+      "five_year_net_investment": 66.875,
+      "year_1_and_5_dps": [
+        0.89085,
+        1.4839
+      ]
+    },
+    "bull": {
+      "year_1_and_5_income": [
+        44.28622,
+        70.08363
+      ],
+      "five_year_net_investment": 90.22,
+      "year_1_and_5_dps": [
+        1.21124,
+        2.11093
+      ]
+    }
+  },
+  "sensitivity": {
+    "feed_profit_per_ton_minus_10pct": [
+      22.31,
+      26.05
+    ],
+    "remit_fraction_35pct": [
+      23.7,
+      27.76
+    ]
+  }
 }

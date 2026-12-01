@@ -1,32 +1,88 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:600660",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-26T00:00:00+08:00",
   "value_range": {
-    "low": 35.73,
-    "high": 41.93,
+    "low": 39.11,
+    "high": 45.66,
     "currency": "CNY"
   },
-  "valuation_note": "核心为实际五年普通股分配加第五年持续经营和金融权益价值；资本成本9%—10%，长期增长2.5%、增量资本回报15%。必要维护与折旧一致，新增金融现金逐批实现。辅助EV/NOPAT为40.43—46.91元，不机械平均。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-26T00:00:00+08:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      1.8561040823930277,
-      2.009371154654288,
-      2.1341938560427005,
-      2.261654683912198,
-      2.38392377421104
+      1.9099,
+      2.0405,
+      2.1999,
+      2.3395,
+      2.4428
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 44.69352302788655,
-        "high": 51.90321342541705
+        "low": 48.7583,
+        "high": 56.4207
       }
     }
   },
-  "return_model_note": "五年为截止日起连续12个月，历史股利排除；A/H共26.09743532亿股不稀释。新宣派、既存应收到账、母公司10%实际公积政策和现金容量分开。第五年终值由第6—10年经营现金及永续现金逐批归集预算，加分配后金融本金净实现值、减全部债务；经营价值不含金融利息。正常每年90%现金当期、10%延后三年按97%净实现，非法律承诺或即时特别分红；无三年终值。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 12.01,
+    "cyclical_bear": 27.08,
+    "base_low": 39.11,
+    "base_high": 45.66,
+    "bull": 64.38,
+    "horizon_note": "截至2026年12月1日每股A股人民币税前现值。结构性不利假设客户双供及年降长期挤压利润，周期偏弱假设两年需求疲弱后修复，基准以功能玻璃支撑中个位数增长，较乐观要求海外产线良率提高。各路径共用A/H总股本并分别预算五年资本开支、还款与派息，第6—10年过渡至各自稳态，再对跨境资金到账时间折现。"
+  },
+  "valuation_note": "以五年普通股股利加第五年末经营价值及净金融桥折现。首五年股权成本8.7%—9.6%，第六至十年过渡至2.5%稳态增长和16%—19%增量资本回报。辅助法用第五年正常税后经营利润的13—16倍校验。",
+  "return_model_note": "A/H共26.0974亿股。五年股利受集团购建、还款、现金底线和母公司净上划与分配利润约束。年五终值加入分配后金融资产并扣广义债务，经营价值不含金融利息；基准预计12%的自由现金延迟三年按97%回收。已宣告的中期股息不列入预测。",
+  "crosscheck_value_per_share": [
+    42.18,
+    50.13
+  ],
+  "base_low_if_all_operating_margins_fall_1pp": 37.06,
+  "bridge_y5_cny_100m": -27.88,
+  "terminal_pv_fraction_low_high": [
+    0.7883,
+    0.8142
+  ],
+  "fifth_year_by_case": {
+    "structural_bear": {
+      "sales": 440.29,
+      "nopat": 53.5,
+      "cash": 197.46,
+      "debt": 112.81,
+      "floor": 70.45,
+      "dividend": 20.18
+    },
+    "cyclical_bear": {
+      "sales": 518.73,
+      "nopat": 91.6,
+      "cash": 170.95,
+      "debt": 112.81,
+      "floor": 72.62,
+      "dividend": 49.36
+    },
+    "base_low": {
+      "sales": 580.75,
+      "nopat": 107.25,
+      "cash": 157.4,
+      "debt": 112.81,
+      "floor": 69.69,
+      "dividend": 63.75
+    },
+    "bull": {
+      "sales": 656.67,
+      "nopat": 127.66,
+      "cash": 124.48,
+      "debt": 112.81,
+      "floor": 78.8,
+      "dividend": 84.78
+    }
+  },
+  "matched_y1_y5": {
+    "increase_in_nopat": 20.51,
+    "capital_added_y2_y5": 115.63,
+    "incremental_return": 0.1774
+  }
 }

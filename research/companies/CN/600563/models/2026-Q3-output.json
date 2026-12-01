@@ -1,30 +1,164 @@
 {
   "symbol": "CN:600563",
   "report_period": "2026-Q3",
-  "valuation_note": "核心为既有重要供应商地位延续、增长逐步放缓且每年投入足额增长资金的经营路径，不含永久竞争损伤的所有情景端点。十年经营自由现金流及稳定期为主法，另加普通股超额金融资产；核心资本成本9%—10%、稳态名义增长2.5%，增销资金系数1.00—1.15，终值现值占经营价值约50.1%—59.1%。基准78.90元，正常无增长经营收益资本化辅助64.57元，主辅经营价值差21.5%反映增长持续期，不机械平均。初期产能、维护寿命、税务消耗及混合日期金融分类仍是关键不确定性。",
-  "return_model_note": "五个十二个月截至2027—2031年10月底；现金分配按前期正常利润约45%预算并受母公司法定利润代理及实际资金约束，不含2026年已付2.3元。长期CD最早2027年11月到期，首年不释放。第5年80.69—121.34元由两条经营端点使用同一基准五次D后，独立估计其后经营价值并加派息后净金融资产；低/高经营价值138.59/224.14亿元、派息后资产桥42.96/48.87亿元，股数2.25亿，无未宣布融资回购或稀释。现存及新增设备维护、经营周转与常备现金继续进入第6年及稳定期；未分配资金不作为已收现金。每股价值以分呈现，年度D保留六位小数。",
   "value_range": {
-    "low": 64.88,
-    "high": 93.77,
+    "low": 60.24,
+    "high": 89.28,
     "currency": "CNY"
   },
+  "valuation_note": "主法将五年实际可付股利和第五年除息后权益折现，低、高端折现率分别为10%和9%。第五年经营价值由第六至十年现金及稳态延续价值构成。无增长、足额更新的现有业务资本化为辅助法，两者共用普通股归属。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T13:03:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
       2.469042,
       2.521271,
-      2.715303,
-      2.814944,
+      2.7153,
+      2.814933,
       2.983871
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 80.69,
-        "high": 121.34
+        "low": 80.6856,
+        "high": 121.337
       }
     }
-  }
+  },
+  "return_model_note": "五个年度自2026年12月起。基准按前期利润约45%安排普通股派息，受母公司累计利润、存单到期、境外资金和营运储备限制。两端使用同一组五次分配，按各自经营现金和派息后净金融资产计算第五年权益，除以2.25亿股。",
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 36.16,
+    "cyclical_bear": 52.93,
+    "base_low": 60.24,
+    "base_high": 89.28,
+    "bull": 107.15,
+    "horizon_note": "均为资料日每股价值。结构受损路径持续降价和增加资本占用，周期逆风路径在需求恢复后重建盈利，基准延续现有客户，较乐观路径要求高附加值订单与海外厂投产同步。"
+  },
+  "paths": {
+    "mid": {
+      "discount": 0.095,
+      "value": 74.2781,
+      "year5": 100.7496,
+      "dps": [
+        2.469,
+        2.5213,
+        2.7153,
+        2.8149,
+        2.9839
+      ],
+      "y5_pv_fraction": 0.8616,
+      "stable_pv_fraction": 0.4928,
+      "y5_sales_bn": 8.1121,
+      "y5_nopat_bn": 1.5619,
+      "capex_5y_bn": 3.7965,
+      "y5_operating_bn": 18.0274,
+      "y5_net_assets_bn": 4.6413,
+      "y1_y5_incremental_return": 0.1868
+    },
+    "base_low": {
+      "discount": 0.1,
+      "value": 60.2431,
+      "year5": 80.6856,
+      "dps": [
+        2.469,
+        2.5213,
+        2.7153,
+        2.8149,
+        2.9839
+      ],
+      "y5_pv_fraction": 0.8316,
+      "stable_pv_fraction": 0.4389,
+      "y5_sales_bn": 7.7399,
+      "y5_nopat_bn": 1.4115,
+      "capex_5y_bn": 3.794,
+      "y5_operating_bn": 13.8587,
+      "y5_net_assets_bn": 4.2955,
+      "y1_y5_incremental_return": 0.1612
+    },
+    "base_high": {
+      "discount": 0.09,
+      "value": 89.2782,
+      "year5": 121.337,
+      "dps": [
+        2.469,
+        2.5213,
+        2.7153,
+        2.8149,
+        2.9839
+      ],
+      "y5_pv_fraction": 0.8833,
+      "stable_pv_fraction": 0.5374,
+      "y5_sales_bn": 8.4983,
+      "y5_nopat_bn": 1.6928,
+      "capex_5y_bn": 3.8988,
+      "y5_operating_bn": 22.414,
+      "y5_net_assets_bn": 4.8868,
+      "y1_y5_incremental_return": 0.2106
+    },
+    "structural_bear": {
+      "discount": 0.11,
+      "value": 36.1579,
+      "year5": 52.3025,
+      "dps": [
+        1.646,
+        1.3359,
+        1.2691,
+        1.2951,
+        1.2986
+      ],
+      "y5_pv_fraction": 0.8584,
+      "stable_pv_fraction": 0.3048,
+      "y5_sales_bn": 6.2019,
+      "y5_nopat_bn": 0.9555,
+      "capex_5y_bn": 3.0626,
+      "y5_operating_bn": 6.9744,
+      "y5_net_assets_bn": 4.7937,
+      "y1_y5_incremental_return": -0.0195
+    },
+    "cyclical_bear": {
+      "discount": 0.103,
+      "value": 52.9267,
+      "year5": 75.3589,
+      "dps": [
+        2.0301,
+        1.5437,
+        1.6244,
+        1.834,
+        1.9732
+      ],
+      "y5_pv_fraction": 0.8721,
+      "stable_pv_fraction": 0.4528,
+      "y5_sales_bn": 6.9559,
+      "y5_nopat_bn": 1.2492,
+      "capex_5y_bn": 3.705,
+      "y5_operating_bn": 12.7107,
+      "y5_net_assets_bn": 4.245,
+      "y1_y5_incremental_return": 0.2109
+    },
+    "bull": {
+      "discount": 0.088,
+      "value": 107.1523,
+      "year5": 144.8858,
+      "dps": [
+        2.5788,
+        2.7991,
+        3.1862,
+        3.4531,
+        3.7271
+      ],
+      "y5_pv_fraction": 0.8869,
+      "stable_pv_fraction": 0.5861,
+      "y5_sales_bn": 9.398,
+      "y5_nopat_bn": 1.9545,
+      "capex_5y_bn": 4.6369,
+      "y5_operating_bn": 28.2351,
+      "y5_net_assets_bn": 4.3643,
+      "y1_y5_incremental_return": 0.2491
+    }
+  },
+  "mid_margin_minus_one_point": 70.3162,
+  "mid_no_growth_check": 64.5723,
+  "mid_opening_bridge_bn": 2.7936
 }

@@ -1,32 +1,253 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:300750",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-03T07:30:00+00:00",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": {
-    "low": 231.1314991232304,
-    "high": 278.55755997584873,
+    "low": 220.41,
+    "high": 265.55,
     "currency": "CNY"
   },
+  "valuation_note": "以动力与储能销量、单位归母经营利润及新增资本推算可分配现金。基准末年出货1,660 GWh，每Wh赚0.061元；第六至十年利润增速由7%降到3%，长期增长2%—3%、权益成本9%—10%。第五年正常经营利润倍数作辅助核验。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-11-03T07:30:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      8.5,
-      9.5,
-      10.5,
-      12.0,
-      13.0
+      7.8998,
+      8.7373,
+      9.6196,
+      10.4862,
+      11.3047
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 308.24524065295407,
-        "high": 365.73906541233475
+        "low": 297.3,
+        "high": 351.95
       }
     }
   },
-  "valuation_note": "当前主法基准252.025810092516元，核心端点来自models/volume/core_low, models/volume/core_high；辅助当前值为220.691987976697, 240.334624589615, 265.258841833363元。主法销量/单位盈利与必要投入，辅助正常盈利入口；原资本成本9%—10%、长期增长2%—3%保持。六条机器值须用同事件完整Fraction证书证明的两位nearest-even包络读取，不称原远期固定D精确可行。",
-  "return_model_note": "本次实际新增回购事件下的数值近似；原机器远期现金并非精确全可行，另由绑定同一raw的六条Fraction主体影子链证明Y28–480下调分配后的现金/法律预算可行与两位nearest-even价值包络。Y27为已存精确锚，不是Y1–27新高精度重算。D1–5同volume/base，Y5采用其相同前五经营/现金状态下core_low/high的续期；资金来源池仍为原经济归属预算，未来续作及股份结算有条件。 信息版本为2026年11月3日，原金融预算锚为2026-10-29T19:40:29+08:00；原年度窗口与日期滚存保留，不宣称重新估算至新日期。"
+  "return_model_note": "未来五个十二个月的现金股息以归母经营利润的47%为预算，支付额受母公司资金和可分配利润约束。期末扣除已分配股息，剩余现金按预计可支付时间折现，另计第六年以后扣足再投资的经营现金。A、H均按同一完全稀释普通股数计量，回购不计入持有人现金股息。",
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 80.3,
+    "cyclical_bear": 181.87,
+    "base_low": 220.41,
+    "base_high": 265.55,
+    "bull": 341.34,
+    "horizon_note": "均为2026年12月1日人民币每股现值。结构性不利假设客户转单、单位利润永久降低；周期性弱假设两年延迟提货及回款，随后恢复；基准在同一经营路径上改变长期增长和权益成本；较乐观假设海外厂较快通过认证并承担更多新增投资。各路径共用起始股本、净金融权益和母公司支付规则。"
+  },
+  "economic_shares": 4576069126,
+  "diluted_shares": 4604907908,
+  "bridge_bn": {
+    "parent": 73.2141,
+    "subsidiaries": 50.681,
+    "portfolio": 18.2636,
+    "gross_debt": 189.9261,
+    "paid_after_period": 2.8074,
+    "conditional_repurchase": 13.8895,
+    "accrued_cost": 6.1105
+  },
+  "fund_calls_bn": [
+    0.801,
+    0.601,
+    0.601
+  ],
+  "paths": {
+    "structural_bear": {
+      "value": 80.3,
+      "year_5": 116.35,
+      "dividends": [
+        3.2883,
+        3.1201,
+        3.1396,
+        3.2105,
+        3.4051
+      ],
+      "year5_value_pv_fraction": 0.8522,
+      "earnings_bn": [
+        47.32,
+        44.9,
+        45.18,
+        46.2,
+        49.0
+      ],
+      "investment_bn": [
+        37.2,
+        34.35,
+        33.36,
+        31.9,
+        31.3
+      ],
+      "incremental_return": 0.0128,
+      "auxiliary": [
+        103.27,
+        120.85
+      ],
+      "implied_operating_multiple": 9.08
+    },
+    "cyclical_bear": {
+      "value": 181.87,
+      "year_5": 256.34,
+      "dividends": [
+        4.8183,
+        5.4907,
+        6.9491,
+        7.9915,
+        8.808
+      ],
+      "year5_value_pv_fraction": 0.8633,
+      "earnings_bn": [
+        55.47,
+        63.21,
+        80.0,
+        92.0,
+        101.4
+      ],
+      "investment_bn": [
+        43.71,
+        44.3,
+        47.25,
+        48.1,
+        49.68
+      ],
+      "incremental_return": 0.2426,
+      "auxiliary": [
+        207.41,
+        245.53
+      ],
+      "implied_operating_multiple": 10.99
+    },
+    "base_low": {
+      "value": 220.41,
+      "year_5": 297.3,
+      "dividends": [
+        7.8998,
+        8.7373,
+        9.6196,
+        10.4862,
+        11.3047
+      ],
+      "year5_value_pv_fraction": 0.8375,
+      "earnings_bn": [
+        77.4,
+        85.605,
+        94.25,
+        102.74,
+        110.76
+      ],
+      "investment_bn": [
+        41.1,
+        44.05,
+        47.72,
+        49.8,
+        51.86
+      ],
+      "incremental_return": 0.1725,
+      "auxiliary": [
+        238.61,
+        280.9
+      ],
+      "implied_operating_multiple": 11.71
+    },
+    "base": {
+      "value": 240.26,
+      "year_5": 321.08,
+      "dividends": [
+        7.8998,
+        8.7373,
+        9.6196,
+        10.4862,
+        11.3047
+      ],
+      "year5_value_pv_fraction": 0.8489,
+      "earnings_bn": [
+        77.4,
+        85.605,
+        94.25,
+        102.74,
+        110.76
+      ],
+      "investment_bn": [
+        41.1,
+        44.05,
+        47.72,
+        49.8,
+        51.86
+      ],
+      "incremental_return": 0.1725,
+      "auxiliary": [
+        244.59,
+        288.0
+      ],
+      "implied_operating_multiple": 12.7
+    },
+    "base_high": {
+      "value": 265.55,
+      "year_5": 351.95,
+      "dividends": [
+        7.8998,
+        8.7373,
+        9.6196,
+        10.4862,
+        11.3047
+      ],
+      "year5_value_pv_fraction": 0.8614,
+      "earnings_bn": [
+        77.4,
+        85.605,
+        94.25,
+        102.74,
+        110.76
+      ],
+      "investment_bn": [
+        41.1,
+        44.05,
+        47.72,
+        49.8,
+        51.86
+      ],
+      "incremental_return": 0.1725,
+      "auxiliary": [
+        250.75,
+        295.32
+      ],
+      "implied_operating_multiple": 14.0
+    },
+    "bull": {
+      "value": 341.34,
+      "year_5": 457.48,
+      "dividends": [
+        8.9685,
+        10.3111,
+        11.4921,
+        12.769,
+        14.1407
+      ],
+      "year5_value_pv_fraction": 0.871,
+      "earnings_bn": [
+        86.04,
+        98.92,
+        110.25,
+        122.5,
+        135.66
+      ],
+      "investment_bn": [
+        44.84,
+        48.765,
+        52.35,
+        55.825,
+        58.7
+      ],
+      "incremental_return": 0.2301,
+      "auxiliary": [
+        303.06,
+        357.64
+      ],
+      "implied_operating_multiple": 15.1
+    }
+  },
+  "sensitivity": {
+    "unit_profit_minus_0_005_per_wh": 221.46
+  }
 }

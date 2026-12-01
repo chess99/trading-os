@@ -1,0 +1,56 @@
+{
+  "symbol": "CN:002311",
+  "report_period": "2026-Q3",
+  "as_of": "2026-12-01T16:00:00+08:00",
+  "units": "人民币亿元、销量万吨、单吨人民币元、原始股数为股。Y1—5对应2027—2031年度经营预算，分配按资料日后逐年年末折现。",
+  "facts": {
+    "annual_domestic_2025": 2640, "annual_overseas_2025": 346,
+    "feed_sales_h1": 1478, "feed_segment_income_h1": 22.8718691137, "parent_income_h1": 5.5329722764, "parent_cost_method_dividends_h1": 3.8408431124,
+    "parent_retained_june": 27.0730156929, "interim_paid_100m": 2.48540211,
+    "q3_shares": 1657137922, "nov_pre_cancel_shares": 1657667364, "nov_cancelled_shares": 75557, "nov_post_cancel_shares": 1657591807,
+    "second_tranche_options": 14711706, "exercised_q3": 11755888, "exercise_price": 26.91,
+    "q3_common_book": 256.8354446951, "q3_nci_book": 13.4309475243, "q3_total_book": 270.2663922194, "q3_nci_income": 1.5523476253, "q3_group_income": 30.6216739294,
+    "q3_parent_common_income": 29.0693263041, "q3_cfo": 60.5680085556, "q3_capex": 25.4130831855
+  },
+  "sources": {
+    "Q3合并归属、现金及行权，PDF第2、6、9—13页": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225622672.PDF",
+    "半年报销量、母公司、股份支付、担保与分部，PDF第16、21、30、61、65、67、194—196、219页": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225495975.PDF",
+    "2025年报经营、母公司股利，PDF第17—19、293页": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-28/18ecf650-e9f9-4168-bdfa-bf635dcf614a.PDF",
+    "9月中期分派参数调整": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-09-11/8cb30c76-208a-4906-8c27-c7f8473af61e.PDF",
+    "最新回购注销，第1、3、4页": "https://static.cninfo.com.cn/finalpage/2026-11-12/1225666867.PDF"
+  },
+  "start_volume_estimate": {"domestic": 2740, "overseas": 435},
+  "assumption_notes": {
+    "earnings": "饲料分部净利/集团对外销量是混合口径拟合指标，包含内部供料。养殖、其他业务净额、总部及分部抵销另入账，最后扣少数。正常期权费用和现有债务利息已经包含在经营口径，压力额外计息。所有未来参数均为研究假设。",
+    "capital": "每新增一吨年销量所占固定资产及周转资本扣除折旧和正常供应商信用，用归母权益现金配足。运营维持性购建与折旧大致相当，租金和研发按经济费用保留。另列超折旧维护/已承诺改建支出，销量减少不立即释放资本。",
+    "settlement": "母公司H1留存扣已派中期股利，未来本部利润和子公司到款决定付款能力。对子公司可动用现金按场景分期上划，计跨境税费及摩擦，并逐年核对母公司法定余额。初始流动资金保留经营用途，仅计期后已行权和剩余行权的对价一次；财务资产不作为额外本金。无新增贷款、融资或未承诺净注销用于分配。",
+    "terminal": "Y6—10盈利逐步收敛，以同期期初期末利润增量/增量资本回报预算新增资本。Y10后永久增长下扣再投资；子公司余钱须经上划时滞和损耗方可入母公司。未用于上市主体分配的现金仅在未来实际释放时计价。"
+  },
+  "paths": {
+    "structural_bear": {
+      "domestic": [2690,2640,2620,2610,2610], "overseas": [445,450,454,458,460], "feed_yuan_per_ton": [115,110,108,108,108],
+      "farm_net": [-4,-3,-2,-1,0], "other_net_after_eliminations": [-11,-11,-10,-10,-10], "incremental_finance_cost": 1.6, "minority": 0.09,
+      "capital_per_ton": [800,1600], "maintenance_over_depreciation": 3, "parent_own_net": 1.8, "remit_fraction": 0.34, "remit_cost": 0.055, "target_payout": 0.30,
+      "fade_growth": [0.005,0.005,0.005,0.005,0.005], "incremental_roe": 0.080, "perpetual_growth": 0.005, "discount": [0.12,0.12]
+    },
+    "cyclical_bear": {
+      "domestic": [2715,2745,2800,2890,3000], "overseas": [455,482,525,580,640], "feed_yuan_per_ton": [125,128,136,143,149],
+      "farm_net": [-4,-2,0,1,1], "other_net_after_eliminations": [-9.5,-9.5,-9,-9,-9], "incremental_finance_cost": 0.8, "minority": 0.065,
+      "capital_per_ton": [550,1450], "maintenance_over_depreciation": 1.8, "parent_own_net": 2.7, "remit_fraction": 0.46, "remit_cost": 0.035, "target_payout": 0.40,
+      "fade_growth": [0.055,0.045,0.036,0.03,0.024], "incremental_roe": 0.125, "perpetual_growth": 0.02, "discount": [0.11,0.11]
+    },
+    "base": {
+      "domestic": [2830,2920,3000,3075,3140], "overseas": [510,580,650,715,770], "feed_yuan_per_ton": [145,149,153,156,159],
+      "farm_net": [0,1,2,2,2], "other_net_after_eliminations": [-8.4,-8.5,-8.6,-8.8,-9], "incremental_finance_cost": 0, "minority": 0.05,
+      "capital_per_ton": [500,1250], "maintenance_over_depreciation": 1.0, "parent_own_net": 3.4, "remit_fraction": 0.55, "remit_cost": 0.025, "target_payout": 0.47,
+      "fade_growth": [0.05,0.045,0.04,0.034,0.028], "incremental_roe": 0.145, "perpetual_growth": 0.025, "discount": [0.105,0.095]
+    },
+    "bull": {
+      "domestic": [2880,3020,3170,3300,3420], "overseas": [530,640,750,855,950], "feed_yuan_per_ton": [153,161,169,174,178],
+      "farm_net": [2,3,4,4,4], "other_net_after_eliminations": [-7.8,-7.8,-7.9,-8.1,-8.4], "incremental_finance_cost": 0, "minority": 0.045,
+      "capital_per_ton": [450,1080], "maintenance_over_depreciation": 0.8, "parent_own_net": 4.1, "remit_fraction": 0.68, "remit_cost": 0.02, "target_payout": 0.50,
+      "fade_growth": [0.065,0.055,0.045,0.038,0.032], "incremental_roe": 0.155, "perpetual_growth": 0.03, "discount": [0.095,0.095]
+    }
+  },
+  "book_crosscheck": {"sustainable_roe_low": 0.15, "sustainable_roe_high": 0.17, "growth": 0.025, "note":"可持续普通股ROE与全周期净资产关系；绝对值以最近披露归母权益并入期后行权款，未审定的四季度经营变动留空。"}
+}

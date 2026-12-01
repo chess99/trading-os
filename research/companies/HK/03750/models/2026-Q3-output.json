@@ -1,226 +1,57 @@
 {
   "symbol": "HK:03750",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-27T19:00:00+08:00",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": {
-    "low": 270.19,
-    "high": 325.64,
-    "currency": "HKD"
+    "currency": "HKD",
+    "low": 257.48,
+    "high": 310.21
   },
+  "valuation_note": "以动力与储能销量、单位归母经营利润及新增资本推算可分配现金。基准末年出货1,660 GWh，每Wh赚0.061元；第六至十年利润增速由7%降到3%，长期增长2%—3%、权益成本9%—10%。第五年正常经营利润倍数作辅助核验。一股H股分享一股普通股经济权益，按1港元兑人民币0.85603元换算。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "HKD",
-    "model_as_of": "2026-11-27T19:00:00+08:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      9.9322,
-      11.1007,
-      12.2692,
-      14.022,
-      15.1905
+      9.2284,
+      10.2068,
+      11.2375,
+      12.2498,
+      13.206
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 360.36,
-        "high": 427.59
+        "low": 347.3009,
+        "high": 411.1421
       }
     }
   },
+  "return_model_note": "未来五年股息为扣除再投资、受母公司现金与法定支付能力约束的预计分配。H股每股税前分配与第五年剩余权益按同日中间价折算港元。内地个人港股通20%代扣仅作用于实际现金股利。",
   "scenarios": {
     "currency": "HKD",
-    "structural_bear": 180.16,
-    "cyclical_bear": 265.85,
-    "base_low": 270.19,
-    "base_high": 325.64,
-    "bull": 368.98,
-    "horizon_note": "各路径均为当期每股港元价值，采用相同回购、分红权与母公司支付规则。"
+    "structural_bear": 93.81,
+    "cyclical_bear": 212.46,
+    "base_low": 257.48,
+    "base_high": 310.21,
+    "bull": 398.75,
+    "horizon_note": "均为2026年12月1日每股H股税前港元现值。结构性受损路径降低长期份额与单位利润；周期性弱路径为两年提货延后和现金占用；基准折现同一销量、资本与分配路径；较乐观路径要求海外认证、利用率与相应建设投入同步上升。每个情景共用发行人稀释普通股数和同日汇率。"
   },
-  "volume": {
-    "structural": {
-      "pv_hkd": 180.16,
-      "year_5_hkd": 221.35,
-      "cash_hkd": [
-        9.9322,
-        11.1007,
-        12.2692,
-        14.022,
-        15.1905
-      ],
-      "year_5_pv_share": 0.7458,
-      "effective_shares_year_1_to_5": [
-        4584670450,
-        4589729814,
-        4594789179,
-        4599848544,
-        4604907908
-      ]
+  "cny_per_hkd": 0.85603,
+  "diluted_shares": 4604907908,
+  "southbound_dividend_tax_rate": 0.2,
+  "auxiliary_range_hkd": [
+    285.73,
+    336.44
+  ],
+  "fx_sensitivity": {
+    "hkd_up_5pct_vs_cny": {
+      "low": 245.22,
+      "high": 295.44
     },
-    "cyclical": {
-      "pv_hkd": 265.85,
-      "year_5_hkd": 353.37,
-      "cash_hkd": [
-        9.9322,
-        11.1007,
-        12.2692,
-        14.022,
-        15.1905
-      ],
-      "year_5_pv_share": 0.8253,
-      "effective_shares_year_1_to_5": [
-        4584670450,
-        4589729814,
-        4594789179,
-        4599848544,
-        4604907908
-      ]
-    },
-    "core_low": {
-      "pv_hkd": 270.19,
-      "year_5_hkd": 360.36,
-      "cash_hkd": [
-        9.9322,
-        11.1007,
-        12.2692,
-        14.022,
-        15.1905
-      ],
-      "year_5_pv_share": 0.8282,
-      "effective_shares_year_1_to_5": [
-        4584670450,
-        4589729814,
-        4594789179,
-        4599848544,
-        4604907908
-      ]
-    },
-    "base": {
-      "pv_hkd": 294.62,
-      "year_5_hkd": 389.69,
-      "cash_hkd": [
-        9.9322,
-        11.1007,
-        12.2692,
-        14.022,
-        15.1905
-      ],
-      "year_5_pv_share": 0.8402,
-      "effective_shares_year_1_to_5": [
-        4584670450,
-        4589729814,
-        4594789179,
-        4599848544,
-        4604907908
-      ]
-    },
-    "core_high": {
-      "pv_hkd": 325.64,
-      "year_5_hkd": 427.59,
-      "cash_hkd": [
-        9.9322,
-        11.1007,
-        12.2692,
-        14.022,
-        15.1905
-      ],
-      "year_5_pv_share": 0.8534,
-      "effective_shares_year_1_to_5": [
-        4584670450,
-        4589729814,
-        4594789179,
-        4599848544,
-        4604907908
-      ]
-    },
-    "bull": {
-      "pv_hkd": 368.98,
-      "year_5_hkd": 494.27,
-      "cash_hkd": [
-        9.9322,
-        11.1007,
-        12.2692,
-        14.022,
-        15.1905
-      ],
-      "year_5_pv_share": 0.8706,
-      "effective_shares_year_1_to_5": [
-        4584670450,
-        4589729814,
-        4594789179,
-        4599848544,
-        4604907908
-      ]
+    "hkd_down_5pct_vs_cny": {
+      "low": 271.03,
+      "high": 326.54
     }
-  },
-  "earnings": {
-    "core_low": {
-      "pv_hkd": 257.98,
-      "year_5_hkd": 340.7,
-      "cash_hkd": [
-        9.9322,
-        11.1007,
-        12.2692,
-        14.022,
-        15.1905
-      ],
-      "year_5_pv_share": 0.82,
-      "effective_shares_year_1_to_5": [
-        4584670450,
-        4589729814,
-        4594789179,
-        4599848544,
-        4604907908
-      ]
-    },
-    "base": {
-      "pv_hkd": 280.94,
-      "year_5_hkd": 368.16,
-      "cash_hkd": [
-        9.9322,
-        11.1007,
-        12.2692,
-        14.022,
-        15.1905
-      ],
-      "year_5_pv_share": 0.8324,
-      "effective_shares_year_1_to_5": [
-        4584670450,
-        4589729814,
-        4594789179,
-        4599848544,
-        4604907908
-      ]
-    },
-    "core_high": {
-      "pv_hkd": 310.09,
-      "year_5_hkd": 403.66,
-      "cash_hkd": [
-        9.9322,
-        11.1007,
-        12.2692,
-        14.022,
-        15.1905
-      ],
-      "year_5_pv_share": 0.8461,
-      "effective_shares_year_1_to_5": [
-        4584670450,
-        4589729814,
-        4594789179,
-        4599848544,
-        4604907908
-      ]
-    }
-  },
-  "shares_eligible": 4576069126,
-  "pending_cancellation": 22861516,
-  "november_shares": 3255597,
-  "november_consideration_cny": "750389117.07",
-  "hong_kong_fund": {
-    "commitment_cny_bn": 2.00354,
-    "annual_calls_inside_existing_capital_budget_cny_bn": [
-      0.80141,
-      0.60106,
-      0.60106
-    ],
-    "full_incremental_loss_base_pv_hkd": 294.35
   }
 }

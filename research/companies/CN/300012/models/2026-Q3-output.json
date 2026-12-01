@@ -1,32 +1,138 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:300012",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-21T19:21:00+08:00",
   "value_range": {
-    "low": 9.82,
-    "high": 12.52,
+    "low": 9.65,
+    "high": 12.58,
     "currency": "CNY"
   },
-  "valuation_note": "主方法按实际普通股现金及跨层实现折现；资本成本8.5%—9.5%、长期增长2.5%—3%、新增资本回报14%—16%。辅助剩余收益8.87—12.53元。结构性不利与乐观情景不混入核心区间。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-21T19:21:00+08:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      0.23,
-      0.26,
-      0.29,
-      0.32,
-      0.35000000000000003
+      0.1814252,
+      0.2440326,
+      0.2669126,
+      0.2891889,
+      0.3118121
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 13.732701165667972,
-        "high": 17.132934069615082
+        "low": 13.6654842,
+        "high": 17.4103611
       }
     }
   },
-  "return_model_note": "五年普通股每股现金0.23/0.26/0.29/0.32/0.35元；第五年末价值由第6年后母公司实际支付折现。16.82828214亿股不变，盈利已归普通股；起点额外金融资产6.5862737714亿元及后续收益仅经未来分配实现，不再另加本金。母公司真实单体法定账与有历史依据的子公司经济上划预算分别滚动；境外转款采用条件性摩擦预算，不套用内地公积规则。"
+  "valuation_note": "以实际分红及第六年以后的经营现金折现为主，剩余收益法校验。高低端共同支付路径，股权成本分别为8.5%和9.5%，长期增长3.0%和2.5%，长期新增资本回报16%和13%。",
+  "return_model_note": "按16.8283亿普通股分摊。实际股息受派息目标、经营投资后的可上划现金及母公司可分配利润约束。第五年末权益包括后续经营现金与既有未派资金的分期回收价值；已付股息、租赁负债与少数权益各处理一次。",
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 3.21,
+    "cyclical_bear": 8.0,
+    "base_low": 9.65,
+    "base_high": 12.58,
+    "bull": 17.67,
+    "horizon_note": "四条路径均按资料日后五年实际支付和第五年末的持续经营权益折现。资质损伤、短期延单、既有节点爬坡与国际交叉销售分别改变净利、设备、收购、占款和可上划资金。基准两端共享前五年经营预算。"
+  },
+  "opening_excess": 3.7591,
+  "diagnostics": {
+    "historical_acquisition_intensity_base_low": 8.7073,
+    "lower_incremental_return_base_low": 9.2208
+  },
+  "base_annual": [
+    {
+      "sales": 80.3595,
+      "income": 12.4557,
+      "reinvest": 8.7414,
+      "lease_gap": 0.0797,
+      "available": 3.6346,
+      "dividend": 3.0531,
+      "cash": 4.3857,
+      "capital": 88.9814
+    },
+    {
+      "sales": 87.19,
+      "income": 13.6888,
+      "reinvest": 8.2649,
+      "lease_gap": 0.0865,
+      "available": 5.3375,
+      "dividend": 4.1066,
+      "cash": 5.6692,
+      "capital": 97.2463
+    },
+    {
+      "sales": 94.1652,
+      "income": 14.9723,
+      "reinvest": 7.7059,
+      "lease_gap": 0.0934,
+      "available": 7.173,
+      "dividend": 4.4917,
+      "cash": 8.4185,
+      "capital": 104.9522
+    },
+    {
+      "sales": 100.7568,
+      "income": 16.2218,
+      "reinvest": 7.2297,
+      "lease_gap": 0.0999,
+      "available": 8.8922,
+      "dividend": 4.8666,
+      "cash": 12.5452,
+      "capital": 112.1819
+    },
+    {
+      "sales": 107.306,
+      "income": 17.4909,
+      "reinvest": 6.838,
+      "lease_gap": 0.1064,
+      "available": 10.5464,
+      "dividend": 5.2473,
+      "cash": 17.9949,
+      "capital": 119.02
+    }
+  ],
+  "path_checks": {
+    "structural_bear": {
+      "value": 3.20851,
+      "terminal": 4.75758,
+      "secondary": 3.89211,
+      "operating_value_y5": 68.39983,
+      "cash_value_y5": 11.66215,
+      "terminal_pv_fraction": 0.90006
+    },
+    "cyclical_bear": {
+      "value": 8.00381,
+      "terminal": 11.53974,
+      "secondary": 7.2013,
+      "operating_value_y5": 182.03777,
+      "cash_value_y5": 12.15623,
+      "terminal_pv_fraction": 0.90548
+    },
+    "base_low": {
+      "value": 9.65242,
+      "terminal": 13.66548,
+      "secondary": 8.47526,
+      "operating_value_y5": 215.62013,
+      "cash_value_y5": 14.34649,
+      "terminal_pv_fraction": 0.89933
+    },
+    "base_high": {
+      "value": 12.5782,
+      "terminal": 17.41036,
+      "secondary": 11.71505,
+      "operating_value_y5": 278.26595,
+      "cash_value_y5": 14.72052,
+      "terminal_pv_fraction": 0.92054
+    },
+    "bull": {
+      "value": 17.66744,
+      "terminal": 24.7275,
+      "secondary": 15.59558,
+      "operating_value_y5": 404.77579,
+      "cash_value_y5": 11.34552,
+      "terminal_pv_fraction": 0.93943
+    }
+  }
 }

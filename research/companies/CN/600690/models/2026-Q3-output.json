@@ -1,32 +1,176 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:600690",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-03T07:30:00+00:00",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": {
-    "low": 18.465403914059497,
-    "high": 21.45734214420492,
+    "low": 18.61,
+    "high": 21.6,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-11-03T07:30:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      0.9015984776763922,
-      1.1665662778812715,
-      1.2154011814754915,
-      1.2675661797611164,
-      1.3139489201535641
+      1.013762,
+      1.143236,
+      1.198533,
+      1.255872,
+      1.308972
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 22.0819083615912,
-        "high": 25.404886672430372
+        "low": 22.216676,
+        "high": 25.536218
       }
     }
   },
-  "valuation_note": "当前主法基准19.858832528997元，核心端点来自low, high；辅助当前值为21.069876779480元。区域法为主，折现8.5%—9.5%、长期增长1.5%；产品法独立经营入口共享税/资本/现金桥，不平均。原首年薪酬预算不因付款前移而消失；只四条更新，其他压力为历史。",
-  "return_model_note": "D1–5取base，Y5取同经营现金状态的low/high，仅折现率改变，完整金融前五字段exact。只更新新增A股付款25643674.64元/130万股；独立D股要约1187709735.52元不变。原Y1薪酬费用总额及时点不因提前付款消失，A库存三年恢复享权是原预测条件而非已授予事实。未来借贷续作、主体资金池及税务/法律归属仍为原条件预算。 信息版本为2026年11月3日，原金融预算锚为2026-10-29T16:54:00+00:00；原年度窗口与日期滚存保留，不宣称重新估算至新日期。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 6.68,
+    "cyclical_bear": 14.16,
+    "base_low": 18.61,
+    "base_high": 21.6,
+    "bull": 27.95,
+    "horizon_note": "以资料日人民币每股计。结构性受损降低利润率与增量资本回报，周期弱路径在三年后修复，较乐观路径先增加设备投资。四条路径均计入母公司收款、必要资本及同一A/H/D稀释股数。"
+  },
+  "valuation_note": "主法折现普通股可分配现金，基准年权益折现率9.5%及8.5%，成熟增长1.5%、增量权益回报13.5%。辅助剩余收益法中枢19.50元。",
+  "return_model_note": "首五年分配受母公司实际可用现金和单体留存双重限制。第五年终值含第六至十年分配、成熟再投资和释放资金的等待期。已接受的D股及已回购待注销H股连同付款处理，A股激励库存全数保留在稀释分母。",
+  "share_bridge": {
+    "registered": 9298538164,
+    "diluted": 9216650204,
+    "dividend_eligible_now": 9142158215,
+    "h_pending": 1630000,
+    "d_pending": 80257960,
+    "paid_after_q3_bn": 1.2798875169530899,
+    "remaining_a_budget_bn": 0.5719934519399998
+  },
+  "auxiliary_book_value": {
+    "low": 18.19,
+    "central": 19.5,
+    "high": 21.0
+  },
+  "paths": {
+    "structural_bear": {
+      "first_earnings_bn": 11.897,
+      "fifth_earnings_bn": 10.922,
+      "first_free_cash_bn": 3.194,
+      "d1_to_5": [
+        0.3771,
+        0.3991,
+        0.4992,
+        0.5795,
+        0.6031
+      ],
+      "terminal_year5": 8.2776,
+      "terminal_pv_weight": 0.7353
+    },
+    "cyclical_bear": {
+      "first_earnings_bn": 13.038,
+      "fifth_earnings_bn": 17.804,
+      "first_free_cash_bn": 5.541,
+      "d1_to_5": [
+        0.7076,
+        0.716,
+        0.8763,
+        1.0185,
+        1.1147
+      ],
+      "terminal_year5": 17.2921,
+      "terminal_pv_weight": 0.7667
+    },
+    "bull": {
+      "first_earnings_bn": 16.973,
+      "fifth_earnings_bn": 23.806,
+      "first_free_cash_bn": 9.801,
+      "d1_to_5": [
+        1.0681,
+        1.255,
+        1.3821,
+        1.4821,
+        1.5498
+      ],
+      "terminal_year5": 34.1596,
+      "terminal_pv_weight": 0.8128
+    },
+    "base_low": {
+      "first_earnings_bn": 16.109,
+      "fifth_earnings_bn": 20.107,
+      "first_free_cash_bn": 9.903,
+      "d1_to_5": [
+        1.0138,
+        1.1432,
+        1.1985,
+        1.2559,
+        1.309
+      ],
+      "terminal_year5": 22.2167,
+      "terminal_pv_weight": 0.7583
+    },
+    "base_high": {
+      "first_earnings_bn": 16.109,
+      "fifth_earnings_bn": 20.107,
+      "first_free_cash_bn": 9.903,
+      "d1_to_5": [
+        1.0138,
+        1.1432,
+        1.1985,
+        1.2559,
+        1.309
+      ],
+      "terminal_year5": 25.5362,
+      "terminal_pv_weight": 0.7861
+    }
+  },
+  "base_audit": {
+    "incremental_common_return": 0.1867,
+    "rows_bn": [
+      {
+        "revenue": 290.1124,
+        "income": 16.1095,
+        "free": 9.9031,
+        "capital": 5.6064,
+        "remitted": 12.0018,
+        "distribution": 1.0138,
+        "reinvestment": 5.6064
+      },
+      {
+        "revenue": 297.3652,
+        "income": 17.5613,
+        "free": 11.7694,
+        "capital": 10.7983,
+        "remitted": 12.3413,
+        "distribution": 1.1432,
+        "reinvestment": 5.192
+      },
+      {
+        "revenue": 306.2862,
+        "income": 18.4108,
+        "free": 13.1172,
+        "capital": 15.5919,
+        "remitted": 12.878,
+        "distribution": 1.1985,
+        "reinvestment": 4.7936
+      },
+      {
+        "revenue": 315.4748,
+        "income": 19.2916,
+        "free": 14.5568,
+        "capital": 19.9267,
+        "remitted": 13.4807,
+        "distribution": 1.2559,
+        "reinvestment": 4.3348
+      },
+      {
+        "revenue": 323.3616,
+        "income": 20.1072,
+        "free": 15.6796,
+        "capital": 23.9543,
+        "remitted": 14.0652,
+        "distribution": 1.309,
+        "reinvestment": 4.0277
+      }
+    ]
+  }
 }

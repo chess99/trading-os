@@ -1,0 +1,173 @@
+{
+  "units": "金额为人民币亿元，股数为亿股，时点价值为元/股。比率均以小数表示。",
+  "sources": {
+    "fy": "2025年报第41、64—67、147页 https://static.cninfo.com.cn/finalpage/2026-03-31/1225062431.PDF",
+    "h1": "2026半年报第89—90、122、126、140、175—176、194—196页 https://static.cninfo.com.cn/finalpage/2026-08-20/1225482884.PDF",
+    "q3": "三季报第1—4、7—14页；现金、营运资本、收入及成本均为合并口径 https://static.cninfo.com.cn/finalpage/2026-10-31/1225646685.PDF",
+    "buyback": "回购进展第1—2页，截至11月30日实际付款 https://static.cninfo.com.cn/finalpage/2026-12-01/1225697777.PDF",
+    "investor": "十月投资者关系记录第2—4页 https://dataclouds.cninfo.com.cn/shgonggao/investor/2026/20261102/fdfaa78e65478072a81128d3b0e99eef.pdf"
+  },
+  "facts": {
+    "fy25_revenue": 123.8463826811,
+    "nine_month_revenue": 103.2614853485,
+    "prior_nine_month_revenue": 80.6256511542,
+    "nine_month_cogs": 61.5289116303,
+    "nine_month_rd": 32.2186138662,
+    "cash": 83.5525544471,
+    "cash_equivalents": 69.0937034147,
+    "short_investments": 1.7051765753,
+    "financial_investments": 48.3996143031,
+    "associates": 28.0165134094,
+    "debt_short": 1.39,
+    "debt_long": 9.7675,
+    "debt_due": 2.7390888423,
+    "lease_long": 0.1206498713,
+    "minorities": 2.2432049983,
+    "shares": 9.57842348,
+    "cash_used_for_treasury": 3.0934343766,
+    "board_buyback_min": 4,
+    "board_buyback_max": 5,
+    "ar": 36.9553247878,
+    "bills_receivable": 2.4649337616,
+    "inventory": 90.8438822871,
+    "ap": 35.9985747668,
+    "advances": 22.6398133372,
+    "pp_and_e": 28.0884093003,
+    "construction": 14.1324890614,
+    "h1_sent_at_cost": 31.7760220652,
+    "h1_inventory": 76.6597552963,
+    "fy_sent_at_cost": 35.6865811187,
+    "fy_inventory": 71.6997223539,
+    "operating_cash": -1.0548183609,
+    "physical_cash": 9.5798880989,
+    "capitalized_development_cash": 9.9341541189,
+    "sale_receipts": 85.1444374316,
+    "prior_receipts": 105.8096000438,
+    "fy25_ocf": 22.9535291908,
+    "fy25_physical_cash": 8.549270096,
+    "fy25_development_cash": 10.1979003906
+  },
+  "common": {
+    "tax": 0.15,
+    "sga": 0.079,
+    "normal_cash_to_sales": 0.15,
+    "existing_rights_dilution": 0.02,
+    "start_cash_reserve": 22,
+    "future_buyback_budget": 4.5
+  },
+  "parameter_note": "可证伪的条件实验。起始发出商品按H1占总存货比例粗估，仅作纵向库存开口；年度发货折成统一销售金额，未验收比例、净成本毛差、全研发、库存与工厂采购规模不能由累计装机量反推。毛差为剔除历史技术摊销、承担物理资产正常维护后的经济毛差，费用化和资本化研发所耗人材及股权报酬归在全研发预算；净增实体资本单独支付。保障集团日常支付所需现金随已确认收入变化。所有折现率为条件人民币税后经营资本成本，非市场观测值。",
+  "paths": {
+    "structural_bear": {
+      "shipment_growth": [
+        -0.1,
+        -0.04,
+        0.01,
+        0.02,
+        0.02
+      ],
+      "pending_first": 0.45,
+      "pending_mature": 0.39,
+      "ar_first": 0.37,
+      "ar_mature": 0.31,
+      "other_trade_first": 0.03,
+      "other_trade_mature": 0.06,
+      "gross_mature": 0.37,
+      "rd_mature": 0.285,
+      "physical_ratio": 0.34,
+      "rate": 0.13,
+      "steady_growth": 0,
+      "portfolio_recovery": 0.55,
+      "financial_sale_schedule": [
+        0.15,
+        0.15,
+        0.1
+      ]
+    },
+    "cyclical_bear": {
+      "shipment_growth": [
+        -0.06,
+        0.03,
+        0.13,
+        0.12,
+        0.09
+      ],
+      "pending_first": 0.46,
+      "pending_mature": 0.27,
+      "ar_first": 0.35,
+      "ar_mature": 0.23,
+      "other_trade_first": 0.04,
+      "other_trade_mature": 0.0,
+      "gross_mature": 0.405,
+      "rd_mature": 0.28,
+      "physical_ratio": 0.33,
+      "rate": 0.12,
+      "steady_growth": 0.015,
+      "portfolio_recovery": 0.65,
+      "financial_sale_schedule": [
+        0.2,
+        0.2,
+        0.15
+      ]
+    },
+    "reference": {
+      "shipment_growth": [
+        0.2,
+        0.18,
+        0.15,
+        0.12,
+        0.1
+      ],
+      "pending_first": 0.34,
+      "pending_mature": 0.25,
+      "ar_first": 0.27,
+      "ar_mature": 0.22,
+      "other_trade_first": 0.02,
+      "other_trade_mature": 0.0,
+      "gross_mature": 0.423,
+      "rd_mature": 0.275,
+      "physical_ratio": 0.33,
+      "rate": 0.11,
+      "steady_growth": 0.02,
+      "portfolio_recovery": 0.7,
+      "financial_sale_schedule": [
+        0.4,
+        0.3,
+        0.2
+      ]
+    },
+    "bull": {
+      "shipment_growth": [
+        0.28,
+        0.26,
+        0.23,
+        0.17,
+        0.13
+      ],
+      "pending_first": 0.29,
+      "pending_mature": 0.2,
+      "ar_first": 0.25,
+      "ar_mature": 0.18,
+      "other_trade_first": 0.0,
+      "other_trade_mature": -0.025,
+      "gross_mature": 0.455,
+      "rd_mature": 0.26,
+      "physical_ratio": 0.3,
+      "rate": 0.1,
+      "steady_growth": 0.025,
+      "portfolio_recovery": 0.8,
+      "financial_sale_schedule": [
+        0.35,
+        0.35,
+        0.15
+      ]
+    }
+  },
+  "epv": {
+    "maintenance_rd": 0.285,
+    "gross": 0.404,
+    "rate": 0.11
+  },
+  "valuation_note": "客户量产和重复订单支持扩大交付，但验收时滞、尾款回收与维持同一工艺份额所需的研发尚未形成可交叉验证的窄区间。五年发货与验收模型、现金折现及维持现有收入的盈利能力法仅列条件结果，普通股核心合理价值留空。",
+  "return_model_note": "母公司半年末有可分配利润，集团仍为研发、备货、客户验证及员工股份回购付款。第五年可持续研发率与资金周转缺少独立约束，不能可靠计算独立第五年普通股终值或五年分配。条件实验中的经营自由现金不作为股东分红。",
+  "horizon_note": "前五年模拟发货和验收，后五年增速收敛，第十一年衔接跨年验收，第十二年起资本化稳态现金。所有实验折回资料日；缺少独立可采信的经营锚，正式基准及情景每股值留空。"
+}

@@ -1,0 +1,65 @@
+{
+  "symbol": "CN:300012",
+  "report_period": "2026-Q3",
+  "as_of": "2026-12-01T16:00:00+08:00",
+  "units": "金额亿元人民币，股本亿股，每股金额元。财务事实为原表元换算；未来年份均为资料日后的连续十二个月。",
+  "sources": {
+    "Q3": "https://static.cninfo.com.cn/finalpage/2026-10-22/1225618252.pdf",
+    "H1": "https://static.cninfo.com.cn/finalpage/2026-08-17/1225473314.PDF",
+    "FY": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225051410.PDF",
+    "IR": "https://static.cninfo.com.cn/finalpage/2026-11-30/1225696437.PDF"
+  },
+  "facts": {
+    "source_note": "Q3第2、7—12页，FY第11—12、105、228页，H1第34、60—68、138、157—158、172—174、201页。",
+    "sales_9m": 54.1976714215, "sales_q4_prior": 19.1899683778,
+    "net_profit_parent_9m": 9.5874114743, "net_profit_group_9m": 9.6676711491,
+    "cash_equivalents": 6.1314537045, "trading_assets": 3.6761189194,
+    "current_other_h1_wealth": 2.8304204171, "short_debt": 0.3223628964, "long_debt": 0.3231432460,
+    "h1_current_bank_maturity": 0.0066242205, "h1_acquisition_payable": 0.6524846766,
+    "common_book": 83.9990558255, "minority_book": 2.1545950200,
+    "payroll_paid_9m": 23.7147622805, "purchases_paid_9m": 14.7429477816,
+    "shares": 16.82828214, "h1_parent_distributable": 29.6728214377,
+    "h1_dividend_paid": 0.841414107, "h1_parent_profit": 2.0316620147
+  },
+  "assumptions": {
+    "reserve_months": 1.75, "treasury_after_tax": 0.012, "parent_reserve_rate": 0.1,
+    "parent_earnings_share": 0.38, "own_depreciation_ratio": 0.064, "lease_gap_ratio": 0.001,
+    "history_note": "FY不含使用权资产的折旧摊销约4.28亿元，占收入6.47%；H1相应2.22亿元，占6.48%。H1租金现金0.68亿元对比使用权折旧0.61亿元，0.1%收入差额为租息已在净利中计入后的近似。必要周转按近期工资、采购的1.75个月预留，其他流动资产理财、并购尾款和一年内到期银行借款沿用H1并分别仅采用一次。已确认的并购尾款从起始资金预留，未来收购预算仅用于新增项目。"
+  },
+  "paths": {
+    "base": {
+      "sales_growth": [0.095,0.085,0.08,0.07,0.065], "margin": [0.155,0.157,0.159,0.161,0.163],
+      "gross_capex": [0.125,0.115,0.105,0.10,0.095], "acquisitions": [0.027,0.025,0.023,0.020,0.018],
+      "working_capital_per_increment": 0.25, "payout_target": 0.30, "remittable_current": 0.84,
+      "transition_growth": [0.060,0.053,0.047,0.041,0.035], "cash_recovery_years": 5
+    },
+    "cyclical_bear": {
+      "sales_growth": [0.025,0.035,0.070,0.085,0.075], "margin": [0.14,0.141,0.148,0.153,0.158],
+      "gross_capex": [0.12,0.108,0.098,0.101,0.101], "acquisitions": [0.023,0.018,0.019,0.02,0.02],
+      "working_capital_per_increment": 0.35, "payout_target": 0.27, "remittable_current": 0.72,
+      "transition_growth": [0.070,0.060,0.050,0.042,0.035], "cash_recovery_years": 6
+    },
+    "structural_bear": {
+      "sales_growth": [-0.08,-0.035,0.01,0.02,0.02], "margin": [0.11,0.106,0.106,0.108,0.11],
+      "gross_capex": [0.098,0.092,0.089,0.086,0.083], "acquisitions": [0.024,0.02,0.018,0.016,0.015],
+      "working_capital_per_increment": 0.42, "payout_target": 0.20, "remittable_current": 0.57,
+      "transition_growth": [0.02,0.02,0.018,0.018,0.016], "cash_recovery_years": 8
+    },
+    "bull": {
+      "sales_growth": [0.13,0.12,0.115,0.10,0.09], "margin": [0.16,0.165,0.17,0.174,0.178],
+      "gross_capex": [0.136,0.13,0.12,0.109,0.103], "acquisitions": [0.04,0.036,0.030,0.025,0.022],
+      "working_capital_per_increment": 0.23, "payout_target": 0.32, "remittable_current": 0.9,
+      "transition_growth": [0.08,0.07,0.06,0.05,0.042], "cash_recovery_years": 4
+    }
+  },
+  "valuation": {
+    "structural_bear": {"path":"structural_bear","cost":0.105,"perpetual_growth":0.012,"incremental_return":0.09,"mature_roe":0.10},
+    "cyclical_bear": {"path":"cyclical_bear","cost":0.0975,"perpetual_growth":0.024,"incremental_return":0.13,"mature_roe":0.13},
+    "base_low": {"path":"base","cost":0.095,"perpetual_growth":0.025,"incremental_return":0.13,"mature_roe":0.135},
+    "base_high": {"path":"base","cost":0.085,"perpetual_growth":0.030,"incremental_return":0.16,"mature_roe":0.15},
+    "bull": {"path":"bull","cost":0.083,"perpetual_growth":0.033,"incremental_return":0.175,"mature_roe":0.165}
+  },
+  "horizon_note": "四条路径均按资料日后五年实际支付和第五年末的持续经营权益折现。资质损伤、短期延单、既有节点爬坡与国际交叉销售分别改变净利、设备、收购、占款和可上划资金。基准两端共享前五年经营预算。",
+  "valuation_note": "以实际分红及第六年以后的经营现金折现为主，剩余收益法校验。高低端共同支付路径，股权成本分别为8.5%和9.5%，长期增长3.0%和2.5%，长期新增资本回报16%和13%。",
+  "return_model_note": "按16.8283亿普通股分摊。实际股息受派息目标、经营投资后的可上划现金及母公司可分配利润约束。第五年末权益包括后续经营现金与既有未派资金的分期回收价值；已付股息、租赁负债与少数权益各处理一次。"
+}

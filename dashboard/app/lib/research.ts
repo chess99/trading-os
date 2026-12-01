@@ -64,7 +64,11 @@ export interface ReviewHighlight {
   change: string;
   impact: string;
 }
+interface FundFee {
+  managementPct: number; custodyPct: number; asOf: string; source: string;
+}
 export interface CrossAssetEtf {
+  annualFee?: FundFee;
   symbol: string;
   ticker: string;
   name: string;
@@ -75,7 +79,8 @@ export interface CrossAssetEtf {
   checkNote: string;
 }
 export interface SectorEtf {
-  annualFee?: { managementPct: number; custodyPct: number; asOf: string; source: string };
+  annualFee?: FundFee;
+  trackedIndex?: string;
   symbol: string;
   ticker: string;
   name: string;
@@ -162,7 +167,7 @@ export interface QdiiCatalog {
   schemaVersion: number;
   updatedOn: string;
   trackedIndices: { id: string; name: string; englishName: string; currency: string; focusMetrics: string[] }[];
-  etfs: { symbol: string; name: string; manager: string; trackedIndex: string; currencyExposure: string; checkItems: string[] }[];
+  etfs: { symbol: string; name: string; manager: string; trackedIndex: string; currencyExposure: string; checkItems: string[]; annualFee?: FundFee }[];
 }
 export interface MacroEnvironment {
   industryStates?: IndustryState[];

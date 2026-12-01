@@ -1,80 +1,93 @@
-"""运行 python 2026-Q3.py，输出港元普通股价值、分配与权益桥。"""
-import importlib.util
+"""复算同周期发行人模型，再将每股现金和剩余权益换算为港元。"""
+
 import json
 import math
-import sys
 from pathlib import Path
+import subprocess
+import sys
 
-sys.dont_write_bytecode = True
-here = Path(__file__).resolve().parent
-data = json.loads((here / "2026-Q3-input.json").read_text(encoding="utf-8"))
-source = next(p / data["issuer_directory"] for p in here.parents if (p / data["issuer_directory"]).is_dir())
-spec = importlib.util.spec_from_file_location("cnooc_issuer", source / "model.py")
-issuer = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(issuer)
-paths = json.loads((source / "inputs.json").read_text(encoding="utf-8"))["paths"]
-shares = data["shanghai_shares"] + data["hong_kong_shares"]
-assert shares == round(issuer.SHARES * 1_000_000)
-
-
-def hkd(cny, cny_per_hkd):
-    return cny / cny_per_hkd
-
-
-def calculate(changes):
-    parameters = issuer.configured(changes)
-    run = issuer.resource_asset_run(parameters)
-    assert run["status"] == "computed_conditional"
-    assert abs(run["reference_resource_conservation_error"]) < 1e-6
-    assert abs(run["cash_to_asset_bridge"]["reconciliation_error"]) < 1e-5
-    fx = data["cny_per_hkd"]
-    dividends = [hkd(v, fx) for v in run["distributions_per_share"]]
-    terminal = hkd(run["year5_value_per_share"], fx)
-    current = hkd(run["current_value_per_share"], fx)
-    factor = 1 + parameters["discount"]
-    pv_distributions = sum(v / factor**i for i, v in enumerate(dividends, 1))
-    assert math.isclose(current, pv_distributions + terminal / factor**5, abs_tol=1e-7)
-    return {
-        "current": current, "distributions": dividends, "year_5": terminal,
-        "terminal_pv_share": terminal / factor**5 / current,
-    }
+HERE = Path(__file__).resolve().parent
+data = json.loads((HERE / "2026-Q3-input.json").read_text(encoding="utf-8"))
+market, ticker = data["issuer_model_symbol"].split(":")
+period = data["report_period"]
+relative_entry = Path("research", "companies", market, ticker, "models", f"{period}.py")
+entry = next(parent / relative_entry for parent in HERE.parents if (parent / relative_entry).is_file())
+run = subprocess.run(
+    [sys.executable, "-B", str(entry)], cwd=entry.parent, text=True, capture_output=True, check=True
+)
+issuer = json.loads(run.stdout)
+assert issuer["symbol"] == data["issuer_model_symbol"] and issuer["report_period"] == period
+assert issuer["issued_ordinary_shares"] == data["shanghai_shares"] + data["hong_kong_shares"]
+assert issuer["return_model"]["model_as_of"] == data["information_cutoff"]
 
 
-assert hkd(80, 0.8) == 100
-fixture = issuer.capital_fixtures()["no_legal_profit_but_known_capital"]
-assert math.isclose(fixture["value"], 95 / 1.1**2)
-runs = {
-    "structural_bear": calculate(paths["A_permanent_weak"]),
-    "cyclical_bear": calculate(paths["A_low"] | data["cyclical_changes_from_A_low"]),
-    "base_low": calculate(paths["A_low"]),
-    "base_high": calculate(paths["A_high"]),
-    "bull": calculate(paths["B_high"]),
-}
-anchors = {name: round(run["current"], 2) for name, run in runs.items()}
-assert list(anchors.values()) == sorted(anchors.values())
-low, high = runs["base_low"], runs["base_high"]
-assert low["distributions"] == high["distributions"]
-auxiliary = {}
-for side, args in data["auxiliary_arguments"].items():
-    estimate = issuer.cash_power_crosscheck(**args)
-    auxiliary[side] = round(hkd(estimate["current_value_per_share"], data["cny_per_hkd"]), 2)
+def to_hkd(value, cny_per_hkd):
+    return value * data["ordinary_shares_per_unit"] / cny_per_hkd
 
-retained = (1 - data["issuer_withholding"]) * (1 - data["clearing_withholding"])
-result = {
-    "symbol": "HK:00883", "report_period": "2026-Q3",
-    "value_range": {"low": anchors["base_low"], "high": anchors["base_high"], "currency": "HKD"},
-    "return_model": {
-        "schema_version": 1, "method": "annual_common_equity_irr_v1", "currency": "HKD",
-        "model_as_of": data["as_of"],
-        "base_case_distributions_per_share": [round(x, 6) for x in low["distributions"]],
-        "base_case_terminal_equity_value_range_per_share": {
-            "year_5": {"low": round(low["year_5"], 6), "high": round(high["year_5"], 6)}
-        },
+
+def holder_pv(distributions, year_five, rate):
+    return (
+        sum(cash / (1 + rate) ** i for i, cash in enumerate(distributions, 1))
+        + year_five / (1 + rate) ** 5
+    )
+
+
+assert math.isclose(to_hkd(8, 0.8), 10)
+assert math.isclose(holder_pv([1] * 5, 10, 0.10), 10)
+fx = data["cny_per_hkd"]
+net_fraction = (1 - data["issuer_withholding"]) * (1 - data["clearing_withholding"])
+paths = {}
+for name, path in issuer["paths"].items():
+    dividends = [to_hkd(v, fx) for v in path["distributions"]]
+    terminal = to_hkd(path["year5"], fx)
+    rate = path["discount"]
+    value = holder_pv(dividends, terminal, rate)
+    # Reconcile against the published renminbi anchor at its disclosed precision.
+    assert round(value * fx / data["ordinary_shares_per_unit"], 2) == issuer["scenarios"][name]
+    paths[name] = dict(
+        dividends_hkd=[round(v, 6) for v in dividends],
+        year5_hkd=round(terminal, 6),
+        discount=rate,
+        value_hkd=round(value, 2),
+        terminal_pv_share=path["terminal_pv_share"],
+    )
+
+anchors = {name: value["value_hkd"] for name, value in paths.items()}
+assert list(anchors.values()) == sorted(anchors.values()) and min(anchors.values()) >= 0
+low, high = paths["base_low"], paths["base_high"]
+assert low["dividends_hkd"] == high["dividends_hkd"]
+payment = dict(
+    schema_version=1,
+    method="annual_common_equity_irr_v1",
+    currency="HKD",
+    model_as_of=data["information_cutoff"],
+    base_case_distributions_per_share=low["dividends_hkd"],
+    base_case_terminal_equity_value_range_per_share={
+        "year_5": {"low": low["year5_hkd"], "high": high["year5_hkd"]}
     },
-    "scenarios": anchors | {"currency": "HKD", "horizon_note": "四组情景均为当前每股港元税前权益。结构承压采用长期低油价和较高资源成本，周期承压于第三年起恢复投入，较乐观情景按较高效率开发并逐步返还合格超额资金。"},
-    "paths_hkd": runs, "auxiliary_hkd": auxiliary, "ordinary_shares": shares,
-    "southbound_dividend_tax_rate": round(1 - retained, 2),
-    "historical_dividend_hkd_after_withholding": round(data["dividend_hkd"] * retained, 4),
-    "projected_southbound_dividends_hkd": [round(x * retained, 4) for x in low["distributions"]],
-}
-print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
+)
+result = dict(
+    symbol="HK:00883",
+    report_period=period,
+    value_range=dict(low=anchors["base_low"], high=anchors["base_high"], currency="HKD"),
+    scenarios=anchors | dict(currency="HKD", horizon_note=data["horizon_note"]),
+    return_model=payment,
+    valuation_note=data["valuation_note"],
+    return_model_note=data["return_model_note"],
+    paths_hkd=paths,
+    auxiliary_hkd={
+        side: round(to_hkd(value["value"], fx), 2)
+        for side, value in issuer["normal_cash_crosscheck"].items()
+    },
+    southbound_dividend_tax_rate=round(1 - net_fraction, 2),
+    historical_net_dividend_hkd=round(data["dividend_hkd"] * net_fraction, 4),
+    southbound_dividends_hkd=[round(value * net_fraction, 6) for value in low["dividends_hkd"]],
+    fx_sensitivity_hkd={
+        name: [
+            round(holder_pv(path["dividends_hkd"], path["year5_hkd"], path["discount"]) / factor, 2)
+            for path in (low, high)
+        ]
+        for name, factor in [("cny_per_hkd_up_5pct", 1.05), ("cny_per_hkd_down_5pct", 0.95)]
+    },
+)
+print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))

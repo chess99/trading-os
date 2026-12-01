@@ -1,32 +1,147 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:600066",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-21T19:21:00+08:00",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": {
-    "low": 23.1,
-    "high": 30.5,
+    "low": 22.61,
+    "high": 26.38,
     "currency": "CNY"
   },
-  "valuation_note": "集团经营路径不变，逐年将母体自身盈利、来源宣派和存量现金释放、投资本金回收经母法律/现金门槛传至实际分配；不得集团余额直接加回。核心23.1—30.5元，原直接资产桥25.2—32.8元高估可达性。独立辅助24.3—32.7元不含同样分配时点约束。 母自主提储及来源缓冲至Y10；结构压力7亿元净投入永久保持，不因零增长消失。",
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 8.8,
+    "cyclical_bear": 19.2,
+    "base_low": 22.61,
+    "base_high": 26.38,
+    "bull": 32.27,
+    "horizon_note": "自2026年12月1日起按五个连续12个月测算，四种路径均折现为当日人民币普通股每股价值。结构受损压低长期毛利并承担赔付，周期偏弱延迟交付后修复，基准保留服务溢价并支付研发、质保与周转，乐观路径以新增资本支持海外复购。第六年起按母体现金、可分配利润和来源上划折现，第五年末终值另列。"
+  },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-21T19:21:00+08:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      2.0,
-      2.1,
-      2.2,
-      2.3,
-      2.4
+      1.71851352,
+      1.78813643,
+      1.8748776,
+      1.96569703,
+      2.03449643
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 27.736323050487115,
-        "high": 32.77299507370073
+        "low": 25.77107328,
+        "high": 30.27654619
       }
     }
   },
-  "return_model_note": "五年DPS2/2.1/2.2/2.3/2.4不变；TV5为Y6后实际持有人现金现值27.73632305—32.77299507。母强制储备已满，自主10%及来源经济缓冲至Y10，Y5/Y20/永久边界重算；来源40%盈利+10%存量为有锚经济预算。有限投资净回收不等于利润，初始及后期现金批次均检验真实付款；结构情景永久7亿净投入，弱上划不自动恢复。"
+  "valuation_note": "以经营利润扣净新增资本后、满足母公司现金与可分配利润双重上限的实际股息折现。基准前五年同一路径，端点改变折现率与永续增长。按正常化经营利润倍数加非经营资产复核。",
+  "return_model_note": "五年逐年按普通股经营利润的89%拟派，并受母公司现金及法定利润限制。终值仅为第六年起可付股息在第五年末的现值。以22.1394亿股完全稀释普通股为分母，年末付现，股息税前，无净注销回购。",
+  "base_value": 24.3,
+  "base_terminal_pv_share": [
+    0.692,
+    0.729
+  ],
+  "operating_multiple_cross_check": [
+    {
+      "multiple": 10.293,
+      "value": 24.5
+    },
+    {
+      "multiple": 12.866,
+      "value": 29.47
+    }
+  ],
+  "sensitivities": {
+    "full_legal_claim": 23.76,
+    "full_claim_parent_funded": 23.57,
+    "discount_plus_1pt": 21.59,
+    "gross_margin_minus_1pt": 22.45,
+    "slow_upstream": 22.83
+  },
+  "base_first_five_billion": [
+    {
+      "revenue": 41.48927,
+      "operating_profit": 4.27493,
+      "net_capital": 0.5,
+      "upstream": 0.75305,
+      "parent_cash": 3.70314,
+      "source_cash": 3.434,
+      "legal_retained": 4.95604,
+      "dps": 1.71851
+    },
+    {
+      "revenue": 42.81693,
+      "operating_profit": 4.44812,
+      "net_capital": 0.6,
+      "upstream": 0.79102,
+      "parent_cash": 3.51545,
+      "source_cash": 3.61804,
+      "legal_retained": 4.80164,
+      "dps": 1.78814
+    },
+    {
+      "revenue": 44.5296,
+      "operating_profit": 4.66389,
+      "net_capital": 0.65,
+      "upstream": 0.83125,
+      "parent_cash": 3.29912,
+      "source_cash": 3.8044,
+      "legal_retained": 4.63646,
+      "dps": 1.87488
+    },
+    {
+      "revenue": 46.31079,
+      "operating_profit": 4.88981,
+      "net_capital": 0.7,
+      "upstream": 0.87269,
+      "parent_cash": 3.05362,
+      "source_cash": 3.99433,
+      "legal_retained": 4.45912,
+      "dps": 1.9657
+    },
+    {
+      "revenue": 47.93167,
+      "operating_profit": 5.06096,
+      "net_capital": 0.75,
+      "upstream": 0.90925,
+      "parent_cash": 2.78075,
+      "source_cash": 4.17962,
+      "legal_retained": 4.27611,
+      "dps": 2.0345
+    }
+  ],
+  "base_opening_billion": {
+    "liquid": 13.8703,
+    "debt": 0.3608,
+    "available_cash_before_loss": 7.06099,
+    "parent_cash": 3.82841,
+    "subsidiary_cash": 3.23258,
+    "parent_impairment": 0,
+    "subsidiary_loss": 0.0,
+    "parent_asset_recovery": 1.44884,
+    "subsidiary_asset_recovery": 1.19695,
+    "parent_haircut": 0.21383,
+    "subsidiary_haircut": 0.24568,
+    "fund_recovery": 0.5416,
+    "fund_haircut": 0.1354
+  },
+  "scenario_profit_first_last_billion": {
+    "base": [
+      4.2749,
+      5.061
+    ],
+    "structural_bear": [
+      3.13,
+      2.8106
+    ],
+    "cyclical_bear": [
+      3.4646,
+      4.6315
+    ],
+    "bull": [
+      4.6047,
+      6.0779
+    ]
+  }
 }

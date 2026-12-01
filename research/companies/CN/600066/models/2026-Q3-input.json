@@ -1,0 +1,86 @@
+{
+  "symbol": "CN:600066",
+  "report_period": "2026-Q3",
+  "as_of": "2026-12-01T16:00:00+08:00",
+  "units": "除另注外，金额为十亿元人民币、股数为十亿股。收入增长、利润率、折现率均为小数；股东现金为每股税前人民币。",
+  "sources": {
+    "q3": "https://static.cninfo.com.cn/finalpage/2026-10-15/1225604484.PDF",
+    "h1": "https://static.cninfo.com.cn/finalpage/2026-08-11/1225466147.PDF",
+    "fy25": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225050742.PDF",
+    "q1": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225206556.PDF",
+    "fund": "https://static.cninfo.com.cn/finalpage/2026-09-15/1225563724.PDF",
+    "sales_oct": "https://static.cninfo.com.cn/finalpage/2026-11-04/1225654832.PDF",
+    "peer_oct": "https://static.cninfo.com.cn/finalpage/2026-11-10/1225663586.PDF",
+    "guarantee_oct": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2026/2026-11/2026-11-10/12697228.PDF"
+  },
+  "source_positions": {
+    "q3": "第1、5—9页，三季报合并资产负债、利润与现金流。Q3没有母公司单体分配表。",
+    "h1": "第20、25—35、71、81、100—105页，母公司报表、质保、定存、国际仲裁与成本法股利。EUR/CNY来自H1外币折算，仅用于索赔量级。",
+    "fy25": "第5、14、31—32页，收入、区域毛利与分配政策。",
+    "post": "宇通、金龙各自10月快报第1页。宇通担保进展第1—2页，担保余额为风险敞口。基金公告第1—2页。"
+  },
+  "facts": {
+    "q3": {
+      "shares": 2.213939223, "revenue_9m": 25.81587158491, "revenue_9m_prior": 26.36591779354, "cost_9m": 19.29320566345,
+      "cash": 7.65301781097, "trading": 5.17380485429, "debt_investments": 0.11922286161, "minority_equity": 0.27152066576,
+      "bank_debt": 0.12819, "current_long_debt": 0.04879574989, "lease": 0.16352963759, "long_payable": 0.02028251687,
+      "equity_instruments": 0.93924336178, "long_financial": 1.35829388874, "associates": 0.80776380431,
+      "provisions": 5.54281775385, "provisions_open": 4.54266092375, "cash_flow_9m": 8.00441805331,
+      "profit_9m": 3.18353556979, "core_profit_9m": 3.09858072905, "capex_9m": 0.48212431743
+    },
+    "h1": {
+      "parent_cash": 3.65190105014, "parent_trading": 4.17650424913, "parent_retained": 5.10725299782,
+      "parent_reserve": 3.92962093934, "parent_equity_instruments": 0.35057896043, "parent_long_financial": 0.71856575228,
+      "parent_associates": 0.5935258, "claim_eur": 0.269, "reference_cny_per_eur": 7.7671,
+      "cost_method_parent_dividends": 0.55277771519, "affiliate_deposits": 2.822, "h1_cash_dividends": 4.427878446
+    },
+    "fy25_revenue": 41.4261740,
+    "fund_commitment": 0.677, "guarantee_balance_oct": 2.355,
+    "company_sales_10m": [33885,36596], "peer_sales_10m": [39707,38983],
+    "large_medium_units_10m": [26668,29975], "peer_large_medium_units_10m": [20120,21704]
+  },
+  "common_assumptions": {
+    "basis": "从截止日开始按五个连续12个月预测；滚动收入=2025年收入＋2026年前九月－2025年前九月。基准净经营利润已扣正常质保、费用、税及少数损益。现金过桥和母公司清偿渠道沿用H1/Q3口径。",
+    "current_financial_budget": 0.2, "long_deposit_budget": 0.85, "derivative_excluded_budget": 0.12574149,
+    "group_cash_buffer": 5.5, "parent_cash_buffer": 4.0, "liquid_yield": 0.015,
+    "fund_paid_within_reported_financial_assets": 0.0, "asset_sale_year": 8, "fund_recovery_year": 10,
+    "tax_rate": 0.15, "normalized_expense_ratios": {"selling":0.0365,"administration":0.0235,"research":0.051,"sales_tax":0.010,"fx_and_normal_impairment":0.0045},
+    "operating_minority_ratio": 0.0008, "voluntary_reserve_until": 10,
+    "parent_voluntary_reserve_rate": 0.10, "projection_years": 240,
+    "notes": "定存和衍生分拆为按H1承接的预算。新基金假定尚待出资，若已支付则从账上金融投资扣已付额、仅从现金扣未缴金额。存量普通股权益类投资、联营和基金只在退出时回笼。"
+  },
+  "paths": {
+    "base": {
+      "revenue_growth": [0.015,0.032,0.04,0.04,0.035],
+      "gross_margin_adjustments": [-0.005,-0.004,-0.003,-0.002,-0.002],
+      "net_capital": [0.50,0.60,0.65,0.70,0.75],
+      "target_payout": 0.89, "parent_operating_share": 0.76, "source_payout": 0.40, "source_release": 0.10,
+      "transition_growth": [0.035,0.032,0.03,0.027,0.024], "transition_roic": 0.20, "terminal_roic": 0.15,
+      "discount_rate": 0.10, "terminal_growth": 0.02, "financial_recovery":0.8, "fund_recovery":0.8,
+      "claim_fraction":0.0, "guarantee_loss_fraction":0.0, "additional_buffer":0.0, "upstream_block_years":0
+    },
+    "structural_bear": {
+      "revenue_growth": [-0.11,-0.025,0.0,0.0,0.0], "gross_margin_adjustments": [-0.025,-0.032,-0.033,-0.033,-0.033],
+      "net_capital": [0.62,0.63,0.60,0.60,0.60], "target_payout":0.70,"parent_operating_share":0.69,"source_payout":0.20,"source_release":0.05,
+      "transition_growth":[0,0,0,0,0],"transition_roic":0.14,"terminal_roic":0.12,"terminal_extra_cost":0.6,
+      "discount_rate":0.115,"terminal_growth":0.0,"financial_recovery":0.60,"fund_recovery":0.50,
+      "claim_fraction":1.0,"guarantee_loss_fraction":0.10,"additional_buffer":0.55,"upstream_block_years":3
+    },
+    "cyclical_bear": {
+      "revenue_growth":[-0.07,0.005,0.04,0.065,0.045],"gross_margin_adjustments":[-0.019,-0.016,-0.011,-0.006,-0.003],
+      "net_capital":[0.63,0.65,0.64,0.68,0.70],"target_payout":0.81,"parent_operating_share":0.74,"source_payout":0.30,"source_release":0.08,
+      "transition_growth":[0.033,0.030,0.028,0.025,0.02],"transition_roic":0.18,"terminal_roic":0.15,
+      "discount_rate":0.106,"terminal_growth":0.0175,"financial_recovery":0.75,"fund_recovery":0.70,
+      "claim_fraction":0.0,"guarantee_loss_fraction":0.0,"additional_buffer":0.35,"upstream_block_years":1
+    },
+    "bull": {
+      "revenue_growth":[0.05,0.065,0.063,0.06,0.05],"gross_margin_adjustments":[0.0,0.003,0.005,0.006,0.006],
+      "net_capital":[0.70,0.82,0.88,0.96,1.04],"target_payout":0.89,"parent_operating_share":0.76,"source_payout":0.50,"source_release":0.14,
+      "transition_growth":[0.048,0.042,0.036,0.03,0.025],"transition_roic":0.23,"terminal_roic":0.17,
+      "discount_rate":0.095,"terminal_growth":0.025,"financial_recovery":0.85,"fund_recovery":0.85,
+      "claim_fraction":0.0,"guarantee_loss_fraction":0.0,"additional_buffer":0.0,"upstream_block_years":0
+    }
+  },
+  "base_bounds": {"low":{"discount_rate":0.105,"terminal_growth":0.015},"high":{"discount_rate":0.095,"terminal_growth":0.025}},
+  "cross_check": {"discount_rates":[0.105,0.095],"normal_growth":[0.015,0.025],"roic":[0.15,0.17],"near_growth":[0.03,0.04],"near_years":[5,8],"near_roic":0.20}
+}

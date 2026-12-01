@@ -1,115 +1,57 @@
-"""海尔智家 H 股。复用同季发行人现金账，重算每一情景。运行本文件，简明结果输出至 stdout。"""
+"""将海尔智家同周期发行人现金流转换为每股港元。运行入口在同目录写结果。"""
 import json
 import math
-import sys
+import runpy
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-DATA = json.loads((HERE / "2026-Q3-input.json").read_text())
-ISSUER = next(p / DATA["issuer_models"] for p in HERE.parents if (p / DATA["issuer_models"]).is_dir())
-sys.dont_write_bytecode = True
-sys.path.insert(0, str(ISSUER / "2026-Q3"))
-import baseline
-import cash_replay
-from bridge_core import Context
 
-BN = 1_000_000_000
+def build(data, directory):
+    market, ticker = data["issuer_model_symbol"].split(":")
+    period = data["report_period"]
+    relative = Path("research", "companies", market, ticker, "models")
+    issuer_dir = next(parent / relative for parent in directory.parents if (parent / relative).is_dir())
+    issuer_inputs = json.loads((issuer_dir / f"{period}-input.json").read_text())
+    issuer = runpy.run_path(str(issuer_dir / f"{period}.py"))["build"](issuer_inputs)
+    assert (issuer["symbol"], issuer["report_period"], issuer["information_cutoff"]) == (
+        data["issuer_model_symbol"], period, data["information_cutoff"])
+    assert issuer["value_range"]["currency"] == "CNY"
+    ratio = data["security_basis"]["ordinary_shares_per_unit"]
+    fx = data["cny_per_hkd"]
+    assert fx > 0 and ratio == 1
 
+    def hkd(amount, decimals):
+        return round(amount * ratio / fx, decimals)
 
-def equity_bridge(data, original):
-    event = original["financial_inputs"]["event"]
-    a_buys = data["a_repurchases_nov"]
-    a_new = sum(row[2] for row in a_buys)
-    a_inventory = data["a_treasury_nov27"]
-    assert a_inventory == data["a_treasury_oct31"] + sum(row[1] for row in a_buys)
-    a_remaining = float(event["new_future"]) - a_new
-    cumulative_paid = data["a_nov20_cumulative_cost_cny"] + a_buys[-1][2]
-    assert math.isclose(cumulative_paid + a_remaining, float(event["plan_minimum"]), abs_tol=.01)
-    h_buys = data["h_pending_repurchases"]
-    h_count = sum(row[1] for row in h_buys)
-    h_paid_hkd = sum(row[2] for row in h_buys)
-    d_euros = data["d_tender_shares"] * data["d_tender_eur_per_share"]
-    d_paid = d_euros * data["d_cny_per_eur_estimate"]
-    h_paid = h_paid_hkd * data["cny_per_hkd"]
-    diluted = sum(data["issued"].values()) - h_count - data["d_prior_pending"] - data["d_tender_shares"]
-    return dict(eligible_now=diluted-a_inventory, diluted_after_employee_delivery=diluted,
-                a_inventory=a_inventory, a_remaining_cny=round(a_remaining, 2),
-                a_nov_paid_cny=round(a_new, 2), h_pending_shares=h_count, h_paid_hkd=h_paid_hkd,
-                h_paid_cny_estimate=h_paid, d_tender_cny_estimate=d_paid,
-                d_embedded_y1_cny=float(event["independent_D_tender"]))
-
-
-def present_value(distributions, rate):
-    return math.fsum(cash / (1+rate)**year for year, cash in enumerate(distributions, 1))
-
-
-def eligible_at_year_end(bridge, year):
-    unvested = bridge["a_inventory"] * max(0, 3-year)/3
-    return bridge["diluted_after_employee_delivery"] - unvested
-
-
-class CurrentCapital(Context):
-    """原现金账预设首年支付 D 股款。本期将该项移至期初，并保留 A 股计划余款。"""
-
-    def debit(self, cash, state):
-        after_original_a = super().debit(cash, state)
-        extra = self.bridge["a_nov_paid_cny"] + self.bridge["h_paid_cny_estimate"] + self.bridge["d_tender_cny_estimate"]
-        cash_left = after_original_a - extra/BN
-        assert cash_left > 0
-        return cash_left
-
-    def future(self, original):
-        # 原引擎的买回总支出为固定 D 要约预算 + 本返回值；抵回已移到期初的 D 款。
-        return (self.bridge["a_remaining_cny"] - self.bridge["d_embedded_y1_cny"]) / BN
-
-
-def run_path(branch, shock, entry, rate, original, bridge):
-    years = original["financial_inputs"]["cases"][0]["years"]
-    issuer = baseline.calculate(rate, shock, entry, years)
-    assert issuer["status"] == "feasible"
-    cash_replay.CTX = CurrentCapital("600690", branch, issuer, original["financial_inputs"]["event"], True)
-    cash_replay.CTX.bridge = bridge
-    ledger = cash_replay.calculate(rate, shock, entry, years)
-    assert ledger["status"] == "feasible"
-    states = ledger["states"]
-    assert math.isclose(states[0]["buyback_cash"] * BN, bridge["a_remaining_cny"], abs_tol=.01)
-    fx = DATA["cny_per_hkd"]
-    cash = []
-    for row in states:
-        shares = eligible_at_year_end(bridge, row["year"])
-        distribution = row["common_dividend"] * BN / shares / fx
-        assert math.isclose(distribution * shares * fx, row["common_dividend"] * BN, abs_tol=.01)
-        cash.append(distribution)
-    tail = cash[-1] * 1.015 / (rate-.015) / (1+rate)**years
-    assert tail < 1e-8
-    current = present_value(cash, rate) + tail
-    year5 = present_value(cash[5:], rate) + tail * (1+rate)**5
-    assert math.isclose(present_value(cash[:5], rate) + year5/(1+rate)**5, current)
-    return dict(current=current, distributions=cash[:5], year5=year5,
-                terminal_share=year5/(1+rate)**5/current)
-
-
-def main():
-    assert __debug__
-    assert math.isclose(present_value([11, 12.1], .10), 20)
-    assert eligible_at_year_end(dict(a_inventory=30, diluted_after_employee_delivery=100), 1) == 80
-    original = json.loads((ISSUER / "2026-Q3-input.json").read_text())
-    bridge = equity_bridge(DATA, original)
-    cases = {key: run_path(key, shock, entry, rate, original, bridge) for key, shock, entry, rate in DATA["cases"]}
-    anchors = {key: round(cases[key]["current"], 2) for key in ("structural_bear","cyclical_bear","base_low","base_high","bull")}
+    anchor_names = ("structural_bear", "cyclical_bear", "base_low", "base_high", "bull")
+    anchors = {key:hkd(issuer["scenarios"][key], 2) for key in anchor_names}
     assert list(anchors.values()) == sorted(anchors.values())
-    out = dict(symbol=DATA["symbol"], report_period=DATA["report_period"],
-               value_range=dict(currency="HKD",low=anchors["base_low"],high=anchors["base_high"]),
-               return_model=dict(schema_version=1,method="annual_common_equity_irr_v1",currency="HKD",
-                   model_as_of=DATA["information_cutoff"],
-                   base_case_distributions_per_share=[round(x, 6) for x in cases["central"]["distributions"]],
-                   base_case_terminal_equity_value_range_per_share={"year_5":{
-                       "low": round(cases["base_low"]["year5"], 6), "high": round(cases["base_high"]["year5"], 6)}}),
-               scenarios={"currency":"HKD", **anchors}, equity_bridge=bridge,
-               central_value_hkd=cases["central"]["current"], product_value_hkd=cases["product"]["current"],
-               terminal_share=cases["central"]["terminal_share"])
-    print(json.dumps(out, ensure_ascii=False, indent=2, allow_nan=False))
+    value = {key:hkd(issuer["value_range"][key], 2) for key in ("low", "high")}
+    assert (value["low"], value["high"]) == (anchors["base_low"], anchors["base_high"])
+    base = issuer["return_model"]
+    distributions = [hkd(amount, 6) for amount in base["base_case_distributions_per_share"]]
+    terminals = {horizon:{key:hkd(amount, 6) for key, amount in bounds.items()}
+                 for horizon, bounds in base["base_case_terminal_equity_value_range_per_share"].items()}
+    rates = issuer_inputs["base_rates"]
+    for key in ("low", "high"):
+        pv = terminals["year_5"][key]
+        for amount in reversed(distributions):
+            pv = (pv + amount) / (1 + rates[key])
+        assert math.isclose(pv, value[key], abs_tol=.012)
+    assert hkd(fx, 6) == 1
+    aux = {key:hkd(amount, 2) for key,amount in issuer["auxiliary_book_value"].items()}
+    return dict(symbol=data["symbol"], report_period=period, information_cutoff=data["information_cutoff"],
+        value_range=dict(currency="HKD", **value),
+        return_model={**base,"currency":"HKD","base_case_distributions_per_share":distributions,
+                      "base_case_terminal_equity_value_range_per_share":terminals},
+        scenarios=dict(currency="HKD", **anchors, horizon_note="按资料日每股港元计。结构受损持续压低利润和资本回报，周期偏弱路径包含前三年周转压力，较乐观路径先投入本地制造。四条路径适用相同的普通股权益、汇率及税前口径。"),
+        valuation_note=f"发行人普通股现金折现为主，核心两端年折现率{rates['low']:.1%}、{rates['high']:.1%}；剩余收益法中枢{aux['central']:.2f}港元。人民币每股金额按一股H股对应一股普通股、每港元兑人民币{fx:.5f}元换算。",
+        return_model_note="五年分配按H股税前港元列示，受母公司单体现金和可分配储备限制。第五年终值来自第六年起的经济利益。内地个人通过港股通的20%股息税单独作用于现金分红。",
+        auxiliary_book_value=aux, share_counts={key:issuer["share_bridge"][key] for key in
+            ("registered","diluted","dividend_eligible_now","h_pending","d_pending")}, cny_per_hkd=fx)
 
 
 if __name__ == "__main__":
-    main()
+    folder = Path(__file__).resolve().parent
+    data = json.loads((folder / "2026-Q3-input.json").read_text())
+    out = build(data, folder)
+    (folder / "2026-Q3-output.json").write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n")

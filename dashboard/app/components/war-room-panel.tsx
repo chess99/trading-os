@@ -369,6 +369,7 @@ export function WarRoomPanel({
                       </span>
                     </div>
                     <strong>{etf.name}</strong>
+                    {etf.annualFee && <a href={etf.annualFee.source}>管理费 {etf.annualFee.managementPct}% + 托管费 {etf.annualFee.custodyPct}%/年</a>}
                     {turnover && <small>20 日均成交 {(turnover.amount / 1e8).toFixed(2)} 亿元</small>}
                     {(etf.category === "global_qdii" || etf.category === "hk_connect") && <>
                       <span className={`fund-status status-${level}`}>{{ high: "高溢价或暂停申购", watch: "留意溢价或限购", normal: "折溢价与申购已核", pending: "盘中资料待核" }[level]}</span>

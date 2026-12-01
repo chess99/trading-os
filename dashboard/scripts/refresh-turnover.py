@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+from fund_subscriptions import collect_subscriptions
 
 DASHBOARD = Path(__file__).resolve().parents[1]
 ZONE = dt.timezone(dt.timedelta(hours=8))
@@ -127,6 +128,10 @@ def main():
     previous = saved.get("turnover", {})
     fx = saved.get("hkdCny")
     now = dt.datetime.now(ZONE)
+    cross_border = {fund["symbol"] for fund in domestic["crossAssetBenchmarks"]
+                    if fund["category"] in ("hk_connect", "global_qdii")}
+    cross_border.update(fund["symbol"] for fund in qdii["etfs"])
+    subscriptions = collect_subscriptions(cross_border, saved.get("subscriptions", {}), now)
     end = now.date() - DAY  # always use completed trading sessions
     needed = {s for s in symbols if str(previous.get(s, {}).get("observedAt", ""))[:10] != now.date().isoformat()}
     if not fx or fx["observedAt"][:10] != now.date().isoformat():
@@ -139,7 +144,7 @@ def main():
                       "observedAt": dt.datetime.fromtimestamp(data["time_last_update_unix"], ZONE).isoformat()}
         except (OSError, KeyError, TypeError, ValueError) as error:
             print(f"参考汇率暂缺：{error}", file=sys.stderr)
-    if not needed and fx == saved.get("hkdCny"):
+    if not needed and fx == saved.get("hkdCny") and subscriptions == saved.get("subscriptions"):
         return
     cn = sorted(symbol[3:] for symbol in needed if symbol.startswith("CN:"))
     hk = {symbol[3:] for symbol in needed if symbol.startswith("HK:")}
@@ -153,17 +158,17 @@ def main():
                 result.update(future.result())
             except (OSError, ValueError) as error:
                 print(f"数据源未完成：{getattr(error, 'url', '')} {error}", file=sys.stderr)
-    if not result and not previous:
+    if not result and not previous and not subscriptions and not fx:
         raise ValueError("未取得任何完整窗口，保留已有快照")
     rows = {symbol: {**data, "observedAt": now.isoformat(timespec="seconds")} for symbol, data in sorted(result.items())}
     for symbol in symbols - rows.keys():
         if symbol in previous:
             rows[symbol] = previous[symbol]
     with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as output:
-        json.dump({"schemaVersion": 1, "turnover": rows, "hkdCny": fx}, output, ensure_ascii=False)
+        json.dump({"schemaVersion": 1, "turnover": rows, "hkdCny": fx, "subscriptions": subscriptions}, output, ensure_ascii=False)
     Path(output.name).replace(path)
     count = sum(row["observedAt"][:10] == now.date().isoformat() for row in rows.values())
-    print(f"当日核验完整 20 日成交额 {count}/{len(symbols)}，快照 {path}", flush=True)
+    print(f"当日核验完整 20 日成交额 {count}/{len(symbols)}，一级申购 {len(subscriptions)}/{len(cross_border)}，快照 {path}", flush=True)
 
 
 if __name__ == "__main__":

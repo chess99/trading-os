@@ -468,6 +468,10 @@ test("execution observations match the quote time, currency, source and specific
   assert.ok(Math.abs(fundExecution(fund, symbol, quote, now).premium - 0.05) < 1e-9);
   assert.equal(fundExecution(fund, symbol, { ...quote, quoteAt: "2026-12-01T13:20:00+08:00" }, now).premium, null);
   assert.equal(fundExecution(fund, symbol, quote, now + 86400000).quota, null);
+  const stopped = { channel: "etf_primary", status: "suspended", source, observedAt };
+  const auto = { subscriptions: { [symbol]: stopped }, funds: { [symbol]: { subscription: { ...stopped, observedAt: "2026-11-28T10:00:00+08:00" } } } };
+  assert.equal(fundExecution(auto, symbol, quote, now).quota, stopped);
+  assert.equal(fundExecution(auto, symbol, quote, now).level, "high");
   assert.equal(recentQuote({ ...quote, quoteAt: null }, "CNY", now), false);
   assert.equal(recentQuote({ ...quote, quoteAt: "2026-11-18T14:20:00+08:00" }, "CNY", now), false);
   assert.equal(recentQuote({ ...quote, quoteAt: "2026-11-25T14:20:00+08:00" }, "CNY", now), true);

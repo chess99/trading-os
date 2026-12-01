@@ -1,32 +1,160 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:300408",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-28T12:26:00+00:00",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": {
-    "low": 29.8,
-    "high": 38.7,
+    "low": 33.88,
+    "high": 39.5,
     "currency": "CNY"
+  },
+  "scenarios": {
+    "structural_bear": 10.67,
+    "cyclical_bear": 25.28,
+    "base_low": 33.88,
+    "base_high": 39.5,
+    "bull": 60.35,
+    "currency": "CNY",
+    "horizon_note": "均为截至资料日每股人民币现值。结构受损、去库恢复、基准及高端扩产路径分别重算利润、购建与周转、子公司上划、售股及派息。"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-28T12:26:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      0.6836216279174379,
-      0.902380548851018,
-      1.105799000454131,
-      1.2890456919579585,
-      1.4786112348929523
+      0.914394,
+      1.005792,
+      1.069051,
+      1.133213,
+      1.185366
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 45.768010874059755,
-        "high": 51.119065369636715
+        "low": 48.74773,
+        "high": 55.166305
       }
     }
   },
-  "valuation_note": "主方法当前三核心完整240年现金，核心显示29.8–38.7元；独立成熟盈利加条件资本返还辅助20.1976755882–25.4325692565元。原其余9条压力/资本返回时点诊断保持历史，不宣称已按新回购重算。",
-  "return_model_note": "资本补证截至2026-11-03，保留原2026-10-28估值时点及年度现金约定。当前D与Y5只用同一基准240年现金，TV5的10.5%/9.5%折现率端点分别45.7680108741/51.1190653696元，从年6起、不另加F5现金；不同利润率核心29.8359698595/38.7158483315元是另两条完整经营条件，不拼接其Y5与base D。第三期完成499963341.78元含11/2款，另列第二期尾款4894688元，原500m预算释放36658.22元，登记A/H合计1996718571股未注销，费用未知。"
+  "valuation_note": "以普通股可分现金流为主，基准权益折现率10.25%与9.25%，第六至十年利润率向25%收敛。辅助采用成熟产线无增长盈利与分期可收金融资产，每股20.62—27.39元。",
+  "return_model_note": "前五年现金股利预算以税后经营利润32.85%为上限，受可动用现金、母公司留存及子公司上划约束。前两年库存股无分配权，第三年按处置后全部19.97亿股摊薄。第五年末价值为其后普通股分配的折现值，回购没有计作股息。",
+  "financial_bridge": {
+    "long_deposits": 53.996,
+    "debt": 16.695,
+    "repurchased_after_q3": 13.25,
+    "stub_fcfe": 4.06,
+    "net_financial_above_floor": 152.117
+  },
+  "secondary_range": [
+    20.62,
+    27.39
+  ],
+  "base_five_years": [
+    {
+      "sales": 185,
+      "nopat": 54.575,
+      "net_investment": 27.25,
+      "wc": 6.75,
+      "free_cash": 27.325,
+      "dividend": 17.928,
+      "net_cash": 162.583,
+      "ringfenced": 60.779
+    },
+    {
+      "sales": 207,
+      "nopat": 60.03,
+      "net_investment": 25.5,
+      "wc": 5.5,
+      "free_cash": 34.53,
+      "dividend": 19.72,
+      "net_cash": 178.92,
+      "ringfenced": 39.786
+    },
+    {
+      "sales": 228,
+      "nopat": 64.98,
+      "net_investment": 21.75,
+      "wc": 5.25,
+      "free_cash": 43.23,
+      "dividend": 21.346,
+      "net_cash": 221.377,
+      "ringfenced": 19.571
+    },
+    {
+      "sales": 246,
+      "nopat": 68.88,
+      "net_investment": 16.5,
+      "wc": 4.5,
+      "free_cash": 52.38,
+      "dividend": 22.627,
+      "net_cash": 254.157,
+      "ringfenced": 5.265
+    },
+    {
+      "sales": 262,
+      "nopat": 72.05,
+      "net_investment": 13.0,
+      "wc": 4.0,
+      "free_cash": 59.05,
+      "dividend": 23.668,
+      "net_cash": 293.272,
+      "ringfenced": 0
+    }
+  ],
+  "diagnostics": {
+    "structural_bear": {
+      "rate": 0.115,
+      "y5_sales": 146,
+      "y5_profit": 26.28,
+      "y5_cash": 236.05,
+      "y5_terminal": 16.59,
+      "first_year_dividend": 0.345,
+      "pv_after_y5": 0.902,
+      "paired_incremental_roic": -0.289,
+      "release_year": 49
+    },
+    "cyclical_bear": {
+      "rate": 0.1025,
+      "y5_sales": 210,
+      "y5_profit": 54.6,
+      "y5_cash": 266.256,
+      "y5_terminal": 37.435,
+      "first_year_dividend": 0.591,
+      "pv_after_y5": 0.909,
+      "paired_incremental_roic": 0.203,
+      "release_year": 21
+    },
+    "base_low": {
+      "rate": 0.1025,
+      "y5_sales": 262,
+      "y5_profit": 72.05,
+      "y5_cash": 293.272,
+      "y5_terminal": 48.748,
+      "first_year_dividend": 0.914,
+      "pv_after_y5": 0.883,
+      "paired_incremental_roic": 0.228,
+      "release_year": 20
+    },
+    "base_high": {
+      "rate": 0.0925,
+      "y5_sales": 262,
+      "y5_profit": 72.05,
+      "y5_cash": 293.272,
+      "y5_terminal": 55.166,
+      "first_year_dividend": 0.914,
+      "pv_after_y5": 0.897,
+      "paired_incremental_roic": 0.228,
+      "release_year": 20
+    },
+    "bull": {
+      "rate": 0.09,
+      "y5_sales": 331,
+      "y5_profit": 99.3,
+      "y5_cash": 322.866,
+      "y5_terminal": 84.052,
+      "first_year_dividend": 1.188,
+      "pv_after_y5": 0.905,
+      "paired_incremental_roic": 0.314,
+      "release_year": 20
+    }
+  }
 }

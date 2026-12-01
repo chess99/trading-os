@@ -1,32 +1,300 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:600885",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-30T10:36:00+00:00",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": {
-    "low": 21.6,
-    "high": 28.5,
+    "low": 19.34,
+    "high": 25.45,
     "currency": "CNY"
   },
-  "valuation_note": "核心为独立量价/利润/资本与主体现金递推，8.5%—9.5%折现；低端近端经营利润率16%、营运/长期资本33%/37%，高端17%、31%/35%；五年后增长和利润率逐步衰减。辅助为独立新资本回报入口约20.85元，不平均。内部与税务约束是有证据经济预算而非逐法人认证；重要不确定性通过上划延迟、周转、利润率、税率与下层少数路径体现。 具名工控旧/新借款、双方不同税率和25%下层少数、受现金约束偿还及延期均进入递推，剩余内部资金池与集团资本去重。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-30T10:36:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      0.533531,
-      0.597004,
-      0.65513,
-      0.70832,
-      0.751735
+      0.453421,
+      0.517566,
+      0.593542,
+      0.663398,
+      0.701402
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 30.48,
-        "high": 38.82
+        "low": 26.97062,
+        "high": 34.85475
       }
     }
   },
-  "return_model_note": "未来完整年度分配由母真实现金和弥亏/法储后RE双限；新子股利同年到达为条件预算，旧应收及往来本金不造母利润。Y5区间30.48—38.82沿同一基准前五年完整状态后独立续算。股数15.47594313亿，既有转债已赎回、不再重复稀释。金融本金和收益单列，退出按真实母成本与税费和两层少数处理。Q3无母表采用H1已知余额并明确预算，不推断未披露代付。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 7.12,
+    "cyclical_bear": 16.41,
+    "base_low": 19.34,
+    "base_high": 25.45,
+    "bull": 33.98,
+    "horizon_note": "各情景均为截至资料日的人民币普通股现值。结构受损对应压价、高营运资本与上划延迟，周期弱对应订单后移及周转恢复，乐观对应高压产品扩量并减少单位投资；基准两端共享前五年分配。"
+  },
+  "valuation_note": "以逐年普通股分配折现为主。基准前五年收入增速自14%降至5.5%，每增加1元收入需增投0.36元周转资本和0.32元长期资本。低、高端分别按9.5%、8.5%折现，第十年经营利润率收敛至14.0%、15.3%。存量利润加新增资本回报的辅助估计为16.1—20.18元。",
+  "return_model_note": "未来五年分配由新增子公司股利、经营现金与母公司法定可分利润共同约束。旧应收股利及集团往来本金仅作资金回收，第五年终值续算其后分配。普通股分母15.476亿股，未计预测净注销。",
+  "discount_rates": {
+    "base_low": 0.095,
+    "base_high": 0.085,
+    "structural_bear": 0.105,
+    "cyclical_bear": 0.095,
+    "bull": 0.086
+  },
+  "auxiliary_value": [
+    16.1,
+    20.18
+  ],
+  "path_diagnostics_mCNY": {
+    "base_low": {
+      "Y1_Y5_sales": [
+        25975.8,
+        35477.7
+      ],
+      "Y1_Y5_common_profit": [
+        2586.2,
+        3624.1
+      ],
+      "Y1_Y5_change_nopat_over_change_capital": 0.2112,
+      "five_year_capex": [
+        2205.7,
+        2265.1,
+        2329.7,
+        2338.3,
+        2340.5
+      ],
+      "five_year_working_investment": [
+        1148.4,
+        1028.6,
+        934.2,
+        792.0,
+        665.8
+      ],
+      "five_year_new_parent_dividend": [
+        761.2,
+        880.3,
+        1012.3,
+        1164.1,
+        1338.8
+      ],
+      "five_year_dps": [
+        0.453421,
+        0.517566,
+        0.593542,
+        0.663398,
+        0.701402
+      ],
+      "terminal_pv_share": 0.886,
+      "Y5_parent_cash_retained_reserve": [
+        1895.2,
+        317.79,
+        773.8
+      ],
+      "Y5_operating_cash_debt": [
+        6986.78,
+        1081.37
+      ]
+    },
+    "base_high": {
+      "Y1_Y5_sales": [
+        25975.8,
+        35477.7
+      ],
+      "Y1_Y5_common_profit": [
+        2586.2,
+        3624.1
+      ],
+      "Y1_Y5_change_nopat_over_change_capital": 0.2112,
+      "five_year_capex": [
+        2205.7,
+        2265.1,
+        2329.7,
+        2338.3,
+        2340.5
+      ],
+      "five_year_working_investment": [
+        1148.4,
+        1028.6,
+        934.2,
+        792.0,
+        665.8
+      ],
+      "five_year_new_parent_dividend": [
+        761.2,
+        880.3,
+        1012.3,
+        1164.1,
+        1338.8
+      ],
+      "five_year_dps": [
+        0.453421,
+        0.517566,
+        0.593542,
+        0.663398,
+        0.701402
+      ],
+      "terminal_pv_share": 0.9109,
+      "Y5_parent_cash_retained_reserve": [
+        1895.2,
+        317.79,
+        773.8
+      ],
+      "Y5_operating_cash_debt": [
+        6986.78,
+        1081.37
+      ]
+    },
+    "structural_bear": {
+      "Y1_Y5_sales": [
+        23241.5,
+        24788.6
+      ],
+      "Y1_Y5_common_profit": [
+        1895.1,
+        1661.6
+      ],
+      "Y1_Y5_change_nopat_over_change_capital": -0.2177,
+      "five_year_capex": [
+        1358.0,
+        1296.9,
+        1354.4,
+        1420.0,
+        1448.4
+      ],
+      "five_year_working_investment": [
+        960.1,
+        236.2,
+        230.2,
+        224.5,
+        229.0
+      ],
+      "five_year_new_parent_dividend": [
+        0.0,
+        0.0,
+        685.8,
+        692.6,
+        699.6
+      ],
+      "five_year_dps": [
+        0.010767,
+        0.004247,
+        0.217786,
+        0.212865,
+        0.21379
+      ],
+      "terminal_pv_share": 0.9372,
+      "Y5_parent_cash_retained_reserve": [
+        2325.95,
+        890.96,
+        631.37
+      ],
+      "Y5_operating_cash_debt": [
+        7997.28,
+        1081.37
+      ]
+    },
+    "cyclical_bear": {
+      "Y1_Y5_sales": [
+        22444.0,
+        29796.6
+      ],
+      "Y1_Y5_common_profit": [
+        1895.4,
+        2979.4
+      ],
+      "Y1_Y5_change_nopat_over_change_capital": 0.3072,
+      "five_year_capex": [
+        1184.9,
+        1396.0,
+        1909.5,
+        2167.0,
+        2148.1
+      ],
+      "five_year_working_investment": [
+        604.6,
+        474.7,
+        482.7,
+        741.1,
+        431.0
+      ],
+      "five_year_new_parent_dividend": [
+        0.0,
+        790.8,
+        862.0,
+        939.5,
+        1024.1
+      ],
+      "five_year_dps": [
+        0.010767,
+        0.357796,
+        0.411602,
+        0.469233,
+        0.51856
+      ],
+      "terminal_pv_share": 0.9222,
+      "Y5_parent_cash_retained_reserve": [
+        2152.53,
+        575.11,
+        773.8
+      ],
+      "Y5_operating_cash_debt": [
+        7504.08,
+        1081.37
+      ]
+    },
+    "bull": {
+      "Y1_Y5_sales": [
+        26887.3,
+        41869.7
+      ],
+      "Y1_Y5_common_profit": [
+        2863.3,
+        4810.9
+      ],
+      "Y1_Y5_change_nopat_over_change_capital": 0.2819,
+      "five_year_capex": [
+        2374.3,
+        2645.7,
+        2797.7,
+        2854.8,
+        2915.4
+      ],
+      "five_year_working_investment": [
+        1271.4,
+        1333.6,
+        1256.9,
+        1092.6,
+        961.5
+      ],
+      "five_year_new_parent_dividend": [
+        760.1,
+        990.7,
+        1208.6,
+        1474.5,
+        1798.9
+      ],
+      "five_year_dps": [
+        0.452809,
+        0.581782,
+        0.707748,
+        0.91826,
+        0.993608
+      ],
+      "terminal_pv_share": 0.9182,
+      "Y5_parent_cash_retained_reserve": [
+        1849.59,
+        272.18,
+        773.8
+      ],
+      "Y5_operating_cash_debt": [
+        7526.38,
+        1081.37
+      ]
+    }
+  },
+  "delay_diagnostic_low": 18.67,
+  "one_point_margin_stress_low": 17.71
 }

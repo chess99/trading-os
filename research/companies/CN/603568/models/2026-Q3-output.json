@@ -1,11 +1,425 @@
 {
   "symbol": "CN:603568",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-27T22:43:00+00:00",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": null,
-  "valuation_note": "暂不提供核心区间。两法条件计算保留有限国内资产、材料支持/关闭、海外全年度A应计欠付与上市方追加支持；但未公开的支持担保上限、最低回报执行及资金承诺足以改变普通股义务与付款可行性，不能用几组条件端点充当核心价值。付款失败或未清偿优先权无来源时两法均不返回可用值。",
   "return_model": null,
-  "return_model_note": "暂不提供正式五年分配及终值输入：境外最低回报/补足和追加出资责任缺乏可确认边界，且额外支持改变母必要付款。条件模型采用20.2934131亿在外经济股份、原债110%兑付和未来实际现金约束；失败从当年停止后续正常分红及终值，不用负现金隐含融资。五年条件通过不代表后期支持已可融资；待合同、担保上限和付款来源明确后再冻结普通股输入。",
-  "schema": "trading_os_research_result_v1",
-  "calculation_scope": "numeric_model_unavailable"
+  "scenarios": null,
+  "valuation_note": "存量焚烧收费权可按有限年限估算，集团普通股还承担材料投入与印尼项目优先分配、建设和运营支持责任。回售已进入申报，母公司当日可调资金和实际申报额尚待核实，项目支持上限与支付顺序也未充分披露。两法条件试算共享这些约束，本期保留空值。",
+  "return_model_note": "12月到期的回售先于以后年度上划及分配。母公司可用现金、已签融资、海外优先权及其他股东追加出资责任的缺口跨越五年分红与终值，不提供正式持有人模型。转股和回售在相应票面上互斥，不将回购库存视为净注销。",
+  "horizon_note": "从截止日起先检验12月10日回售付款，以后五年逐年核对母公司与集团现金，国内收费按剩余年限、印尼合同按30年模拟。四组试算共同依赖尚未披露的资金和合同条件，均未形成可独立采用的每股锚。",
+  "conditional_paths": {
+    "structural_bear": {
+      "status": "payment_source_missing_at_put",
+      "bond_event": {
+        "put_cash": 14.86217,
+        "new_bridge_debt": 0,
+        "remaining_face": 0.0,
+        "treasury_delivered": 0.0,
+        "new_shares": 0.0,
+        "economic_shares": 20.293413,
+        "parent_cash_after": -13.51851,
+        "group_cash_after": 5.666035,
+        "parent_gap": 13.51851,
+        "group_gap": 0.0
+      },
+      "offshore": {
+        "initial_and_additional_listed_payments": 25.583004,
+        "project_net_cash_to_listed_first_five": [
+          -5.569098,
+          -6.118283,
+          -1.09837,
+          -1.09837,
+          -1.292498
+        ],
+        "unpaid_A_at_closure": 0.0,
+        "lifetime_conditional_pv": -15.236659
+      },
+      "low": null,
+      "high": null
+    },
+    "cyclical_bear": {
+      "status": "payment_source_missing_at_put",
+      "bond_event": {
+        "put_cash": 3.715543,
+        "new_bridge_debt": 0,
+        "remaining_face": 11.074642,
+        "treasury_delivered": 0.0,
+        "new_shares": 0.0,
+        "economic_shares": 20.293413,
+        "parent_cash_after": -2.371882,
+        "group_cash_after": 16.812663,
+        "parent_gap": 2.371882,
+        "group_gap": 0.0
+      },
+      "offshore": {
+        "initial_and_additional_listed_payments": 9.467166,
+        "project_net_cash_to_listed_first_five": [
+          -3.631863,
+          -4.054313,
+          -0.8449,
+          -0.254823,
+          -0.198496
+        ],
+        "unpaid_A_at_closure": 0.0,
+        "lifetime_conditional_pv": -6.895508
+      },
+      "low": null,
+      "high": null
+    },
+    "base": {
+      "status": "conditional_5y_feasible",
+      "bond_event": {
+        "put_cash": 0.743109,
+        "new_bridge_debt": 0,
+        "remaining_face": 14.02788,
+        "treasury_delivered": 0.0,
+        "new_shares": 0.0,
+        "economic_shares": 20.293413,
+        "parent_cash_after": 0.600552,
+        "group_cash_after": 19.785097,
+        "parent_gap": 0.0,
+        "group_gap": 0.0
+      },
+      "low": {
+        "status": "conditional_5y_feasible",
+        "dividends_per_share": [
+          0.3,
+          0.244242,
+          0.4,
+          0.45,
+          0.5
+        ],
+        "year5_terminal_per_share": 6.330638,
+        "conditional_present_per_share": 5.111059,
+        "terminal_pv_fraction": 0.735058,
+        "auxiliary_present_per_share": 4.813229,
+        "terminal_parts": {
+          "domestic": 138.867556,
+          "runoff": 6.525224,
+          "equipment": 28.171429,
+          "materials": 0.368,
+          "overseas": 0.829577,
+          "associate": 5.754565,
+          "other_assets": 0.954163,
+          "cash": 51.137111,
+          "debt": -79.578241,
+          "nci": -24.559124,
+          "total": 128.470262,
+          "dom_cash": 17.66,
+          "eq_cash": 2.958,
+          "mat_cash": 0.046,
+          "life": 15,
+          "wacc": 0.085,
+          "cost_equity": 0.11,
+          "permanent_maintenance_bump": 0.0
+        },
+        "offshore": {
+          "initial_and_additional_listed_payments": 6.535765,
+          "project_net_cash_to_listed_first_five": [
+            -2.424863,
+            -2.847313,
+            -0.254823,
+            -0.198496,
+            -0.175777
+          ],
+          "unpaid_A_at_closure": 0.0,
+          "lifetime_conditional_pv": -4.371459
+        },
+        "group_cash_after_distribution": [
+          24.666976,
+          25.587007,
+          33.76627,
+          42.65168,
+          51.137111
+        ],
+        "parent_cash_after_distribution": [
+          1.699313,
+          0.5,
+          5.354118,
+          9.897336,
+          14.073602
+        ],
+        "material_net_operating_cash": [
+          -2.31,
+          -1.2805,
+          -0.4295,
+          0.1795,
+          0.5075
+        ]
+      },
+      "high": {
+        "status": "conditional_5y_feasible",
+        "dividends_per_share": [
+          0.3,
+          0.244242,
+          0.4,
+          0.45,
+          0.5
+        ],
+        "year5_terminal_per_share": 9.694561,
+        "conditional_present_per_share": 7.412482,
+        "terminal_pv_fraction": 0.812084,
+        "auxiliary_present_per_share": 7.613991,
+        "terminal_parts": {
+          "domestic": 190.555351,
+          "runoff": 5.614107,
+          "equipment": 38.555556,
+          "materials": 4.885455,
+          "overseas": 0.829577,
+          "associate": 8.103235,
+          "other_assets": 1.192704,
+          "cash": 51.137111,
+          "debt": -79.578241,
+          "nci": -24.559124,
+          "total": 196.735732,
+          "dom_cash": 19.8,
+          "eq_cash": 3.47,
+          "mat_cash": 0.5374,
+          "life": 19,
+          "wacc": 0.075,
+          "cost_equity": 0.1,
+          "permanent_maintenance_bump": 0.0
+        },
+        "offshore": {
+          "initial_and_additional_listed_payments": 6.535765,
+          "project_net_cash_to_listed_first_five": [
+            -2.424863,
+            -2.847313,
+            -0.254823,
+            -0.198496,
+            -0.175777
+          ],
+          "unpaid_A_at_closure": 0.0,
+          "lifetime_conditional_pv": -4.371459
+        },
+        "group_cash_after_distribution": [
+          24.666976,
+          25.587007,
+          33.76627,
+          42.65168,
+          51.137111
+        ],
+        "parent_cash_after_distribution": [
+          1.699313,
+          0.5,
+          5.354118,
+          9.897336,
+          14.073602
+        ],
+        "material_net_operating_cash": [
+          -2.31,
+          -1.2805,
+          -0.4295,
+          0.1795,
+          0.5075
+        ]
+      }
+    },
+    "bull": {
+      "status": "conditional_5y_feasible",
+      "bond_event": {
+        "put_cash": 0.0,
+        "new_bridge_debt": 0,
+        "remaining_face": 7.383095,
+        "treasury_delivered": 0.191161,
+        "new_shares": 0.197014,
+        "economic_shares": 20.681588,
+        "parent_cash_after": 1.343661,
+        "group_cash_after": 20.528205,
+        "parent_gap": 0.0,
+        "group_gap": 0.0
+      },
+      "low": {
+        "status": "conditional_5y_feasible",
+        "dividends_per_share": [
+          0.3,
+          0.3,
+          0.4,
+          0.45,
+          0.5
+        ],
+        "year5_terminal_per_share": 7.778878,
+        "conditional_present_per_share": 6.015774,
+        "terminal_pv_fraction": 0.76738,
+        "auxiliary_present_per_share": 5.983185,
+        "terminal_parts": {
+          "domestic": 146.227694,
+          "runoff": 6.525224,
+          "equipment": 32.397143,
+          "materials": 0.4784,
+          "overseas": 3.129526,
+          "associate": 6.420022,
+          "other_assets": 0.954163,
+          "cash": 63.832045,
+          "debt": -73.578241,
+          "nci": -25.506416,
+          "total": 160.879561,
+          "dom_cash": 18.596,
+          "eq_cash": 3.4017,
+          "mat_cash": 0.0598,
+          "life": 15,
+          "wacc": 0.085,
+          "cost_equity": 0.11,
+          "permanent_maintenance_bump": 0.0
+        },
+        "offshore": {
+          "initial_and_additional_listed_payments": 5.372176,
+          "project_net_cash_to_listed_first_five": [
+            -2.424863,
+            -2.847313,
+            0.0,
+            0.221899,
+            0.05288
+          ],
+          "unpaid_A_at_closure": 0.0,
+          "lifetime_conditional_pv": -2.488113
+        },
+        "group_cash_after_distribution": [
+          26.648936,
+          29.397106,
+          40.242678,
+          52.356665,
+          63.832045
+        ],
+        "parent_cash_after_distribution": [
+          3.355082,
+          2.691356,
+          7.919471,
+          12.960406,
+          17.423241
+        ],
+        "material_net_operating_cash": [
+          -2.2575,
+          -0.9825,
+          0.2065,
+          1.1055,
+          1.3525
+        ]
+      },
+      "high": {
+        "status": "conditional_5y_feasible",
+        "dividends_per_share": [
+          0.3,
+          0.3,
+          0.4,
+          0.45,
+          0.5
+        ],
+        "year5_terminal_per_share": 11.33388,
+        "conditional_present_per_share": 8.476451,
+        "terminal_pv_fraction": 0.830235,
+        "auxiliary_present_per_share": 8.937475,
+        "terminal_parts": {
+          "domestic": 200.025375,
+          "runoff": 5.614107,
+          "equipment": 44.338889,
+          "materials": 6.351091,
+          "overseas": 3.129526,
+          "associate": 9.003559,
+          "other_assets": 1.192704,
+          "cash": 63.832045,
+          "debt": -73.578241,
+          "nci": -25.506416,
+          "total": 234.402639,
+          "dom_cash": 20.784,
+          "eq_cash": 3.9905,
+          "mat_cash": 0.69862,
+          "life": 19,
+          "wacc": 0.075,
+          "cost_equity": 0.1,
+          "permanent_maintenance_bump": 0.0
+        },
+        "offshore": {
+          "initial_and_additional_listed_payments": 5.372176,
+          "project_net_cash_to_listed_first_five": [
+            -2.424863,
+            -2.847313,
+            0.0,
+            0.221899,
+            0.05288
+          ],
+          "unpaid_A_at_closure": 0.0,
+          "lifetime_conditional_pv": -2.488113
+        },
+        "group_cash_after_distribution": [
+          26.648936,
+          29.397106,
+          40.242678,
+          52.356665,
+          63.832045
+        ],
+        "parent_cash_after_distribution": [
+          3.355082,
+          2.691356,
+          7.919471,
+          12.960406,
+          17.423241
+        ],
+        "material_net_operating_cash": [
+          -2.2575,
+          -0.9825,
+          0.2065,
+          1.1055,
+          1.3525
+        ]
+      }
+    }
+  },
+  "cash_and_term_sensitivities": {
+    "cyclical_with_3_yi_bridge": {
+      "immediate_bridge": {
+        "put_cash": 3.715543,
+        "new_bridge_debt": 3.0,
+        "remaining_face": 11.074642,
+        "treasury_delivered": 0.0,
+        "new_shares": 0.0,
+        "economic_shares": 20.293413,
+        "parent_cash_after": 0.628118,
+        "group_cash_after": 19.812663,
+        "parent_gap": 0.0,
+        "group_gap": 0.0
+      },
+      "status": "conditional_5y_feasible",
+      "next_failure": null
+    },
+    "base_domestic_three_fewer_years": {
+      "low": 4.728863,
+      "high": 6.999143
+    },
+    "base_upstream20pct_less": {
+      "status": "conditional_5y_feasible",
+      "failure": null,
+      "conditional_dividends": [
+        0.257448,
+        0.061111,
+        0.4,
+        0.45,
+        0.5
+      ]
+    }
+  },
+  "historical_cash": {
+    "cfo_less_capex_9m": 5.09507,
+    "cfo_less_capex_h1": 3.751346,
+    "cfo_less_capex_q3": 1.343725,
+    "cfo_less_capex_prior_9m": 7.065204,
+    "maximum_put": 14.86217,
+    "maximum_put_to_q3_cash": 0.723988,
+    "h1_parent_proxy_coverage_fraction": 0.090408
+  },
+  "unfinanced_maturity_check": {
+    "status": "payment_failure",
+    "low": {
+      "year": 2,
+      "parent_required_payment_shortfall": 4.625821,
+      "group_required_payment_shortfall": 0.0,
+      "internal_book_remaining": 25.516056,
+      "authorized_remaining": 0.0,
+      "debtor_payable_capacity_remaining": 0.0,
+      "conditional_principal_collected": 0.0,
+      "unpaid_obligations": "no negative cash financing permitted; debt discharge and planned spending not certified"
+    }
+  },
+  "model_checks": "回售、库存交付/新增、余额、优先级、两级现金及现值手算通过。"
 }

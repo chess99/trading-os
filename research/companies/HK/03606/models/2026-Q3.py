@@ -1,133 +1,53 @@
-"""福耀 H 股普通股权益，复用发行人经营、资本与母公司分配模型。"""
-import hashlib
+"""由同周期发行人的源码及输入计算H股每股港元金额，运行 python 2026-Q3.py。"""
 import json
-import math
-from pathlib import Path
 import runpy
-
-HERE = Path(__file__).resolve().parent
-
-
-def per_h_share(cny_per_ordinary, ratio, cny_per_hkd):
-    return cny_per_ordinary * ratio / cny_per_hkd
+from pathlib import Path
 
 
-def cycle_with_completion_spending(issuer, model, first_year_capex):
-    """排产下调但已定工程仍付款。经营终态相同，重算前五年的钱、债和分红。"""
-    original = model["rows"]
-    old_parent = parent = issuer["PARENT0"]
-    old_legal = legal = issuer["LEGAL0"] - model["opening_policy_appropriation"]
-    old_cash = cash = issuer["CASH0"]
-    old_debt = debt = issuer["DEBT0"]
-    rows = []
-    for old in original:
-        extra_spending = first_year_capex - old["capex"] if old["year"] == 1 else 0
-        interest_change = ((cash - old_cash) * 0.02 - (debt - old_debt) * 0.03) * 0.8
-        free = old["free_equity_cash"] - extra_spending + interest_change
-        # 同一收入和上划路径；此处只增加子公司已定工程现金支出。
-        available_parent = parent + old["parent_cash"] - old_parent + old["dividend"] - old["new_borrowing"]
-        distributable = legal + old["parent_legal_profit"] - old_legal + old["dividend"]
-        floor = old["minimum_cash"]
-        dividend = max(0, min(0.6 * (old["net_profit"] + interest_change), free,
-                              cash + free - floor, available_parent - 3, distributable))
-        credit = 2 - (debt - issuer["DEBT0"])
-        group_funding = issuer["finance_step"](cash, free, dividend, floor, credit)
-        parent_funding = issuer["finance_step"](available_parent, 0, dividend, 3, credit)
-        assert group_funding is not None and parent_funding is not None
-        draw = max(group_funding[1], parent_funding[1])
-        cash += free - dividend + draw
-        debt += draw
-        parent = available_parent - dividend + draw
-        legal = distributable - dividend
-        assert cash >= parent - 1e-9
-        rows.append({**old, "cash": cash, "debt": debt, "parent_cash": parent, "parent_legal_profit": legal,
-                     "new_borrowing": draw, "dividend": dividend, "dps": dividend / issuer["SHARES"],
-                     "free_equity_cash": free, "capex": old["capex"] + extra_spending})
-        old_cash, old_debt = old["cash"], old["debt"]
-        old_parent, old_legal = old["parent_cash"], old["parent_legal_profit"]
-
-    r = model["rate"]
-    excess = max(0, cash - rows[-1]["minimum_cash"])
-    parent_excess = min(excess, max(0, parent - 3))
-    repaid = min(parent_excess, debt, issuer["PARENT_EXTERNAL_DEBT"])
-    immediate = min(parent_excess - repaid, max(0, legal))
-    deferred = excess - repaid - immediate
-    bridge = immediate + issuer["realize_principal"](deferred, 1, 3, 0.03, r) - (debt - repaid)
-    terminal = (model["enterprise_value_year5"] + bridge) / issuer["SHARES"]
-    pv = issuer["pv"]([row["dps"] for row in rows], r, terminal)
-    return {**model, "rows": rows, "terminal_per_share": terminal, "current_value": pv,
-            "financial_value_year5": bridge, "terminal_pv_fraction": terminal / (1 + r) ** 5 / pv}
+def hkd(cny, cny_per_hkd, shares_per_unit, digits=2):
+    return round(cny * shares_per_unit / cny_per_hkd, digits)
 
 
-def calculate(facts):
-    relative = facts["issuer_engine"]
-    source = next(parent / relative for parent in HERE.parents if (parent / relative).is_file())
-    assert hashlib.sha256(source.read_bytes()).hexdigest() == facts["issuer_engine_sha256"]
-    issuer = runpy.run_path(str(source))
-    issuer["tests"]()
-    shares = facts["shares"]
-    participating = shares["a"] + shares["h"] - shares["treasury"]
-    assert round(issuer["SHARES"] * 1e9) == participating
-    available_cash = facts["sep_cash_equivalents_cny"] + facts["sep_trading_assets_cny"] - facts["sep_dividends_payable_cny"]
-    assert round(issuer["CASH0"] * 1e9) == available_cash
-    assert facts["interim_dividend"]["payment_date"] < facts["information_cutoff"][:10]
-
-    def hkd(cny, digits=2):
-        return round(per_h_share(cny, shares["ordinary_per_h"], facts["cny_per_hkd"]), digits)
-
-    assert per_h_share(8, 1, 0.8) == 10
-    paths = {}
-    for key, assumptions in facts["paths"].items():
-        model = issuer["run"](**assumptions)
-        if key == "cyclical_bear":
-            unchanged = cycle_with_completion_spending(issuer, model, model["rows"][0]["capex"])
-            assert math.isclose(unchanged["current_value"], model["current_value"], abs_tol=1e-10)
-            model = cycle_with_completion_spending(issuer, model, facts["cycle_first_year_capex_bn_cny"])
-        assert model["shares"] == issuer["SHARES"]
-        rows = model["rows"]
-        distributions = [row["dps"] for row in rows]
-        pv = issuer["pv"](distributions, model["rate"], model["terminal_per_share"])
-        assert math.isclose(pv, model["current_value"], rel_tol=1e-12)
-        cash = issuer["CASH0"]
-        for row in rows:
-            assert math.isclose(cash + row["free_equity_cash"] - row["dividend"] + row["new_borrowing"], row["cash"])
-            assert min(row["cash"] - row["minimum_cash"], row["parent_cash"] - 3, row["parent_legal_profit"]) >= -1e-8
-            cash = row["cash"]
-        paths[key] = {
-            "present_value_hkd": hkd(pv), "terminal_year5_hkd": hkd(model["terminal_per_share"]),
-            "terminal_pv_share": round(model["terminal_pv_fraction"], 4),
-            "cash_distributions_hkd": [hkd(d, 4) for d in distributions],
-            "first_year_nopat_bn_cny": round(rows[0]["nopat"], 4),
-            "year5_financial_bridge_bn_cny": round(model["financial_value_year5"], 4)
-        }
-
-    names = ["structural_bear", "cyclical_bear", "base_low", "base_high", "bull"]
-    values = {name: paths[name]["present_value_hkd"] for name in names}
-    assert list(values.values()) == sorted(values.values())
-    value_range = {"low": values["base_low"], "high": values["base_high"], "currency": "HKD"}
-    holder = {
-        "schema_version": 1, "method": "annual_common_equity_irr_v1", "currency": "HKD",
-        "model_as_of": facts["information_cutoff"],
-        "base_case_distributions_per_share": paths["base_mid"]["cash_distributions_hkd"],
-        "base_case_terminal_equity_value_range_per_share": {"year_5": {
-            "low": paths["base_low"]["terminal_year5_hkd"], "high": paths["base_high"]["terminal_year5_hkd"]}}
-    }
-    normalized_model = issuer["run"]()
-    initial_min_cash = 0.08 * 46.5
-    equity_bridge = issuer["CASH0"] - issuer["DEBT0"] - initial_min_cash
-    normalized_profit = normalized_model["rows"][0]["nopat"]
-    secondary = [hkd((normalized_profit * multiple + equity_bridge) / issuer["SHARES"])
-                 for multiple in facts["secondary_ev_nopat_multiples"]]
+def calculate(folder):
+    period = "2026-Q3"
+    config = json.loads((folder / f"{period}-input.json").read_text())
+    assert config["symbol"] == "HK:03606" and config["issuer_model_symbol"] == "CN:600660"
+    assert config["report_period"] == period and config["currency"] == "HKD"
+    rate, unit = config["cny_per_hkd"], config["ordinary_shares_per_unit"]
+    assert rate > 0 and unit == 1 and hkd(8, .8, 1) == 10
+    issuer_folder = folder.parents[2] / "CN" / "600660" / "models"
+    inputs = json.loads((issuer_folder / f"{period}-input.json").read_text())
+    assert inputs["symbol"] == config["issuer_model_symbol"] and inputs["report_period"] == period
+    assert inputs["as_of"] == config["information_cutoff"]
+    issuer = runpy.run_path(str(issuer_folder / f"{period}.py"))["calculate"](inputs)
+    anchors = {key: hkd(issuer["scenarios"][key], rate, unit)
+               for key in ("structural_bear","cyclical_bear","base_low","base_high","bull")}
+    assert anchors["base_low"] == hkd(issuer["value_range"]["low"], rate, unit)
+    assert anchors["base_high"] == hkd(issuer["value_range"]["high"], rate, unit)
+    assert list(anchors.values()) == sorted(anchors.values())
+    yuan_return = issuer["return_model"]
+    dps = [hkd(cny, rate, unit, 4) for cny in yuan_return["base_case_distributions_per_share"]]
+    terminal = {year: {key: hkd(value, rate, unit, 4) for key, value in bounds.items()}
+                for year, bounds in yuan_return["base_case_terminal_equity_value_range_per_share"].items()}
+    # 港股通税率仅作为独立元数据，税前价值、预测股息与剩余权益均不预扣。
     return {
-        "symbol": facts["symbol"], "report_period": facts["report_period"],
-        "information_cutoff": facts["information_cutoff"], "value_range": value_range, "return_model": holder,
-        "scenarios": {"currency": "HKD", **values, "horizon_note": "各情景为截止时点每股 H 股港元价值，已除息款归原登记股东。"},
-        "secondary_value_hkd": secondary, "cash_after_payable_cny": available_cash,
-        "participating_shares": participating, "paths": paths
+        "symbol":config["symbol"], "report_period":period,
+        "value_range":{"low":anchors["base_low"],"high":anchors["base_high"],"currency":"HKD"},
+        "return_model":{**yuan_return, "currency":"HKD", "base_case_distributions_per_share":dps,
+                        "base_case_terminal_equity_value_range_per_share":terminal},
+        "scenarios":{"currency":"HKD",**anchors,
+                     "horizon_note":"截至2026年12月1日每股H股税前港元现值。结构受损时双供和年降持续侵蚀毛利，周期偏弱时前两年需求疲软后恢复，基准由功能升级和新厂爬坡支撑，较乐观情景要求海外良率与排产改善。各路径均以总普通股股本计量五年派息和第六年以后经营价值，按同日中间价换算。"},
+        "valuation_note":issuer["valuation_note"] + f"每股H股对应一股普通股，按1港元兑{rate:.5f}元人民币换算。",
+        "return_model_note":issuer["return_model_note"] + f"H股预测股息与第五年剩余权益均为税前港元。港股通内地个人{config['southbound_dividend_tax_rate']:.0%}代扣仅作用于实际现金股息。",
+        "crosscheck_value_per_share":[hkd(v, rate, unit) for v in issuer["crosscheck_value_per_share"]],
+        "southbound_dividend_tax_rate":config["southbound_dividend_tax_rate"],
+        "cny_per_hkd":rate
     }
 
 
 if __name__ == "__main__":
-    facts = json.loads((HERE / "2026-Q3-input.json").read_text())
-    result = calculate(facts)
-    (HERE / "2026-Q3-output.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    folder = Path(__file__).resolve().parent
+    output = calculate(folder)
+    (folder / f"{output['report_period']}-output.json").write_text(
+        json.dumps(output, ensure_ascii=False, indent=2) + "\n"
+    )

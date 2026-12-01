@@ -44,7 +44,7 @@ coverage/{cn-a|hk}/research_queue.jsonl                    当前 periodic / man
 research/companies/{CN|HK}/{代码}/reports/YYYY-{FY|Q1|H1|Q3}.md 财报周期完整报告
 screening/{cn-a|hk}/value-quality/pool.json                动态重点跟踪池（含可选 track / industry_topic）
 research/industries/catalog.json & topic-routes.json       34 个行业主题与公司行业确定性映射
-research/markets/ah-southbound-bridge.json                 15 对 A/H 发行人与港股通 20%/28% 红利税桥
+research/markets/ah-southbound-bridge.json                 A/H 双代码、港股通可买名单与派息税务原件
 research/markets/domestic-etf-catalog.json                 国内跨资产宽基/国债/黄金/红利防守与赛道 ETF 目录
 research/macro/us-broad-etf/qdii-catalog.json              纳指100 / 标普500 国内 QDII ETF 目录
 research/benchmarks/global-leaders.json                    25 家全球产业龙头对标（不入库、不建队列）
@@ -82,7 +82,7 @@ archive/                                                   退役美股单股资
 
 研究台的活跃股票市场收束为 **A 股（主板/创业板/科创板/北交所）与港股（港股通口径）**：
 
-- **A/H 同发行人统筹与港股通税桥**：公司池在全部市场按发行人合并 A/H 多地上市；[A/H 与港股通桥接表](research/markets/ah-southbound-bridge.json)记录已核对的 15 对 A/H 映射及港股通个人投资者红利税默认口径（H 股与一般非居民港股 20%，境内居民红筹 28%，转让差价 0%，A 股持股满一年 0%）。研究台对港股公司实时展示**港股通税后五年 IRR** 估算，同时不修改公司原生税前持有人回报模型。
+- **A/H 同发行人统筹与港股通税桥**：公司池在全部市场按发行人合并 A/H 多地上市；[A/H 与港股通桥接表](research/markets/ah-southbound-bridge.json)记录沪深港股通可买范围、A/H 两地代码、身份及派息原件和港股通个人投资者红利税口径（H 股现金红利通常扣 20%，部分居民红筹在发行人先扣 10%、余额再扣 20% 且未获抵免时合计扣 28%；A 股个人持股超过一年股息暂免税）。研究台对港股公司实时展示**港股通税后五年 IRR** 估算，同时不修改公司原生税前持有人回报模型。
 - **美股投资接口重构**：不再维护美股单股筛选池与持仓队列（既有资产已归档至 `archive/retired-us-single-stocks/`），改为**美股国内可投宽基 QDII ETF 框架**（[纳指100 / 标普500 目录](research/macro/us-broad-etf/qdii-catalog.json)）配合 **25 家全球产业龙头参照表**（[global-leaders.json](research/benchmarks/global-leaders.json)）服务 A/H 行业和个股对比。
 
 ```bash

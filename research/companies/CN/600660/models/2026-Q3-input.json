@@ -1,0 +1,241 @@
+{
+  "symbol": "CN:600660",
+  "report_period": "2026-Q3",
+  "as_of": "2026-12-01T16:00:00+08:00",
+  "units": "金额亿元人民币，股数亿股；增长率、税率、利润率均为小数。年序从估值日起按整年。",
+  "sources": {
+    "q3": "https://static.cninfo.com.cn/finalpage/2026-10-21/1225612062.PDF",
+    "h1": "https://static.cninfo.com.cn/finalpage/2026-08-19/1225479532.PDF",
+    "fy": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0324/2026032400269.pdf",
+    "shares": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1102/2026110202316.pdf",
+    "h_dividend": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0909/2026090900250.pdf",
+    "q1": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042101240.pdf"
+  },
+  "facts": {
+    "q3_pages": "三季报1至2页汇兑及累计数字，4至8页合并资产负债与经营损益，10至11页现金，12至15页母公司。10月已发行股月报无库存股。",
+    "shares_a": 20.02986332,
+    "shares_h": 6.067572,
+    "group_cash_equivalent": 214.87115845,
+    "investments_trading": 10.09542675,
+    "declared_dividend_payable": 6.89662926,
+    "debts": {
+      "short_borrowings": 98.48754943,
+      "due_one_year": 37.09805867,
+      "long_borrowings": 50.81237775,
+      "bonds_long": 14.99759929,
+      "leases_noncurrent": 2.97915057,
+      "other_current_liabilities_ceiling": 20.83572932,
+      "long_payables": 0.41716237
+    },
+    "parent_retained": 86.67059178,
+    "parent_cash": 189.92899061,
+    "minority_equity": -0.01703226,
+    "nine_month_sales": 341.22791889,
+    "nine_month_prior_sales": 333.0190793,
+    "nine_month_pretax": 71.24973951,
+    "prior_nine_month_pretax": 85.77135182,
+    "nine_month_fx_loss": 10.669817,
+    "prior_nine_month_fx_gain": 4.805614,
+    "h1_pretax": 46.38346946,
+    "prior_h1_pretax": 57.94320749,
+    "h1_fx_loss": 8.026316,
+    "prior_h1_fx_gain": 6.015511,
+    "annual_sales_2025": 457.87,
+    "h1_committed_capex": 46.77945,
+    "prior_y_capex": 61.64,
+    "current_y_management_capex_plan": 77.3,
+    "parent_nine_month_net_profit": 73.14667124
+  },
+  "assumptions": {
+    "starting_sales_note": "以FY25加上26年前三季同比收入差额估算末十二月起点；FY25按年报口径取到两位小数。",
+    "cash_and_capex_note": "9月底现金等价物加九成交易性金融资产并扣已宣告未付股利。超短融不单列，以其他流动负债上限计入融资；不再从经营周转额扣同一项目。前三年资本开支含H1未入表合同承诺，净投入已包括资产更新，原有在建不另加。研发全部留在营业利润率。",
+    "parent_note": "期初不释放母公司现金池。以后按预测集团权益利润乘净上划比例，扣除当年母公司支出后可用作现金和新增法定利润的预算近似。分配利润另按2025年已实行的10%提取公积，期初亦预留三季母公司利润相应金额。该约束只限制付款，不计入合并价值。",
+    "tax": 0.19,
+    "depreciation_fraction_sales": 0.068,
+    "operating_cash_fraction_sales": 0.12,
+    "trading_assets_recovery": 0.9,
+    "cash_interest": 0.012,
+    "debt_repayment_fraction_of_opening": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ],
+    "end_growth_start_note": "第6至10年收入增长与营业利润率线性过渡到稳态。以稳态增量资本回报率还原销售需投入资本（含经营现金）。基准低高端采用同一显性经营预算及分红，只改变折现率和稳态回报。",
+    "parent_reserve_policy": 0.1
+  },
+  "paths": {
+    "base": {
+      "growth": [
+        0.035,
+        0.045,
+        0.055,
+        0.05,
+        0.04
+      ],
+      "margin": [
+        0.222,
+        0.222,
+        0.226,
+        0.228,
+        0.228
+      ],
+      "capex": [
+        65,
+        64,
+        60,
+        57,
+        55
+      ],
+      "working_capital_per_sales": 0.16,
+      "min_cash_ratio": 0.12,
+      "payout": 0.6,
+      "upstream": 0.7,
+      "borrowing_rate": 0.023,
+      "end_margin": 0.215,
+      "end_growth": 0.025,
+      "delayed_fraction": 0.12,
+      "delay_years": 3,
+      "recovery": 0.97
+    },
+    "structural_bear": {
+      "growth": [
+        -0.05,
+        -0.03,
+        0,
+        0.01,
+        0.015
+      ],
+      "margin": [
+        0.19,
+        0.167,
+        0.15,
+        0.15,
+        0.15
+      ],
+      "capex": [
+        54,
+        47,
+        39,
+        35,
+        34
+      ],
+      "working_capital_per_sales": 0.25,
+      "min_cash_ratio": 0.16,
+      "payout": 0.4,
+      "upstream": 0.48,
+      "borrowing_rate": 0.045,
+      "end_margin": 0.145,
+      "end_growth": 0.005,
+      "delayed_fraction": 0.27,
+      "delay_years": 5,
+      "recovery": 0.9
+    },
+    "cyclical_bear": {
+      "growth": [
+        -0.02,
+        0,
+        0.04,
+        0.05,
+        0.04
+      ],
+      "margin": [
+        0.192,
+        0.19,
+        0.203,
+        0.212,
+        0.218
+      ],
+      "capex": [
+        57,
+        54,
+        49,
+        48,
+        48
+      ],
+      "working_capital_per_sales": 0.21,
+      "min_cash_ratio": 0.14,
+      "payout": 0.55,
+      "upstream": 0.59,
+      "borrowing_rate": 0.032,
+      "end_margin": 0.205,
+      "end_growth": 0.02,
+      "delayed_fraction": 0.16,
+      "delay_years": 4,
+      "recovery": 0.95
+    },
+    "bull": {
+      "growth": [
+        0.065,
+        0.08,
+        0.08,
+        0.07,
+        0.06
+      ],
+      "margin": [
+        0.227,
+        0.232,
+        0.238,
+        0.239,
+        0.24
+      ],
+      "capex": [
+        72,
+        75,
+        72,
+        69,
+        66
+      ],
+      "working_capital_per_sales": 0.16,
+      "min_cash_ratio": 0.12,
+      "payout": 0.67,
+      "upstream": 0.76,
+      "borrowing_rate": 0.022,
+      "end_margin": 0.227,
+      "end_growth": 0.03,
+      "delayed_fraction": 0.08,
+      "delay_years": 2,
+      "recovery": 0.99
+    }
+  },
+  "valuation": {
+    "structural_bear": {
+      "path": "structural_bear",
+      "equity_rate": 0.115,
+      "asset_rate": 0.11,
+      "incremental_return": 0.09
+    },
+    "cyclical_bear": {
+      "path": "cyclical_bear",
+      "equity_rate": 0.104,
+      "asset_rate": 0.099,
+      "incremental_return": 0.14
+    },
+    "base_low": {
+      "path": "base",
+      "equity_rate": 0.096,
+      "asset_rate": 0.092,
+      "incremental_return": 0.16
+    },
+    "base_high": {
+      "path": "base",
+      "equity_rate": 0.087,
+      "asset_rate": 0.085,
+      "incremental_return": 0.19
+    },
+    "bull": {
+      "path": "bull",
+      "equity_rate": 0.086,
+      "asset_rate": 0.08,
+      "incremental_return": 0.21
+    }
+  },
+  "crosscheck": {
+    "year_five_nopat_multiples": [
+      13,
+      16
+    ],
+    "note": "独立资本化第5年正常经营税后利润，13–16倍对应6.25%–7.69%的经营盈利率，考虑再投和约2%–3%长期增长；再接相同净金融桥、已付现金与股数。倍数为研究假设。"
+  }
+}
