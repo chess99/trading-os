@@ -7,6 +7,8 @@
   },
   "scripts": {
     "data": "node scripts/build-research-data.mjs",
+    "predesk": "npm run data",
+    "desk": "python3 scripts/refresh-turnover.py --serve",
     "predev": "npm run data",
     "dev": "vinext dev",
     "prebuild": "npm run data",

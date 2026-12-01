@@ -92,6 +92,7 @@ export async function fetchEastmoneyQuotes(tickers: string[]): Promise<Quote[]> 
     fltt: "2",
   });
   const response = await fetch(`${EASTMONEY_ENDPOINT}?${params.toString()}`, {
+    signal: AbortSignal.timeout(8000),
     headers: {
       Accept: "application/json",
       Referer: "https://quote.eastmoney.com/",

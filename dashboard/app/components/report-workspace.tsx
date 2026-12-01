@@ -4,58 +4,47 @@ import { loadCatalog, loadQuotes, formatDate, formatIrr, formatPrice, returnIrr,
   EQUITY_MARKET_LABELS, currencyLabel, type Catalog, type Company, type Quote, type ReportVersion } from "../lib/research";
 import { CYCLE_STAGE_LABELS, LIQUIDITY_TIER_LABELS, MACRO_ALIGN_LABELS, QUALITY_LABELS, TRACK_LABELS,
   scenarioAsymmetry, scenarioRulerPositions, southboundAfterTaxIrr } from "../lib/decision-metrics.mjs";
+import { checkedEvents, checkedTurnover, loadExecutionSnapshot } from "../lib/execution-snapshot.mjs";
+import { matchingQuoteCurrency } from "../lib/market-quotes.mjs";
 import { readingContext } from "../lib/display-policy.mjs";
 import { loadPublicationDirectory, type PublicationDirectory } from "../lib/publications";
-import { researchHeadings } from "../lib/research-headings.mjs";
+import { researchHeadings, researchLinkDefinitions } from "../lib/research-headings.mjs";
 import { ResearchMarkdown } from "./research-markdown";
 import "../standards.css";
 
 type Scope = "quality_pool" | "independent" | "all_standard";
-const AUDIT_SECTION_RE = /资本|权益桥|母子|法医|审计|复算|来源/u;
+function matchesScope(company: Company, scope: Scope) {
+  if (!company.reports.length) return false;
+  if (scope === "independent") return !company.inQualityPool && !!company.basisReportPath && !!company.standardId;
+  return scope === "all_standard" || company.inQualityPool;
+}
+const AUDIT_SECTION_RE = /权益桥|母子资金|法医|审计|复算|来源|模型输入/u;
 
-function splitAuditSections(markdown: string) {
+function splitAuditSections(markdown: string, headings: ReturnType<typeof researchHeadings>) {
   const lines = markdown.split(/\r?\n/u);
-  const sections: { title: string; body: string; isAudit: boolean }[] = [];
-  let currentTitle = "";
-  let buffer: string[] = [];
-  let inCode = false;
-  for (const line of lines) {
-    if (/^\s*```/u.test(line)) inCode = !inCode;
-    const match = !inCode ? /^##\s+(.+)$/u.exec(line) : null;
-    if (match) {
-      if (buffer.length) {
-        sections.push({
-          title: currentTitle,
-          body: buffer.join("\n"),
-          isAudit: Boolean(currentTitle) && AUDIT_SECTION_RE.test(currentTitle),
-        });
-      }
-      currentTitle = match[1].trim();
-      buffer = [line];
-    } else {
-      buffer.push(line);
-    }
-  }
-  if (buffer.length) {
-    sections.push({
-      title: currentTitle,
-      body: buffer.join("\n"),
-      isAudit: Boolean(currentTitle) && AUDIT_SECTION_RE.test(currentTitle),
-    });
-  }
-  return sections;
+  const definitions = researchLinkDefinitions(markdown);
+  const starts = [0, ...headings.filter(h => h.depth === 2 && h.line > 1).map(h => h.line - 1)];
+  return starts.map((start, index) => {
+    const end = starts[index + 1] ?? lines.length;
+    const entries = headings.filter(h => h.line > start && h.line <= end);
+    const title = entries.find(h => h.line === start + 1 && h.depth === 2)?.label ?? "";
+    return { title, body: lines.slice(start, end).join("\n") + (definitions ? "\n\n" + definitions : ""), isAudit: AUDIT_SECTION_RE.test(title),
+      headings: entries.map(h => ({ ...h, line: h.line - start })) };
+  });
 }
 
 export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [publications, setPublications] = useState<PublicationDirectory>({ documents: [], companyReportPaths: [] });
+  const [plannedAmount, setPlannedAmount] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [scope, setScope] = useState<Scope>(initialTicker ? "all_standard" : "quality_pool");
   const [selectedTicker, setSelectedTicker] = useState(initialTicker ?? "");
   const [version, setVersion] = useState<string | null>(null);
   const [market, setMarket] = useState("all");
   const [query, setQuery] = useState("");
-  const [readingMode, setReadingMode] = useState<"full" | "concise">("full");
+  const [mode, setReadingMode] = useState<"full" | "concise" | null>(null);
+  const [execution, setExecution] = useState<Awaited<ReturnType<typeof loadExecutionSnapshot>>>(null);
   const [content, setContent] = useState<{ path: string; body: string } | null>(null);
   const [bodyError, setBodyError] = useState<{ path: string; message: string } | null>(null);
   const [quoteSnapshot, setQuoteSnapshot] = useState<{ ticker: string; quote: Quote } | null>(null);
@@ -75,7 +64,8 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
         setScope(requestedScope);
       }
       if (!initialTicker) {
-        const rows = data.companies.filter((company) => company.inQualityPool && company.reports.length);
+        const scope = requestedScope === "independent" || requestedScope === "all_standard" ? requestedScope : "quality_pool";
+        const rows = data.companies.filter((company) => matchesScope(company, scope));
         setSelectedTicker(rows.sort((a, b) => a.ticker.localeCompare(b.ticker))[0]?.ticker ?? "");
       }
     }).catch((e: Error) => { if (e.name !== "AbortError") setError(e.message); });
@@ -83,6 +73,7 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
   }, [initialTicker]);
   const selected = useMemo(() => catalog?.companies.find((company) => company.ticker === selectedTicker && (market === "all" || company.market === market)) ?? null, [catalog, selectedTicker, market]);
   const context = readingContext(selected, version) as { report: ReportVersion | null; live: boolean; historical: boolean };
+  const readingMode = mode ?? (context.live ? "concise" : "full");
   const path = context.report?.path ?? "";
   useEffect(() => {
     if (!path) return;
@@ -98,6 +89,7 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
     if (!selected || !context.live) return;
     const controller = new AbortController();
     const ticker = selected.ticker;
+    loadExecutionSnapshot(controller.signal).then(data => { if (!controller.signal.aborted) setExecution(data); }).catch(() => {});
     loadQuotes([ticker], controller.signal).then((quotes) => setQuoteSnapshot(quotes[0] ? { ticker, quote: quotes[0] } : null))
       .catch((e: Error) => { if (e.name !== "AbortError") setQuoteSnapshot(null); });
     return () => controller.abort();
@@ -107,25 +99,25 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
   const asym = context.live && selected ? scenarioAsymmetry(selected, quote) : null;
   const baseIrr = context.live && selected ? returnIrr(selected, quote, 5) : null;
   const afterTax = context.live && selected ? southboundAfterTaxIrr(selected, quote, 5) : null;
-  const ruler = context.live && selected?.scenarios ? scenarioRulerPositions(selected.scenarios, quote?.price) : null;
+  const ruler = context.live && selected?.scenarios ? scenarioRulerPositions(selected.scenarios, matchingQuoteCurrency(quote, selected.scenarios.currency) ? quote?.price : null) : null;
+  const turnover = selected && context.live ? checkedTurnover(execution, selected) : null;
+  const events = selected && context.live ? checkedEvents(execution, selected) : [];
   const headings = useMemo(() => researchHeadings(markdown), [markdown]);
-  const conciseSections = useMemo(() => (readingMode === "concise" && markdown ? splitAuditSections(markdown) : []), [readingMode, markdown]);
+  const conciseSections = useMemo(() => (readingMode === "concise" && markdown ? splitAuditSections(markdown, headings) : []), [readingMode, markdown, headings]);
   const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
-  const rows = (catalog?.companies ?? []).filter((company) => company.reports.length
-    && (market === "all" || company.market === market)
-    && (scope === "all_standard" || (scope === "independent" ? (!company.inQualityPool && company.display.eligible) : company.inQualityPool)))
+  const rows = (catalog?.companies ?? []).filter((company) => matchesScope(company, scope) && (market === "all" || company.market === market))
     .filter((company) => [company.name, company.ticker, company.industry].join(" ").toLowerCase().includes(query.trim().toLowerCase()))
     .sort((a, b) => a.ticker.localeCompare(b.ticker));
-  const independentCount = useMemo(() => (catalog?.companies ?? []).filter((company) => company.reports.length && !company.inQualityPool && company.display.eligible).length, [catalog]);
+  const independentCount = useMemo(() => (catalog?.companies ?? []).filter((company) => matchesScope(company, "independent")).length, [catalog]);
   function choose(company: Company) {
-    setSelectedTicker(company.ticker); setVersion(null); setQuoteSnapshot(null);
+    setPlannedAmount(""); setSelectedTicker(company.ticker); setVersion(null); setQuoteSnapshot(null);
     window.history.replaceState({}, "", `/reports/${company.ticker}`);
   }
   if (error) return <main className="standards-workspace"><h1>研报库</h1><p role="alert">{error}</p></main>;
   return <main className="standards-workspace standards-reader">
     <aside className="standards-library"><h1>研报库</h1><p>每个财报周期保留一份完整研究，同周期重写直接更新原文件。</p>
       <label>市场<select aria-label="研报市场" disabled={!catalog} value={market} onChange={(e) => { setMarket(e.target.value); setSelectedTicker(""); setVersion(null); setQuoteSnapshot(null); }}>{Object.entries(EQUITY_MARKET_LABELS).map(([id,label]) => <option key={id} value={id}>{label}</option>)}</select></label>
-      <label>公司范围<select aria-label="研报公司范围" disabled={!catalog} value={scope} onChange={(event) => setScope(event.target.value as Scope)}><option value="quality_pool">重点跟踪池 · {catalog?.scope.count ?? "—"}家</option><option value="independent">独立研究与非池 · {independentCount}家</option><option value="all_standard">全部归档</option></select></label>
+      <label>公司范围<select aria-label="研报公司范围" disabled={!catalog} value={scope} onChange={(event) => { const next = event.target.value as Scope; setScope(next); if (selected && !matchesScope(selected, next)) { setSelectedTicker(""); setVersion(null); setQuoteSnapshot(null); window.history.replaceState({}, "", `/reports?scope=${next}`); } }}><option value="quality_pool">重点跟踪池 · {catalog?.scope.count ?? "—"}家</option><option value="independent">独立研究与非池 · {independentCount}家</option><option value="all_standard">全部归档</option></select></label>
       <input aria-label="搜索研报" placeholder="公司、代码、行业" value={query} onChange={(event) => setQuery(event.target.value)} />
       <p>{rows.length} 家有研究报告</p>
       {catalog && !rows.length && <p>该范围尚无已完成研报。</p>}
@@ -198,6 +190,8 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
                 )}
               </span>
             )}
+            {turnover ? <a href={turnover.source}>20 日均成交额 {(turnover.amount / 1e4).toFixed(0)} 万 {turnover.currency} · 截至 {turnover.periodEnd}</a> : <span>20 日均成交额待核</span>}
+            {selected.decisionProfile?.execution_notes?.southbound_inclusion_risk === "watch" && <span className="is-warn-text">研究提示港股通调出风险</span>}
             {selected.decisionProfile?.execution_notes?.liquidity_tier && (
               <span>流动性：{LIQUIDITY_TIER_LABELS[selected.decisionProfile.execution_notes.liquidity_tier]}</span>
             )}
@@ -206,6 +200,14 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
             )}
           </div>
 
+          {turnover && turnover.amount > 0 && <details className="ic-review-highlights">
+            <summary>测算计划成交金额</summary>
+            <label>金额（万 {turnover.currency}） <input type="number" min="0" value={plannedAmount} onChange={event => setPlannedAmount(event.target.value)} /></label>
+            {Number(plannedAmount) > 0 && <p>占 20 日均成交额 {formatIrr(Number(plannedAmount) * 1e4 / turnover.amount)}。按日均成交额的 10% 参与测算，约需 {Math.ceil(Number(plannedAmount) * 1e4 / (turnover.amount * .1))} 个交易日。</p>}
+          </details>}
+          <details className="ic-review-highlights"><summary>公告与未来六个月交易日历（{events.length} 条已核实）</summary>
+            {events.length ? events.map(event => <p key={event.date + event.note}><a href={event.source}>{event.date} · {event.note}</a></p>) : <p>当前缺少已核实的公告或事件记录。</p>}
+          </details>
           {selected.decisionProfile?.thesis_breakers?.length ? (
             <div className="ic-kill-switches">
               <strong>置顶改判条件（Kill-Switch）</strong>
@@ -249,10 +251,10 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
                   section.isAudit ? (
                     <details key={`${section.title}-${idx}`} className="ic-audit-details">
                       <summary>展开审计底稿：{section.title}</summary>
-                      <ResearchMarkdown markdown={section.body} sourcePath={context.report!.sourcePath} headings={researchHeadings(section.body)} links={publications} />
+                      <ResearchMarkdown markdown={section.body} sourcePath={context.report!.sourcePath} headings={section.headings} links={publications} />
                     </details>
                   ) : (
-                    <ResearchMarkdown key={`${section.title}-${idx}`} markdown={section.body} sourcePath={context.report!.sourcePath} headings={researchHeadings(section.body)} links={publications} />
+                    <ResearchMarkdown key={`${section.title}-${idx}`} markdown={section.body} sourcePath={context.report!.sourcePath} headings={section.headings} links={publications} />
                   ),
                 )}
               </article>

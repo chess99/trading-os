@@ -35,7 +35,7 @@ function Trend({ series }: { series: Series }) {
   </figure>;
 }
 
-export function IndustryIndicators({ path }: { path: string }) {
+export function IndustryIndicators({ path, compact = false }: { path: string; compact?: boolean }) {
   const [result, setResult] = useState<{ path: string; data?: Indicators; error?: string }>({ path: "" });
   const [selected, setSelected] = useState("");
   const [rankingId, setRankingId] = useState("");
@@ -54,6 +54,15 @@ export function IndustryIndicators({ path }: { path: string }) {
   const sources = new Map(data.sources.map((s) => [s.id, s]));
   const today = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   const due = today >= data.reviewAfter;
+  if (compact) return <div className="playbook-subcard">
+    <strong>核心指标 · 核验于 {data.checkedOn}{due ? " · 已到复核期" : ""}</strong>
+    {data.headlines.slice(0,3).map(id => {
+      const metric = data.series.find(item => item.id === id);
+      const point = metric?.points.at(-1);
+      if (!metric || !point) return null;
+      return <p key={id}><a href={sources.get(point.sourceId)?.url}>{metric.label} · {format(point.value)}{point.value != null && metric.unit} · {periodLabel(point.period, metric.frequency)}</a></p>;
+    })}
+  </div>;
   return <section className="industry-indicators" aria-label="行业运行指标">
     <header><h2>{data.title}</h2><p>资料核验 {data.checkedOn}{due ? " · 已到复核期" : ""}</p></header>
     {due && <p className="indicator-update-notice">当前显示已核验资料。建议复核日期 {data.reviewAfter} 已到，请以各发布机构的新月报确认最新状态。</p>}

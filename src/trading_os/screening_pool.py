@@ -514,6 +514,13 @@ class QualityPoolStore:
             for symbol in pool.universe["securities"]
         ):
             raise QualityPoolError("证券清单与目标市场不一致")
+        bridge = self.root / "research/markets/ah-southbound-bridge.json"
+        if self.market == "hk" and bridge.exists():
+            rules = json.loads(bridge.read_text(encoding="utf-8"))
+            excluded = set(rules.get("researchOnly", {}).get("symbols", []))
+            conflicts = sorted(company.symbol for company in pool.companies if company.symbol in excluded)
+            if conflicts:
+                raise QualityPoolError(f"港股通不可买标的仅供独立研究：{', '.join(conflicts)}")
         path = (self.root / pool.methodology).resolve()
         if not path.is_relative_to(self.root) or not path.is_file():
             raise QualityPoolError("methodology 必须指向仓库内存在的文件")

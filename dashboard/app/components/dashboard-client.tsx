@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cleanCompanyName, formatDate, formatIrr, formatPrice, loadCatalog, loadQuotes,
-  pricePosition, returnIrr, STATUS_META, EQUITY_MARKET_LABELS, currencyLabel,
+  pricePosition, returnIrr, dashboardFunds, STATUS_META, EQUITY_MARKET_LABELS, currencyLabel,
   type Catalog, type Company, type Quote } from "../lib/research";
 import { currentResults, scopedCompanies, progressCounts, DISPLAY_LABELS } from "../lib/display-policy.mjs";
 import { compareResearchMapRows } from "../lib/opportunity-sort.mjs";
@@ -9,6 +9,7 @@ import { CYCLE_STAGE_LABELS, MACRO_ALIGN_LABELS, QUALITY_LABELS, TRACK_LABELS,
   matchesDecisionLens, scenarioAsymmetry, southboundAfterTaxIrr } from "../lib/decision-metrics.mjs";
 import "../standards.css";
 import { ScreeningClient } from "./screening-client";
+import { loadExecutionSnapshot } from "../lib/execution-snapshot.mjs";
 import { WarRoomPanel } from "./war-room-panel";
 
 type View = "war_room" | "current" | "progress" | "market" | "pool";
@@ -41,6 +42,7 @@ export function DashboardClient() {
   const [limit, setLimit] = useState(80);
   const [quotes, setQuotes] = useState<Map<string, Quote>>(new Map());
   const [quoteRefreshing, setQuoteRefreshing] = useState(false);
+  const [execution, setExecution] = useState<Awaited<ReturnType<typeof loadExecutionSnapshot>>>(null);
   const [quoteAt, setQuoteAt] = useState<string | null>(null);
   const search = useRef<HTMLInputElement>(null);
   const methodology = useRef<HTMLDialogElement>(null);
@@ -62,17 +64,19 @@ export function DashboardClient() {
   const accepted: Company[] = useMemo(() => currentResults(marketCompanies, scope), [marketCompanies, scope]);
   const scoped: Company[] = useMemo(() => scopedCompanies(marketCompanies, scope), [marketCompanies, scope]);
   const counts = useMemo(() => progressCounts(marketCompanies, scope), [marketCompanies, scope]);
-  const warRoomEtfs = useMemo(() => (catalog?.environment?.domesticEtfs?.crossAssetBenchmarks ?? []).map((etf) => etf.ticker), [catalog]);
+  const warRoomEtfs = useMemo(() => dashboardFunds(catalog?.environment).map((etf) => etf.ticker), [catalog]);
   const refreshQuotes = useCallback(async (signal?: AbortSignal) => {
     if (!catalog || (view !== "current" && view !== "war_room")) return;
     const generation = ++quoteGeneration.current; lastRequest.current = Date.now(); setQuoteRefreshing(true);
     const clearQuoteSnapshot = () => { setQuotes(new Map()); setQuoteAt(null); };
     try {
-      // Exactly the same eligible set as the current table; war_room adds cross-asset ETF benchmarks.
-      const companyTickers = accepted.map((company) => company.ticker);
+      const pool = view === "war_room" ? currentResults(catalog.companies) as Company[] : accepted;
+      const companyTickers = pool.map((company) => company.ticker);
       const tickers = view === "war_room" ? [...new Set([...companyTickers, ...warRoomEtfs])] : companyTickers;
-      const rows = await loadQuotes(tickers, signal);
+      const [rows, snapshot] = await Promise.all([loadQuotes(tickers, signal),
+        view === "war_room" ? loadExecutionSnapshot(signal).catch(() => null) : null]);
       if (signal?.aborted || generation !== quoteGeneration.current) return;
+      setExecution(snapshot);
       if (rows.length) {
         setQuotes(new Map(rows.map((quote) => [quote.ticker, quote])));
         setQuoteAt(rows.map((quote) => quote.quoteAt).filter((date): date is string => Boolean(date)).sort().at(-1) ?? null);
@@ -85,7 +89,7 @@ export function DashboardClient() {
     const controller = new AbortController();
     const initial = window.setTimeout(() => void refreshQuotes(controller.signal), 0);
     const refreshIfDue = () => {
-      if (document.visibilityState === "visible" && (market !== "CN" || isChinaMarketOpen())
+      if (document.visibilityState === "visible" && (view === "war_room" || market !== "CN" || isChinaMarketOpen())
         && Date.now() - lastRequest.current >= QUOTE_REFRESH_INTERVAL_MS) void refreshQuotes(controller.signal);
     };
     const interval = window.setInterval(refreshIfDue, 60_000);
@@ -218,6 +222,7 @@ export function DashboardClient() {
         <WarRoomPanel
           catalog={catalog}
           quotes={quotes}
+          snapshot={execution}
           quoteAt={quoteAt}
           quoteRefreshing={quoteRefreshing}
           onRefreshQuotes={() => void refreshQuotes()}

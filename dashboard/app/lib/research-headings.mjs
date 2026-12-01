@@ -42,6 +42,14 @@ export function researchHeadings(markdown) {
   return headings;
 }
 
+// Reference definitions belong to the whole document, including when the
+// reader displays individual sections inside collapsible audit panels.
+export function researchLinkDefinitions(markdown) {
+  const lines = markdown.split(/\r?\n/u);
+  return parser.parse(markdown).children.filter(node => node.type === "definition")
+    .map(node => lines.slice(node.position.start.line - 1, node.position.end.line).join("\n")).join("\n");
+}
+
 export function fragmentId(hash) {
   try { return decodeURIComponent(hash.replace(/^#/u, "")); }
   catch { return ""; }

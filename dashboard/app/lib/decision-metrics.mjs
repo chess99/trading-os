@@ -1,4 +1,5 @@
 import { matchingQuoteCurrency } from "./market-quotes.mjs";
+import { checkedEvents, checkedTurnover, DEFAULT_IRR_HURDLE, MIN_DAILY_TURNOVER, recentQuote } from "./execution-snapshot.mjs";
 import { calculateIrrRange } from "./irr.mjs";
 import { isCurrentResult } from "./display-policy.mjs";
 
@@ -110,7 +111,8 @@ export function scenarioAsymmetry(company, quote) {
  * @returns {{ taxRate: number, irr: { low: number | null, midpoint: number | null, high: number | null } } | null}
  */
 export function southboundAfterTaxIrr(company, quote, horizonYears = 5) {
-  if (!company || company.market !== "HK" || company.ahBridge?.southboundUnavailableOn) return null;
+  if (!company || company.market !== "HK" || company.tradability?.eligible === false || company.ahBridge?.southboundUnavailableOn
+      || company.decisionProfile?.execution_notes?.southbound_inclusion_risk === "unavailable") return null;
   if (!isCurrentResult(company, "all_standard") || company.returnModelDisplayIssue) return null;
   if (!company.returnModel || company.returnModel.model_as_of !== company.informationCutoff) return null;
   if (!matchingQuoteCurrency(quote, company.returnModel.currency)) return null;
@@ -167,7 +169,9 @@ export function matchesDecisionLens(company, quote, lens = "all") {
  */
 export function isActionableCompany(company) {
   return isCurrentResult(company, "quality_pool")
-    && company?.tradability?.eligible !== false
+    && company?.status === "covered"
+    && company?.tradability?.eligible === true
+    && company?.decisionProfile?.execution_notes?.southbound_inclusion_risk !== "unavailable"
     && !company?.ahBridge?.southboundUnavailableOn;
 }
 
@@ -182,7 +186,7 @@ export function effectiveAnnualIrr(company, quote, horizonYears = 5) {
   if (!company || !isCurrentResult(company, "all_standard") || company.returnModelDisplayIssue) return null;
   if (!company.returnModel || company.returnModel.model_as_of !== company.informationCutoff) return null;
   if (!matchingQuoteCurrency(quote, company.returnModel.currency)) return null;
-  if (company.market === "HK" && !company.ahBridge?.southboundUnavailableOn) {
+  if (company.market === "HK") {
     const post = southboundAfterTaxIrr(company, quote, horizonYears);
     if (post?.irr?.midpoint != null) {
       return {
@@ -193,6 +197,7 @@ export function effectiveAnnualIrr(company, quote, horizonYears = 5) {
         taxRate: post.taxRate,
       };
     }
+    return null;
   }
   const base = calculateIrrRange(quote?.price, company.returnModel, horizonYears);
   if (!base || base.midpoint == null) return null;
@@ -236,99 +241,81 @@ function priceValuationZone(company, price) {
  * @param {Map<string, any> | Record<string, any>} [quotesMap]
  * @param {any[]} [ahPairs]
  * @param {number | null} [hkdCnyRate]
+ * @param {{snapshot?: any, hurdle?: number, now?: number, requireTurnover?: boolean}} [options]
  */
-export function classifyWarRoomBuckets(companies, quotesMap = new Map(), ahPairs = [], hkdCnyRate = null) {
-  const actionable = (companies ?? []).filter(isActionableCompany);
-  const enrich = (company) => {
+export function classifyWarRoomBuckets(companies, quotesMap = new Map(), ahPairs = [], hkdCnyRate = null, options = {}) {
+  const { snapshot, hurdle = DEFAULT_IRR_HURDLE, now = Date.now(), requireTurnover = false } = options;
+  const actionable = companies.filter(company => isActionableCompany(company)
+    && !company.returnModelDisplayIssue && company.decisionProfile?.execution_notes?.liquidity_tier !== "low");
+  const priced = new Map();
+  const coreDefense = [];
+  const inflectionOdds = [];
+  const pendingLiquidity = new Set();
+  for (const company of actionable) {
     const quote = quoteForCompany(company, quotesMap);
-    const asym = scenarioAsymmetry(company, quote);
-    const irr = effectiveAnnualIrr(company, quote, 5);
-    const price = quote && matchingQuoteCurrency(quote, company.quoteCurrency) ? quote.price : null;
-    const lowRatio = price != null && company.valueRange?.low > 0 ? price / company.valueRange.low : null;
-    return { company, quote, price, asym, irr, lowRatio, zone: priceValuationZone(company, price) };
-  };
-
-  const scoreCore = (row) => {
-    let score = 0;
-    if (row.asym?.downsideCovered) score += 40;
-    else if (row.lowRatio != null && row.lowRatio <= 1.0) score += 25;
-    else if (row.lowRatio != null && row.lowRatio <= 1.1) score += 10;
-    if (row.irr?.midpoint != null) score += Math.min(35, Math.max(-10, row.irr.midpoint * 200));
-    if (row.company.scenarios) score += 5;
-    return score;
-  };
-
-  const coreDefense = actionable
-    .filter((company) => {
-      const track = company.track ?? "compounder";
-      const quality = company.decisionProfile?.business_quality;
-      const isA = quality ? quality === "A" : company.qualityTier === "core_moat";
-      const riskOk = company.decisionProfile ? company.decisionProfile.downside_risk !== "high" : true;
-      const macroOk = company.industryState?.macroAlignment !== "headwind";
-      return track === "compounder" && isA && riskOk && macroOk;
-    })
-    .map(enrich)
-    .filter((row) => !row.asym || row.asym.bullUpside > -0.1)
-    .sort((a, b) => scoreCore(b) - scoreCore(a)
-      || String(b.company.acceptedAt ?? "").localeCompare(String(a.company.acceptedAt ?? ""))
-      || a.company.ticker.localeCompare(b.company.ticker))
-    .slice(0, 8);
-
-  const scoreInflection = (row) => {
-    let score = 0;
-    if (row.asym?.downsideCovered) score += 50;
-    else if (row.asym?.oddsRatio != null && Number.isFinite(row.asym.oddsRatio)) score += Math.min(40, row.asym.oddsRatio * 8);
-    if (row.irr?.midpoint != null) score += Math.min(25, Math.max(-10, row.irr.midpoint * 150));
-    if (row.company.track === "inflection_growth") score += 8;
-    if (row.company.industryState?.cycleStage === "inflection_bottom") score += 6;
-    if (row.company.scenarios) score += 4;
-    return score;
-  };
-
-  const inflectionOdds = actionable
-    .filter((company) => company.track === "inflection_growth"
-      || company.industryState?.cycleStage === "inflection_bottom"
-      || company.industryState?.cycleStage === "upcycle_tight"
-      || company.industryState?.inflectionCandidate === true)
-    .map(enrich)
-    .sort((a, b) => scoreInflection(b) - scoreInflection(a)
-      || String(b.company.acceptedAt ?? "").localeCompare(String(a.company.acceptedAt ?? ""))
-      || a.company.ticker.localeCompare(b.company.ticker))
-    .slice(0, 8);
-
-  const bySymbol = new Map((companies ?? []).map((company) => [company.symbol, company]));
-  const ahComparisons = (ahPairs ?? []).flatMap((pair) => {
-    const aComp = bySymbol.get(pair.aSymbol);
-    const hComp = bySymbol.get(pair.hSymbol);
-    if (!aComp || !hComp || !isCurrentResult(aComp, "all_standard") || !isCurrentResult(hComp, "all_standard")) {
-      return [];
+    if (!recentQuote(quote, company.quoteCurrency, now)) continue;
+    const turnover = checkedTurnover(snapshot, company, now);
+    if (turnover && turnover.amount < MIN_DAILY_TURNOVER) continue;
+    if (checkedEvents(snapshot, company, now).some(event => event.kind === "breaker" && event.status === "triggered")) continue;
+    const row = { company, quote, price: quote.price, turnover, turnoverPending: !turnover, asym: scenarioAsymmetry(company, quote), irr: effectiveAnnualIrr(company, quote) };
+    priced.set(company.symbol, row);
+    if (!row.asym || !row.irr) continue;
+    const core = company.track === "compounder" && company.decisionProfile?.business_quality === "A"
+      && company.decisionProfile.downside_risk !== "high" && company.industryState?.macroAlignment !== "headwind"
+      && row.price > company.scenarios.structural_bear && row.price <= company.scenarios.base_low && row.irr.midpoint >= hurdle;
+    const inflection = matchesDecisionLens(company, quote, "inflection_odds") && row.asym.oddsRatio > 3
+      && row.price > company.scenarios.structural_bear && row.irr.midpoint > 0;
+    if (!core && !inflection) continue;
+    if (!turnover) {
+      pendingLiquidity.add(company.symbol);
+      if (requireTurnover) continue;
     }
-    const aQuote = quoteForCompany(aComp, quotesMap);
-    const hQuote = quoteForCompany(hComp, quotesMap);
-    const aIrr = effectiveAnnualIrr(aComp, aQuote, 5);
-    const hAfterTax = effectiveAnnualIrr(hComp, hQuote, 5);
-    const aPrice = aQuote && matchingQuoteCurrency(aQuote, "CNY") ? aQuote.price : null;
-    const hPrice = hQuote && matchingQuoteCurrency(hQuote, "HKD") ? hQuote.price : null;
-    const validRate = typeof hkdCnyRate === "number" && Number.isFinite(hkdCnyRate) && hkdCnyRate > 0 ? hkdCnyRate : null;
-    const hPriceInCny = hPrice != null && validRate != null ? hPrice * validRate * (pair.sharesRatio ?? 1) : null;
-    const haDiscountPct = aPrice != null && hPriceInCny != null ? (hPriceInCny - aPrice) / aPrice : null;
-    const irrSpread = aIrr && hAfterTax ? hAfterTax.midpoint - aIrr.midpoint : null;
-    return [{
-      pair,
-      aCompany: aComp,
-      hCompany: hComp,
-      aPrice,
-      hPrice,
-      aIrr: aIrr?.midpoint ?? null,
-      hAfterTaxIrr: hAfterTax?.midpoint ?? null,
-      taxRate: hAfterTax?.taxRate ?? pair.southboundDividendTaxRate,
-      irrSpread,
-      haDiscountPct,
-      preferredSide: irrSpread == null ? null : irrSpread >= 0.005 ? "H" : irrSpread <= -0.005 ? "A" : "neutral",
-    }];
-  }).sort((a, b) => Math.abs(b.irrSpread ?? 0) - Math.abs(a.irrSpread ?? 0));
+    if (core) coreDefense.push(row);
+    else inflectionOdds.push(row);
+  }
+  coreDefense.sort((a,b) => b.irr.midpoint - a.irr.midpoint || a.company.symbol.localeCompare(b.company.symbol));
+  inflectionOdds.sort((a,b) => b.asym.oddsRatio - a.asym.oddsRatio || b.irr.midpoint - a.irr.midpoint || a.company.symbol.localeCompare(b.company.symbol));
 
-  return { coreDefense, inflectionOdds, ahComparisons };
+  // Both sides own the same issuer cash flows. Convert the H entry cost to
+  // CNY per A-equivalent share, and tax only the dividends on that side.
+  const ahComparisons = [];
+  for (const pair of ahPairs) {
+    const a = priced.get(pair.aSymbol);
+    const h = priced.get(pair.hSymbol);
+    if (!a?.irr || !h || !Number.isFinite(hkdCnyRate) || hkdCnyRate <= 0 || !(pair.sharesRatio > 0)) continue;
+    if (Math.abs(Date.parse(a.quote.quoteAt) - Date.parse(h.quote.quoteAt)) > 3 * 86_400_000) continue;
+    const taxRate = h.company.capitalReturnProfile?.southbound_dividend_tax_rate ?? pair.southboundDividendTaxRate;
+    if (!Number.isFinite(taxRate) || taxRate <= 0 || taxRate >= 1) continue;
+    const model = a.company.returnModel;
+    const hCost = h.price * hkdCnyRate * pair.sharesRatio;
+    const hIrr = calculateIrrRange(hCost, { ...model,
+      base_case_distributions_per_share: model.base_case_distributions_per_share.map(value => value * (1 - taxRate)),
+    }, 5)?.midpoint;
+    if (hIrr == null) continue;
+    const irrSpread = hIrr - a.irr.midpoint;
+    if (Math.abs(irrSpread) < 0.005) continue;
+    const turnoverPending = !a.turnover || !h.turnover;
+    if (turnoverPending) {
+      if (!a.turnover) pendingLiquidity.add(pair.aSymbol);
+      if (!h.turnover) pendingLiquidity.add(pair.hSymbol);
+      if (requireTurnover) continue;
+    }
+    ahComparisons.push({ pair, aCompany: a.company, hCompany: h.company, aPrice: a.price, hPrice: h.price,
+      aIrr: a.irr.midpoint, hAfterTaxIrr: hIrr, taxRate, irrSpread, haDiscountPct: hCost / a.price - 1,
+      turnoverPending, preferredSide: irrSpread > 0 ? "H" : "A" });
+  }
+  ahComparisons.sort((a,b) => Math.abs(b.irrSpread) - Math.abs(a.irrSpread) || a.pair.aSymbol.localeCompare(b.pair.aSymbol));
+  // Preserve the top of each populated category, redistributing empty slots.
+  const lanes = [coreDefense, inflectionOdds, ahComparisons];
+  const limits = [0, 0, 0];
+  let total = 0;
+  for (let rank = 0; rank < 10 && total < 10; rank++) {
+    for (let i = 0; i < lanes.length && total < 10; i++) {
+      if (rank < lanes[i].length) { limits[i]++; total++; }
+    }
+  }
+  return { coreDefense: coreDefense.slice(0,limits[0]), inflectionOdds: inflectionOdds.slice(0,limits[1]),
+    ahComparisons: ahComparisons.slice(0,limits[2]), pendingLiquidity: [...pendingLiquidity] };
 }
 
 /**
@@ -353,7 +340,7 @@ export function analyzePortfolioExposure(holdings, companiesBySymbol, etfsBySymb
     const normalized = raw.includes(":") ? raw : (/^(?:5|15|16)\d{4}$/u.test(raw) || /^\d{6}$/u.test(raw) ? `CN:${raw}` : /^\d{5}$/u.test(raw) ? `HK:${raw}` : raw);
     const company = companiesBySymbol.get(normalized);
     const etf = etfsBySymbol.get(normalized);
-    const pct = totalWeight > 0 ? (item.weightPct / totalWeight) * 100 : item.weightPct;
+    const pct = item.weightPct;
 
     if (etf) {
       byBucket.ETF_QDII += pct;
@@ -362,7 +349,7 @@ export function analyzePortfolioExposure(holdings, companiesBySymbol, etfsBySymb
       existing.weightPct += pct;
       existing.symbols.push(etf.name);
       tagMap.set(etfTag, existing);
-      rows.push({ symbol: normalized, name: etf.name, kind: "etf", weightPct: item.weightPct, normalizedPct: pct, zone: null, irr: null, thesisBreakers: [], tradable: true });
+      rows.push({ symbol: normalized, name: etf.name, kind: "etf", weightPct: item.weightPct, zone: null, irr: null, thesisBreakers: [], tradable: true });
       continue;
     }
 
@@ -392,7 +379,6 @@ export function analyzePortfolioExposure(holdings, companiesBySymbol, etfsBySymb
         name: company.name,
         kind: "company",
         weightPct: item.weightPct,
-        normalizedPct: pct,
         zone: priceValuationZone(company, price),
         price,
         irr: irr?.midpoint ?? null,
@@ -403,7 +389,7 @@ export function analyzePortfolioExposure(holdings, companiesBySymbol, etfsBySymb
     }
 
     byBucket.OTHER += pct;
-    rows.push({ symbol: normalized, name: normalized, kind: "unknown", weightPct: item.weightPct, normalizedPct: pct, zone: null, irr: null, thesisBreakers: [], tradable: true });
+    rows.push({ symbol: normalized, name: normalized, kind: "unknown", weightPct: item.weightPct, zone: null, irr: null, thesisBreakers: [], tradable: true });
   }
 
   const exposureTags = [...tagMap.values()]

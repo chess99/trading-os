@@ -47,6 +47,7 @@ try {
   const allowedWarRoomTickers = new Set([
     ...qualified.map((company) => company.ticker),
     ...(catalog.environment?.domesticEtfs?.crossAssetBenchmarks ?? []).map((etf) => etf.ticker),
+    ...(catalog.environment?.qdiiCatalog?.etfs ?? []).map(etf => etf.symbol.slice(3)),
   ]);
   for (const request of quoteRequests) {
     for (const ticker of request) assert.ok(allowedWarRoomTickers.has(ticker), `War room quote ticker must stay qualified/ETF: ${ticker}`);
@@ -56,6 +57,21 @@ try {
   for (const banned of ["京东集团", "携程集团", "领展房产基金", "珩湾科技"]) {
     assert.ok(!coreBucketText.includes(banned) && !inflectionBucketText.includes(banned), `Non-southbound ${banned} must not enter hitting zone`);
   }
+  assert.equal(await page.locator(".war-bucket-list .war-idea-card").count(), 0, "缺行情时三个行动栏均应为空");
+  await page.locator("summary").filter({ hasText: "我的观察池" }).click();
+  await page.getByLabel("观察证券代码").fill("HK-09618");
+  await page.getByRole("button", { name: "加入观察" }).click();
+  await page.getByRole("link", { name: /京东集团.*HK:09618/ }).waitFor();
+  assert.equal(await page.locator(".war-portfolio-table tbody tr").count(), 0);
+  await page.getByRole("button", { name: "移出观察" }).click();
+  const before = await page.evaluate(() => JSON.parse(localStorage.getItem("trading_os_review_baseline_v1")));
+  const anchorSymbol = Object.keys(before.anchors)[0];
+  before.anchors[anchorSymbol].midpoint *= 2;
+  await page.evaluate(value => localStorage.setItem("trading_os_review_baseline_v1", JSON.stringify(value)), before);
+  await page.reload();
+  await page.getByText(/基准中点 -50.0%/).waitFor();
+  await page.getByRole("button", { name: "标记本次已读" }).click();
+  assert.equal(await page.getByText(/基准中点 -50.0%/).count(), 0);
   await page.getByRole("button", { name: "载入示例组合" }).click();
   await page.getByText(/隐性共同风险敞口穿透/).waitFor();
   await page.getByRole("button", { name: "清空" }).click();
@@ -108,6 +124,7 @@ try {
     const period = "2026-Q3";
     await page.goto(`${baseURL}/reports/${ticker}?version=${period}`);
     await page.locator(".markdown-document").waitFor();
+    await page.getByRole("button", { name: "完整研报", exact: true }).click();
     for (const suffix of [".py", "-output.json"]) {
       const filename = `${period}${suffix}`;
       const original = await readFile(new URL(`../../research/companies/CN/${ticker}/models/${filename}`, import.meta.url));

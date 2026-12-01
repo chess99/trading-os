@@ -15,7 +15,12 @@ export function ResearchMarkdown({ markdown, sourcePath, headings, links }: {
   useEffect(() => {
     function scrollToFragment() {
       const id = fragmentId(window.location.hash);
-      if (id) document.getElementById(id)?.scrollIntoView({ block: "start" });
+      const target = id ? document.getElementById(id) : null;
+      if (target) {
+        const section = target.closest("details");
+        if (section) section.open = true;
+        target.scrollIntoView({ block: "start" });
+      }
     }
     const frame = window.requestAnimationFrame(scrollToFragment);
     window.addEventListener("hashchange", scrollToFragment);

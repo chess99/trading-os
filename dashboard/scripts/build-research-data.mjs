@@ -5,6 +5,7 @@ import { loadStandards, reportMetadata, displayEligibility } from "./lib/researc
 import { loadPublications } from "./lib/publications.mjs";
 import { loadIndustryCatalog } from "./lib/industry-catalog.mjs";
 import { loadScreeningData } from "./lib/screening-data.mjs";
+import { isActionableCompany } from "../app/lib/decision-metrics.mjs";
 import { currentResults, progressCounts } from "../app/lib/display-policy.mjs";
 import { modelArtifactName, researchResourceLink } from "../app/lib/report-reference.mjs";
 
@@ -109,12 +110,12 @@ export function deriveTradability(symbol, ahBridge) {
     return { eligible: true, channel: "cn_a_all", board: "main", dailyLimitLabel: "10% 主板" };
   }
   if (market === "HK") {
-    const unavailable = Boolean(ahBridge?.southboundUnavailableOn);
+    const unavailable = !ahBridge || Boolean(ahBridge.southboundUnavailableOn);
     return {
       eligible: !unavailable,
       channel: unavailable ? "research_only" : "southbound_stock_connect",
       board: "hk_main",
-      dailyLimitLabel: unavailable ? "非港股通 · 仅独立研究" : "港股通 T+0",
+      dailyLimitLabel: !ahBridge ? "港股通资格待核" : unavailable ? "非港股通 · 仅独立研究" : "港股通 T+0",
     };
   }
   return { eligible: false, channel: "research_only", board: "other", dailyLimitLabel: "不可交易" };
@@ -156,7 +157,7 @@ async function readOptionalJson(root, relativePath) {
 function resolveAhBridge(symbol, bridgeData) {
   if (!bridgeData) return null;
   const pair = (bridgeData.ahPairs ?? []).find((item) => item.aSymbol === symbol || item.hSymbol === symbol);
-  if (pair) {
+  if (pair && !bridgeData.researchOnly?.symbols.includes(symbol)) {
     const isA = pair.aSymbol === symbol;
     return { role: isA ? "A" : "H", pairSymbol: isA ? pair.hSymbol : pair.aSymbol, pairName: pair.name, issuer: pair.issuer,
       sharesRatio: pair.sharesRatio, hShareStructure: pair.hShareStructure,
@@ -344,7 +345,7 @@ export async function buildResearchData(root = repositoryRoot) {
     schemaVersion: 2, generatedAt: new Date().toISOString(), standard: policy.active,
     standards: policy.registry.standards,
     scope: { id: "quality_pool", label: "重点跟踪池", asOf: screening.pools.map((p) => p.asOf).sort().at(-1), count: members.size },
-    environment: { macroRegime, marketBenchmarks, qdiiCatalog, domesticEtfs, ahPairs: ahBridge?.ahPairs ?? [], globalBenchmarksCount: globalLeaders?.leaders?.length ?? 0 },
+    environment: { macroRegime, marketBenchmarks, qdiiCatalog, domesticEtfs, industryStates: [...industryStates.values()], ahPairs: ahBridge?.ahPairs ?? [], globalBenchmarksCount: globalLeaders?.leaders?.length ?? 0 },
     stats: { total: companies.length, researchStateRows: sourceStateCount,
       active: states.filter((row) => row.universe_status === "active").length,
       reports: companies.filter((company) => company.reports.length).length,
@@ -373,6 +374,9 @@ export async function buildResearchData(root = repositoryRoot) {
     industryTopic: company.industryTopic,
     industryState: company.industryState,
     status: company.status,
+    universeStatus: company.universeStatus,
+    display: company.display,
+    returnModelDisplayIssue: company.returnModelDisplayIssue,
     reportPeriod: company.reportPeriod,
     informationCutoff: company.informationCutoff,
     acceptedAt: company.acceptedAt,
@@ -388,7 +392,7 @@ export async function buildResearchData(root = repositoryRoot) {
     ahBridge: company.ahBridge,
     tradability: company.tradability,
   }));
-  const actionableCount = decisionCompanies.filter((company) => company.inQualityPool && company.tradability?.eligible !== false).length;
+  const actionableCount = decisionCompanies.filter(isActionableCompany).length;
   const independentResearchCount = decisionCompanies.filter((company) => !company.inQualityPool).length;
   const scenariosCount = decisionCompanies.filter((company) => Boolean(company.scenarios)).length;
   await writeFile(join(output, "decision-index.json"), JSON.stringify({
@@ -420,6 +424,18 @@ export async function buildResearchData(root = repositoryRoot) {
     sectorEtfs: domesticEtfs?.sectorEtfs ?? {},
     companies: decisionCompanies,
   }, null, 2) + "\n", "utf8");
+  const companyGaps = decisionCompanies.filter(c => c.inQualityPool && c.status === "covered").map(c => ({
+    symbol: c.symbol, name: c.name, reportPeriod: c.reportPeriod, basisReportPath: c.basisReportPath,
+    track: c.track, qualityTier: c.qualityTier,
+    needsScenarios: !c.scenarios && Boolean(c.valueRange),
+    reviewValuationFeasibility: !c.scenarios && !c.valueRange,
+    needsVariantView: !c.decisionProfile?.variant_view,
+    needsExecutionNotes: !c.decisionProfile?.execution_notes,
+  })).filter(c => c.needsScenarios || c.reviewValuationFeasibility || c.needsVariantView || c.needsExecutionNotes);
+  await writeFile(join(output, "research-gaps.json"), JSON.stringify({
+    standard: policy.active.id, companies: companyGaps,
+    industries: [...industryStates.values()].filter(i => !i.playbookNote).map(i => ({ topic: i.topic, label: i.label, report: i.documentId })),
+  }, null, 2) + "\n");
   await exportCurrent(output, catalog, "quality_pool", "current-research");
   await exportCurrent(output, catalog, "all_standard", "all-current-research");
   for (const market of activeCompanyMarkets) {

@@ -253,3 +253,21 @@
   .war-section { padding: 12px; }
   .war-benchmark-grid, .war-etf-grid, .war-delta-grid, .playbook-meta-grid { grid-template-columns: 1fr; }
 }
+
+.war-room summary { cursor: pointer; font-size: 13px; }
+.war-room details[open] > summary { margin-bottom: 8px; }
+.war-bucket-list input[type="number"] { width: 5em; }
+.war-fund-checks { color: var(--muted); font-size: 12px; }
+@media (min-width: 1200px) {
+  .war-room { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(280px, 1fr); align-items: start; gap: 12px; }
+  .war-room-bar { grid-column: 1 / -1; }
+  .war-section { min-width: 0; padding: 14px; }
+  .war-benchmark-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .war-buckets-grid { gap: 8px; }
+  .war-bucket-head, .war-idea-card .war-card-top { flex-wrap: wrap; }
+  .war-idea-card p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+.fund-status { align-self: flex-start; padding: 2px 6px; border-radius: 3px; font-size: 11px; background: var(--paper); color: var(--muted); }
+.fund-status.status-high { color: #932e27; background: #fbe5e1; }
+.fund-status.status-watch { color: #745017; background: #f8edcf; }
+.fund-status.status-normal { color: #176343; background: #e4f1e9; }

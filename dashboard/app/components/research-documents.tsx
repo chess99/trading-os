@@ -48,7 +48,8 @@ export function ResearchDocuments({ kind }: { kind: PublishedDocument["kind"] })
       setTopic(params.get("topic") ?? ""); setVersion(params.get("version") ?? "");
       if ((params.get("market") ?? "") in MARKET_LABELS) setMarket(params.get("market")!);
       const requestedPanel = params.get("panel") ?? "";
-      setPanel(["indicators", "playbook"].includes(requestedPanel) ? requestedPanel : "report");
+      setPanel(["indicators", "playbook", "report"].includes(requestedPanel) ? requestedPanel
+        : params.has("version") || params.has("view") || window.location.hash ? "report" : "auto");
       if (kind === "industry") {
         setRegion(initialIndustryRegion(data, params));
         const requestedGroup = params.get("group");
@@ -86,7 +87,8 @@ export function ResearchDocuments({ kind }: { kind: PublishedDocument["kind"] })
   const isLatestCurrentCnIndustry = Boolean(kind === "industry" && region === "cn" && type === "report" && current && current.id === versions[0]?.id && current.status === "published");
   const indicatorPath = isLatestCurrentCnIndustry ? current!.indicatorPath : null;
   const playbookAvailable = isLatestCurrentCnIndustry;
-  const effectivePanel = (panel === "indicators" && indicatorPath) || (panel === "playbook" && playbookAvailable) ? panel : "report";
+  const effectivePanel = (panel === "indicators" && indicatorPath) || (panel === "playbook" && playbookAvailable) ? panel
+    : panel === "auto" && playbookAvailable && current?.industryState ? "playbook" : "report";
   useEffect(() => {
     if (!path) return;
     const controller = new AbortController();
@@ -98,7 +100,7 @@ export function ResearchDocuments({ kind }: { kind: PublishedDocument["kind"] })
   }, [path]);
 
   function update(nextTopic: string, nextVersion = "", nextType = type, nextMarket = market, nextRegion = region, nextGroup = group) {
-    setTopic(nextTopic); setVersion(nextVersion); setType(nextType); setMarket(nextMarket); setRegion(nextRegion); setGroup(nextGroup); setPanel("report");
+    setTopic(nextTopic); setVersion(nextVersion); setType(nextType); setMarket(nextMarket); setRegion(nextRegion); setGroup(nextGroup); setPanel(nextVersion ? "report" : "auto");
     const params = new URLSearchParams({ view: nextType });
     if (nextTopic) params.set("topic", nextTopic);
     if (nextVersion) params.set("version", nextVersion);
@@ -106,6 +108,7 @@ export function ResearchDocuments({ kind }: { kind: PublishedDocument["kind"] })
       params.set("region", nextRegion);
       if (nextRegion === "cn" && nextGroup) params.set("group", nextGroup);
     }
+    if (kind === "industry" && nextRegion === "cn" && !nextVersion && nextType === "report") params.set("panel", "playbook");
     if (nextMarket !== "all" && !(kind === "industry" && nextRegion === "cn")) params.set("market", nextMarket);
     window.history.replaceState(null, "", `${kind === "industry" ? "/industries" : "/macro"}?${params}`);
   }
@@ -114,7 +117,7 @@ export function ResearchDocuments({ kind }: { kind: PublishedDocument["kind"] })
     const params = new URLSearchParams(window.location.search);
     params.set("topic", current!.topic); params.set("view", type);
     if (kind === "industry") params.set("region", region);
-    if (next === "indicators" || next === "playbook") params.set("panel", next); else params.delete("panel");
+    params.set("panel", next);
     window.history.replaceState(null, "", `${kind === "industry" ? "/industries" : "/macro"}?${params}`);
   }
   const markdown = body.path === path && !body.error ? body.text : "";
@@ -170,7 +173,7 @@ export function ResearchDocuments({ kind }: { kind: PublishedDocument["kind"] })
             {playbookAvailable && <button aria-pressed={effectivePanel === "playbook"} onClick={() => showPanel("playbook")}>赛道赛马</button>}
             {indicatorPath && <button aria-pressed={effectivePanel === "indicators"} onClick={() => showPanel("indicators")}>行业指标</button>}
           </div>}
-          {effectivePanel === "indicators" && indicatorPath ? <IndustryIndicators key={indicatorPath} path={indicatorPath}/> : effectivePanel === "playbook" && playbookAvailable ? <SectorPlaybook topic={current.topic} label={selectedCatalogTopic?.label ?? current.title.split("：")[0]} scopeText={selectedCatalogTopic?.scope} industryState={current.industryState} /> : <>
+          {effectivePanel === "indicators" && indicatorPath ? <IndustryIndicators key={indicatorPath} path={indicatorPath}/> : effectivePanel === "playbook" && playbookAvailable ? <SectorPlaybook indicatorPath={indicatorPath} topic={current.topic} label={selectedCatalogTopic?.label ?? current.title.split("：")[0]} scopeText={selectedCatalogTopic?.scope} industryState={current.industryState} /> : <>
             <header className="publication-meta"><details><summary>{current.type === "report" ? `资料截止 ${current.informationCutoff}` : `指标与方法 · ${current.publishedOn}`} · 范围</summary>
               <p>版本：{current.version} · 适用市场：{current.markets.map((m) => MARKET_LABELS[m as keyof typeof MARKET_LABELS]).join("、")} · 覆盖地域：{current.regions.join("、")}</p>{selectedCatalogTopic && <p>{selectedCatalogTopic.scope}</p>}</details>
               {kind === "industry" && <span className="publication-reading-area">{region === "cn" ? "中国行业研究" : "历史与海外研究"}</span>}

@@ -27,7 +27,8 @@ test("current table uses a common eligible set for prices, ranking, stats and ex
   ]);
   for (const title of ["现价", "5年基准情景年化回报", "合理价值", "相对下沿", "相对中枢"]) assert.ok(dashboard.includes(title));
   assert.match(dashboard, /currentResults/); assert.match(dashboard, /progressCounts/);
-  assert.match(dashboard, /accepted\.map\(\(company\) => company\.ticker\)/);
+  assert.match(dashboard, /currentResults\(catalog\.companies\).*: accepted/);
+  assert.match(dashboard, /pool\.map\(\(company\) => company\.ticker\)/);
   assert.match(dashboard, /exportName/); assert.match(dashboard, /pricePosition/); assert.match(dashboard, /returnIrr/);
   assert.match(research, /schemaVersion !== 2/); assert.match(research, /isCurrentResult/);
   assert.match(research, /company\.returnModel\.model_as_of !== company\.informationCutoff/);

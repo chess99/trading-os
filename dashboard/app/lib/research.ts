@@ -75,6 +75,7 @@ export interface CrossAssetEtf {
   checkNote: string;
 }
 export interface SectorEtf {
+  annualFee?: { managementPct: number; custodyPct: number; asOf: string; source: string };
   symbol: string;
   ticker: string;
   name: string;
@@ -164,12 +165,23 @@ export interface QdiiCatalog {
   etfs: { symbol: string; name: string; manager: string; trackedIndex: string; currencyExposure: string; checkItems: string[] }[];
 }
 export interface MacroEnvironment {
+  industryStates?: IndustryState[];
   macroRegime: { asOf: string; regimeSummary?: string; factors?: MacroFactor[]; documentId?: string; publishedOn?: string; informationCutoff?: string | null } | null;
   marketBenchmarks: { asOf: string; benchmarks?: MacroBenchmark[]; documentId?: string; publishedOn?: string; informationCutoff?: string | null } | null;
   qdiiCatalog: QdiiCatalog | null;
   domesticEtfs?: DomesticEtfCatalog | null;
   ahPairs?: AhPair[];
   globalBenchmarksCount: number;
+}
+export function dashboardFunds(environment?: MacroEnvironment): CrossAssetEtf[] {
+  const rows = new Map(environment?.domesticEtfs?.crossAssetBenchmarks.map(fund => [fund.symbol, fund]));
+  for (const fund of environment?.qdiiCatalog?.etfs ?? []) {
+    if (rows.has(fund.symbol)) continue;
+    const index = environment?.qdiiCatalog?.trackedIndices.find(item => item.id === fund.trackedIndex);
+    rows.set(fund.symbol, { ...fund, ticker: fund.symbol.slice(3), category: "global_qdii",
+      role: index?.name ?? fund.trackedIndex, checkNote: fund.checkItems.join("、") });
+  }
+  return [...rows.values()];
 }
 export interface Company {
   symbol: string; ticker: string; code: string; market: "CN" | "HK"; issuer: string;
@@ -250,9 +262,11 @@ export async function loadQuotes(tickers: string[], signal?: AbortSignal): Promi
   const chunks: string[][] = [];
   for (let offset = 0; offset < tickers.length; offset += 80) chunks.push(tickers.slice(offset, offset + 80));
   const payloads = await Promise.all(chunks.map(async (chunk) => {
-    const response = await fetch(`/api/quotes?${new URLSearchParams({ symbols: chunk.join(",") })}`, { signal });
-    if (!response.ok) return { quotes: [] as Quote[] };
-    return (await response.json()) as { quotes: Quote[] };
+    try {
+      const response = await fetch(`/api/quotes?${new URLSearchParams({ symbols: chunk.join(",") })}`, { signal });
+      if (response.ok) return (await response.json()) as { quotes: Quote[] };
+    } catch (error) { if (signal?.aborted) throw error; }
+    return { quotes: [] as Quote[] };
   }));
   return payloads.flatMap((payload) => payload.quotes);
 }

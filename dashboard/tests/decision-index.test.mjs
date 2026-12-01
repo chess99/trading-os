@@ -29,6 +29,7 @@ function makeQualifiedCompany(overrides = {}) {
     status: "covered",
     universeStatus: "active",
     inQualityPool: true,
+    tradability: { eligible: true },
     qualityTier: "core_moat",
     track: "compounder",
     updatedAt: "2026-11-20T10:00:00+08:00",
@@ -85,14 +86,15 @@ test("decision-index.json follows schema v1, covers active A+H only, and stays d
   assert.equal(index.tradingProfile.hkChannel, "southbound_stock_connect");
   assert.equal(index.industries.length, 34);
   assert.equal(index.globalBenchmarks.length, 25);
-  assert.equal(index.ahPairs.length, 15);
+  const bridge = JSON.parse(await readFile(new URL("../../research/markets/ah-southbound-bridge.json", import.meta.url), "utf8"));
+  assert.deepEqual(index.ahPairs, bridge.ahPairs);
   assert.equal(index.macro.qdiiCatalog.etfs.length, 6);
   assert.ok(index.macro.domesticEtfs.crossAssetBenchmarks.length >= 10);
   assert.ok(Object.keys(index.sectorEtfs).length >= 15);
   assert.equal(index.coverageSummary.totalQualified, index.companies.length);
-  for (const nonSb of ["HK:00823", "HK:01523", "HK:09618", "HK:09961"]) {
+  for (const nonSb of bridge.researchOnly.symbols) {
     const entry = index.companies.find((company) => company.symbol === nonSb);
-    assert.ok(entry, `${nonSb} stays readable as independent research`);
+    if (!entry) continue; // Unresearched exclusions also belong to the channel list.
     assert.equal(entry.inQualityPool, false);
     assert.equal(entry.tradability.eligible, false);
     assert.equal(isActionableCompany(entry), false);
@@ -330,6 +332,7 @@ test("war room helpers compute tradability, buckets, portfolio exposure, scenari
   assert.equal(deriveTradability("CN:688608", null).board, "star");
   assert.equal(deriveTradability("CN:300750", null).board, "chinext");
   assert.equal(deriveTradability("CN:920018", null).board, "bse");
+  assert.equal(deriveTradability("HK:00700", null).eligible, false);
   assert.equal(deriveTradability("HK:00700", { southboundDividendTaxRate: 0.2 }).eligible, true);
   assert.equal(deriveTradability("HK:09618", { southboundUnavailableOn: "2026-11-27" }).eligible, false);
 
@@ -378,8 +381,11 @@ test("war room helpers compute tradability, buckets, portfolio exposure, scenari
     ahBridge: { southboundUnavailableOn: "2026-11-27", southboundDividendTaxRate: null },
   });
   const hkActionable = makeQualifiedCompany();
+  const quoteAt = "2026-12-01T14:30:00+08:00";
+  const snapshot = { turnover: { "CN:000333": { currency: "CNY", amount: 8000000, periodEnd: "2026-11-30", observedAt: quoteAt, source: "https://example.org/turnover" } } };
+  const options = { now: Date.parse(quoteAt), snapshot };
   const quotes = new Map([
-    ["000333", { ticker: "000333", currency: "CNY", price: 64 }],
+    ["000333", { ticker: "000333", currency: "CNY", price: 67, quoteAt }],
     ["HK-00700", { ticker: "HK-00700", currency: "HKD", price: 400 }],
   ]);
 
@@ -390,9 +396,28 @@ test("war room helpers compute tradability, buckets, portfolio exposure, scenari
   assert.equal(irrCn.afterTax, false);
   assert.equal(irrHk.afterTax, true);
 
-  const buckets = classifyWarRoomBuckets([core, nonSb, hkActionable], quotes, [], 0.92);
+  const buckets = classifyWarRoomBuckets([core, nonSb, hkActionable], quotes, [], 0.92, options);
   assert.ok(buckets.coreDefense.some((row) => row.company.symbol === "CN:000333"));
   assert.ok(!buckets.coreDefense.some((row) => row.company.symbol === "HK:09618"));
+
+  const coreBucket = (company, overrides, opts = options) => classifyWarRoomBuckets([company], new Map([
+    [company.ticker, { ...quotes.get("000333"), ...overrides }],
+  ]), [], null, opts).coreDefense;
+  assert.equal(coreBucket(core, { price: 64 }).length, 1);
+  assert.equal(coreBucket(core, { price: 49 }).length, 0);
+  assert.equal(coreBucket(core, { price: 71 }).length, 0);
+  assert.equal(coreBucket(core, { quoteAt: "2026-11-20T14:30:00+08:00" }).length, 0);
+  assert.equal(coreBucket(core, { currency: "HKD" }).length, 0);
+  assert.equal(coreBucket({ ...core, scenarios: null }, {}).length, 0);
+  assert.equal(coreBucket({ ...core, status: "ignore" }, {}).length, 0);
+  assert.equal(coreBucket(core, {}, { ...options, snapshot: {} }).length, 1);
+  assert.equal(coreBucket(core, {}, { ...options, snapshot: {} })[0].turnoverPending, true);
+  assert.equal(coreBucket(core, {}, { ...options, snapshot: {}, requireTurnover: true }).length, 0);
+  assert.equal(coreBucket(core, {}, { ...options, snapshot: { turnover: { "CN:000333": { ...snapshot.turnover["CN:000333"], amount: 1000000 } } } }).length, 0);
+  assert.equal(coreBucket(core, {}, { ...options, hurdle: 0.99 }).length, 0);
+  const partial = analyzePortfolioExposure([{ symbol: core.symbol, weightPct: 20 }], new Map([[core.symbol,core]]));
+  assert.equal(partial.byBucket.CN, 20);
+  assert.equal(partial.exposureTags[0].warning, false);
 
   const exposure = analyzePortfolioExposure(
     [{ symbol: "CN:000333", weightPct: 60 }, { symbol: "HK:00700", weightPct: 40 }],
@@ -405,4 +430,44 @@ test("war room helpers compute tradability, buckets, portfolio exposure, scenari
 
   const ruler = scenarioRulerPositions(core.scenarios, 64);
   assert.ok(ruler && ruler.pricePct < ruler.cyclicalBearPct && ruler.baseHighPct < ruler.bullPct);
+});
+
+test("A/H comparison prices a single A-share model in CNY and requires both eligible legs", () => {
+  const quoteAt = "2026-12-01T14:20:00+08:00";
+  const model = makeQualifiedCompany().returnModel;
+  const a = makeQualifiedCompany({ market: "CN", symbol: "CN:600036", ticker: "600036", quoteCurrency: "CNY", returnModel: { ...model, currency: "CNY" } });
+  const h = makeQualifiedCompany();
+  const pair = { aSymbol: a.symbol, hSymbol: h.symbol, sharesRatio: 1, southboundDividendTaxRate: 0.2 };
+  const quotes = new Map([[a.ticker, { currency: "CNY", price: 400, quoteAt }], [h.ticker, { currency: "HKD", price: 380, quoteAt }]]);
+  const turnover = Object.fromEntries([a,h].map(c => [c.symbol, { currency: c.quoteCurrency, observedAt: quoteAt, periodEnd: "2026-11-30", amount: 8000000, source: "https://example.org/days" }]));
+  const compare = (hCompany, fx) => classifyWarRoomBuckets([a, hCompany], quotes, [pair], fx, { now: Date.parse(quoteAt), snapshot: { turnover } }).ahComparisons;
+  const [row] = compare(h, 0.9);
+  const expected = { ...a.returnModel, base_case_distributions_per_share: [8, 8, 8, 8, 8] };
+  assert.equal(row.hAfterTaxIrr, calculateIrrRange(342, expected, 5).midpoint);
+  assert.deepEqual(compare({ ...h, inQualityPool: false }, 0.9), []);
+  assert.deepEqual(compare(h, null), []);
+  const alternate = { ...h, returnModel: { ...model, base_case_distributions_per_share: [100,100,100,100,100] } };
+  assert.equal(compare(alternate, 0.9)[0].irrSpread, row.irrSpread);
+});
+
+test("execution observations match the quote time, currency, source and specific thesis condition", async () => {
+  const { checkedEvents, checkedTurnover, fundExecution, recentQuote } = await import("../app/lib/execution-snapshot.mjs");
+  const observedAt = "2026-12-01T14:20:00+08:00";
+  const now = Date.parse(observedAt);
+  const source = "https://example.org/announcement";
+  const symbol = "CN:513100";
+  const fund = { funds: { [symbol]: { iopv: { value: 2, currency: "CNY", observedAt, source },
+    subscription: { status: "limited", channel: "etf_primary", limit: "1 万份/日", observedAt, source } } } };
+  const quote = { currency: "CNY", price: 2.1, quoteAt: observedAt };
+  assert.ok(Math.abs(fundExecution(fund, symbol, quote, now).premium - 0.05) < 1e-9);
+  assert.equal(fundExecution(fund, symbol, { ...quote, quoteAt: "2026-12-01T13:20:00+08:00" }, now).premium, null);
+  assert.equal(fundExecution(fund, symbol, quote, now + 86400000).quota, null);
+  assert.equal(recentQuote({ ...quote, quoteAt: null }, "CNY", now), false);
+  assert.equal(recentQuote({ ...quote, quoteAt: "2026-11-18T14:20:00+08:00" }, "CNY", now), false);
+  assert.equal(recentQuote({ ...quote, quoteAt: "2026-11-25T14:20:00+08:00" }, "CNY", now), true);
+  const company = makeQualifiedCompany();
+  const event = { kind: "breaker", condition: company.decisionProfile.thesis_breakers[0], status: "near", note: "公告数据接近阈值", date: "2026-12-01", observedAt, source };
+  const data = { securities: { [company.symbol]: { events: [event, { ...event, condition: "无关条件" }, { ...event, source: "" }] } } };
+  assert.deepEqual(checkedEvents(data, company, now), [event]);
+  assert.equal(checkedTurnover({ turnover: { [company.symbol]: { amount: 8000000, currency: "CNY", periodEnd: "2026-11-30", observedAt, source } } }, company, now), null);
 });

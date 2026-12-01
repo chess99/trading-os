@@ -12,9 +12,12 @@ import {
   type IndustryState,
   type Quote,
 } from "../lib/research";
+import { IndustryIndicators } from "./industry-indicators";
+import { checkedTurnover, loadExecutionSnapshot, recentQuote } from "../lib/execution-snapshot.mjs";
 import {
   CYCLE_STAGE_LABELS,
   effectiveAnnualIrr,
+  isActionableCompany,
   MACRO_ALIGN_LABELS,
   PREDICTABILITY_LABELS,
   PROFIT_TREND_LABELS,
@@ -27,12 +30,15 @@ interface SectorPlaybookProps {
   topic: string;
   label: string;
   scopeText?: string;
+  indicatorPath?: string | null;
   industryState?: IndustryState | null;
 }
 
-export function SectorPlaybook({ topic, label, scopeText, industryState }: SectorPlaybookProps) {
+export function SectorPlaybook({ topic, label, scopeText, industryState, indicatorPath }: SectorPlaybookProps) {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
+  const [allTopic, setAllTopic] = useState("");
   const [leaders, setLeaders] = useState<GlobalLeader[]>([]);
+  const [execution, setExecution] = useState<Awaited<ReturnType<typeof loadExecutionSnapshot>>>(null);
   const [quotes, setQuotes] = useState<Map<string, Quote>>(new Map());
   const [error, setError] = useState<string | null>(null);
 
@@ -57,15 +63,19 @@ export function SectorPlaybook({ topic, label, scopeText, industryState }: Secto
   const sectorCompanies = useMemo(() => {
     if (!catalog) return [];
     return catalog.companies
-      .filter((company) => company.display.eligible && company.industryTopic === topic)
+      .filter((company) => isActionableCompany(company) && company.industryTopic === topic)
       .sort((a, b) => {
-        const aAct = a.inQualityPool && a.tradability?.eligible !== false ? 0 : 1;
-        const bAct = b.inQualityPool && b.tradability?.eligible !== false ? 0 : 1;
-        if (aAct !== bAct) return aAct - bAct;
         const aQ = a.decisionProfile?.business_quality ?? "Z";
         const bQ = b.decisionProfile?.business_quality ?? "Z";
         return aQ.localeCompare(bQ) || a.ticker.localeCompare(b.ticker);
       });
+  }, [catalog, topic]);
+
+  const independentCompanies = useMemo(() => {
+    if (!catalog) return [];
+    return catalog.companies
+      .filter((company) => !isActionableCompany(company) && company.display.eligible && company.industryTopic === topic)
+      .sort((a, b) => a.ticker.localeCompare(b.ticker));
   }, [catalog, topic]);
 
   const topicEtfs = useMemo(
@@ -88,6 +98,7 @@ export function SectorPlaybook({ topic, label, scopeText, industryState }: Secto
     ];
     if (!tickers.length) return;
     const controller = new AbortController();
+    loadExecutionSnapshot(controller.signal).then(data => { if (!controller.signal.aborted) setExecution(data); }).catch(() => {});
     loadQuotes(tickers, controller.signal)
       .then((rows) => setQuotes(new Map(rows.map((quote) => [quote.ticker, quote]))))
       .catch((reason: Error) => {
@@ -98,9 +109,10 @@ export function SectorPlaybook({ topic, label, scopeText, industryState }: Secto
 
   const horseRaceSummary = useMemo(() => {
     if (!sectorCompanies.length) return null;
-    const actionable = sectorCompanies.filter((company) => company.inQualityPool && company.tradability?.eligible !== false);
+    const actionable = sectorCompanies;
     const enriched = actionable.map((company) => {
-      const quote = quotes.get(company.ticker);
+      const latest = quotes.get(company.ticker);
+      const quote = recentQuote(latest, company.quoteCurrency) ? latest : undefined;
       return {
         company,
         irr: effectiveAnnualIrr(company, quote, 5),
@@ -147,6 +159,7 @@ export function SectorPlaybook({ topic, label, scopeText, industryState }: Secto
         )}
       </header>
 
+      {indicatorPath && <IndustryIndicators path={indicatorPath} compact />}
       <div className="playbook-meta-grid">
         <article className="playbook-subcard">
           <h3>全球产业龙头天花板参照</h3>
@@ -175,6 +188,7 @@ export function SectorPlaybook({ topic, label, scopeText, industryState }: Secto
               {topicEtfs.map((etf) => {
                 const quote = quotes.get(etf.ticker);
                 const pct = quote?.changePercent;
+                const turnover = checkedTurnover(execution, { symbol: etf.symbol, quoteCurrency: "CNY" });
                 return (
                   <li key={etf.symbol}>
                     <div className="war-card-top">
@@ -187,6 +201,8 @@ export function SectorPlaybook({ topic, label, scopeText, industryState }: Secto
                       </span>
                     </div>
                     <p>{etf.focus}</p>
+                    {turnover ? <a href={turnover.source}>20 日均成交 {(turnover.amount / 1e4).toFixed(0)} 万元 · {turnover.periodEnd}</a> : <small>20 日均成交额待核</small>}
+                    {etf.annualFee && /^https?:\/\//u.test(etf.annualFee.source) ? <a href={etf.annualFee.source}>管理费 {etf.annualFee.managementPct}% + 托管费 {etf.annualFee.custodyPct}%/年 · {etf.annualFee.asOf}</a> : <small>管理费与托管费待核</small>}
                     <small>{etf.note}</small>
                   </li>
                 );
@@ -202,7 +218,7 @@ export function SectorPlaybook({ topic, label, scopeText, industryState }: Secto
         <div className="playbook-conclusion">
           <strong>横向赛马即时提示：</strong>
           <span>
-            本赛道共 {sectorCompanies.length} 家现行合格公司（可交易重点池 {horseRaceSummary.actionableCount} 家）。
+            首屏按商业质量展示最多 5 家。全赛道可交易重点池 {horseRaceSummary.actionableCount} 家。
             {horseRaceSummary.bestIrr && ` 税后基准 IRR 最高：${horseRaceSummary.bestIrr.company.name} (${formatIrr(horseRaceSummary.bestIrr.irr?.midpoint)})；`}
             {horseRaceSummary.bestOdds && ` 四情景赔率最优：${horseRaceSummary.bestOdds.company.name} (${horseRaceSummary.bestOdds.asym?.downsideCovered ? "覆盖周期底" : `${horseRaceSummary.bestOdds.asym?.oddsRatio.toFixed(1)}×`})。`}
           </span>
@@ -216,6 +232,7 @@ export function SectorPlaybook({ topic, label, scopeText, industryState }: Secto
               <th>公司与交易通道</th>
               <th>轨道 / 质地 / 风险</th>
               <th>现价与基准区间</th>
+              <th>模型口径与截止</th>
               <th>5年税后IRR</th>
               <th>四情景赔率</th>
               <th>预期差与核心结论</th>
@@ -223,11 +240,11 @@ export function SectorPlaybook({ topic, label, scopeText, industryState }: Secto
             </tr>
           </thead>
           <tbody>
-            {sectorCompanies.map((company) => {
+            {(allTopic === topic ? sectorCompanies : sectorCompanies.slice(0, 5)).map((company) => {
               const quote = quotes.get(company.ticker);
               const irr = effectiveAnnualIrr(company, quote, 5);
               const asym = scenarioAsymmetry(company, quote);
-              const actionable = company.inQualityPool && company.tradability?.eligible !== false;
+
               return (
                 <tr key={company.symbol}>
                   <td>
@@ -236,7 +253,6 @@ export function SectorPlaybook({ topic, label, scopeText, industryState }: Secto
                     </a>
                     <small>
                       {company.ticker} · {company.tradability?.dailyLimitLabel ?? company.market}
-                      {!actionable ? " · 独立研究(非交易池)" : ""}
                     </small>
                   </td>
                   <td>
@@ -255,6 +271,8 @@ export function SectorPlaybook({ topic, label, scopeText, industryState }: Secto
                         : "暂无法估值"}
                     </small>
                   </td>
+                  <td>{company.decisionProfile ? ({ dividend_dcf_v1: "分红折现", buyback_total_yield: "股东总回报", growth_terminal_matrix: "增长终值矩阵", cyclical_cost_curve: "周期成本曲线" })[company.decisionProfile.valuation_framework] : "待核"}
+                    <small>{company.informationCutoff?.slice(0,10)}</small></td>
                   <td>
                     <strong>{formatIrr(irr?.midpoint)}</strong>
                     {irr?.afterTax && <small>已扣 {Math.round((irr.taxRate ?? 0.2) * 100)}% 港股通税</small>}
@@ -287,6 +305,22 @@ export function SectorPlaybook({ topic, label, scopeText, industryState }: Secto
           </tbody>
         </table>
       </div>
+      {sectorCompanies.length > 5 && <button type="button" onClick={() => setAllTopic(allTopic === topic ? "" : topic)}>{allTopic === topic ? "收起" : `查看全部 ${sectorCompanies.length} 家`}</button>}
+      {independentCompanies.length > 0 && (
+        <details className="ic-review-highlights">
+          <summary>本赛道独立研究参照（非交易池 · {independentCompanies.length} 家）</summary>
+          <ul>
+            {independentCompanies.map((company) => (
+              <li key={company.symbol}>
+                <a className="research-company-link" href={`/reports/${company.ticker}`}>
+                  <strong>{company.name} ({company.ticker})</strong>
+                </a>
+                <span> · {company.tradability?.dailyLimitLabel ?? company.market}：{company.summary}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       {!sectorCompanies.length && (
         <div className="standards-empty">
           <strong>本赛道暂未收录现行标准已验收公司</strong>
