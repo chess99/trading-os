@@ -1,0 +1,138 @@
+{
+  "symbol": "HK:02525",
+  "report_period": "2026-Q3",
+  "value_range": {
+    "low": 11.58,
+    "high": 16.4,
+    "currency": "HKD"
+  },
+  "valuation_note": "以雷达出货、混合单只收入及两块业务的经营利润推算第五年税后经营利润，计入五年新增固定资本和周转资金，以十年经营现金流折现校验。每股价值按拆细后、计入已授奖励并扣除已回购股份的港股普通股计算。",
+  "return_model": {
+    "schema_version": 1,
+    "method": "annual_common_equity_irr_v1",
+    "currency": "HKD",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
+    "base_case_distributions_per_share": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "base_case_terminal_equity_value_range_per_share": {
+      "year_5": {
+        "low": 16.36,
+        "high": 23.86
+      }
+    }
+  },
+  "return_model_note": "五年每股现金股利均为零。未来自由现金留在企业并按税后2%滚存，连同第五年末经营权益形成每股16.36—23.86港元终值。回购授权余额不计为分配或确定减股。",
+  "scenarios": {
+    "currency": "HKD",
+    "structural_bear": 4.97,
+    "cyclical_bear": 8.0,
+    "base_low": 11.58,
+    "base_high": 16.4,
+    "bull": 27.5,
+    "horizon_note": "以五年经营路径折算至资料截止日。雷达销量、实现收入、研发摊薄幅度和战略新业务盈利随情景变化，同时联动净扩产、周转资金和资金成本。"
+  },
+  "bridge_rmb_m_or_m_shares": {
+    "diluted_shares": 1332.032,
+    "excess_cash": 5679.972,
+    "repurchased_shares": 5.079,
+    "repurchase_cost": 53.202,
+    "option_proceeds": 84.447
+  },
+  "paths": {
+    "structural_bear": {
+      "current": 4.97,
+      "year5_per_share": 5.72,
+      "secondary_dcf_per_share": 4.95,
+      "operating_exit_pv_fraction": 0.0817,
+      "year5_sales_rmb_m": 2608.0,
+      "year5_nopat_rmb_m": 94.9,
+      "year5_retained_cash_rmb_m": 5671.8,
+      "five_year_fcf_rmb_m": [
+        -385.1,
+        -124.2,
+        -63.1,
+        -9.1,
+        24.3
+      ],
+      "y2_to_y5_net_investment_rmb_m": 270.4,
+      "incremental_nopat_y1_to_y5_rmb_m": 183.6
+    },
+    "cyclical_bear": {
+      "current": 8.0,
+      "year5_per_share": 10.74,
+      "secondary_dcf_per_share": 7.54,
+      "operating_exit_pv_fraction": 0.3761,
+      "year5_sales_rmb_m": 4996.0,
+      "year5_nopat_rmb_m": 454.6,
+      "year5_retained_cash_rmb_m": 6339.8,
+      "five_year_fcf_rmb_m": [
+        -123.9,
+        -3.9,
+        0.6,
+        58.0,
+        147.2
+      ],
+      "y2_to_y5_net_investment_rmb_m": 918.3,
+      "incremental_nopat_y1_to_y5_rmb_m": 387.5
+    },
+    "base_low": {
+      "current": 11.58,
+      "year5_per_share": 16.36,
+      "secondary_dcf_per_share": 10.63,
+      "operating_exit_pv_fraction": 0.5387,
+      "year5_sales_rmb_m": 6564.0,
+      "year5_nopat_rmb_m": 732.5,
+      "year5_retained_cash_rmb_m": 6932.4,
+      "five_year_fcf_rmb_m": [
+        -63.7,
+        13.4,
+        108.3,
+        226.7,
+        372.0
+      ],
+      "y2_to_y5_net_investment_rmb_m": 1324.7,
+      "incremental_nopat_y1_to_y5_rmb_m": 548.0
+    },
+    "base_high": {
+      "current": 16.4,
+      "year5_per_share": 23.86,
+      "secondary_dcf_per_share": 14.7,
+      "operating_exit_pv_fraction": 0.6603,
+      "year5_sales_rmb_m": 8338.0,
+      "year5_nopat_rmb_m": 1105.0,
+      "year5_retained_cash_rmb_m": 7321.7,
+      "five_year_fcf_rmb_m": [
+        -100.2,
+        46.6,
+        194.7,
+        348.0,
+        552.1
+      ],
+      "y2_to_y5_net_investment_rmb_m": 1862.3,
+      "incremental_nopat_y1_to_y5_rmb_m": 861.8
+    },
+    "bull": {
+      "current": 27.5,
+      "year5_per_share": 40.88,
+      "secondary_dcf_per_share": 23.92,
+      "operating_exit_pv_fraction": 0.7783,
+      "year5_sales_rmb_m": 11490.0,
+      "year5_nopat_rmb_m": 1829.5,
+      "year5_retained_cash_rmb_m": 8195.7,
+      "five_year_fcf_rmb_m": [
+        -144.4,
+        74.6,
+        370.4,
+        653.4,
+        950.0
+      ],
+      "y2_to_y5_net_investment_rmb_m": 3022.9,
+      "incremental_nopat_y1_to_y5_rmb_m": 1473.3
+    }
+  }
+}

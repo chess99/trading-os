@@ -356,6 +356,9 @@ def test_market_pool_isolated_from_cn_and_research(tmp_path, capsys, market, sym
         _write(bridge, {"researchOnly": {"symbols": [symbol]}})
         with pytest.raises(QualityPoolError, match="港股通不可买"):
             QualityPoolStore(tmp_path, market).replace(payload)
+        _write(bridge, {"eligibility": {"stocks": ["HK:00001"], "etfs": [symbol]}})
+        with pytest.raises(QualityPoolError, match="港股通不可买"):
+            QualityPoolStore(tmp_path, market).replace(payload)
 
 
 @pytest.mark.parametrize("symbol", ["HK:700", "HK:007000", "US:msft", "US:../V", "JP:7203"])

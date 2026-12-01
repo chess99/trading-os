@@ -20,6 +20,7 @@ import {
 
   QUALITY_LABELS,
   isActionableCompany,
+  hasCompleteScenarios,
   TRACK_LABELS,
 } from "../lib/decision-metrics.mjs";
 
@@ -207,7 +208,7 @@ export function WarRoomPanel({
 
   const deltaFeed = useMemo(() => {
     const qualified = catalog.companies.filter((company) => company.display.eligible);
-    const missingScenariosCount = qualified.filter((company) => !company.scenarios).length;
+    const missingScenariosCount = qualified.filter((company) => !hasCompleteScenarios(company.scenarios)).length;
     const independentCount = qualified.filter((company) => !company.inQualityPool).length;
     return { qualifiedCount: qualified.length, actionable: qualified.filter(isActionableCompany).length, missingScenariosCount, independentCount };
   }, [catalog.companies]);

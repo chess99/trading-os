@@ -518,7 +518,10 @@ class QualityPoolStore:
         if self.market == "hk" and bridge.exists():
             rules = json.loads(bridge.read_text(encoding="utf-8"))
             excluded = set(rules.get("researchOnly", {}).get("symbols", []))
-            conflicts = sorted(company.symbol for company in pool.companies if company.symbol in excluded)
+            snapshot = rules.get("eligibility")
+            eligible = set(snapshot["stocks"]) if snapshot is not None else None
+            conflicts = sorted(company.symbol for company in pool.companies
+                               if company.symbol in excluded or (eligible is not None and company.symbol not in eligible))
             if conflicts:
                 raise QualityPoolError(f"港股通不可买标的仅供独立研究：{', '.join(conflicts)}")
         path = (self.root / pool.methodology).resolve()

@@ -1,32 +1,188 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:600809",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-28T14:00:00+00:00",
   "value_range": {
-    "low": 97.0,
-    "high": 111.0,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 89.49,
+    "high": 109.19
   },
-  "valuation_note": "主法为真实分配折现，前五年收入333/335.5/347/361.5/372亿元，after-rent经营归母率27.5%至29.2%，五年购建114亿元，r9%—10%、长期g1.5%；精确96.6903—110.6572元。正式辅助为独立正常化参数经实际母子付款桥的剩余收益法81.64—106.48元，不取平均；结构损伤、租赁、资本与资金池风险另实算。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-28T14:00:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      4.795223,
-      5.010516,
-      5.141249,
-      5.408606,
-      5.732794
+      4.7621,
+      4.7399,
+      5.2201,
+      5.7402,
+      6.1828
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 124.127859,
-        "high": 139.265721
+        "low": 110.85,
+        "high": 135.08
       }
     }
   },
-  "return_model_note": "五次实际现金分配基于滞后年度利润预算及母法定利润/可用现金双重约束；已付2025年度6.56元不再计入。股数12.19964222亿，无回购或增发。第五年终值124.127859—139.265721元来自同一完整Y5状态后续现金；960年延长递推仅用于数值与完整状态经济收敛，非法律分红承诺。新租约条款、Q3母报与定存分类缺口用明确预算和压力范围处理，现金租金法不再二扣租债。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 32.15,
+    "cyclical_bear": 63.49,
+    "base_low": 89.49,
+    "base_high": 109.19,
+    "bull": 149.03,
+    "horizon_note": "所有数值均为当期人民币普通股现值。省外补货与长期产品结构分别决定周期和结构路径，购建、陈化投入、子公司上划和折现率同步调整。"
+  },
+  "base_valuation": {
+    "low": {
+      "value": 89.49,
+      "terminal": 110.85,
+      "terminal_pv_share": 0.7761,
+      "terminal_cash_per_share": 14.28,
+      "earnings_cross_check": 99.33
+    },
+    "high": {
+      "value": 109.19,
+      "terminal": 135.08,
+      "terminal_pv_share": 0.8115,
+      "terminal_cash_per_share": 14.63,
+      "earnings_cross_check": 128.38
+    }
+  },
+  "alternative_paths": {
+    "structural": {
+      "value": 32.15,
+      "terminal": 36.26,
+      "terminal_pv_share": 0.6604,
+      "terminal_cash_per_share": 8.92,
+      "y5_revenue": 246.7,
+      "y5_profit": 45.64,
+      "y5_cash": 185.43
+    },
+    "cyclical": {
+      "value": 63.49,
+      "terminal": 77.69,
+      "terminal_pv_share": 0.7495,
+      "terminal_cash_per_share": 11.39,
+      "y5_revenue": 324.97,
+      "y5_profit": 88.72,
+      "y5_cash": 202.76
+    },
+    "bull": {
+      "value": 149.03,
+      "terminal": 187.5,
+      "terminal_pv_share": 0.8367,
+      "terminal_cash_per_share": 16.2,
+      "y5_revenue": 438.24,
+      "y5_profit": 142.43,
+      "y5_cash": 227.95
+    }
+  },
+  "sensitivities": {
+    "cash_transfer_stress": {
+      "low": 78.76,
+      "high": 97.13,
+      "distributions": [
+        4.76,
+        4.29,
+        3.32,
+        3.83,
+        4.48
+      ]
+    },
+    "margin_minus_three_points": {
+      "low": 80.7,
+      "high": 98.42,
+      "distributions": [
+        4.76,
+        4.22,
+        4.66,
+        5.13,
+        5.54
+      ]
+    },
+    "extra_cash_capex_20": {
+      "low": 88.58,
+      "high": 108.21,
+      "distributions": [
+        4.76,
+        4.74,
+        5.22,
+        5.74,
+        6.18
+      ]
+    }
+  },
+  "opening_free_cash": 154.47,
+  "base_years": [
+    {
+      "revenue": 327.4,
+      "earnings": 87.42,
+      "interest": 1.54,
+      "net_capex": 18,
+      "working": 2.0,
+      "fixed_and_working": 20.0,
+      "fcfe": 67.96,
+      "dividend": 58.1,
+      "group": 164.33,
+      "parent": 49.23,
+      "legal": 252.51
+    },
+    {
+      "revenue": 334.58,
+      "earnings": 92.01,
+      "interest": 1.64,
+      "net_capex": 20.4,
+      "working": 3.29,
+      "fixed_and_working": 23.69,
+      "fcfe": 69.16,
+      "dividend": 57.83,
+      "group": 175.67,
+      "parent": 44.66,
+      "legal": 267.74
+    },
+    {
+      "revenue": 348.52,
+      "earnings": 98.28,
+      "interest": 1.76,
+      "net_capex": 20.6,
+      "working": 5.46,
+      "fixed_and_working": 26.06,
+      "fcfe": 73.48,
+      "dividend": 63.68,
+      "group": 185.46,
+      "parent": 37.55,
+      "legal": 282.08
+    },
+    {
+      "revenue": 365.17,
+      "earnings": 105.9,
+      "interest": 1.85,
+      "net_capex": 16.8,
+      "working": 5.83,
+      "fixed_and_working": 22.63,
+      "fcfe": 84.73,
+      "dividend": 70.03,
+      "group": 200.16,
+      "parent": 32.77,
+      "legal": 296.1
+    },
+    {
+      "revenue": 380.48,
+      "earnings": 114.14,
+      "interest": 2.0,
+      "net_capex": 12,
+      "working": 4.9,
+      "fixed_and_working": 16.9,
+      "fcfe": 98.95,
+      "dividend": 75.43,
+      "group": 223.68,
+      "parent": 33.53,
+      "legal": 311.27
+    }
+  ],
+  "return_model_note": "按随后五次年度分配、人民币税前口径计算，每股约4.76、4.74、5.22、5.74、6.18元。12.1996亿股固定，期初可用现金估计154.47亿元，分红同时受母公司法定利润与资金约束。第五年终值110.85—135.08元，已扣此前分配并反映子公司转付时间。",
+  "valuation_note": "主方法折现五次实际普通股分配和第五年独立终值。基准股权成本8.8%—9.8%、稳态增长1.2%—2.0%，并预留支持增长的资本。正常经营盈利倍数辅法为99.33—128.38元。",
+  "information_cutoff": "2026-12-01T16:00:00+08:00"
 }

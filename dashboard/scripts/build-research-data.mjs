@@ -5,7 +5,7 @@ import { loadStandards, reportMetadata, displayEligibility } from "./lib/researc
 import { loadPublications } from "./lib/publications.mjs";
 import { loadIndustryCatalog } from "./lib/industry-catalog.mjs";
 import { loadScreeningData } from "./lib/screening-data.mjs";
-import { isActionableCompany } from "../app/lib/decision-metrics.mjs";
+import { hasCompleteScenarios, isActionableCompany } from "../app/lib/decision-metrics.mjs";
 import { currentResults, progressCounts } from "../app/lib/display-policy.mjs";
 import { modelArtifactName, researchResourceLink } from "../app/lib/report-reference.mjs";
 
@@ -157,7 +157,10 @@ async function readOptionalJson(root, relativePath) {
 function resolveAhBridge(symbol, bridgeData) {
   if (!bridgeData) return null;
   const pair = (bridgeData.ahPairs ?? []).find((item) => item.aSymbol === symbol || item.hSymbol === symbol);
-  if (pair && !bridgeData.researchOnly?.symbols.includes(symbol)) {
+  const roster = bridgeData.eligibility;
+  const researchOnly = bridgeData.researchOnly?.symbols.includes(symbol)
+    || (symbol.startsWith("HK:") && roster && !roster.stocks.includes(symbol));
+  if (pair && !researchOnly) {
     const isA = pair.aSymbol === symbol;
     return { role: isA ? "A" : "H", pairSymbol: isA ? pair.hSymbol : pair.aSymbol, pairName: pair.name, issuer: pair.issuer,
       sharesRatio: pair.sharesRatio, hShareStructure: pair.hShareStructure,
@@ -166,10 +169,9 @@ function resolveAhBridge(symbol, bridgeData) {
   }
   if (symbol.startsWith("HK:") && bridgeData.pureHkDefaults) {
     const override = bridgeData.pureHkDefaults.overrides?.[symbol];
-    const researchOnly = bridgeData.researchOnly?.symbols.includes(symbol);
     return { role: "HK_ONLY", pairSymbol: null, pairName: null, issuer: symbol, sharesRatio: null,
       hShareStructure: override?.hShareStructure ?? "hk_general", aDividendTaxRateOver1Y: null,
-      ...(researchOnly && { southboundUnavailableOn: bridgeData.researchOnly.checkedOn }),
+      ...(researchOnly && { southboundUnavailableOn: roster?.asOf ?? bridgeData.researchOnly.checkedOn }),
       southboundDividendTaxRate: researchOnly ? null : override?.southboundDividendTaxRate ?? bridgeData.pureHkDefaults.defaultSouthboundDividendTaxRate,
       taxNote: researchOnly ? "沪深港股通可买名单均未收录，股息按税前金额研究。" : override?.taxNote ?? bridgeData.pureHkDefaults.defaultNote };
   }
@@ -394,7 +396,7 @@ export async function buildResearchData(root = repositoryRoot) {
   }));
   const actionableCount = decisionCompanies.filter(isActionableCompany).length;
   const independentResearchCount = decisionCompanies.filter((company) => !company.inQualityPool).length;
-  const scenariosCount = decisionCompanies.filter((company) => Boolean(company.scenarios)).length;
+  const scenariosCount = decisionCompanies.filter((company) => hasCompleteScenarios(company.scenarios)).length;
   await writeFile(join(output, "decision-index.json"), JSON.stringify({
     schemaVersion: 1,
     generatedAt: catalog.generatedAt,
@@ -427,8 +429,8 @@ export async function buildResearchData(root = repositoryRoot) {
   const companyGaps = decisionCompanies.filter(c => c.inQualityPool && c.status === "covered").map(c => ({
     symbol: c.symbol, name: c.name, reportPeriod: c.reportPeriod, basisReportPath: c.basisReportPath,
     track: c.track, qualityTier: c.qualityTier,
-    needsScenarios: !c.scenarios && Boolean(c.valueRange),
-    reviewValuationFeasibility: !c.scenarios && !c.valueRange,
+    needsScenarios: !hasCompleteScenarios(c.scenarios) && Boolean(c.valueRange),
+    reviewValuationFeasibility: !c.valueRange,
     needsVariantView: !c.decisionProfile?.variant_view,
     needsExecutionNotes: !c.decisionProfile?.execution_notes,
   })).filter(c => c.needsScenarios || c.reviewValuationFeasibility || c.needsVariantView || c.needsExecutionNotes);

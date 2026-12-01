@@ -1,0 +1,122 @@
+{
+  "symbol": "HK:01801",
+  "report_period": "2026-H1",
+  "value_range": {
+    "low": 47.99,
+    "high": 69.97,
+    "currency": "HKD"
+  },
+  "valuation_note": "主估值以第五年已上市药品扩销和新增合作回款形成的税后经营收益乘17—19倍，加上五年留存现金，按10%—10.5%折现。预收款分期覆盖研发，未达成的合同最高金额不计入基准。以第六至十年逐步减速的自由现金流复核。",
+  "return_model": {
+    "schema_version": 1,
+    "method": "annual_common_equity_irr_v1",
+    "currency": "HKD",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
+    "base_case_distributions_per_share": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "base_case_terminal_equity_value_range_per_share": {
+      "year_5": {
+        "low": 79.07,
+        "high": 112.68
+      }
+    }
+  },
+  "return_model_note": "公司拟将大部分或全部资金投入经营与研发，五年现金股息均取零。第五年末按持续经营收益与留存净现金估计普通股权益，扣除履约、资本开支及周转资金，统一采用摊薄股本和2026年12月1日汇率。",
+  "scenarios": {
+    "currency": "HKD",
+    "structural_bear": 7.56,
+    "cyclical_bear": 22.03,
+    "base_low": 47.99,
+    "base_high": 69.97,
+    "bull": 121.96,
+    "horizon_note": "均按同一普通股、汇率和期初资金桥。新品净销售、持续研发与权益分成、履约速度和经营终值一起变化，基准区间对应自主产品放量与部分合作收入。"
+  },
+  "bridge_rmb_bn": {
+    "june_liquidity": 26.871114,
+    "reserved_for_performance": 14.706173,
+    "other_bridge_deductions": 8.43835408,
+    "opening_free_cash": 7.05547292,
+    "diluted_shares": 1855544431
+  },
+  "method_two_hkd": {
+    "base_low": 41.89,
+    "base_high": 65.66
+  },
+  "paths": {
+    "structural_bear": {
+      "product_cagr": 0.0247,
+      "year5_operating_after_tax": 0.472,
+      "year5_cash": 17.3904,
+      "year5_earnings_margin": 0.0233,
+      "five_year_rd": 20.115,
+      "five_year_incremental_capital": 1.9419,
+      "legacy_release_gross": 8.0884,
+      "year5_escrow_excluded": 6.6178,
+      "revenue_y4": 19.5173,
+      "operating_terminal_fraction": 0.2135,
+      "terminal_hkd": 13.9199,
+      "current_hkd": 7.5552
+    },
+    "cyclical_bear": {
+      "product_cagr": 0.0881,
+      "year5_operating_after_tax": 2.6272,
+      "year5_cash": 23.5259,
+      "year5_earnings_margin": 0.0945,
+      "five_year_rd": 23.0316,
+      "five_year_incremental_capital": 4.3815,
+      "legacy_release_gross": 10.5884,
+      "year5_escrow_excluded": 4.1177,
+      "revenue_y4": 24.8134,
+      "operating_terminal_fraction": 0.6099,
+      "terminal_hkd": 37.9669,
+      "current_hkd": 22.0308
+    },
+    "base_low": {
+      "product_cagr": 0.1327,
+      "year5_operating_after_tax": 5.5144,
+      "year5_cash": 31.8485,
+      "year5_earnings_margin": 0.161,
+      "five_year_rd": 24.7397,
+      "five_year_incremental_capital": 5.3737,
+      "legacy_release_gross": 12.3532,
+      "year5_escrow_excluded": 2.353,
+      "revenue_y4": 29.1344,
+      "operating_terminal_fraction": 0.7464,
+      "terminal_hkd": 79.069,
+      "current_hkd": 47.9948
+    },
+    "base_high": {
+      "product_cagr": 0.162,
+      "year5_operating_after_tax": 7.49,
+      "year5_cash": 36.6767,
+      "year5_earnings_margin": 0.1908,
+      "five_year_rd": 26.5836,
+      "five_year_incremental_capital": 6.3961,
+      "legacy_release_gross": 13.2356,
+      "year5_escrow_excluded": 1.4706,
+      "revenue_y4": 32.2715,
+      "operating_terminal_fraction": 0.7951,
+      "terminal_hkd": 112.6835,
+      "current_hkd": 69.9676
+    },
+    "bull": {
+      "product_cagr": 0.2052,
+      "year5_operating_after_tax": 11.452,
+      "year5_cash": 44.3594,
+      "year5_earnings_margin": 0.2376,
+      "five_year_rd": 29.5257,
+      "five_year_incremental_capital": 9.6333,
+      "legacy_release_gross": 14.265,
+      "year5_escrow_excluded": 0.4412,
+      "revenue_y4": 37.3392,
+      "operating_terminal_fraction": 0.8559,
+      "terminal_hkd": 193.7516,
+      "current_hkd": 121.9586
+    }
+  }
+}

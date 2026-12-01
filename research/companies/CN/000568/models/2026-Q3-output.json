@@ -1,32 +1,73 @@
 {
   "schema": "trading_os_research_result_v1",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
+  "valuation_note": "主方法折现五年现金股利与分配后的普通股终值。中高档五年销量由2.35万升至2.75万吨，五年现金资本开支104亿元。第六至十年经营利润率收敛至32%—34.5%，持续增长同步扣留资本。独立正常化盈利资本化用于校验。",
+  "return_model_note": "第一年预计收到2026归属年度85亿元分红，之后按前一年普通股经营利润75%编列并受母公司合法留存、到账现金及集团资金限制。以14.719亿股折算。第五年终值由后续经营现金、已分红后的剩余净现金和折价计入的金融投资形成，已付2025年度股息已从起点现金扣除。",
   "symbol": "CN:000568",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-29T11:19:00+00:00",
   "value_range": {
-    "low": 50.38,
-    "high": 56.42,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 46.88,
+    "high": 58.14
   },
-  "valuation_note": "主方法为同一普通股全周期实际现金分配折现，资本成本9%—10%；基准Y1至Y5收入185/188.5/196/205/215亿元，五年资本开支110亿元。Y16—Y50经营利润率渐降至35%。核心只围绕采纳路径，不含结构性压力包络。辅助正常化剩余收益法采用188亿元无增长平台，价值约44.84元；不采用市场倍数、不机械平均。",
+  "scenarios": {
+    "currency": "CNY",
+    "horizon_note": "同一证券和截止日。结构受损时高档销量及实现吨价长期下行，周期偏弱时渠道推迟补货；基准第五年销量2.75万吨，较乐观路径为3.4万吨。各路径同时调整利润率、工程及营运投入、现金归集和资本成本，85亿元首期分配消耗存量现金。",
+    "structural_bear": 17.88,
+    "cyclical_bear": 35.97,
+    "base_low": 46.88,
+    "base_high": 58.14,
+    "bull": 88.25
+  },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-29T11:19:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      5.774843,
-      3.797483,
-      3.84312,
-      3.971977,
-      4.197334
+      5.7748,
+      2.6718,
+      2.7452,
+      3.27,
+      3.5003
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 54.411645,
-        "high": 60.643207
+        "low": 53.0689,
+        "high": 67.5132
       }
     }
   },
-  "return_model_note": "五个未来年度税前每股实际分配分别为[5.774843, 3.797483, 3.84312, 3.971977, 4.197334]元；Y1预算2026归属年度85亿元在2027实施，Y2—Y5为盈利75%加有界现金释放且受母公司法定利润与可用资金限制。Y5终值独立从分配后的资产、权益、金融收益、投资退出、少数及母子现金状态延续计算，范围54.411645—60.643207元。普通股完全稀释1,471,901,463股，已发行激励不重复加股数；现有债务前两年预算还清。逐主体Q3未披露部分明确为经济预算并有延迟/低容量敏感性。"
+  "checks": {
+    "opening_common_surplus_cny_100m": 119.16,
+    "opening_parent_cash_budget_cny_100m": 63.45,
+    "investment_recovered_at_year5_cny_100m": 25.13,
+    "base_core_profit_cny_100m": [
+      57.48,
+      59.8,
+      64.62,
+      68.7,
+      72.64
+    ],
+    "base_distributable_new_cash_cny_100m": [
+      32.28,
+      36.9,
+      45.92,
+      54.7,
+      62.34
+    ],
+    "base_cash_at_year5_cny_100m": 86.9,
+    "base_parent_liquidity_at_year5_cny_100m": 3.33,
+    "base_parent_legal_at_year5_cny_100m": 219.87,
+    "base_incremental_capital_y1_to_y5_cny_100m": 65.9,
+    "base_incremental_return_y1_to_y5": 0.23,
+    "terminal_pv_share": [
+      0.7029,
+      0.7547
+    ],
+    "normalized_earnings_values": [
+      53.79,
+      74.92
+    ]
+  }
 }

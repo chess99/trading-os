@@ -1,32 +1,127 @@
 {
   "symbol": "CN:600519",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-30T11:00:00+00:00",
-  "valuation_note": "主法逐年量价、成熟供给、库存资本与合法实际现金折现，普通股资本成本8%-9.5%、基准8.5%；80%常规股利、Y2起10%合法余款释放为未宣布条件。主区间非全压力包络。辅法独立正常化现金经营利润1030/1100/1160亿元与0%/1%/1.5%名义增长，不导入主法预测利润、不取平均。无证券报价输入。",
-  "return_model_note": "固定原始1,250,081,601股，五周年分配[56.277317, 70.006424, 71.380791, 72.979581, 74.802514]元；Y1只有常规分配，Y2起含未宣布的10%剩余合法余款释放。年五续期1061.279701—1343.981390元来自同基准年度6..240现金，以9.5%-8%折回年五，未拼其他情景、未另加锁定公积或现金。6月已付股利/回购不重复，母10%提储及子少数/金融资本和流动性全程约束。",
-  "schema": "trading_os_research_result_v1",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
+  "valuation_note": "主法折现五年常规股利及独立续期价值，成熟期增量回报28%、名义增长1.75%—2.30%，仅给有法人分配能力支撑的金融结余本金以回收价值。正常化实际吨收入和经营盈利倍数辅助区间1099—1305元，较主法中点高约27%，主要源于提前承认金融资产和简化资本投入。",
+  "return_model_note": "按12.50081601亿普通股计算，首周年52.09元含已批准的中期25.60元和预计末期26.49元。以后按上一收益年度约79%预算，受母公司可分利润及现金约束。第五年终值含以后股利、需再投资的酒业及可上划金融结余，已派股息和已注销回购均只计一次。",
   "value_range": {
-    "low": 833.93,
-    "high": 1294.29,
+    "low": 871.75,
+    "high": 1024.35,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-30T11:00:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      56.277317,
-      70.006424,
-      71.380791,
-      72.979581,
-      74.802514
+      52.09,
+      53.75,
+      55.49,
+      57.47,
+      59.56
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 1061.279701,
-        "high": 1343.98139
+        "low": 1023.88,
+        "high": 1212.18
       }
     }
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 325.7,
+    "cyclical_bear": 620.13,
+    "base_low": 871.75,
+    "base_high": 1024.35,
+    "bull": 1392.65,
+    "horizon_note": "四条路径同时改变两类酒收入、利润率、必要投入、股利支付与留存资金可取回时间。基准两端使用同一前五年经营路径。"
+  },
+  "opening_bridge": {
+    "shares": 12.50081601,
+    "product_sales": [
+      1492.7172021929491,
+      225.78382802518001
+    ],
+    "earnings": 824.2614617729249,
+    "september_liquid": 1591.535506019,
+    "cutoff_bridge": 108.895723055569,
+    "liquid": 1700.431229074569,
+    "fund": 40.1628133611
+  },
+  "base_case_checks": {
+    "low": {
+      "terminal_weight": 0.7547,
+      "year10_financial_assets": 3411.2677,
+      "year10_releasable": 1669.9335,
+      "year10_locked": 1741.3342,
+      "major_project_tail_after_y5": 80.1349,
+      "y1_parent_op_cash": 294.141,
+      "y1_upstream": 420.2014,
+      "y1_operating_income": 840.4029,
+      "y5_operating_income": 960.6318,
+      "y5_financial_assets": 2528.4785,
+      "y1_to_y5_incremental_capital": 234,
+      "incremental_operating_return": 0.5138
+    },
+    "high": {
+      "terminal_weight": 0.787,
+      "year10_financial_assets": 3368.8976,
+      "year10_releasable": 1689.6388,
+      "year10_locked": 1679.2588,
+      "major_project_tail_after_y5": 80.1349,
+      "y1_parent_op_cash": 294.141,
+      "y1_upstream": 420.2014,
+      "y1_operating_income": 840.4029,
+      "y5_operating_income": 960.6318,
+      "y5_financial_assets": 2528.4785,
+      "y1_to_y5_incremental_capital": 234,
+      "incremental_operating_return": 0.5138
+    }
+  },
+  "case_dividends": {
+    "structural_bear": [
+      49.45,
+      31.84,
+      28.36,
+      26.09,
+      24.71
+    ],
+    "cyclical_bear": [
+      49.45,
+      42.66,
+      41.96,
+      43.1,
+      44.82
+    ],
+    "base": [
+      52.09,
+      53.75,
+      55.49,
+      57.47,
+      59.56
+    ],
+    "bull": [
+      54.07,
+      58.62,
+      62.5,
+      66.4,
+      70.19
+    ]
+  },
+  "secondary": {
+    "normal_operating_income": 857.13,
+    "range": [
+      1099.16,
+      1304.85
+    ]
+  },
+  "sensitivities": {
+    "midpoint_cash_assumptions": 941.24,
+    "unverified_opening_subsidiary_reserve_500": 953.59,
+    "steady_payout_limited_to_79pct": 865.38,
+    "discount_up_one_point": 814.32,
+    "ten_more_years_to_access_surplus": 917.48,
+    "core_margin_down_three_points": 892.34
   }
 }

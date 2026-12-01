@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { loadCatalog, loadQuotes, formatDate, formatIrr, formatPrice, returnIrr, STATUS_META,
   EQUITY_MARKET_LABELS, currencyLabel, type Catalog, type Company, type Quote, type ReportVersion } from "../lib/research";
 import { CYCLE_STAGE_LABELS, LIQUIDITY_TIER_LABELS, MACRO_ALIGN_LABELS, QUALITY_LABELS, TRACK_LABELS,
-  scenarioAsymmetry, scenarioRulerPositions, southboundAfterTaxIrr } from "../lib/decision-metrics.mjs";
+  hasCompleteScenarios, scenarioAsymmetry, scenarioRulerPositions, southboundAfterTaxIrr } from "../lib/decision-metrics.mjs";
 import { checkedEvents, checkedTurnover, loadExecutionSnapshot } from "../lib/execution-snapshot.mjs";
 import { matchingQuoteCurrency } from "../lib/market-quotes.mjs";
 import { readingContext } from "../lib/display-policy.mjs";
@@ -145,7 +145,7 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
           {selected.scenarios && ruler && (
             <div className="ic-scenario-ruler" data-testid="scenario-price-ruler">
               <div className="ic-ruler-head">
-                <strong>四情景价格尺（{currencyLabel(selected.scenarios.currency)}）</strong>
+                <strong>{hasCompleteScenarios(selected.scenarios) ? "四情景价格尺" : "已建条件情景"}（{currencyLabel(selected.scenarios.currency)}）</strong>
                 {asym && (
                   <strong>
                     {asym.downsideCovered ? "现价已覆盖周期底" : `赔率 ${asym.oddsRatio.toFixed(1)}×`}
@@ -153,6 +153,7 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
                   </strong>
                 )}
               </div>
+              {!hasCompleteScenarios(selected.scenarios) && <p>{selected.scenarios.horizon_note}</p>}
               <div className="ic-ruler-track" aria-hidden="true">
                 {ruler.baseLowPct != null && ruler.baseHighPct != null && (
                   <div className="ic-ruler-base-band" style={{ left: `${ruler.baseLowPct}%`, width: `${Math.max(2, ruler.baseHighPct - ruler.baseLowPct)}%` }} />

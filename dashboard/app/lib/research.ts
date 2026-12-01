@@ -111,11 +111,11 @@ export interface GlobalLeader {
 }
 export interface Scenarios {
   currency: "CNY" | "HKD";
-  structural_bear: number;
-  cyclical_bear: number;
-  base_low: number;
-  base_high: number;
-  bull: number;
+  structural_bear: number | null;
+  cyclical_bear: number | null;
+  base_low: number | null;
+  base_high: number | null;
+  bull: number | null;
   horizon_note: string;
 }
 export interface CapitalReturnProfile {

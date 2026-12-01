@@ -88,6 +88,11 @@ test("decision-index.json follows schema v1, covers active A+H only, and stays d
   assert.equal(index.globalBenchmarks.length, 25);
   const bridge = JSON.parse(await readFile(new URL("../../research/markets/ah-southbound-bridge.json", import.meta.url), "utf8"));
   assert.deepEqual(index.ahPairs, bridge.ahPairs);
+  const buyable = new Set(bridge.eligibility.stocks);
+  assert.equal(buyable.size, bridge.eligibility.stocks.length);
+  assert.ok(bridge.eligibility.etfs.every(symbol => !buyable.has(symbol)));
+  assert.equal(new Set(index.ahPairs.map(pair => pair.hSymbol)).size, index.ahPairs.length);
+  for (const c of index.companies.filter(c => c.market === "HK" && c.inQualityPool)) assert.ok(buyable.has(c.symbol));
   assert.equal(index.macro.qdiiCatalog.etfs.length, 6);
   assert.ok(index.macro.domesticEtfs.crossAssetBenchmarks.length >= 10);
   assert.ok(Object.keys(index.sectorEtfs).length >= 15);
@@ -112,6 +117,7 @@ test("decision-index.json follows schema v1, covers active A+H only, and stays d
 test("scenarioAsymmetry computes normal odds, downside coverage, and fail-closed nulls", () => {
   const company = makeQualifiedCompany();
   const quote = { ticker: "HK-00700", currency: "HKD", price: 400 };
+  assert.equal(scenarioAsymmetry({ ...company, scenarios: { ...company.scenarios, base_low: null, base_high: null } }, quote), null);
   const normal = scenarioAsymmetry(company, quote);
   assert.ok(normal);
   assert.equal(normal.downsideCovered, false);

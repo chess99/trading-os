@@ -218,7 +218,7 @@ try {
     passed.push("多主题行业目录支持移动选择与搜索，首屏可见正文标题且无横向溢出");
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
-  const withIndicators = publications.find((d) => d.indicatorPath && d.regionId === "cn");
+  const withIndicators = publications.find((d) => d.topic === "autos-batteries" && d.indicatorPath && d.regionId === "cn");
   if (withIndicators) {
     await page.goto(`${baseURL}/industries?topic=${withIndicators.topic}&region=cn&view=report&panel=indicators`);
     const indicatorPanel = page.getByRole("region", {name:"行业运行指标"});

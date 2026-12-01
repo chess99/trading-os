@@ -70,6 +70,11 @@ export const CYCLE_ORDER = {
   overcapacity: 4,
 };
 
+export function hasCompleteScenarios(scenarios) {
+  return ["structural_bear", "cyclical_bear", "base_low", "base_high", "bull"]
+    .every(key => Number.isFinite(scenarios?.[key]));
+}
+
 /**
  * Compute dynamic four-scenario upside/downside asymmetry from slow scenario anchors and live price.
  * @param {any} company
@@ -77,7 +82,7 @@ export const CYCLE_ORDER = {
  * @returns {{ cyclicalDownside: number, structuralDownside: number, bullUpside: number, oddsRatio: number, downsideCovered: boolean } | null}
  */
 export function scenarioAsymmetry(company, quote) {
-  if (!isCurrentResult(company, "all_standard") || !company?.scenarios) return null;
+  if (!isCurrentResult(company, "all_standard") || !hasCompleteScenarios(company?.scenarios)) return null;
   if (!matchingQuoteCurrency(quote, company.scenarios.currency)) return null;
   const price = quote?.price;
   if (typeof price !== "number" || !Number.isFinite(price) || price <= 0) return null;

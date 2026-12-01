@@ -1,32 +1,210 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:000063",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-26T22:00:00+00:00",
   "value_range": {
-    "low": 3.68,
-    "high": 5.49,
+    "low": 7.3,
+    "high": 8.68,
     "currency": "CNY"
   },
-  "valuation_note": "主法15年经营与现金/法人预算加继续经营终值；核心低/高端政企毛利15.5%→16.5%/16.5%→17.5%，周转率25.5%→23.5%/24.5%→22.5%，资本成本10.5%/9.5%，终态增长2%。辅助第5年正常化NOPAT11—14倍接相同净金融桥约6.30—8.34元，高于主法因弱化后续低回报再投资，不平均。",
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 1.82,
+    "cyclical_bear": 6.84,
+    "base_low": 7.3,
+    "base_high": 8.68,
+    "bull": 28.12,
+    "horizon_note": "五年分部收入及毛利、周转和净固定资本、母公司付款能力与资金成本随经营路径联动。结构性受损仍假定企业可继续融资经营，周期偏弱含前三年验收和费用压力。所有路径均验算现金回售及全部换股。"
+  },
+  "valuation_note": "主方法按网络、政企与消费者三类业务预测利润与必要资本，五年后逐步将新增回报从5%恢复至9%—11%。第五年末普通股终值的现值贡献约89%—91%。辅助ROE/净资产法为8.38—12.78元，其较早确认整张资产负债表的常态回报。",
+  "return_model_note": "基准预留2028年转债现金回售，激励库存股按回到员工手中计入47.84亿股，另验算全转股49.16亿股。集团净投资与偿付预算、母公司可动用资金和法定留存共同限制五年现金分配。终值由第六至十年过渡和其后稳态经营形成，扣除剩余非普通股索偿。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-26T22:00:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      0.273319,
-      0.282901,
-      0.316577,
-      0.367928,
-      0.385216
+      0.1332,
+      0.2382,
+      0.1629,
+      0.2685,
+      0.2538
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 4.861151,
-        "high": 5.837471
+        "low": 10.4039,
+        "high": 12.6027
       }
     }
   },
-  "return_model_note": "五项为预算实际普通股现金；第5年终值从基准已分配后资产负债出发，按相同后续经营及10.5%—9.5%资本成本折现形成。分母4.783534887十亿股含库存股回流；CB于2028现金偿付不同时转股，永续本金及息、少数归属、投资税基与费用均进入桥。母法定留存与来源实际现金限制宣派/支付，内部上划不增加集团现金；无三年终值，无现价IRR。"
+  "balance_bridge_bn": {
+    "eligible_assets": 76.10854595,
+    "funded_claims_ex_cb": 72.085819,
+    "free_before_cb_reserve": -1.97727305,
+    "locked_for_cb": 3.584,
+    "common_book": 76.388769,
+    "diluted_shares": 4.91557482
+  },
+  "crosscheck_book_value": [
+    8.38,
+    12.78
+  ],
+  "path_results": {
+    "structural_bear": {
+      "value": 1.8154615,
+      "dividends": [
+        0.0,
+        0.07456847,
+        0.07446542,
+        0.06050695,
+        0.04721154
+      ],
+      "terminal": 2.85886114,
+      "settlement": "cash_put",
+      "shares": 4.78353489,
+      "parent_liquid_y5": 11.15622206,
+      "revenue_y5": 156.69946516,
+      "nopat_y5": 1.74402117,
+      "nopat_margin_y5": 0.01112972,
+      "terminal_operating_multiple": 8.17217436,
+      "operating_capital_y2_to_y5": 1.30780857,
+      "nopat_increase_y1_to_y5": -2.23506287,
+      "closing_liquid": -0.68162481,
+      "terminal_financial_investments": 1.7543877,
+      "net_capital_five_years": 4.30780857,
+      "min_liquid": -5.91837521,
+      "terminal_pv_fraction": 0.90156491,
+      "settlement_pvs": {
+        "cash_put": 1.8154615,
+        "convert": 2.24357504
+      }
+    },
+    "cyclical_bear": {
+      "value": 6.8412301,
+      "dividends": [
+        0.0,
+        0.1734104,
+        0.21326726,
+        0.25011176,
+        0.25885335
+      ],
+      "terminal": 10.19141001,
+      "settlement": "cash_put",
+      "shares": 4.78353489,
+      "parent_liquid_y5": 14.7594472,
+      "revenue_y5": 179.18477796,
+      "nopat_y5": 4.97861933,
+      "nopat_margin_y5": 0.02778483,
+      "terminal_operating_multiple": 9.09124406,
+      "operating_capital_y2_to_y5": 6.46794832,
+      "nopat_increase_y1_to_y5": 1.68160567,
+      "closing_liquid": 2.30715172,
+      "terminal_financial_investments": 2.8317162,
+      "net_capital_five_years": 10.07228338,
+      "min_liquid": -6.3824841,
+      "terminal_pv_fraction": 0.90835311,
+      "settlement_pvs": {
+        "cash_put": 6.8412301,
+        "convert": 7.13460922
+      }
+    },
+    "bull": {
+      "value": 28.11834673,
+      "dividends": [
+        0.44098266,
+        0.5739783,
+        0.73063583,
+        0.89745299,
+        1.08875559
+      ],
+      "terminal": 39.54085587,
+      "settlement": "convert",
+      "shares": 4.91557482,
+      "parent_liquid_y5": 15.58111361,
+      "revenue_y5": 228.51009261,
+      "nopat_y5": 14.00707624,
+      "nopat_margin_y5": 0.06129741,
+      "terminal_operating_multiple": 12.78400759,
+      "operating_capital_y2_to_y5": 14.30022317,
+      "nopat_increase_y1_to_y5": 8.02039659,
+      "closing_liquid": 13.12311127,
+      "terminal_financial_investments": 3.8261013,
+      "net_capital_five_years": 17.27714052,
+      "min_liquid": -4.85812107,
+      "terminal_pv_fraction": 0.90147871,
+      "settlement_pvs": {
+        "cash_put": 28.38500309,
+        "convert": 28.11834673
+      }
+    },
+    "base_low": {
+      "value": 7.30466947,
+      "dividends": [
+        0.13315975,
+        0.23818185,
+        0.16287426,
+        0.26849976,
+        0.25381472
+      ],
+      "terminal": 10.40385529,
+      "settlement": "cash_put",
+      "shares": 4.78353489,
+      "parent_liquid_y5": 20.64921534,
+      "revenue_y5": 201.25121511,
+      "nopat_y5": 5.34155567,
+      "nopat_margin_y5": 0.02654173,
+      "terminal_operating_multiple": 9.13816239,
+      "operating_capital_y2_to_y5": 12.9693573,
+      "nopat_increase_y1_to_y5": 0.64804295,
+      "closing_liquid": -0.57205414,
+      "terminal_financial_investments": 3.1770018,
+      "net_capital_five_years": 16.5941715,
+      "min_liquid": -5.34894829,
+      "terminal_pv_fraction": 0.89244618,
+      "settlement_pvs": {
+        "cash_put": 7.30466947,
+        "convert": 7.597024
+      }
+    },
+    "base_high": {
+      "value": 8.68246016,
+      "dividends": [
+        0.13315975,
+        0.23818185,
+        0.16287426,
+        0.26849976,
+        0.25381472
+      ],
+      "terminal": 12.60270196,
+      "settlement": "cash_put",
+      "shares": 4.78353489,
+      "parent_liquid_y5": 20.64921534,
+      "revenue_y5": 201.25121511,
+      "nopat_y5": 5.34155567,
+      "nopat_margin_y5": 0.02654173,
+      "terminal_operating_multiple": 11.10730029,
+      "operating_capital_y2_to_y5": 12.9693573,
+      "nopat_increase_y1_to_y5": 0.64804295,
+      "closing_liquid": -0.57205414,
+      "terminal_financial_investments": 3.1770018,
+      "net_capital_five_years": 16.5941715,
+      "min_liquid": -5.34894829,
+      "terminal_pv_fraction": 0.90951353,
+      "settlement_pvs": {
+        "cash_put": 8.68246016,
+        "convert": 8.9378051
+      }
+    }
+  },
+  "hkd_per_share_pretax_equivalent": {
+    "structural_bear": 2.12,
+    "cyclical_bear": 7.99,
+    "base_low": 8.53,
+    "base_high": 10.14,
+    "bull": 32.85
+  },
+  "sensitivity": {
+    "base_lower_margin_1pt": 5.04,
+    "base_mid": 7.97,
+    "no_escrow_release": 7.49
+  }
 }
