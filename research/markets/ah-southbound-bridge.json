@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-12-01",
+  "updatedOn": "2026-12-06",
   "channel": "southbound_stock_connect",
   "researchOnly": {
-    "checkedOn": "2026-12-01",
+    "checkedOn": "2026-12-06",
     "symbols": ["HK:00823", "HK:01523", "HK:09618", "HK:09961"],
     "sources": [
       "https://www.sse.com.cn/services/hkexsc/disclo/eligible/",
@@ -11,10 +11,20 @@
     ]
   },
   "eligibility": {
-    "asOf": "2026-12-01",
-    "scope": "沪港通与深港通可买港股名单逐项一致。股票与 ETF 分列；不含仅可卖出证券。",
+    "asOf": "2026-12-04",
+    "scope": "沪港通与深港通12月4日公布的可买名单逐项一致，共668只股票和41只ETF。下一个交易日的沪市调整单独列示。",
     "shanghaiSource": "https://www.sse.com.cn/services/hkexsc/disclo/eligible/",
     "shenzhenSource": "https://www.szse.cn/szhk/hkbussiness/underlylist/",
+    "announcedChanges": [
+      {
+        "channel": "shanghai",
+        "announcedOn": "2026-12-04",
+        "effectiveOn": "2026-12-07",
+        "added": ["HK:01440", "HK:06802", "HK:09856"],
+        "removed": ["HK:00853", "HK:02172", "HK:02252"],
+        "source": "https://www.sse.com.cn/services/hkexsc/disclo/announ/c/c_20261204_10839957.shtml"
+      }
+    ],
     "stocks": [
       "HK:00001", "HK:00002", "HK:00003", "HK:00004", "HK:00005", "HK:00006", "HK:00008", "HK:00010", "HK:00012",
       "HK:00013", "HK:00014", "HK:00016", "HK:00017", "HK:00019", "HK:00020", "HK:00023", "HK:00027", "HK:00038",
@@ -1210,6 +1220,20 @@
     "defaultSouthboundDividendTaxRate": 0.20,
     "defaultNote": "港股通个人投资者持有非A/H港股（含H股及开曼/香港注册企业），按现行规则至少适用20%个人所得税；若属中国居民企业红筹架构则可能达28%。",
     "overrides": {
+      "HK:00144": {
+        "name": "招商局港口",
+        "hShareStructure": "red_chip",
+        "southboundDividendTaxRate": 0.2,
+        "taxNote": "2026年中期股息通知列发行人预扣不适用，内地个人港股通股息按中国结算20%扣减。",
+        "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800273.pdf"
+      },
+      "HK:02097": {
+        "name": "蜜雪集团",
+        "hShareStructure": "h_share",
+        "southboundDividendTaxRate": 0.2,
+        "taxNote": "内地注册H股，特别股息通知明确列出内地个人港股通的20%代扣口径。",
+        "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002265.pdf"
+      },
       "HK:02688": {
         "name": "新奥能源",
         "hShareStructure": "red_chip",

@@ -1,19 +1,19 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:002594",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-29T17:00:00+00:00",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
+  "valuation_note": "主法按国内及海外销量、厂家实现收入、各分部利润和必要资本预算逐年计算普通股实付股息，按9.5%—10.5%折现。辅助法从生产资本收益率独立估计经营利润，两法共用债务、少数股东与母子分配约束。",
+  "return_model_note": "五年税前普通现金分配按集团现金、子公司新利润上划和母公司法定分配容量预算。年末终值取第六年起可支付股息的现值，两端分别以10.5%和9.5%折至第五年。境内外同权，全部普通股91.17亿股，未预算净注销或新增发行。",
   "value_range": {
-    "low": 35.67,
-    "high": 43.25,
+    "low": 36.43,
+    "high": 42.41,
     "currency": "CNY"
   },
-  "valuation_note": "主法为销量/实现单价/经营利润率进入完整普通股分配折现；辅助为独立生产资本收益率入口，共同处理资本、现金税、债务、永续、少数及母子可分配约束。核心以国内低增长、海外渐次降速及资本效率恢复为依据，成本9.5%—10.5%，不采用行情或市场倍数，不机械平均。结构信用收缩及不续作失败路径单列null。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-29T17:00:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
       0.395355,
       0.435028,
@@ -28,5 +28,120 @@
       }
     }
   },
-  "return_model_note": "五年为同一基准税前实际现金预算；股数91.17197565亿股，无预测增发或回购。第五年终值57.07—63.87元由该基准Y6以后全年度普通股分配以9.5%—10.5%折现至Y5，非当前价值复制；已派现金和金融退出本金不再另加。母新利润上划20%逐步提高，旧股利和贷款回收不重复入利润；逐年保留现金、税基、法储、少数、融资及全部尾期状态。分配依赖合理但未承诺的经营与宣派预算。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 17.94,
+    "cyclical_bear": 34.63,
+    "base_low": 36.43,
+    "base_high": 42.41,
+    "bull": 49.78,
+    "horizon_note": "截止日税前普通股现值。结构受损时海内外盈利和上划持续走弱，资本周转降低，融资成本上升；周期低谷在第三年后恢复。乐观情景包含更快出口和相应必要资本。"
+  },
+  "shares": 9117197565,
+  "central": 39.25,
+  "secondary": 38.92,
+  "terminal_pv_share": 0.9539,
+  "first_year": {
+    "revenue": 849.5,
+    "ebit": 44.935,
+    "capex": 82.824,
+    "depreciation": 76.008,
+    "fixed": 429.083,
+    "nwc": -172.505,
+    "cash": 79.597,
+    "debt": 115.637,
+    "nci_equity": 13.084,
+    "perpetual": 17.2,
+    "net_income": 37.634,
+    "new_upstream": 7.873,
+    "distribution": 3.605,
+    "parent_retained": 0.918,
+    "parent_cash": 18.709,
+    "nci_profit": 0.676
+  },
+  "fifth_year": {
+    "revenue": 1140.466,
+    "ebit": 67.064,
+    "capex": 123.32,
+    "depreciation": 89.201,
+    "fixed": 529.678,
+    "nwc": -217.672,
+    "cash": 264.086,
+    "debt": 115.637,
+    "nci_equity": 15.191,
+    "perpetual": 17.2,
+    "net_income": 56.297,
+    "new_upstream": 11.252,
+    "distribution": 5.396,
+    "parent_retained": 8.296,
+    "parent_cash": 100.137,
+    "nci_profit": 1.302
+  },
+  "year_1_to_5": {
+    "added_ebit": 22.129,
+    "added_fixed": 100.596,
+    "added_fixed_and_nwc": 55.429,
+    "pretax_incremental_return_on_fixed": 0.22
+  },
+  "scenario_economics_cny_bn": {
+    "structural_bear": {
+      "rate": 0.11,
+      "year_1_capex": 91.743,
+      "five_year_capex": 481.789,
+      "year_5_ebit": 46.597,
+      "year_5_debt": 115.637,
+      "year_5_distributable_parent_retained": 0.0,
+      "year_5_nwc": -173.043,
+      "first_5_dividends": 4.977
+    },
+    "cyclical_bear": {
+      "rate": 0.105,
+      "year_1_capex": 68.407,
+      "five_year_capex": 481.745,
+      "year_5_ebit": 67.064,
+      "year_5_debt": 115.637,
+      "year_5_distributable_parent_retained": 3.889,
+      "year_5_nwc": -186.906,
+      "first_5_dividends": 16.395
+    },
+    "base_low": {
+      "rate": 0.105,
+      "year_1_capex": 82.824,
+      "five_year_capex": 513.953,
+      "year_5_ebit": 67.064,
+      "year_5_debt": 115.637,
+      "year_5_distributable_parent_retained": 8.296,
+      "year_5_nwc": -217.672,
+      "first_5_dividends": 22.206
+    },
+    "base_high": {
+      "rate": 0.095,
+      "year_1_capex": 82.824,
+      "five_year_capex": 513.953,
+      "year_5_ebit": 67.064,
+      "year_5_debt": 115.637,
+      "year_5_distributable_parent_retained": 8.296,
+      "year_5_nwc": -217.672,
+      "first_5_dividends": 22.206
+    },
+    "bull": {
+      "rate": 0.095,
+      "year_1_capex": 87.283,
+      "five_year_capex": 551.923,
+      "year_5_ebit": 82.267,
+      "year_5_debt": 115.637,
+      "year_5_distributable_parent_retained": 12.778,
+      "year_5_nwc": -223.238,
+      "first_5_dividends": 26.646
+    }
+  },
+  "margin_sensitivity_at_10pct": {
+    "-0.005": 37.23,
+    "0.005": 41.24
+  },
+  "credit_freeze_unvalued": {
+    "year": 1,
+    "cash_before_funding": -14.413,
+    "required_funding": 44.145
+  }
 }

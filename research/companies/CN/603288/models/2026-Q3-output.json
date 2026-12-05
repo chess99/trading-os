@@ -1,32 +1,167 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:603288",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-03T10:15:00+00:00",
   "value_range": {
-    "low": 15.755441665764303,
-    "high": 20.082916789744655,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 16.0044,
+    "high": 19.8052
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-11-03T10:15:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      1.1626303433202647,
-      1.2511374898592666,
-      1.2942660938976898,
-      1.3237374734002445,
-      1.3540234783843494
+      1.215264,
+      1.245176,
+      1.288283,
+      1.318053,
+      1.348628
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 17.013051033673058,
-        "high": 21.622969789326714
+        "low": 16.980861,
+        "high": 21.603682
       }
     }
   },
-  "valuation_note": "原经营与折现率/价格预算锚为2026-10-29T21:15:00+00:00，无新行情或经营预测。当前完整接口：{\"main_low\":15.755441665764303,\"main_high\":20.082916789744655,\"main_base\":17.689085819085776,\"aux_low\":15.514413980461354,\"aux_high\":19.758229242666484,\"aux_base\":17.410564800834603,\"D\":[1.1626303433202647,1.2511374898592666,1.2942660938976898,1.3237374734002445,1.3540234783843494],\"Y5_low\":17.013051033673058,\"Y5_high\":21.622969789326714}。不平均主辅或跨海天条件拼值；未选旧诊断保留历史。",
-  "return_model_note": "当前现金/权利事件截止2026-11-03T10:15:00+00:00；原经营与周年预算起点2026-10-29T21:15:00+00:00不变。五笔D及Y5直接绑定同组完整base前五年状态，既有已付D不重复计入。唯一默认cash_upper完整8对象，lower完整8对象仅敏感性；H现金1214800股与排除享权1514800股分开；母240亿元是Q3集团池划分。FX参考±1%/费用0—0.5%为研究压力非实际结算，70%A注销含新增550k且不混H，无新H强制预算。 全精度取完整作者结果，独立账式用于逐项核对；原经营预算与未选历史诊断保持其原时点。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 11.0426,
+    "cyclical_bear": 15.3534,
+    "base_low": 16.0044,
+    "base_high": 19.8052,
+    "bull": 22.8452,
+    "horizon_note": "未来五年分红逐年折现，第五年终值来自第六年以后的可付普通股现金；渠道、投资、融资及母子分配约束随情景变化。"
+  },
+  "valuation_note": "主方法按品类收入、投入和实际可付股息折现，基准两端人民币名义折现率9%和8%，对应每股16.00—19.81元。独立经销产出与成熟盈利资本化为16.01—19.26元。",
+  "return_model_note": "五年按上年归母盈利的80%及可用余款的5%预算，受经营与募资用途、子公司上划、母公司留存利润约束。逐年按实际享权股数计算税前分红，回购已扣现金并联动股数，第五年终值仅含其后可付股息。",
+  "secondary_range": [
+    16.0078,
+    19.2606
+  ],
+  "opening_bridge": {
+    "financial": 35.6258433149,
+    "debt": 3.3446757089,
+    "treasury": 0.033758912,
+    "shares": 5.805725532,
+    "h_pending": 0.004489,
+    "a_added": 0.006434168,
+    "paid": 0.3196903246,
+    "remaining_buy": 0.0190440057,
+    "parent_retained": 6.7077575488,
+    "a_paid": 0.226262549,
+    "h_paid": 0.0934277756,
+    "issued": 5.843973444
+  },
+  "path_summary": {
+    "base": {
+      "rate": 0.085,
+      "terminal_pv_share": 0.7156,
+      "first_sales": 31.0895,
+      "year5_sales": 35.2667
+    },
+    "base_low": {
+      "rate": 0.09,
+      "terminal_pv_share": 0.6896,
+      "first_sales": 31.0895,
+      "year5_sales": 35.2667
+    },
+    "base_high": {
+      "rate": 0.08,
+      "terminal_pv_share": 0.7424,
+      "first_sales": 31.0895,
+      "year5_sales": 35.2667
+    },
+    "structural_bear": {
+      "rate": 0.095,
+      "terminal_pv_share": 0.6421,
+      "first_sales": 30.6373,
+      "year5_sales": 32.7784
+    },
+    "cyclical_bear": {
+      "rate": 0.09,
+      "terminal_pv_share": 0.7022,
+      "first_sales": 28.5192,
+      "year5_sales": 34.7573
+    },
+    "bull": {
+      "rate": 0.08,
+      "terminal_pv_share": 0.7615,
+      "first_sales": 31.5418,
+      "year5_sales": 37.9038
+    }
+  },
+  "base_first_five": [
+    {
+      "sales": 31.08955,
+      "operating_ebit": 8.17187,
+      "common_nopat": 6.68753,
+      "operating_capital": 8.36202,
+      "capex": 1.38819,
+      "working_capital": -0.96067,
+      "net_income": 7.22415,
+      "shares": 5.8052,
+      "parent_post_dividend_retained": 7.42824,
+      "parent_funds": 25.24501,
+      "subsidiary_funds": 8.05413,
+      "dividend": 7.05485
+    },
+    {
+      "sales": 32.06876,
+      "operating_ebit": 8.39777,
+      "common_nopat": 6.8724,
+      "operating_capital": 8.88185,
+      "capex": 1.43574,
+      "working_capital": -0.99092,
+      "net_income": 7.39635,
+      "shares": 5.81919,
+      "parent_post_dividend_retained": 7.9818,
+      "parent_funds": 25.48251,
+      "subsidiary_funds": 6.81903,
+      "dividend": 7.24591
+    },
+    {
+      "sales": 33.08978,
+      "operating_ebit": 8.63126,
+      "common_nopat": 7.06347,
+      "operating_capital": 9.39788,
+      "capex": 1.4855,
+      "working_capital": -1.02247,
+      "net_income": 7.57439,
+      "shares": 5.81919,
+      "parent_post_dividend_retained": 8.339,
+      "parent_funds": 26.08199,
+      "subsidiary_funds": 5.80857,
+      "dividend": 7.49676
+    },
+    {
+      "sales": 34.15494,
+      "operating_ebit": 8.87267,
+      "common_nopat": 7.26104,
+      "operating_capital": 9.91263,
+      "capex": 1.53759,
+      "working_capital": -1.05539,
+      "net_income": 7.76316,
+      "shares": 5.81919,
+      "parent_post_dividend_retained": 8.60015,
+      "parent_funds": 26.58853,
+      "subsidiary_funds": 4.91038,
+      "dividend": 7.67
+    },
+    {
+      "sales": 35.26669,
+      "operating_ebit": 9.12237,
+      "common_nopat": 7.46538,
+      "operating_capital": 10.42848,
+      "capex": 1.59217,
+      "working_capital": -1.08974,
+      "net_income": 7.95891,
+      "shares": 5.81919,
+      "parent_post_dividend_retained": 8.77809,
+      "parent_funds": 27.01502,
+      "subsidiary_funds": 4.11161,
+      "dividend": 7.84792
+    }
+  ]
 }

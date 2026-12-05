@@ -1,32 +1,181 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:688111",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-27T11:55:02+00:00",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": {
-    "low": 54.0,
-    "high": 101.0,
+    "low": 37.93,
+    "high": 61.23,
     "currency": "CNY"
   },
-  "valuation_note": "方法一为受来源经济预算、母公司利润及现金约束的普通股年度现金折现；核心两端53.7386/101.3566元取整54—101元，基准74.2842元。180年度数值收敛而非清算年，无Gordon或无约束现金终值。方法二采用第5年24%—26%正常化利润率及总量增长8%/6%/4%/3%/2.25%，扣必要资本投入后以9.75%折现推导14.85—14.88倍，再经过同一实际持有人实现约束，当前价值70.24—74.67元；未经实现约束的100.15—105.16元只列条件控制者上界，不平均。未用证券价格锚定。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-27T11:55:02+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      1.652207,
-      1.884821,
-      2.137413,
-      2.420856,
-      2.682287
+      1.509814,
+      1.702061,
+      1.923623,
+      2.150638,
+      2.38462
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 86.36,
-        "high": 131.06
+        "low": 50.5751,
+        "high": 84.0981
       }
     }
   },
-  "return_model_note": "五年股利为年度经济预算而非已公告分红；采用逐年在外股数，最后为467858371股，计入既有工具归属和认购现金；新薪酬现金等价在经营费用内。第五年末价值保持前五年现金不变，对第六年后经营、资本成本与成熟增长形成86.3566—131.0641元范围，基准105.4797元，来自相同长期受约束分配现金流；不是当前估值复制，也不加回已分红现金或重复基金本金。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 7.58,
+    "cyclical_bear": 31.09,
+    "base_low": 37.93,
+    "base_high": 61.23,
+    "bull": 89.53,
+    "horizon_note": "均为资料日的一股人民币价值。个人付费、机构交付、现金储备、上划与激励随情景变化；基准两端共享前五年股利，由后续经营及分配差异和折现率形成。"
+  },
+  "valuation_note": "主法按经营、基金、资金上划及母公司分配预算折现，后续分配折回第五年再分别以10.4%和9.3%折到资料日，得每股37.93—61.23元。整体正常化ROE与账面再投资交叉检验为44.56—64.92元。",
+  "return_model_note": "五年实际持有人现金采用预计普通股股利。集团先留研发、云资源、实施及经营流动性，子公司须产生新利润并上划，母公司分红受未分配利润及现金制约。第五年末剩余股利价值为每股50.58—84.10元；基准期末完全稀释约4.672亿股，回购用于激励。",
+  "diagnostics": {
+    "forecast_fy26_revenue": 70.6143,
+    "money_units": "亿元",
+    "pre_oct_financial_assets": 154.1548,
+    "year1_to_5": [
+      {
+        "revenue": 79.7928,
+        "op_profit": 17.714,
+        "op_cash": 15.2958,
+        "reserve": 17.5544,
+        "net_capex": 0.399,
+        "dividends": 7.0066,
+        "dps": 1.5098,
+        "interest": 2.3048,
+        "parent_profit": 1.6088,
+        "upstream": 5.3389,
+        "parent_legal": 3.4367,
+        "group_liquid": 167.0173,
+        "book": 164.7315,
+        "shares": 4.6407
+      },
+      {
+        "revenue": 89.4265,
+        "op_profit": 20.121,
+        "op_cash": 17.5544,
+        "reserve": 19.6738,
+        "net_capex": 0.4471,
+        "dividends": 7.9192,
+        "dps": 1.7021,
+        "interest": 2.5053,
+        "parent_profit": 1.7872,
+        "upstream": 6.0433,
+        "parent_legal": 3.342,
+        "group_liquid": 182.9766,
+        "book": 181.138,
+        "shares": 4.6527
+      },
+      {
+        "revenue": 99.4146,
+        "op_profit": 22.8653,
+        "op_cash": 20.1709,
+        "reserve": 21.8712,
+        "net_capex": 0.4971,
+        "dividends": 8.9635,
+        "dps": 1.9236,
+        "interest": 2.7446,
+        "parent_profit": 2.003,
+        "upstream": 6.846,
+        "parent_legal": 3.224,
+        "group_liquid": 200.1174,
+        "book": 198.7758,
+        "shares": 4.6597
+      },
+      {
+        "revenue": 109.3017,
+        "op_profit": 25.6859,
+        "op_cash": 22.9642,
+        "reserve": 24.0464,
+        "net_capex": 0.5465,
+        "dividends": 10.0407,
+        "dps": 2.1506,
+        "interest": 3.0018,
+        "parent_profit": 2.2131,
+        "upstream": 7.6776,
+        "parent_legal": 3.0696,
+        "group_liquid": 219.4925,
+        "book": 218.6974,
+        "shares": 4.6687
+      },
+      {
+        "revenue": 118.9123,
+        "op_profit": 28.539,
+        "op_cash": 25.8301,
+        "reserve": 26.1607,
+        "net_capex": 0.5946,
+        "dividends": 11.141,
+        "dps": 2.3846,
+        "interest": 3.2924,
+        "parent_profit": 1.2197,
+        "upstream": 7.6001,
+        "parent_legal": 0.7467,
+        "group_liquid": 260.97,
+        "book": 235.4526,
+        "shares": 4.672
+      }
+    ],
+    "y1_to_y5_incremental_budget": 59.633,
+    "y1_to_y5_incremental_profit_over_budget": 0.1815,
+    "secondary_value_range": [
+      44.56,
+      64.92
+    ],
+    "sensitivity_per_share": {
+      "late_margins_minus_2pp": 44.9,
+      "without_mature_release": 31.77,
+      "without_portfolio_premium": 47.14,
+      "central": 47.81
+    },
+    "scenario_audit": {
+      "structural_bear": {
+        "discount": 0.115,
+        "terminal_pv_share": 0.7175,
+        "y5_revenue": 70.02,
+        "y5_op_profit": 8.4,
+        "y5_dps": 0.556,
+        "y5_shares": 4.650354
+      },
+      "cyclical_bear": {
+        "discount": 0.105,
+        "terminal_pv_share": 0.8466,
+        "y5_revenue": 104.8,
+        "y5_op_profit": 25.15,
+        "y5_dps": 1.7,
+        "y5_shares": 4.67201
+      },
+      "base_low": {
+        "discount": 0.104,
+        "terminal_pv_share": 0.813,
+        "y5_revenue": 118.91,
+        "y5_op_profit": 28.54,
+        "y5_dps": 2.385,
+        "y5_shares": 4.67201
+      },
+      "base_high": {
+        "discount": 0.093,
+        "terminal_pv_share": 0.8805,
+        "y5_revenue": 118.91,
+        "y5_op_profit": 28.54,
+        "y5_dps": 2.385,
+        "y5_shares": 4.67201
+      },
+      "bull": {
+        "discount": 0.093,
+        "terminal_pv_share": 0.9039,
+        "y5_revenue": 134.03,
+        "y5_op_profit": 35.52,
+        "y5_dps": 2.945,
+        "y5_shares": 4.67201
+      }
+    }
+  }
 }

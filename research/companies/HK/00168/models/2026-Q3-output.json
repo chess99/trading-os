@@ -1,42 +1,66 @@
 {
   "symbol": "HK:00168",
   "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": {
-    "low": 33.78,
-    "high": 41.05,
+    "low": 30.11,
+    "high": 36.4,
     "currency": "HKD"
   },
   "scenarios": {
-    "structural_bear": 28.85,
-    "cyclical_bear": 32.85,
-    "base_low": 33.78,
-    "base_high": 41.05,
-    "bull": 41.47,
     "currency": "HKD",
-    "horizon_note": "均为当前每股税前港元价值。结构压力持续损害利润率和需求，周期压力三年后回归核心低位；较乐观情景计入配套投资。"
+    "structural_bear": 11.53,
+    "cyclical_bear": 25.91,
+    "base_low": 30.11,
+    "base_high": 36.4,
+    "bull": 47.97,
+    "horizon_note": "四条路径共用A/H股本和汇率。结构性弱势持续消耗单位利润，周期偏弱路径预计终端需求部分恢复，基准和较乐观路径均计入渠道与设备投资。"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "HKD",
-    "model_as_of": "2026-11-27T19:00:00+08:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      2.9597,
-      2.9996,
-      3.037,
-      2.9195,
-      3.117
+      2.610446,
+      2.570027,
+      2.613285,
+      2.65979,
+      2.731797
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 35.9,
-        "high": 42.95
+        "low": 31.496102,
+        "high": 39.139406
       }
     }
   },
-  "base_present_value_hkd": 37.15,
-  "unit_economics_present_value_hkd": 36.98,
-  "year_5_terminal_fraction_of_base": 0.6856,
+  "valuation_note": "每股H股享有一股普通股权益。把发行人主法的五年税前分红与其后母公司可付现金按1港元兑0.85603元人民币换算，基准低、高端分别按9.5%、8.5%折现。辅助法独立估计正常化经营自由现金和超额理财本金的缓慢返还。",
+  "return_model_note": "税前港元等值沿用2027—2031年普通股预计分红及第五年末剩余权益。股数为13.64195亿股。港股通境内个人按股息扣税20%，第五年终值保留全额；实际现金按每次分派的汇率和登记安排结算。",
+  "issuer_model_symbol": "CN:600600",
   "eligible_shares": 1364195121,
-  "southbound_personal_dividend_tax": 0.2
+  "discount_rates": {
+    "low": 0.095,
+    "high": 0.085
+  },
+  "cny_per_hkd": 0.85603,
+  "southbound_dividend_tax_rate": 0.2,
+  "base_midpoint_hkd": 33.0271,
+  "owner_earnings_hkd": 43.0926,
+  "channel_cost_sensitivity_hkd": 31.0585,
+  "capex_sensitivity_hkd": 30.7702,
+  "terminal_pv_fractions": {
+    "low": 0.664461,
+    "high": 0.715086
+  },
+  "fx_sensitivity": {
+    "cny_per_hkd_up_5pct": {
+      "low": 28.68,
+      "high": 34.67
+    },
+    "cny_per_hkd_down_5pct": {
+      "low": 31.7,
+      "high": 38.32
+    }
+  }
 }

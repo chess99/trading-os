@@ -1,90 +1,63 @@
-"""海天味业 H 股。运行 python 2026-Q3.py，以港元输出估值与分配。"""
+"""海天 H 股。运行 python 2026-Q3.py，输出港元/普通股。发行人源码与输入位于同周期 A 股目录。"""
 import json
 import math
-import sys
+import runpy
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-inputs = json.loads((HERE / "2026-Q3-input.json").read_text())
-issuer = next(parent / inputs["issuer_model_path"] for parent in HERE.parents
-              if (parent / inputs["issuer_model_path"]).is_dir())
-sys.dont_write_bytecode = True
-sys.path.insert(0, str(issuer / "2026-Q3"))
-import baseline
-import cash_replay
+
+def to_hkd(cny_per_share, shares_per_unit, cny_per_hkd):
+    return cny_per_share * shares_per_unit / cny_per_hkd
 
 
-def capital_event(data):
-    trades = data["post_quarter_repurchases"]
-    a_count = sum(t["a_shares"] for t in trades)
-    h_pending = data["q3_h_pending"] + sum(t["h_shares"] for t in trades)
-    h_cny = sum(t["h_cash_hkd"] * t["cny_per_hkd"] for t in trades)
-    return {
-        "bought_increment_shares": a_count,
-        "paid_increment_CNY": sum(t["a_cash_cny"] for t in trades),
-        "h_issuer_held_excluded_shares": h_pending,
-        "h_increment_cash_RMB_condition": h_cny * data["settlement_fx_multiplier"] * (1 + data["h_fee_budget"]),
-    }
-
-
-def calculate(data):
+def calculate(data, issuer_dir):
+    period = data["report_period"]
+    issuer_inputs = json.loads((issuer_dir / f"{period}-input.json").read_text(encoding="utf-8"))
+    assert issuer_inputs["symbol"] == data["issuer_model_symbol"]
+    for key in ("report_period", "information_cutoff"):
+        assert issuer_inputs[key] == data[key]
+    issuer = runpy.run_path(str(issuer_dir / f"{period}.py"))
+    result = issuer["calculate"](issuer_inputs)
     fx = data["cny_per_hkd"]
+    unit = data["security_basis"]["ordinary_shares_per_unit"]
+    tax = data["southbound_dividend_tax_rate"]
+    assert fx > 0 and unit == 1 and 0 <= tax < 1
+    assert math.isclose(to_hkd(2, 1, .8), 2.5)
 
-    def hkd(amount):
-        return round(amount / fx, 4)
+    def convert(amount):
+        return round(to_hkd(amount, unit, fx), 6)
 
-    simple = dict(q3_h_pending=1, settlement_fx_multiplier=1, h_fee_budget=0,
-                  post_quarter_repurchases=[dict(a_shares=2, a_cash_cny=10, h_shares=3,
-                                                  h_cash_hkd=20, cny_per_hkd=0.8)])
-    assert capital_event(simple) == dict(bought_increment_shares=2, paid_increment_CNY=10,
-                                         h_issuer_held_excluded_shares=4, h_increment_cash_RMB_condition=16)
-    event = capital_event(data)
-    a_treasury = data["q3_a_treasury"] + event["bought_increment_shares"]
-    h_pending = event["h_issuer_held_excluded_shares"]
-    assert (a_treasury, h_pending) == (data["last_reported_a_treasury"], data["last_reported_h_pending"])
-    entitled = data["issued_a"] + data["issued_h"] - a_treasury - h_pending
-    assert math.isclose(entitled / 1e9, cash_replay.SHARES - (event["bought_increment_shares"] + h_pending) / 1e9)
-    configs = json.loads((issuer / "2026-Q3-input.json").read_text())["financial_inputs"]["cases"]
-    scenarios = list(configs)
-    for name in ("cycle", "structural", "upside"):
-        overrides = data["cycle_overrides"] if name == "cycle" else {}
-        scenarios.append(dict(method="product", scenario=name, years=360, parameters=overrides))
-    paths = {}
-    for spec in scenarios:
-        method, name = spec["method"], spec["scenario"]
-        options = dict(n=spec["years"], override=spec["parameters"])
-        operating = baseline.run(method, name, **options)
-        path = cash_replay.run(method, name, operating, event, **options)
-        assert path["feasible"] and len(path["years"]) == spec["years"], name
-        discount = 1 + path["assumptions"]["r"]
-        pv5 = sum(d / discount**i for i, d in enumerate(path["distributions"], 1))
-        assert math.isclose(pv5 + path["terminal_year5"] / discount**5, path["value_per_share"])
-        paths[method, name] = path
-
-    def current(name, method="product"):
-        return hkd(paths[method, name]["value_per_share"])
-
-    anchors = dict(currency="HKD", structural_bear=current("structural"), cyclical_bear=current("cycle"),
-                   base_low=current("core_low"), base_high=current("core_high"), bull=current("upside"))
-    numbers = [anchors[name] for name in ("structural_bear", "cyclical_bear", "base_low", "base_high", "bull")]
-    assert numbers == sorted(numbers)
-    base = paths["product", "base"]
-    terminal = {}
-    for case in ("low", "high"):
-        branch = paths["product", "terminal_" + case]
-        assert branch["distributions"] == base["distributions"]
-        terminal[case] = hkd(branch["terminal_year5"])
-    holder = dict(schema_version=1, method="annual_common_equity_irr_v1", currency="HKD",
-                  model_as_of=data["cutoff"], base_case_distributions_per_share=list(map(hkd, base["distributions"])),
-                  base_case_terminal_equity_value_range_per_share={"year_5": terminal})
-    return dict(symbol="HK:03288", report_period=data["report_period"],
-                value_range=dict(low=anchors["base_low"], high=anchors["base_high"], currency="HKD"),
-                return_model=holder, scenarios=anchors, entitled_shares=entitled, capital_event=event,
-                main_mid=current("base"), channel_range=[current(n, "channel") for n in ("core_low", "base", "core_high")],
-                year_5_terminal_pv_share=round(base["terminal_pv_share"], 5),
-                projected_shares_billion=[round(y["economic_shares"], 7) for y in base["years"][:5]],
-                remaining_a_plan_cny=round(245306554.64 - event["paid_increment_CNY"], 2))
+    keys = ("structural_bear", "cyclical_bear", "base_low", "base_high", "bull")
+    anchors = {k:convert(result["scenarios"][k]) for k in keys}
+    assert list(anchors.values()) == sorted(anchors.values())
+    holder = result["return_model"]
+    gross = [convert(d) for d in holder["base_case_distributions_per_share"]]
+    terminals = {k:convert(v) for k,v in holder["base_case_terminal_equity_value_range_per_share"]["year_5"].items()}
+    rates = {k:result["path_summary"]["base_"+k]["rate"] for k in ("low","high")}
+    for k,rate in rates.items():
+        assert abs(issuer["holder_value"](gross,terminals[k],rate) - anchors["base_"+k]) < .0001
+    vr = dict(low=anchors["base_low"],high=anchors["base_high"],currency="HKD")
+    scenarios = dict(currency="HKD",**anchors,horizon_note="沿用品类利润、投资及母子分配四条发行人路径。五年以后所有可付股息形成第五年末终值，按资料日汇率折算一股H股。")
+    payment = dict(schema_version=1,method=holder["method"],currency="HKD",model_as_of=data["information_cutoff"],
+                   base_case_distributions_per_share=gross,base_case_terminal_equity_value_range_per_share={"year_5":terminals})
+    aux = [convert(v) for v in result["secondary_range"]]
+    historic = data["last_dividend"]
+    paid = historic["hkd_per_ten_shares"]/10
+    assert math.isclose(paid, historic["cny_per_ten_shares"]/10*historic["hkd_per_cny"],abs_tol=1e-6)
+    return dict(symbol=data["symbol"],report_period=period,value_range=vr,return_model=payment,scenarios=scenarios,
+                valuation_note=(f"一股H股对应一股普通股，每港元折{fx}元人民币。品类现金分配折现为主，"
+                                f"低、高端分别采用{rates['low']:.0%}和{rates['high']:.0%}；经销产出与正常盈利资本化为辅，每股{aux[0]:.2f}—{aux[1]:.2f}港元。"),
+                return_model_note="实付股息预算受购建投入、上划、母公司法定利润及经营现金约束，回购资金和享权股数同步更新。五笔分配及其后独立终值均为税前港元。港股通内地个人现金股息扣20%，第五年末权益不扣股息税。",
+                secondary_range_hkd=aux,base_discount_rates=rates,fx_cny_per_hkd=fx,
+                southbound_dividend_tax_rate=tax,southbound_net_dividends_hkd=[round(d*(1-tax),6) for d in gross],
+                last_dividend_net_hkd=round(paid*(1-tax),6),
+                fx_sensitivity={k:[round(vr[side]/factor,3) for side in ("low","high")]
+                                for k,factor in (("cny_per_hkd_up_5pct",1.05),("cny_per_hkd_down_5pct",.95))})
 
 
 if __name__ == "__main__":
-    print(json.dumps(calculate(inputs), ensure_ascii=False, allow_nan=False, indent=2))
+    here = Path(__file__).resolve().parent
+    inputs = json.loads((here/"2026-Q3-input.json").read_text(encoding="utf-8"))
+    market, ticker = inputs["issuer_model_symbol"].split(":")
+    relative = Path("research", "companies", market, ticker, "models")
+    issuer_path = next(parent/relative for parent in here.parents if (parent/relative).is_dir())
+    print(json.dumps(calculate(inputs,issuer_path),ensure_ascii=False,allow_nan=False,indent=2))

@@ -34,6 +34,7 @@
 
 - 当前目录在生成时移除不合格旧估值及旧 `decisionProfile`/`scenarios`；当前表、行情请求、排序、汇总及导出使用共同的结果筛选规则。
 - 同步生成供下游决策 AI 调用的 **`decision-index.json`** 与全球对标 **`global-benchmarks.json`**；同时可下载 `current-research.json/.csv`（核心池现行结果）、`all-current-research.json/.csv`（全部现行结果）以及不含估值的 `research-progress.json`。导出绝不保存实时行情、动态 IRR 或赔率结果。
+- `tradingProfile.hkEligibilityAsOf` 是已核验可买名单的日期。`hkAnnouncedChanges` 逐通道记录公告日、生效日和调入调出代码，供核对下一交易日权限。
 - 顶部折叠**宏观与宽基环境条**集中展示跨市场周期因子、四大指数基准及国内 6 只美股 QDII ETF 名录；**最新周期模型**按实时价格即时计算 5 年基准 IRR、**港股通税后 IRR（仅扣分红 20%/28% 税率，终端价值 0% 资本利得税）**、**四情景不对称度（上行空间 / 周期底下行空间 / 赔率比）**，并支持按决策视角（核心防御 / 产业拐点 / 港股通与A-H）、轨道、行业周期与宏观顺逆风筛选。
 
 腾讯行情为主，东方财富为备援，两者不可用时显示空白。行情时间、财报周期、研究资料截止和完成入库时间分开显示。所有即时回报、赔率及筛选视角均为研究辅助，不构成收益承诺或自动交易指令。
@@ -124,6 +125,7 @@ npm run deploy
 | `funds[证券代码].subscription` | `channel` 为 `etf_primary` 或 `fund_otc`，`status` 为 `open`、`limited` 或 `suspended`。限购时 `limit` 写明金额或份数、期间及适用对象。 |
 | `securities[证券代码].events[]` | `kind: calendar` 配 `date`（生效日）和 `note`（解禁规模与占比、减持或转债事项）；显示未来六个月。 |
 | 同上 | `kind: breaker` 配 `date`（事实日期）、`condition`（现行报告改判条件原文）、`status: near/triggered` 及 `note`（公告读数与阈值）。仅显示报告资料截止后、当日已复核的事件。 |
+| 同上 | `kind: notice` 记录有原件的期后事实，含 `date`、精确披露时刻 `publishedAt` 和 `note`。仅在公告晚于研报截止、并已于当日复核时展示。 |
 | `securities[证券代码].turnover20d` | 可覆盖采集值，须给出 `periodEnd`、交易币种 `currency` 和完整 20 日成交额算术均值 `amount`（元）。 |
 | `hkdCny` | `value` 为每港元人民币数，日内可提供更新的参考汇率。 |
 

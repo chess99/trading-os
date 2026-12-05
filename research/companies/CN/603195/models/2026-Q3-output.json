@@ -1,34 +1,204 @@
 {
   "symbol": "CN:603195",
   "report_period": "2026-Q3",
-  "valuation_note": "主方法为经营自由现金流折现加净金融资产，基准约 31.78 元；辅助正常化成熟经营收益约 30.18 元，不机械平均。核心范围不是所有压力路径包络；结构损伤主方法约 20.44 元。没有可靠现价，不判断安全边际、错价或当前收益率。",
-  "return_model_note": "五笔为 2027—2031 年六月支付的条件预算，不含 2026 年已付 1.90 元。目标是上年归母利润的 80%，受母公司留存和现金、集团资金约束；依赖 2026 年子公司新宣派约 19.82 亿元及之后约 18—22 亿元、一般滞后一年到账。第三、五年终点为 2029、2031 年 10 月 31 日，按届时经营状态及扣除已付股息后的净金融财富重新估值，终点资本成本 10%—8.5%；不是未来交易价格或股息承诺。",
   "value_range": {
-    "low": 26.47,
-    "high": 39.07,
+    "low": 18.72,
+    "high": 26.26,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T00:00:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      1.584227,
-      1.467363,
-      1.555076,
-      1.650953,
-      1.702931
+      1.463099,
+      1.208968,
+      1.282952,
+      1.351539,
+      1.422855
     ],
     "base_case_terminal_equity_value_range_per_share": {
-      "year_3": {
-        "low": 31.97,
-        "high": 37.71
-      },
       "year_5": {
-        "low": 33.71,
-        "high": 39.73
+        "low": 21.332853,
+        "high": 31.508309
       }
     }
-  }
+  },
+  "valuation_note": "主法折现普通股现金分配和第五年末持续价值。分销利润部分修复，受限于母公司上划和剩余资金低收益。辅法按正常经营现金和净金融资产资本化，衡量资金可充分调配时的价值。",
+  "return_model_note": "前五年按母公司已形成可分利润、可动用现金及集团资金约束预计股利；第五年末按剩余经营现金、未派本金收益及逐年上划重新估值。使用18.03446亿股，低、高端年折现率9.5%、8.5%。",
+  "scenarios": {
+    "currency": "CNY",
+    "base_low": 18.72,
+    "base_high": 26.26,
+    "structural_bear": 7.89,
+    "cyclical_bear": 15.14,
+    "bull": 33.36,
+    "horizon_note": "均为资料日的每股现值。结构与周期路径同步改变利润、补货占款、资本开支、派息和资金回收；基准两端共享前五年股利，随后分配速度及持续经营收益不同。"
+  },
+  "normalized_unrestricted_value": 26.5321,
+  "measures": {
+    "base_low": {
+      "discount": 0.095,
+      "opening_surplus": 130.601,
+      "sep_surplus": 126.608,
+      "terminal": 21.3329,
+      "terminal_pv_share": 0.724,
+      "terminal_cash_factor": 0.3667,
+      "transition_payouts": [
+        26.486,
+        28.428,
+        29.976,
+        31.599,
+        33.27
+      ],
+      "next_annual_fcfe": 33.885,
+      "first_terminal_payment": 33.807,
+      "fifth_surplus": 161.779
+    },
+    "base_high": {
+      "discount": 0.085,
+      "opening_surplus": 130.601,
+      "sep_surplus": 126.608,
+      "terminal": 31.5083,
+      "terminal_pv_share": 0.7981,
+      "terminal_cash_factor": 0.5286,
+      "transition_payouts": [
+        26.486,
+        32.192,
+        35.671,
+        39.139,
+        42.483
+      ],
+      "next_annual_fcfe": 36.463,
+      "first_terminal_payment": 42.956,
+      "fifth_surplus": 161.779
+    },
+    "structural_bear": {
+      "discount": 0.108,
+      "opening_surplus": 117.337,
+      "sep_surplus": 114.524,
+      "terminal": 7.9596,
+      "terminal_pv_share": 0.6043,
+      "terminal_cash_factor": 0.1949,
+      "transition_payouts": [
+        12.712,
+        13.443,
+        13.947,
+        14.52,
+        15.154
+      ],
+      "next_annual_fcfe": 19.748,
+      "first_terminal_payment": 15.31,
+      "fifth_surplus": 137.297
+    },
+    "cyclical_bear": {
+      "discount": 0.1,
+      "opening_surplus": 127.97,
+      "sep_surplus": 124.612,
+      "terminal": 17.7074,
+      "terminal_pv_share": 0.7262,
+      "terminal_cash_factor": 0.352,
+      "transition_payouts": [
+        22.187,
+        24.247,
+        26.051,
+        27.946,
+        29.896
+      ],
+      "next_annual_fcfe": 30.465,
+      "first_terminal_payment": 30.362,
+      "fifth_surplus": 159.117
+    },
+    "bull": {
+      "discount": 0.082,
+      "opening_surplus": 128.864,
+      "sep_surplus": 124.612,
+      "terminal": 39.7221,
+      "terminal_pv_share": 0.8029,
+      "terminal_cash_factor": 0.5714,
+      "transition_payouts": [
+        34.488,
+        39.141,
+        42.204,
+        45.186,
+        47.992
+      ],
+      "next_annual_fcfe": 42.211,
+      "first_terminal_payment": 48.643,
+      "fifth_surplus": 142.549
+    }
+  },
+  "base_years": [
+    {
+      "sales": 161.1874,
+      "op_profit": 28.3527,
+      "investments": 3.9111,
+      "capex": 5.6,
+      "fcfe": 24.4416,
+      "invested_since_open": 3.9111,
+      "dividend": 26.3862,
+      "per_share": 1.4631,
+      "surplus": 129.6379,
+      "declaration": 12.9958,
+      "parent_limit": 26.3862,
+      "parent_free_cash": 38.0263
+    },
+    {
+      "sales": 164.4111,
+      "op_profit": 30.2648,
+      "investments": 3.1202,
+      "capex": 5.74,
+      "fcfe": 27.1447,
+      "invested_since_open": 7.0312,
+      "dividend": 21.8031,
+      "per_share": 1.209,
+      "surplus": 137.4427,
+      "declaration": 13.8011,
+      "parent_limit": 21.8031,
+      "parent_free_cash": 37.6816
+    },
+    {
+      "sales": 169.3435,
+      "op_profit": 31.8655,
+      "investments": 3.4827,
+      "capex": 5.8835,
+      "fcfe": 28.3828,
+      "invested_since_open": 10.514,
+      "dividend": 23.1373,
+      "per_share": 1.283,
+      "surplus": 145.2995,
+      "declaration": 14.5379,
+      "parent_limit": 23.1373,
+      "parent_free_cash": 37.2066
+    },
+    {
+      "sales": 174.4238,
+      "op_profit": 33.535,
+      "investments": 3.5741,
+      "capex": 6.0306,
+      "fcfe": 29.9609,
+      "invested_since_open": 14.0881,
+      "dividend": 24.3743,
+      "per_share": 1.3515,
+      "surplus": 153.6468,
+      "declaration": 15.3044,
+      "parent_limit": 24.3743,
+      "parent_free_cash": 36.7255
+    },
+    {
+      "sales": 179.6565,
+      "op_profit": 34.541,
+      "investments": 3.6679,
+      "capex": 6.1814,
+      "fcfe": 30.8731,
+      "invested_since_open": 17.756,
+      "dividend": 25.6604,
+      "per_share": 1.4229,
+      "surplus": 161.7788,
+      "declaration": 15.7926,
+      "parent_limit": 25.6604,
+      "parent_free_cash": 36.0357
+    }
+  ]
 }

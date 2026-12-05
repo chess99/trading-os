@@ -2,57 +2,66 @@
   "symbol": "HK:03288",
   "report_period": "2026-Q3",
   "value_range": {
-    "low": 18.4142,
-    "high": 23.4733,
+    "low": 18.696074,
+    "high": 23.136105,
     "currency": "HKD"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "HKD",
-    "model_as_of": "2026-11-27T19:00:00+08:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      1.3587,
-      1.4613,
-      1.5124,
-      1.5469,
-      1.5824
+      1.419651,
+      1.454594,
+      1.504951,
+      1.539728,
+      1.575445
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 19.8863,
-        "high": 25.2758
+        "low": 19.836759,
+        "high": 25.237062
       }
     }
   },
   "scenarios": {
     "currency": "HKD",
-    "structural_bear": 12.9212,
-    "cyclical_bear": 17.9436,
-    "base_low": 18.4142,
-    "base_high": 23.4733,
-    "bull": 26.6719
+    "structural_bear": 12.899782,
+    "cyclical_bear": 17.935586,
+    "base_low": 18.696074,
+    "base_high": 23.136105,
+    "bull": 26.687382,
+    "horizon_note": "沿用品类利润、投资及母子分配四条发行人路径。五年以后所有可付股息形成第五年末终值，按资料日汇率折算一股H股。"
   },
-  "entitled_shares": 5805725532,
-  "capital_event": {
-    "bought_increment_shares": 6434168,
-    "paid_increment_CNY": 226262548.97,
-    "h_issuer_held_excluded_shares": 4489000,
-    "h_increment_cash_RMB_condition": 94833863.65109329
+  "valuation_note": "一股H股对应一股普通股，每港元折0.85603元人民币。品类现金分配折现为主，低、高端分别采用9%和8%；经销产出与正常盈利资本化为辅，每股18.70—22.50港元。",
+  "return_model_note": "实付股息预算受购建投入、上划、母公司法定利润及经营现金约束，回购资金和享权股数同步更新。五笔分配及其后独立终值均为税前港元。港股通内地个人现金股息扣20%，第五年末权益不扣股息税。",
+  "secondary_range_hkd": [
+    18.700046,
+    22.499912
+  ],
+  "base_discount_rates": {
+    "low": 0.09,
+    "high": 0.08
   },
-  "main_mid": 20.6747,
-  "channel_range": [
-    18.1324,
-    20.3491,
-    23.0937
+  "fx_cny_per_hkd": 0.85603,
+  "southbound_dividend_tax_rate": 0.2,
+  "southbound_net_dividends_hkd": [
+    1.135721,
+    1.163675,
+    1.203961,
+    1.231782,
+    1.260356
   ],
-  "year_5_terminal_pv_share": 0.71723,
-  "projected_shares_billion": [
-    5.8052494,
-    5.8192226,
-    5.8192226,
-    5.8192226,
-    5.8192226
-  ],
-  "remaining_a_plan_cny": 19044005.67
+  "last_dividend_net_hkd": 0.731757,
+  "fx_sensitivity": {
+    "cny_per_hkd_up_5pct": [
+      17.806,
+      22.034
+    ],
+    "cny_per_hkd_down_5pct": [
+      19.68,
+      24.354
+    ]
+  }
 }

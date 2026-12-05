@@ -1,18 +1,16 @@
 {
   "symbol": "CN:603338",
   "report_period": "2026-Q3",
-  "valuation_note": "核心采用经营自由现金流折现加互斥净金融资产，10%名义人民币资本成本，基准53.17元；下/上端为采纳路径的增长、毛利、营运资本、扩产及成熟利润变化，不是28.61—69.71元全情景包络。首五年后利润、增长和资本回报逐步衰减，第10年后终值现值占基准经营价值约49%。辅助无增长收益价值42.40元检验当前盈利支撑，不与主法平均。集团净金融资产36.43亿元已扣银行债、经营现金和旧税费；不重复加现金等价物、保证金、金融收益或少数权益。历史额外净损失为条件压力而非法律上界。 与H1比较的变化分别来自Q3单位毛利、旧资料中的项目资金和出口主体补充，以及资本桥、融资和终值方法变化，不能将全部区间变化解释为单季损失。",
-  "return_model_note": "未来连续五个12个月的普通现金分配预算，不含2026年6月已付1.15元，非已宣派承诺。基准前五年经营及分配不变，第5年末普通股净金融资产92.03亿元已逐年扣除分红，股数5.06347879亿股；经营资产第5年价值基准270.10亿元，经普通股归属并加净金融资产，权益360.77亿元、每股71.25元。终值66.49—74.51元只改变第6年以后成熟利润率17.5%—19.5%、增长2%—2.5%及NWC49%—52%，不是当前区间平移。租赁采用经营租金口径，少数权益按全集团0.503%作保守归属扣除且不另扣账面NCI。母体从H1已知现金与RE出发，含旧税费和结算延迟预算，分配可支付；无期末特别分红、未实施回购或假定新增稀释。低收益留存的兑现成本另在正文解释。 银行本金按当前规模正常续作并留在净金融资产扣项，按3%付息；续作不是未来已获承诺。",
   "value_range": {
-    "low": 45.99,
-    "high": 58.14,
+    "low": 43.55,
+    "high": 54.11,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T20:46:12+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
       1.25,
       1.35,
@@ -22,9 +20,498 @@
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 66.49,
-        "high": 74.51
+        "low": 61.08,
+        "high": 78.08
       }
     }
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 27.91,
+    "cyclical_bear": 41.91,
+    "base_low": 43.55,
+    "base_high": 54.11,
+    "bull": 66.42,
+    "horizon_note": "均为当前人民币每股价值。结构性路径计现存客户信用损失和长期降价，周期性路径先收缩再修复，基准按六期逐步上量，乐观路径要求订单与回款同升；各路径均扣除制造及信用资本。"
+  },
+  "valuation_note": "主法折现五年普通股现金分配和第5年末剩余权益。基准两端折现率均为10%，长期经营利润率17.5%至19.5%，保留客户融资与更新资本。无增长收益价值为42.40元，作为现有营业能力的对照。",
+  "return_model_note": "五个连续年度税前每股分红预算为1.25、1.35、1.50、1.65、1.80元，已付的2025年度股息不计入。第5年末权益为每股61.08至78.08元，包括第6年以后经营现金和扣除前五年分红的净金融资产。期初及期末沿用5.0635亿股，母公司资金与法定利润均能覆盖基准分配。",
+  "paths_cny_million": {
+    "structural_bear": {
+      "holder_pv": 27.9118,
+      "discount_rate": 0.1,
+      "dividends": [
+        0.9,
+        0.9,
+        1.0,
+        1.05,
+        1.1
+      ],
+      "year5_terminal_per_share": 38.9716,
+      "year5_net_financial_assets": 5983.86,
+      "year5_group_operating_value": 13818.86,
+      "terminal_pv_share": 0.867,
+      "perpetuity_pv_share_of_operating_value": 0.4713,
+      "min_parent_cash": 2329.51,
+      "min_parent_undistributed_profits": 8021.21,
+      "incremental_return_y1_to_y5": 0.1034,
+      "first_five": [
+        {
+          "revenue": 10705.02,
+          "nopat": 1473.01,
+          "cash_capex": 750,
+          "da_ex_rou": 280,
+          "change_nwc": 998.9,
+          "fcff": 4.11,
+          "common_profit": 1492.55,
+          "common_nfa": 3199.91,
+          "parent_cash_budget": 2329.51
+        },
+        {
+          "revenue": 10383.87,
+          "nopat": 1370.67,
+          "cash_capex": 650,
+          "da_ex_rou": 290,
+          "change_nwc": 21.41,
+          "fcff": 989.26,
+          "common_profit": 1383.93,
+          "common_nfa": 3748.64,
+          "parent_cash_budget": 2624.05
+        },
+        {
+          "revenue": 10695.39,
+          "nopat": 1454.57,
+          "cash_capex": 500,
+          "da_ex_rou": 300,
+          "change_nwc": 186.91,
+          "fcff": 1067.66,
+          "common_profit": 1476.19,
+          "common_nfa": 4333.52,
+          "parent_cash_budget": 2929.05
+        },
+        {
+          "revenue": 11123.2,
+          "nopat": 1557.25,
+          "cash_capex": 450,
+          "da_ex_rou": 310,
+          "change_nwc": 145.46,
+          "fcff": 1271.79,
+          "common_profit": 1587.71,
+          "common_nfa": 5105.54,
+          "parent_cash_budget": 3397.27
+        },
+        {
+          "revenue": 11456.9,
+          "nopat": 1603.97,
+          "cash_capex": 450,
+          "da_ex_rou": 320,
+          "change_nwc": 82.31,
+          "fcff": 1391.65,
+          "common_profit": 1646.54,
+          "common_nfa": 5983.86,
+          "parent_cash_budget": 3960.7
+        }
+      ]
+    },
+    "cyclical_bear": {
+      "holder_pv": 41.908,
+      "discount_rate": 0.1,
+      "dividends": [
+        1.05,
+        1.1,
+        1.3,
+        1.5,
+        1.7
+      ],
+      "year5_terminal_per_share": 59.5689,
+      "year5_net_financial_assets": 8122.04,
+      "year5_group_operating_value": 22151.95,
+      "terminal_pv_share": 0.8826,
+      "perpetuity_pv_share_of_operating_value": 0.4947,
+      "min_parent_cash": 3129.31,
+      "min_parent_undistributed_profits": 8418.02,
+      "incremental_return_y1_to_y5": 0.6866,
+      "first_five": [
+        {
+          "revenue": 9848.62,
+          "nopat": 1453.66,
+          "cash_capex": 650,
+          "da_ex_rou": 280,
+          "change_nwc": 105.38,
+          "fcff": 978.28,
+          "common_profit": 1487.61,
+          "common_nfa": 4107.54,
+          "parent_cash_budget": 3338.76
+        },
+        {
+          "revenue": 9651.65,
+          "nopat": 1559.13,
+          "cash_capex": 570,
+          "da_ex_rou": 300,
+          "change_nwc": -114.24,
+          "fcff": 1403.37,
+          "common_profit": 1600.47,
+          "common_nfa": 4996.05,
+          "parent_cash_budget": 3928.63
+        },
+        {
+          "revenue": 10616.81,
+          "nopat": 1863.04,
+          "cash_capex": 500,
+          "da_ex_rou": 320,
+          "change_nwc": 241.29,
+          "fcff": 1441.75,
+          "common_profit": 1917.42,
+          "common_nfa": 5836.05,
+          "parent_cash_budget": 4402.71
+        },
+        {
+          "revenue": 11466.16,
+          "nopat": 2049.69,
+          "cash_capex": 380,
+          "da_ex_rou": 350,
+          "change_nwc": 237.82,
+          "fcff": 1781.87,
+          "common_profit": 2116.91,
+          "common_nfa": 6926.97,
+          "parent_cash_budget": 5082.52
+        },
+        {
+          "revenue": 12154.13,
+          "nopat": 2172.67,
+          "cash_capex": 400,
+          "da_ex_rou": 380,
+          "change_nwc": 182.31,
+          "fcff": 1970.36,
+          "common_profit": 2257.16,
+          "common_nfa": 8122.04,
+          "parent_cash_budget": 5839.66
+        }
+      ]
+    },
+    "base_low": {
+      "holder_pv": 43.5473,
+      "discount_rate": 0.1,
+      "dividends": [
+        1.25,
+        1.35,
+        1.5,
+        1.65,
+        1.8
+      ],
+      "year5_terminal_per_share": 61.0764,
+      "year5_net_financial_assets": 8418.91,
+      "year5_group_operating_value": 22620.8,
+      "terminal_pv_share": 0.8709,
+      "perpetuity_pv_share_of_operating_value": 0.4618,
+      "min_parent_cash": 3379.31,
+      "min_parent_undistributed_profits": 8550.29,
+      "incremental_return_y1_to_y5": 0.3115,
+      "first_five": [
+        {
+          "revenue": 11347.32,
+          "nopat": 1898.18,
+          "cash_capex": 700,
+          "da_ex_rou": 280,
+          "change_nwc": 501.93,
+          "fcff": 976.25,
+          "common_profit": 1934.44,
+          "common_nfa": 4008.8,
+          "parent_cash_budget": 3402.92
+        },
+        {
+          "revenue": 12028.16,
+          "nopat": 2041.66,
+          "cash_capex": 650,
+          "da_ex_rou": 310,
+          "change_nwc": 374.46,
+          "fcff": 1327.2,
+          "common_profit": 2083.5,
+          "common_nfa": 4697.86,
+          "parent_cash_budget": 3699.51
+        },
+        {
+          "revenue": 12629.57,
+          "nopat": 2195.52,
+          "cash_capex": 450,
+          "da_ex_rou": 340,
+          "change_nwc": 267.63,
+          "fcff": 1817.9,
+          "common_profit": 2247.89,
+          "common_nfa": 5810.5,
+          "parent_cash_budget": 4378.17
+        },
+        {
+          "revenue": 13197.9,
+          "nopat": 2305.15,
+          "cash_capex": 400,
+          "da_ex_rou": 370,
+          "change_nwc": 243.75,
+          "fcff": 2031.39,
+          "common_profit": 2375.21,
+          "common_nfa": 7077.86,
+          "parent_cash_budget": 5183.97
+        },
+        {
+          "revenue": 13725.82,
+          "nopat": 2397.35,
+          "cash_capex": 420,
+          "da_ex_rou": 400,
+          "change_nwc": 216.45,
+          "fcff": 2160.91,
+          "common_profit": 2487.73,
+          "common_nfa": 8418.91,
+          "parent_cash_budget": 6042.06
+        }
+      ]
+    },
+    "base": {
+      "holder_pv": 49.864,
+      "discount_rate": 0.1,
+      "dividends": [
+        1.25,
+        1.35,
+        1.5,
+        1.65,
+        1.8
+      ],
+      "year5_terminal_per_share": 71.2495,
+      "year5_net_financial_assets": 9202.64,
+      "year5_group_operating_value": 27010.24,
+      "terminal_pv_share": 0.8872,
+      "perpetuity_pv_share_of_operating_value": 0.4901,
+      "min_parent_cash": 3529.31,
+      "min_parent_undistributed_profits": 8550.29,
+      "incremental_return_y1_to_y5": 0.3421,
+      "first_five": [
+        {
+          "revenue": 11561.42,
+          "nopat": 2000.36,
+          "cash_capex": 650,
+          "da_ex_rou": 280,
+          "change_nwc": 446.27,
+          "fcff": 1184.09,
+          "common_profit": 2040.65,
+          "common_nfa": 4220.14,
+          "parent_cash_budget": 3741.69
+        },
+        {
+          "revenue": 12486.34,
+          "nopat": 2201.34,
+          "cash_capex": 600,
+          "da_ex_rou": 310,
+          "change_nwc": 432.4,
+          "fcff": 1478.94,
+          "common_profit": 2250.39,
+          "common_nfa": 5068.19,
+          "parent_cash_budget": 4162.4
+        },
+        {
+          "revenue": 13360.38,
+          "nopat": 2399.26,
+          "cash_capex": 450,
+          "da_ex_rou": 340,
+          "change_nwc": 396.44,
+          "fcff": 1892.82,
+          "common_profit": 2461.22,
+          "common_nfa": 6266.0,
+          "parent_cash_budget": 4884.26
+        },
+        {
+          "revenue": 14162.0,
+          "nopat": 2531.6,
+          "cash_capex": 400,
+          "da_ex_rou": 370,
+          "change_nwc": 350.04,
+          "fcff": 2151.56,
+          "common_profit": 2612.54,
+          "common_nfa": 7664.93,
+          "parent_cash_budget": 5775.15
+        },
+        {
+          "revenue": 14870.1,
+          "nopat": 2658.18,
+          "cash_capex": 420,
+          "da_ex_rou": 400,
+          "change_nwc": 293.86,
+          "fcff": 2344.32,
+          "common_profit": 2761.42,
+          "common_nfa": 9202.64,
+          "parent_cash_budget": 6776.52
+        }
+      ]
+    },
+    "base_high": {
+      "holder_pv": 54.1077,
+      "discount_rate": 0.1,
+      "dividends": [
+        1.25,
+        1.35,
+        1.5,
+        1.65,
+        1.8
+      ],
+      "year5_terminal_per_share": 78.084,
+      "year5_net_financial_assets": 9342.0,
+      "year5_group_operating_value": 30348.33,
+      "terminal_pv_share": 0.8961,
+      "perpetuity_pv_share_of_operating_value": 0.5116,
+      "min_parent_cash": 3529.31,
+      "min_parent_undistributed_profits": 8550.29,
+      "incremental_return_y1_to_y5": 0.3384,
+      "first_five": [
+        {
+          "revenue": 11668.47,
+          "nopat": 2066.72,
+          "cash_capex": 750,
+          "da_ex_rou": 280,
+          "change_nwc": 445.2,
+          "fcff": 1151.52,
+          "common_profit": 2106.68,
+          "common_nfa": 4187.74,
+          "parent_cash_budget": 3700.85
+        },
+        {
+          "revenue": 12718.64,
+          "nopat": 2294.44,
+          "cash_capex": 700,
+          "da_ex_rou": 310,
+          "change_nwc": 492.99,
+          "fcff": 1411.45,
+          "common_profit": 2342.49,
+          "common_nfa": 4968.1,
+          "parent_cash_budget": 4039.99
+        },
+        {
+          "revenue": 13736.13,
+          "nopat": 2523.05,
+          "cash_capex": 450,
+          "da_ex_rou": 340,
+          "change_nwc": 465.5,
+          "fcff": 1947.55,
+          "common_profit": 2582.75,
+          "common_nfa": 6218.72,
+          "parent_cash_budget": 4790.44
+        },
+        {
+          "revenue": 14697.66,
+          "nopat": 2687.61,
+          "cash_capex": 400,
+          "da_ex_rou": 370,
+          "change_nwc": 426.51,
+          "fcff": 2231.11,
+          "common_profit": 2766.99,
+          "common_nfa": 7696.03,
+          "parent_cash_budget": 5729.01
+        },
+        {
+          "revenue": 15579.52,
+          "nopat": 2848.87,
+          "cash_capex": 420,
+          "da_ex_rou": 400,
+          "change_nwc": 376.26,
+          "fcff": 2452.61,
+          "common_profit": 2951.66,
+          "common_nfa": 9342.0,
+          "parent_cash_budget": 6800.97
+        }
+      ]
+    },
+    "bull": {
+      "holder_pv": 66.4248,
+      "discount_rate": 0.1,
+      "dividends": [
+        1.4,
+        1.7,
+        2.0,
+        2.3,
+        2.6
+      ],
+      "year5_terminal_per_share": 95.1154,
+      "year5_net_financial_assets": 9594.39,
+      "year5_group_operating_value": 38762.04,
+      "terminal_pv_share": 0.8891,
+      "perpetuity_pv_share_of_operating_value": 0.5329,
+      "min_parent_cash": 3529.31,
+      "min_parent_undistributed_profits": 8550.29,
+      "incremental_return_y1_to_y5": 0.3663,
+      "first_five": [
+        {
+          "revenue": 12203.73,
+          "nopat": 2390.47,
+          "cash_capex": 850,
+          "da_ex_rou": 290,
+          "change_nwc": 606.84,
+          "fcff": 1223.62,
+          "common_profit": 2432.17,
+          "common_nfa": 4186.9,
+          "parent_cash_budget": 3639.62
+        },
+        {
+          "revenue": 13668.17,
+          "nopat": 2722.7,
+          "cash_capex": 800,
+          "da_ex_rou": 330,
+          "change_nwc": 624.83,
+          "fcff": 1627.87,
+          "common_profit": 2772.07,
+          "common_nfa": 5008.85,
+          "parent_cash_budget": 3939.26
+        },
+        {
+          "revenue": 15034.99,
+          "nopat": 3044.89,
+          "cash_capex": 650,
+          "da_ex_rou": 380,
+          "change_nwc": 546.73,
+          "fcff": 2228.16,
+          "common_profit": 3106.28,
+          "common_nfa": 6289.81,
+          "parent_cash_budget": 4624.44
+        },
+        {
+          "revenue": 16388.14,
+          "nopat": 3305.32,
+          "cash_capex": 600,
+          "da_ex_rou": 430,
+          "change_nwc": 512.69,
+          "fcff": 2622.63,
+          "common_profit": 3386.67,
+          "common_nfa": 7832.62,
+          "parent_cash_budget": 5513.18
+        },
+        {
+          "revenue": 17699.19,
+          "nopat": 3555.06,
+          "cash_capex": 600,
+          "da_ex_rou": 480,
+          "change_nwc": 465.42,
+          "fcff": 2969.64,
+          "common_profit": 3660.76,
+          "common_nfa": 9594.39,
+          "parent_cash_budget": 6566.34
+        }
+      ]
+    }
+  },
+  "opening_bridge": {
+    "opening_credit_loss": 0.0,
+    "revenue_ltm": 10705.02212813,
+    "financial_assets": 5694.88082381,
+    "bank_debt": 1114.30884464,
+    "current_bank_debt_proxy": 279.32066605,
+    "nwc": 5739.09378395,
+    "nwc_revenue_ratio": 0.5361122765799019,
+    "pre_additional_loss_group_nfa": 3642.91387948,
+    "group_nfa": 3642.91387948,
+    "common_nfa": 3624.5900226662156,
+    "common_bank_debt": 1108.7038711514608,
+    "ownership_factor": 0.99497
+  },
+  "no_growth_earnings_power": 42.4,
+  "sensitivities": {
+    "margin_minus_2pp": 44.33,
+    "nwc_plus_5pp": 48.55,
+    "extra_historical_loss_500m": 49.2
   }
 }

@@ -213,6 +213,19 @@ export function WarRoomPanel({
     return { qualifiedCount: qualified.length, actionable: qualified.filter(isActionableCompany).length, missingScenariosCount, independentCount };
   }, [catalog.companies]);
 
+  const noticeSources = new Set<string>();
+  const notices = Object.keys(snapshot?.securities ?? {}).flatMap(symbol => {
+    const company = companiesBySymbol.get(symbol);
+    if (!company || !isActionableCompany(company)) return [];
+    return checkedEvents(snapshot, company).flatMap(event => {
+      if (event.kind !== "notice") return [];
+      const key = company.issuer + "|" + event.source;
+      if (noticeSources.has(key)) return [];
+      noticeSources.add(key);
+      return [{ company, event }];
+    });
+  }).sort((a, b) => Date.parse(b.event.publishedAt) - Date.parse(a.event.publishedAt));
+
   const filteredEtfs = useMemo(
     () =>
       activeEtfCategory === "all"
@@ -566,7 +579,7 @@ export function WarRoomPanel({
                       <td>{row.irr != null ? formatIrr(row.irr) : "—"}</td>
                       <td className="summary-cell">
                         {checkedEvents(snapshot, companiesBySymbol.get(row.symbol) ?? { symbol: row.symbol }).map(event =>
-                          <p key={event.date + event.note}><a href={event.source}>{event.date} · {event.kind === "calendar" ? "日历" : event.status === "triggered" ? "触及改判条件" : "逼近改判条件"} · {event.note}</a></p>)}
+                          <p key={event.date + event.note}><a href={event.source}>{event.date} · {event.kind === "notice" ? "期后公告" : event.kind === "calendar" ? "日历" : event.status === "triggered" ? "触及改判条件" : "逼近改判条件"} · {event.note}</a></p>)}
                         {row.thesisBreakers.length ? row.thesisBreakers[0] : row.kind === "etf" ? "参考指数估值与IOPV溢价" : "暂无结构化改判红线"}
                       </td>
                       <td>
@@ -785,6 +798,10 @@ export function WarRoomPanel({
           <a href="/data/research-gaps.json" download>下载投研补件清单</a>
         </header>
 
+        {notices.slice(0, 6).map(({company, event}) => <div className="war-delta-card" key={company.symbol + event.source}>
+          <strong><a href={`/reports/${company.ticker}`}>{company.name}</a> · 期后公告</strong>
+          <p>{event.note}</p><small><a href={event.source}>公告原文 · {formatDate(event.publishedAt, true)}</a></small>
+        </div>)}
         <ResearchChanges catalog={catalog} />
       </section>
     </div>

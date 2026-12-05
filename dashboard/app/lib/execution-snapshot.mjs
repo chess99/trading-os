@@ -41,6 +41,11 @@ export function checkedEvents(snapshot, company, now = Date.now()) {
   const endDay = end.toISOString().slice(0, 10);
   return Array.isArray(rows) ? rows.filter(row => {
     if (!sourcedToday(row, now) || typeof row.note !== "string" || !row.note.trim() || !/^\d{4}-\d{2}-\d{2}$/u.test(row.date)) return false;
+    if (row.kind === "notice") {
+      const published = timestamp(row.publishedAt);
+      return Number.isFinite(cutoff) && published > cutoff && published <= timestamp(row.observedAt)
+        && tradingDate(published) === row.date;
+    }
     if (row.kind === "breaker") {
       return Number.isFinite(cutoff) && row.date >= tradingDate(cutoff) && row.date <= tradingDate(now)
         && company.decisionProfile?.thesis_breakers?.includes(row.condition) && ["near", "triggered"].includes(row.status);

@@ -1,56 +1,67 @@
 {
   "symbol": "HK:02318",
   "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": {
-    "low": 57.23,
-    "high": 79.26,
+    "low": 52.89,
+    "high": 76.91,
     "currency": "HKD"
-  },
-  "scenarios": {
-    "currency": "HKD",
-    "structural_bear": 32.23,
-    "cyclical_bear": 53.04,
-    "base_low": 57.23,
-    "base_high": 79.26,
-    "bull": 91.13,
-    "horizon_note": "四条路径均由同一时点税前普通股分配折现，周期弱情景在核心低端长期经营水平上叠加三年暂时性利润冲击和前两年收款延迟。"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "HKD",
-    "model_as_of": "2026-11-27T19:00:00+08:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      3.1549,
-      3.218,
-      3.2824,
-      3.3481,
-      3.415
+      3.154095,
+      3.217177,
+      3.281521,
+      3.347151,
+      3.414094
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 76.08,
-        "high": 107.68
+        "low": 68.7664,
+        "high": 103.8939
       }
     }
   },
-  "alternative_low_high_hkd": [
-    48.04,
-    66.03
+  "scenarios": {
+    "currency": "HKD",
+    "structural_bear": 21.17,
+    "cyclical_bear": 50.05,
+    "base_low": 52.89,
+    "base_high": 76.91,
+    "bull": 91.11,
+    "horizon_note": "按同一H股分配权与资料日汇率，将保险、银行资本约束下四条普通股经营路径的现值换为港元。两个不利情景按转债现金回售，基准与乐观按实物转股。"
+  },
+  "valuation_note": "以寿险、产险、银行经监管资本及母公司付款约束后可分配的股息折现，五年折现率低端11%、高端10%。一股H股享有一股普通股权益，按1港元兑0.85603元人民币换算。辅助精算利润法为44.80—64.30港元。",
+  "return_model_note": "五年分配与分配后终值均为税前每股港元。基准含转股摊薄，排除已于10月支付的中期股息。港股通境内个人普通股息按20%代扣，税率仅作用于现金分红。",
+  "base_discount_rates": {
+    "low": 0.11,
+    "high": 0.1
+  },
+  "auxiliary_hkd": {
+    "low": 44.8,
+    "high": 64.3
+  },
+  "cny_per_hkd": 0.85603,
+  "southbound_net_distributions_hkd": [
+    2.523276,
+    2.573742,
+    2.625217,
+    2.677721,
+    2.731275
   ],
-  "terminal_pv_fraction_low_high": [
-    0.7888,
-    0.8435
-  ],
-  "mid_hkd": 68.01,
-  "weak_distributions_hkd": [
-    3.15,
-    2.25,
-    3.13,
-    3.09,
-    3.17
-  ],
-  "starting_share_count": 18107641995,
-  "modeled_diluted_shares": 19157641995,
-  "h_interim_dividend_already_deducted_cny_billion": 7.298625
+  "paid_interim_southbound_net_cny": 0.784,
+  "fx_sensitivity": {
+    "cny_per_hkd_up_5pct": [
+      50.37,
+      73.25
+    ],
+    "cny_per_hkd_down_5pct": [
+      55.68,
+      80.96
+    ]
+  }
 }

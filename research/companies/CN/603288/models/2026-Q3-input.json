@@ -1,187 +1,361 @@
 {
   "symbol": "CN:603288",
-  "information_cutoff": "2026-11-03T10:15:00+00:00",
-  "valuation_note": "原经营与折现率/价格预算锚为2026-10-29T21:15:00+00:00，无新行情或经营预测。当前完整接口：{\"main_low\":15.755441665764303,\"main_high\":20.082916789744655,\"main_base\":17.689085819085776,\"aux_low\":15.514413980461354,\"aux_high\":19.758229242666484,\"aux_base\":17.410564800834603,\"D\":[1.1626303433202647,1.2511374898592666,1.2942660938976898,1.3237374734002445,1.3540234783843494],\"Y5_low\":17.013051033673058,\"Y5_high\":21.622969789326714}。不平均主辅或跨海天条件拼值；未选旧诊断保留历史。",
-  "return_model_note": "当前现金/权利事件截止2026-11-03T10:15:00+00:00；原经营与周年预算起点2026-10-29T21:15:00+00:00不变。五笔D及Y5直接绑定同组完整base前五年状态，既有已付D不重复计入。唯一默认cash_upper完整8对象，lower完整8对象仅敏感性；H现金1214800股与排除享权1514800股分开；母240亿元是Q3集团池划分。FX参考±1%/费用0—0.5%为研究压力非实际结算，70%A注销含新增550k且不混H，无新H强制预算。 全精度取完整作者结果，独立账式用于逐项核对；原经营预算与未选历史诊断保持其原时点。",
-  "financial_inputs": {
-    "event": {
-      "paid_increment_CNY": 19132168.01,
-      "incremental_fee_CNY": 0.0,
-      "bought_increment_shares": 550000,
-      "h_increment_cash_RMB_condition": null,
-      "h_issuer_held_excluded_shares": 1514800,
-      "condition": "A cash19132168.01 and550000 shares retain disclosed fee-scope conditions. Full H current bridge uses only the two post-Q3 purchases, not a lifetime total: Oct30 consideration914800*[25.49965,25.49975] HKD under ordinary nearest4dp; Nov2 disclosed total7736550 HKD. September300000 H cash is already inside Q3 group F0, but all1514800 H pending cancellation were omitted from old economic rights and are excluded once. Parent24bn is a group-pool allocation budget, not an observed Nov3 parent balance. Full H financial results use the expressly selected bounded dated FX, fees and settlement research treatment below, subject to independent review; this is a conditional financial reconstruction, not structural impossibility or missing lifetime cash. No H future mandatory spend is invented.",
-      "h_source_scope": {
-        "source": "1225653624 pp2-3,6;1225642742 pp5-8,12;old-source/603288.py F0/run",
-        "old_Q3_H_cash_included": true,
-        "old_Q3_cash_included_basis": "Q3 consolidated accounting scope, not separately observed parent settlement receipt",
-        "current_H_registered": 284152800,
-        "current_H_pending_cancel": 1514800,
-        "new_post_Q3_H_quantity": 1214800,
-        "previous_Q3_H_pending_not_in_old_economic_denominator": 300000,
-        "oct30_HKD_consideration_interval": {
-          "lower": "23327079.82",
-          "centre": "23327125.56",
-          "upper": "23327171.30",
-          "rounding_condition": "nearest4dp volume-weighted price, not exact settlement receipt"
-        },
-        "nov2_HKD_consideration": "7736550",
-        "post_Q3_HKD_total_interval": {
-          "lower": "31063629.82",
-          "centre": "31063675.56",
-          "upper": "31063721.30"
-        },
-        "new_H_registered_cancellation": 0,
-        "new_H_future_mandatory_budget": 0
-      },
-      "h_bounded_conditions": {
-        "status": "FROZEN_AUTHOR_RESEARCH_CONDITIONS_PENDING_INDEPENDENT_REVIEW",
-        "fx_RMB_per_HKD": {
-          "2026-10-30": {
-            "lower": "0.8473806",
-            "reference": "0.85594",
-            "upper": "0.8644994",
-            "basis": "Official CFETS dated HKD/CNY reference from saved web search response, multiplied by0.99/1.01 as explicit study stress only. Wider than displayed nearby-reference variation; not a trading band, actual settlement range, guarantee, probability or source fact."
-          },
-          "2026-11-02": {
-            "lower": "0.8473905",
-            "reference": "0.85595",
-            "upper": "0.8645095",
-            "basis": "Official CFETS dated HKD/CNY reference from saved web search response, multiplied by0.99/1.01 as explicit study stress only. Wider than displayed nearby-reference variation; not a trading band, actual settlement range, guarantee, probability or source fact."
-          }
-        },
-        "settlement_adjustment_CNY": {
-          "lower": "0",
-          "upper": "0",
-          "basis": "Explicit study condition: no further settlement/translation/carrying adjustment beyond the dated FX and separate fee range. Not an observed zero. No cross-currency financing or tax realization beyond those old-model budgets is newly assumed."
-        },
-        "settlement_treatment": "settled_or_fully_ring_fenced_before_first_forecast_yield",
-        "permitted_settlement_treatment": "settled_or_fully_ring_fenced_before_first_forecast_yield",
-        "minimum_identification": "Two independently dated FX reference anchors with expressly selected±1% stress; separate fee0–0.5%; settlement adjustment0 only under stated condition. These bounds and points are reviewable research assumptions, not company settlement facts or certified actual bounds. Two combined cash endpoints are sensitivity samples, not mathematical extrema of the full nonlinear valuation.",
-        "incremental_fee_rate_on_converted_trade": {
-          "lower": "0",
-          "upper": "0.005",
-          "basis": "Author-selected0–50bp all-in incremental fee stress on translated H trade consideration, separate from FX. It includes any unobserved H transaction costs for this research condition, not observed charges or a legal/contractual maximum. If actual charges exceed this budget, revise the condition instead of claiming coverage."
-        },
-        "settlement_scope": "Both post-Q3 H transactions are settled or fully and irrevocably ring-fenced before the original first forecast yield/distribution grid. Ring-fenced amounts are excluded from both usable funding and interest-earning forecast principal. This net-available-pool convention is not a claim about Nov3 bank cash/accrual balance. No September repayment, new legal cancellation, additional H programme, daily yield bridge, fee tax credit or free financing is added."
-      }
-    },
-    "cases": [
-      {
-        "method": "product",
-        "scenario": "base",
-        "parameters": {
-          "delay": 0.0,
-          "dg": 0.0,
-          "dm": 0.0,
-          "g": 0.015,
-          "r": 0.085,
-          "up": 0.9,
-          "wc": 0.0
-        },
-        "years": 360
-      },
-      {
-        "method": "product",
-        "scenario": "core_low",
-        "parameters": {
-          "delay": 0.0,
-          "dg": -0.003,
-          "dm": -0.005,
-          "g": 0.0125,
-          "r": 0.09,
-          "up": 0.9,
-          "wc": 0.0
-        },
-        "years": 360
-      },
-      {
-        "method": "product",
-        "scenario": "core_high",
-        "parameters": {
-          "delay": 0.0,
-          "dg": 0.003,
-          "dm": 0.005,
-          "g": 0.0175,
-          "r": 0.08,
-          "up": 0.9,
-          "wc": 0.0
-        },
-        "years": 360
-      },
-      {
-        "method": "product",
-        "scenario": "terminal_low",
-        "parameters": {
-          "delay": 0.0,
-          "dg": -0.003,
-          "dm": -0.005,
-          "g": 0.0125,
-          "r": 0.09,
-          "terminal_only": true,
-          "up": 0.9,
-          "wc": 0.0
-        },
-        "years": 360
-      },
-      {
-        "method": "product",
-        "scenario": "terminal_high",
-        "parameters": {
-          "delay": 0.0,
-          "dg": 0.003,
-          "dm": 0.005,
-          "g": 0.0175,
-          "r": 0.08,
-          "terminal_only": true,
-          "up": 0.9,
-          "wc": 0.0
-        },
-        "years": 360
-      },
-      {
-        "method": "channel",
-        "scenario": "base",
-        "parameters": {
-          "delay": 0.0,
-          "dg": 0.0,
-          "dm": 0.0,
-          "g": 0.015,
-          "r": 0.085,
-          "up": 0.9,
-          "wc": 0.0
-        },
-        "years": 360
-      },
-      {
-        "method": "channel",
-        "scenario": "core_low",
-        "parameters": {
-          "delay": 0.0,
-          "dg": -0.003,
-          "dm": -0.005,
-          "g": 0.0125,
-          "r": 0.09,
-          "up": 0.9,
-          "wc": 0.0
-        },
-        "years": 360
-      },
-      {
-        "method": "channel",
-        "scenario": "core_high",
-        "parameters": {
-          "delay": 0.0,
-          "dg": 0.003,
-          "dm": 0.005,
-          "g": 0.0175,
-          "r": 0.08,
-          "up": 0.9,
-          "wc": 0.0
-        },
-        "years": 360
-      }
+  "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
+  "units": "金额十亿元人民币，股份十亿股；原交易逐笔按元或港元、股。估值为人民币元/一股。来源和报表页码见 locations。",
+  "sources": {
+    "quarter": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225642742.PDF",
+    "segments": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1029/2026102900766.pdf",
+    "half": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225510979.PDF",
+    "annual": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032602772_c.pdf",
+    "ipo": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0903/2026090300521.pdf",
+    "october_shares": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1103/2026110301950.pdf",
+    "september_buyback": "https://static.cninfo.com.cn/finalpage/2026-10-09/1225596538.PDF",
+    "latest_a": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1117/2026111700648.pdf",
+    "latest_h": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111600952.pdf",
+    "presentation": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1120/2026112000266.pdf",
+    "peer": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225630324.PDF",
+    "sale": "https://www.citiccapital.com/sale-of-amoy-en/",
+    "broker": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/847428461515/index.phtml",
+    "consumption": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965839.html"
+  },
+  "locations": {
+    "opening": "三季报第5–12页，合并三表；长期存款按季末其他非流动资产减中报第112页工程预付估计。",
+    "parent": "中报第45–54、129–131、151–153、156–164页；法人开账分配是估算。",
+    "historical": "2025年报正文30–34、46页（港交所封面另占1页）；中报第19、23、30–31页；经营公告第1–2页。",
+    "financing": "H股中报第61–62页；三季报第7、11–12页；中报第125–129、153页；回购按10月月报、11月16与17日翌日回报，逐笔见post_quarter_repurchases。"
+  },
+  "quarter": {
+    "monetary_funds": 13.90215239402,
+    "trading_assets": 15.77000341971,
+    "derivatives_and_other_financial": 0.02008252411,
+    "other_noncurrent_assets": 5.95814823145,
+    "estimated_project_prepayment": 0.02454325436,
+    "financing_bills": 3.00438546269,
+    "short_loans": 0.21468472,
+    "long_loans": 0.01,
+    "due_1y": 0.05293536636,
+    "lease": 0.05222398542,
+    "other_long_debt": 0.01044617439,
+    "minority_equity": 0.5099672518,
+    "parent_group_equity": 39.35885125153,
+    "consolidated_retained": 22.50900180541,
+    "fixed_plus_construction_and_intangibles": [
+      6.31265528895,
+      1.10784971645,
+      1.19170973694,
+      0.08617827247,
+      0.06901037302
     ],
-    "adopted_condition_point": "cash_upper"
+    "operating_current_assets": [
+      0.4386755202,
+      2.52250752191,
+      0.05630438348,
+      0.1002517778,
+      0.26562064336
+    ],
+    "operating_current_liabilities": [
+      1.442545254,
+      0.97654385991,
+      0.55554026115,
+      0.42749868676,
+      0.98506281977,
+      0.11535148725
+    ],
+    "deferred_tax_liability": 0.15323081763,
+    "net_profit_fy": 7.03846519415,
+    "net_profit_9m_25": 5.31782463682,
+    "net_profit_9m_26": 5.37982888933
+  },
+  "half": {
+    "parent_retained": 6.60775754879,
+    "parent_reserve": 2.925912472,
+    "parent_dividend_receivable": 1.575,
+    "parent_term_assets": 4.41697068687,
+    "restricted": 0.01384926355,
+    "ipp_contracts": 0.55202399932,
+    "unspent_ipo_proceeds": 7.2105,
+    "internal_loan": 1.09519183722
+  },
+  "shares": {
+    "issued_a": 5559820644,
+    "issued_h": 284152800,
+    "q3_a_treasury": 27324744,
+    "q3_h_pending": 300000,
+    "last_reported_a_treasury": 33758912,
+    "last_reported_h_pending": 4489000
+  },
+  "post_quarter_repurchases": [
+    {
+      "date": "2026-10-30",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103001524.pdf",
+      "a_shares": 300000,
+      "a_cash_cny": 10366327.28,
+      "h_shares": 914800,
+      "h_cash_hkd": 23327081.48,
+      "cny_per_hkd": 0.85594
+    },
+    {
+      "date": "2026-11-02",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1102/2026110202955.pdf",
+      "a_shares": 250000,
+      "a_cash_cny": 8765840.73,
+      "h_shares": 300000,
+      "h_cash_hkd": 7736550.0,
+      "cny_per_hkd": 0.85595
+    },
+    {
+      "date": "2026-11-03",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1103/2026110301504.pdf",
+      "a_shares": 300000,
+      "a_cash_cny": 10855755.0,
+      "h_shares": 300000,
+      "h_cash_hkd": 7932930.0,
+      "cny_per_hkd": 0.85581
+    },
+    {
+      "date": "2026-11-04",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1104/2026110401774.pdf",
+      "a_shares": 450000,
+      "a_cash_cny": 16188151.68,
+      "h_shares": 600000,
+      "h_cash_hkd": 15568500.0,
+      "cny_per_hkd": 0.8562
+    },
+    {
+      "date": "2026-11-05",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110501601.pdf",
+      "a_shares": 299919,
+      "a_cash_cny": 10656563.13,
+      "h_shares": 300000,
+      "h_cash_hkd": 7938870.0,
+      "cny_per_hkd": 0.85601
+    },
+    {
+      "date": "2026-11-06",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1106/2026110600947.pdf",
+      "a_shares": 299994,
+      "a_cash_cny": 10750701.96,
+      "h_shares": 275000,
+      "h_cash_hkd": 7229530.0,
+      "cny_per_hkd": 0.85712
+    },
+    {
+      "date": "2026-11-09",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1109/2026110900724.pdf",
+      "a_shares": 434400,
+      "a_cash_cny": 15346477.4,
+      "h_shares": 300000,
+      "h_cash_hkd": 7907610.0,
+      "cny_per_hkd": 0.85719
+    },
+    {
+      "date": "2026-11-10",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1110/2026111000746.pdf",
+      "a_shares": 999915,
+      "a_cash_cny": 35366454.23,
+      "h_shares": 164000,
+      "h_cash_hkd": 4343162.8,
+      "cny_per_hkd": 0.85642
+    },
+    {
+      "date": "2026-11-11",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1111/2026111100694.pdf",
+      "a_shares": 1000000,
+      "a_cash_cny": 34663028.88,
+      "h_shares": 143000,
+      "h_cash_hkd": 3746299.7,
+      "cny_per_hkd": 0.85643
+    },
+    {
+      "date": "2026-11-12",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111200777.pdf",
+      "a_shares": 1200000,
+      "a_cash_cny": 41368795.0,
+      "h_shares": 362100,
+      "h_cash_hkd": 9434913.81,
+      "cny_per_hkd": 0.85633
+    },
+    {
+      "date": "2026-11-13",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1113/2026111300831.pdf",
+      "a_shares": 299948,
+      "a_cash_cny": 10475934.2,
+      "h_shares": 230100,
+      "h_cash_hkd": 5990538.45,
+      "cny_per_hkd": 0.85604
+    },
+    {
+      "date": "2026-11-16",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111600952.pdf",
+      "a_shares": 299992,
+      "a_cash_cny": 10636738.48,
+      "h_shares": 300000,
+      "h_cash_hkd": 7962300.0,
+      "cny_per_hkd": 0.85579
+    },
+    {
+      "date": "2026-11-17",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1117/2026111700648.pdf",
+      "a_shares": 300000,
+      "a_cash_cny": 10821781.0,
+      "h_shares": 0,
+      "h_cash_hkd": 0,
+      "cny_per_hkd": 0.85562
+    }
+  ],
+  "a_buyback": {
+    "september_paid": 0.75469344536,
+    "september_plan_shares": 0.022035253,
+    "minimum_cash": 1.0,
+    "cancel_fraction": 0.7,
+    "assumed_cost_per_share": 36.0
+  },
+  "products": {
+    "groups": [
+      "酱油",
+      "蚝油",
+      "调味酱",
+      "其他调味品",
+      "其他业务"
+    ],
+    "starting_sales": [
+      15.3,
+      4.85,
+      3.05,
+      5.4,
+      1.55
+    ],
+    "annual_growth": [
+      0.025,
+      0.018,
+      0.025,
+      0.07,
+      0.01
+    ],
+    "operating_margin": [
+      0.345,
+      0.23,
+      0.3,
+      0.115,
+      0.015
+    ],
+    "steady_margin_erosion": 0.015
+  },
+  "channel": {
+    "dealers": 6768,
+    "sales_per_dealer_million": 3.85,
+    "online_sales": 1.86,
+    "other_sales": 1.55,
+    "offline_margin": 0.278,
+    "online_margin": 0.175,
+    "other_margin": 0.015,
+    "mature_payout": 0.9,
+    "discount_low_value": 0.09,
+    "discount_high_value": 0.08,
+    "growth_low": 0.0125,
+    "growth_high": 0.0175,
+    "cash_access_years": 5
+  },
+  "capital": {
+    "parent_start_funds": 24.0,
+    "parent_q3_profit_estimate": 0.1,
+    "sub_paid_capital": 2.0,
+    "sub_reserve": 0.5,
+    "operating_tax": 0.18,
+    "net_financial_yield": 0.018,
+    "minority_profit_share": 0.002,
+    "maintenance_at_start": 1.0,
+    "growth_capex_per_sales": 0.38,
+    "annual_depreciation": 0.095,
+    "receivables_and_inventory_net_other_rate": 0.0030999999999999964,
+    "liquidity_floor": 3.0,
+    "ordinary_payout": 0.8,
+    "extra_cash_payout": 0.05,
+    "upstream_tax_budget": 0.005,
+    "parent_direct_share": 0.06,
+    "parent_net_capex_share": 0.05,
+    "parent_working_capital_share": 0.72,
+    "parent_finance_share": 0.85,
+    "parent_floor_share": 0.6,
+    "parent_ipo_share": 0.6,
+    "released_ipo_years": 2,
+    "debt_long_term_bills": 1.5,
+    "debt_first_year_bills": 2.2,
+    "bank_short_rate": 0.023
+  },
+  "paths": {
+    "base": {
+      "rate": 0.085,
+      "g": 0.015,
+      "margin": 0.0,
+      "growth": 0.0,
+      "upstream": 0.9,
+      "collection_delay": 0.0,
+      "extra_wc": 0.0,
+      "advance": 0.034,
+      "interest_spread": 0.0,
+      "years_common": 0
+    },
+    "base_low": {
+      "rate": 0.09,
+      "g": 0.0125,
+      "margin": -0.005,
+      "growth": -0.003,
+      "upstream": 0.9,
+      "collection_delay": 0.0,
+      "extra_wc": 0.0,
+      "advance": 0.034,
+      "interest_spread": 0.0,
+      "years_common": 5
+    },
+    "base_high": {
+      "rate": 0.08,
+      "g": 0.0175,
+      "margin": 0.005,
+      "growth": 0.003,
+      "upstream": 0.9,
+      "collection_delay": 0.0,
+      "extra_wc": 0.0,
+      "advance": 0.034,
+      "interest_spread": 0.0,
+      "years_common": 5
+    },
+    "structural_bear": {
+      "rate": 0.095,
+      "g": 0.005,
+      "margin": -0.045,
+      "growth": -0.015,
+      "upstream": 0.7,
+      "collection_delay": 0.5,
+      "extra_wc": 0.03825,
+      "advance": 0.016,
+      "interest_spread": 0.01,
+      "years_common": 0
+    },
+    "cyclical_bear": {
+      "rate": 0.09,
+      "g": 0.0125,
+      "margin": -0.005,
+      "growth": -0.003,
+      "upstream": 0.85,
+      "collection_delay": 0.3,
+      "extra_wc": 0.0,
+      "advance": 0.034,
+      "interest_spread": 0.003,
+      "years_common": 0
+    },
+    "bull": {
+      "rate": 0.08,
+      "g": 0.02,
+      "margin": 0.015,
+      "growth": 0.015,
+      "upstream": 0.95,
+      "collection_delay": 0.0,
+      "extra_wc": 0.0,
+      "advance": 0.034,
+      "interest_spread": 0.0,
+      "years_common": 0
+    }
   }
 }

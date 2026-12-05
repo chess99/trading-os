@@ -1,32 +1,78 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:601088",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-26T07:00:00+00:00",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": {
-    "low": 20.63,
-    "high": 24.32,
+    "low": 20.86,
+    "high": 24.02,
     "currency": "CNY"
   },
-  "valuation_note": "核心为40年有限经营的普通股实际分配折现；低端8.5%及资本多20亿元，高端7.5%及资本少20亿元。辅助30年正常化经营现金年金20.66—22.92元，不平均。无现价判断或交易阈值。",
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 11.24,
+    "cyclical_bear": 20.1,
+    "base_low": 20.86,
+    "base_high": 24.02,
+    "bull": 26.46,
+    "horizon_note": "各路径均按签约配售后的普通股单位，从外售煤价、网络利用、必要资本及融资和上划约束推算有限经营期的税前现金。周期路径第四年恢复，结构受损延续至退出。"
+  },
+  "valuation_note": "主方法按全周期交付成本、外售煤价和有限资源寿命预算股东现金。两端前五年经营及派息相同，第六年起维持资本分别每年480亿、440亿元，权益折现率8.5%、7.5%。辅助以期末普通股账面资本及有限年限超额ROE核对。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-26T07:00:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      1.835849,
-      1.472491,
-      1.485404,
-      1.679283,
-      1.670733
+      1.845498,
+      1.493546,
+      1.506447,
+      1.698849,
+      1.686048
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 22.29,
-        "high": 24.38
+        "low": 21.593152,
+        "high": 24.910005
       }
     }
   },
-  "return_model_note": "五个周年实际分配按同一基准，终值为第五年末第6—40年剩余分配及净清算现值；普通股存续216.89434304亿股，清算后零。已发现金、金融本金、债务与少数不双计；子公司采用有历史事实约束的经济上划预算，非逐家法定利润承诺。"
+  "return_model_note": "五年税前分配受现款、矿权及工程支出、母公司可分配留存和子公司上划约束。按已签约配售交割后的218.66434304亿股计，分别以8.5%、7.5%折现各端第六年至第四十年现金及扣债清算余额。2026年中期已宣派股息从起点剔除。",
+  "ordinary_equity_inputs": {
+    "parent_cash": 38.73312345110999,
+    "sub_cash": 45.67700000000001,
+    "parent_debt": 47.61782294001,
+    "sub_debt": 109.75200000000002,
+    "shares": 21.866434304,
+    "new_equity": 5.7579745111,
+    "available_book": 450.3269745111,
+    "gas_reserve": 7.268674,
+    "retained": 165.353
+  },
+  "annual_midcycle_ebit_bn": 91.7554,
+  "own_coal_realization": {
+    "reported": 408.6,
+    "normal": 405.35
+  },
+  "base_first_year_common_profit_bn": 57.6492,
+  "base_fifth_year_common_profit_bn": 58.5046,
+  "terminal_pv_fractions": {
+    "low": 0.6885,
+    "high": 0.7224
+  },
+  "discount_rates": {
+    "low": 0.085,
+    "high": 0.075
+  },
+  "pb_roe_check": {
+    "low": 23.01,
+    "high": 28.13
+  },
+  "sensitivity_cny": {
+    "midpoint": 22.34,
+    "no_placing": 22.36,
+    "external_coal_minus20": 20.26,
+    "maintenance_capex_plus5": 21.41,
+    "sub_remits_60pct_every_five": 21.87,
+    "life30": 19.6
+  }
 }

@@ -1,0 +1,120 @@
+{
+  "symbol": "HK:00144",
+  "report_period": "2026-H1",
+  "value_range": {
+    "low": 9.36,
+    "high": 11.75,
+    "currency": "HKD"
+  },
+  "valuation_note": "主方法将可派普通股股息和独立第五年终值折现。预算先扣维护、更换设备、债务利息、租约及少数股东现金，再受上市母公司上划资金和法定储备约束。辅助方法用普通股净资产与可持续净资产收益率交叉检验。",
+  "return_model": {
+    "schema_version": 1,
+    "method": "annual_common_equity_irr_v1",
+    "currency": "HKD",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
+    "base_case_distributions_per_share": [
+      0.7705,
+      0.7875,
+      0.8076,
+      0.8278,
+      0.8483
+    ],
+    "base_case_terminal_equity_value_range_per_share": {
+      "year_5": {
+        "low": 9.8764,
+        "high": 12.8918
+      }
+    }
+  },
+  "return_model_note": "未来五个持有年度的税前港元现金股息只纳入资料日以后的分配。按41.9801亿股摊算，以上市母公司实际可收现金、可分配储备及盈利分配目标三者约束。第六年起单独估计长期提取额，一部分港口经营权在2030至2040年代届满。第五年末另计头五年母公司留存中有现金及法定储备共同支持的余额；港股通个人红利税仅作用于股息。",
+  "scenarios": {
+    "structural_bear": 3.2,
+    "cyclical_bear": 7.64,
+    "base_low": 9.36,
+    "base_high": 11.75,
+    "bull": 16.25,
+    "currency": "HKD",
+    "horizon_note": "均为资料日每股港元现值。四条经营路径分别改变港区利用、联营汇款、扩建回报、融资与上划能力。低、高基准共享五年股息，第五年终值另计可持续母公司分配、有限经营权及此前真正留在母公司的可付余款。"
+  },
+  "secondary_pb_roe": {
+    "roe": 0.06047,
+    "values_hkd": {
+      "low": 14.69,
+      "high": 17.33
+    }
+  },
+  "sensitivity_values_hkd": {
+    "affiliate_cash_minus_20pct": [
+      8.58,
+      10.74
+    ],
+    "annual_upkeep_plus_500": [
+      9.25,
+      11.62
+    ],
+    "parent_profit_minus_20pct": [
+      7.55,
+      9.45
+    ],
+    "upstream_minus_10pt": [
+      8.86,
+      11.14
+    ]
+  },
+  "audit": {
+    "structural": {
+      "y1_group_free_cash_m": 1799,
+      "y1_parent_cash_in_m": 1097,
+      "y5_debt_paid_m": 1856,
+      "y1_parent_profit_m": 2626,
+      "y5_retained_per_share": 0.0,
+      "y6_mature_dps": 0.3575,
+      "y5_terminal_hkd": 2.9783,
+      "terminal_pv_fraction": 0.552
+    },
+    "cycle": {
+      "y1_group_free_cash_m": 4114,
+      "y1_parent_cash_in_m": 2674,
+      "y5_debt_paid_m": 3785,
+      "y1_parent_profit_m": 3102,
+      "y5_retained_per_share": 0.266,
+      "y6_mature_dps": 0.7641,
+      "y5_terminal_hkd": 8.0036,
+      "terminal_pv_fraction": 0.6578
+    },
+    "bull": {
+      "y1_group_free_cash_m": 5402,
+      "y1_parent_cash_in_m": 4106,
+      "y5_debt_paid_m": 3789,
+      "y1_parent_profit_m": 4208,
+      "y5_retained_per_share": 0.894,
+      "y6_mature_dps": 1.1464,
+      "y5_terminal_hkd": 18.6226,
+      "terminal_pv_fraction": 0.7802
+    },
+    "low": {
+      "y1_group_free_cash_m": 5279,
+      "y1_parent_cash_in_m": 3696,
+      "y5_debt_paid_m": 4343,
+      "y1_parent_profit_m": 3699,
+      "y5_retained_per_share": 0.539,
+      "y6_mature_dps": 0.8715,
+      "y5_terminal_hkd": 9.8764,
+      "terminal_pv_fraction": 0.67
+    },
+    "high": {
+      "y1_group_free_cash_m": 5279,
+      "y1_parent_cash_in_m": 3696,
+      "y5_debt_paid_m": 4343,
+      "y1_parent_profit_m": 3699,
+      "y5_retained_per_share": 0.539,
+      "y6_mature_dps": 0.9103,
+      "y5_terminal_hkd": 12.8918,
+      "terminal_pv_fraction": 0.7299
+    }
+  },
+  "base_reinvestment": {
+    "y1_to_y5_incremental_capital_m": 1431.8,
+    "y1_to_y5_incremental_cash_from_new_assets_m": 143.2
+  }
+}

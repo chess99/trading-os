@@ -1,32 +1,434 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:002050",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-03T00:00:00+00:00",
   "value_range": {
-    "low": 12.582499555187338,
-    "high": 14.787829637245316,
+    "low": 10.98,
+    "high": 12.97,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-11-03T00:00:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      0.3886086932803789,
-      0.42374031814155494,
-      0.4628261319840903,
-      0.518726944986771,
-      0.5467033486928379
+      0.318262411647205,
+      0.3448729019838883,
+      0.3814194937501116,
+      0.41276290504588165,
+      0.4418337046440353
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 17.45395839946752,
-        "high": 19.993600589323858
+        "low": 15.403827667404716,
+        "high": 17.714302561715293
       }
     }
   },
-  "valuation_note": "主法同一基准五年实际分配加继续经营及延迟本金；辅助约14.51—16.94元不平均。新增15,007,752元只扣一次，余款177,040,910.16元；月表不再扣。A/H合计4,208,013,935股，与单独648,500股退款注销分开；完整重授后4,207,365,435股。 信息版本2026-11-03 00UTC；model_as_of为本次信息版本；经营预测/PV计时锚仍为2026-10-28T11:32:11+00:00，不按信息版本日期重新生成现金或改变年度期数。当前接口采用未舍入own源值，不把两位展示送回现金或IRR。数值表示误差：保存配对≤1e-12元/股；若经正确舍入binary64再预留1e-12，每个D及TV5腿合计≤2e-12，IRR应按同向现金端点求根包络并计求解残差，非固定收益率误差。全尾部最低约−1e-5元为扣floor/locked/payable后的数值余量，不是实际负银行现金；不提升strict_feasible，不认证法人法定可分利润。",
-  "return_model_note": "五年D显示约0.39/0.42/0.46/0.52/0.55；TV5约17.45—19.99取同一完整基准主法，不能换成辅助20.56—23.31。本金按实际余额、少数/必要现金、母子利润和到账约束递延释放，不额外加Y5现金。 信息版本2026-11-03 00UTC；model_as_of为本次信息版本；经营预测/PV计时锚仍为2026-10-28T11:32:11+00:00，不按信息版本日期重新生成现金或改变年度期数。当前接口采用未舍入own源值，不把两位展示送回现金或IRR。数值表示误差：保存配对≤1e-12元/股；若经正确舍入binary64再预留1e-12，每个D及TV5腿合计≤2e-12，IRR应按同向现金端点求根包络并计求解残差，非固定收益率误差。全尾部最低约−1e-5元为扣floor/locked/payable后的数值余量，不是实际负银行现金；不提升strict_feasible，不认证法人法定可分利润。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 3.34,
+    "cyclical_bear": 6.78,
+    "base_low": 10.98,
+    "base_high": 12.97,
+    "bull": 18.13,
+    "horizon_note": "同一普通股权益从五年预算折现至资料日。结构受损压低长期回报并延缓汇回，周期低谷先负增长后修复，较乐观路径同时加大产能和营运投入。"
+  },
+  "valuation_note": "以普通股现金折现为主，按10.0%至9.0%折算同一基准。第五年正常经营盈利资本化对照为12.82—15.06元，核心只采用现金折现。",
+  "return_model_note": "五年分红受普通股自由现金、母公司利润和子公司上划预算约束。第五年终值合计过渡期及稳态经营现金和分期释放的净金融权益，已扣已派分红。分母包括可能重授的全部库存股，另扣已批准退款注销股份。",
+  "starting_bridge": {
+    "shares": 42.07365435,
+    "opening_sales": 322.5594112302,
+    "opening_cash": 72.37487349320735,
+    "treasury_shares": 0.15344277,
+    "issued_shares": 42.080139349999996,
+    "debt": 39.3330853806,
+    "operating_cash_floor": 29.030347010718,
+    "legal_opening": 2.8130637787,
+    "new_buybacks": 0.5014783227999999,
+    "available_buyback_budget": 1.5204751588
+  },
+  "operating_paths": {
+    "structural_bear": {
+      "years": [
+        {
+          "sales": 292.2968872685826,
+          "operating_earnings": 26.88935687642747,
+          "capex": 29.229688726858264,
+          "net_investment": 12.000644640489469,
+          "depreciation": 12.568766152549053,
+          "added_working_capital": -4.388065974434519,
+          "free_cash": 14.888712235938002,
+          "dividend": 6.246892157502293,
+          "end_cash": 81.88519205356155,
+          "parent_retained": 3.7004557876514443,
+          "upstream_cash": 4.162472444470972,
+          "parent_cash": 0.0
+        },
+        {
+          "sales": 279.8999614167724,
+          "operating_earnings": 22.530307352036182,
+          "capex": 25.75079645034306,
+          "net_investment": 11.105829177529296,
+          "depreciation": 12.595498263754758,
+          "added_working_capital": -1.7975542485124845,
+          "free_cash": 11.424478174506886,
+          "dividend": 5.087118522526165,
+          "end_cash": 89.20517401018502,
+          "parent_retained": 4.591078411767519,
+          "upstream_cash": 3.487691578095201,
+          "parent_cash": 0.0
+        },
+        {
+          "sales": 279.8999614167724,
+          "operating_earnings": 22.99010954289406,
+          "capex": 20.432697183424384,
+          "net_investment": 7.1159862870862565,
+          "depreciation": 13.155298186588302,
+          "added_working_capital": 0.0,
+          "free_cash": 15.874123255807804,
+          "dividend": 5.747527385723515,
+          "end_cash": 100.40223196839153,
+          "parent_retained": 4.943286889964657,
+          "upstream_cash": 3.5588689572400005,
+          "parent_cash": 0.03371882732957765
+        },
+        {
+          "sales": 282.6989610309401,
+          "operating_earnings": 24.381011170239148,
+          "capex": 17.244636622887345,
+          "net_investment": 4.940136633919494,
+          "depreciation": 13.004152207423244,
+          "added_working_capital": 0.8117098881086365,
+          "free_cash": 19.440874536319654,
+          "dividend": 6.095252792559787,
+          "end_cash": 114.9526804957721,
+          "parent_retained": 5.316803981092722,
+          "upstream_cash": 3.77418052915302,
+          "parent_cash": 0.4343689990075621
+        },
+        {
+          "sales": 286.612398024166,
+          "operating_earnings": 24.71852055017432,
+          "capex": 17.196743881449958,
+          "net_investment": 5.033299409111545,
+          "depreciation": 13.184170309111636,
+          "added_working_capital": 1.1348967280355111,
+          "free_cash": 19.685221141062772,
+          "dividend": 6.17963013754358,
+          "end_cash": 129.83770366524058,
+          "parent_retained": 5.695491715921392,
+          "upstream_cash": 3.8264269811669847,
+          "parent_cash": 0.8370968023797554
+        }
+      ],
+      "distributions": [
+        0.14847515040020035,
+        0.12090983303251301,
+        0.13660632703570982,
+        0.14487100982137024,
+        0.14687647728758746
+      ],
+      "endpoints": [
+        {
+          "rate": 0.122,
+          "operating_claim_at_y5": 139.60238621622545,
+          "financial_claim_at_y5": 72.64464533613953,
+          "terminal_per_share": 5.044654067524919,
+          "today": 3.3361563962108347,
+          "terminal_pv_share": 0.8503950113811564,
+          "alternative_today": 4.278578870812777
+        }
+      ],
+      "paired_return": -0.07699297612806959
+    },
+    "cyclical_bear": {
+      "years": [
+        {
+          "sales": 304.43802350728737,
+          "operating_earnings": 31.256986755319055,
+          "capex": 28.312736186177727,
+          "net_investment": 12.669347489392484,
+          "depreciation": 13.090835010813356,
+          "added_working_capital": -2.2651734653640787,
+          "free_cash": 18.58763926592657,
+          "dividend": 9.053711563527573,
+          "end_cash": 82.77729967752484,
+          "parent_retained": 3.5040304060106955,
+          "upstream_cash": 6.451442066297853,
+          "parent_cash": 0.0
+        },
+        {
+          "sales": 300.6903992438504,
+          "operating_earnings": 29.884303200211516,
+          "capex": 26.16006473421498,
+          "net_investment": 11.89082287526287,
+          "depreciation": 13.531067965973266,
+          "added_working_capital": -0.4684530329296237,
+          "free_cash": 17.993480324948646,
+          "dividend": 8.687207426016467,
+          "end_cash": 93.07690017258732,
+          "parent_retained": 4.133553345692169,
+          "upstream_cash": 6.1681201805236565,
+          "parent_cash": 0.0
+        },
+        {
+          "sales": 313.4752156900414,
+          "operating_earnings": 34.75963283504452,
+          "capex": 25.391492470893354,
+          "net_investment": 13.853594043564897,
+          "depreciation": 14.419859921741905,
+          "added_working_capital": 3.1962041115477575,
+          "free_cash": 20.906038791479624,
+          "dividend": 10.101233647960335,
+          "end_cash": 104.99862811817766,
+          "parent_retained": 4.868982830385313,
+          "upstream_cash": 7.174388217153188,
+          "parent_cash": 0.0
+        },
+        {
+          "sales": 330.08313365684427,
+          "operating_earnings": 38.77015819705053,
+          "capex": 25.416401291577007,
+          "net_investment": 14.40486144283477,
+          "depreciation": 15.513907281871681,
+          "added_working_capital": 4.151979491700715,
+          "free_cash": 24.365296754215755,
+          "dividend": 11.413302197461435,
+          "end_cash": 119.21060621235011,
+          "parent_retained": 5.542665152436351,
+          "upstream_cash": 8.002160651871229,
+          "parent_cash": 0.0
+        },
+        {
+          "sales": 346.37052308566103,
+          "operating_earnings": 41.25220143082504,
+          "capex": 25.631418708338916,
+          "net_investment": 14.559462616494883,
+          "depreciation": 16.279414585026068,
+          "added_working_capital": 4.0718473572041916,
+          "free_cash": 26.692738814330156,
+          "dividend": 12.25143780932851,
+          "end_cash": 135.08243449189996,
+          "parent_retained": 6.15201366118186,
+          "upstream_cash": 8.514454375322288,
+          "parent_cash": 0.0
+        }
+      ],
+      "distributions": [
+        0.2151871926363243,
+        0.20647617993316683,
+        0.24008453280361028,
+        0.27126957174951066,
+        0.2911902471654096
+      ],
+      "endpoints": [
+        {
+          "rate": 0.109,
+          "operating_claim_at_y5": 329.7831497041778,
+          "financial_claim_at_y5": 85.96433095322499,
+          "terminal_per_share": 9.881420738947597,
+          "today": 6.781498929640112,
+          "terminal_pv_share": 0.8686322772242754,
+          "alternative_today": 8.830545756118259
+        }
+      ],
+      "paired_return": 0.18269867843415724
+    },
+    "base": {
+      "years": [
+        {
+          "sales": 339.6292552725022,
+          "operating_earnings": 42.123091951058385,
+          "capex": 34.981813293067724,
+          "net_investment": 24.103770687709428,
+          "depreciation": 15.6229457425351,
+          "added_working_capital": 3.7553656893064793,
+          "free_cash": 18.019321263348957,
+          "dividend": 13.390462700241915,
+          "end_cash": 77.87223053823288,
+          "parent_retained": 4.511092615327197,
+          "upstream_cash": 10.867757723373062,
+          "parent_cash": 0.0
+        },
+        {
+          "sales": 358.9031800276815,
+          "operating_earnings": 44.80836489291915,
+          "capex": 35.17251164271279,
+          "net_investment": 23.740471104501975,
+          "depreciation": 16.868449461301033,
+          "added_working_capital": 4.240263446139454,
+          "free_cash": 21.067893788417177,
+          "dividend": 14.510063272751545,
+          "end_cash": 85.36452782035732,
+          "parent_retained": 6.051385647219291,
+          "upstream_cash": 11.56055814237314,
+          "parent_cash": 0.0
+        },
+        {
+          "sales": 378.784538505468,
+          "operating_earnings": 47.912757485021665,
+          "capex": 34.09060846549212,
+          "net_investment": 21.58261097603174,
+          "depreciation": 18.181657848262464,
+          "added_working_capital": 4.373898865113025,
+          "free_cash": 26.330146508989923,
+          "dividend": 16.04771194239418,
+          "end_cash": 96.67133672079737,
+          "parent_retained": 7.166023435959872,
+          "upstream_cash": 12.361491431135589,
+          "parent_cash": 0.0
+        },
+        {
+          "sales": 397.2958077787945,
+          "operating_earnings": 50.25426265556606,
+          "capex": 32.975552045639944,
+          "net_investment": 18.819662439378547,
+          "depreciation": 19.46749458116093,
+          "added_working_capital": 4.072479240131828,
+          "free_cash": 31.434600216187512,
+          "dividend": 17.366443795402294,
+          "end_cash": 111.89954918223216,
+          "parent_retained": 7.800656523781342,
+          "upstream_cash": 12.965599765136043,
+          "parent_cash": 0.0
+        },
+        {
+          "sales": 416.0447381028469,
+          "operating_earnings": 52.284103594122996,
+          "capex": 31.203355357713516,
+          "net_investment": 15.853676150627273,
+          "depreciation": 20.802236905142347,
+          "added_working_capital": 4.124764671291533,
+          "free_cash": 36.430427443495724,
+          "dividend": 18.589558569373132,
+          "end_cash": 131.08321264654154,
+          "parent_retained": 7.939263861823068,
+          "upstream_cash": 13.489298727283732,
+          "parent_cash": 0.0
+        }
+      ],
+      "distributions": [
+        0.318262411647205,
+        0.3448729019838883,
+        0.3814194937501116,
+        0.41276290504588165,
+        0.4418337046440353
+      ],
+      "endpoints": [
+        {
+          "rate": 0.1,
+          "operating_claim_at_y5": 555.4402162499069,
+          "financial_claim_at_y5": 92.65510469544581,
+          "terminal_per_share": 15.403827667404716,
+          "today": 10.981746145301848,
+          "terminal_pv_share": 0.8709512065630851,
+          "alternative_today": 12.815468919324843
+        },
+        {
+          "rate": 0.09,
+          "operating_claim_at_y5": 649.2294786573829,
+          "financial_claim_at_y5": 96.07596437554585,
+          "terminal_per_share": 17.714302561715293,
+          "today": 12.96943677930682,
+          "terminal_pv_share": 0.8877086505108275,
+          "alternative_today": 15.055340303037102
+        }
+      ],
+      "paired_return": 0.12701832854387485
+    },
+    "bull": {
+      "years": [
+        {
+          "sales": 353.0025684621063,
+          "operating_earnings": 45.23146618452354,
+          "capex": 39.88929023621801,
+          "net_investment": 32.0569674914231,
+          "depreciation": 16.238118149256888,
+          "added_working_capital": 6.393063018700322,
+          "free_cash": 13.174498693100439,
+          "dividend": 11.593558849928387,
+          "end_cash": 74.82431181829789,
+          "parent_retained": 7.115731656481318,
+          "upstream_cash": 11.330068876066377,
+          "parent_cash": 1.580939843172052
+        },
+        {
+          "sales": 387.2837633604173,
+          "operating_earnings": 50.89644799533279,
+          "capex": 41.05207891620423,
+          "net_investment": 32.02049234900677,
+          "depreciation": 18.58962064130003,
+          "added_working_capital": 7.199050928645312,
+          "free_cash": 18.87595564632602,
+          "dividend": 16.610840968766897,
+          "end_cash": 77.98731823767659,
+          "parent_retained": 11.493567912029757,
+          "upstream_cash": 16.195249752114893,
+          "parent_cash": 3.807982417005693
+        },
+        {
+          "sales": 422.6893066627679,
+          "operating_earnings": 57.28532841676089,
+          "capex": 41.00086274628848,
+          "net_investment": 29.81183522409775,
+          "depreciation": 21.134465333138394,
+          "added_working_capital": 7.4351640934936185,
+          "free_cash": 27.473493192663142,
+          "dividend": 24.176674009543564,
+          "end_cash": 82.2199852396483,
+          "parent_retained": 10.940217634990045,
+          "upstream_cash": 18.228191502213313,
+          "parent_cash": 1.7057889566482842
+        },
+        {
+          "sales": 457.90698357743383,
+          "operating_earnings": 62.810455105306964,
+          "capex": 40.29581455481418,
+          "net_investment": 26.449986492750323,
+          "depreciation": 23.81116314602656,
+          "added_working_capital": 7.3957121520798506,
+          "free_cash": 36.360468612556645,
+          "dividend": 26.78254137691489,
+          "end_cash": 92.78455229816582,
+          "parent_retained": 10.059451734401637,
+          "upstream_cash": 19.986286814508674,
+          "parent_cash": 0.0
+        },
+        {
+          "sales": 491.1147457209204,
+          "operating_earnings": 67.36551700230129,
+          "capex": 39.28917965767363,
+          "net_investment": 22.707353351585617,
+          "depreciation": 26.02908152320878,
+          "added_working_capital": 6.973630050132175,
+          "free_cash": 44.65816365071567,
+          "dividend": 27.68785042123246,
+          "end_cash": 110.86828015522701,
+          "parent_retained": 10.151793214578184,
+          "upstream_cash": 21.435707510132268,
+          "parent_cash": 0.0
+        }
+      ],
+      "distributions": [
+        0.27555388351780735,
+        0.3948038558900909,
+        0.5746273857845573,
+        0.6365632315680915,
+        0.6580804745626395
+      ],
+      "endpoints": [
+        {
+          "rate": 0.089,
+          "operating_claim_at_y5": 957.905811965938,
+          "financial_claim_at_y5": 86.87754816416543,
+          "terminal_per_share": 24.832246598757916,
+          "today": 18.12666880002314,
+          "terminal_pv_share": 0.8944552427437,
+          "alternative_today": 21.033411831537684
+        }
+      ],
+      "paired_return": 0.19942442691110987
+    }
+  }
 }

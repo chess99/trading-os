@@ -404,6 +404,8 @@ export async function buildResearchData(root = repositoryRoot) {
     tradingProfile: {
       activeMarkets: activeCompanyMarkets,
       hkChannel: ahBridge?.channel ?? "southbound_stock_connect",
+      hkEligibilityAsOf: ahBridge?.eligibility?.asOf ?? null,
+      hkAnnouncedChanges: ahBridge?.eligibility?.announcedChanges ?? [],
       usChannel: "domestic_qdii_etf",
       taxRules: ahBridge?.taxRules ?? null,
     },

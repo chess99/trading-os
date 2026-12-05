@@ -1,32 +1,166 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:603699",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-30T11:00:00+00:00",
   "value_range": {
-    "low": 23.56,
-    "high": 34.87,
+    "low": 22.13,
+    "high": 25.42,
     "currency": "CNY"
   },
-  "valuation_note": "主法为普通股实际现金及同路径续期折现，核心端点存量增长3%/5%、现金经营率23%/25%、两项目第五年收入18/24亿元、税19%/17%、折现9.5%/8.5%。基准28.62元，约79.9%现值在五年后。独立无增长盈利能力法14.37—22.76元，中值低约36%；不平均，差异归因于存量增长、项目净收益与资本释放。结构性弱路径11.53元不属于核心端点。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-30T11:00:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      0.98979691,
-      0.81400414,
-      1.87052464,
-      1.94523425,
-      2.0653486
+      1.44840432,
+      1.12943704,
+      0.9448649,
+      1.52916247,
+      1.93770472
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 32.92389673,
-        "high": 37.73915512
+        "low": 28.74298359,
+        "high": 32.54586259
       }
     }
   },
-  "return_model_note": "第1—5年为母公司在实际现金和法定留存约束下的分配预算，已于10月20日支付的0.42元排除。第五年末续期基于同一前五年经营及付款状态，仅后续折现8.5%—9.5%，不是复制当前价值。期末权益80.2744亿元含少数0.4329亿元、现金9.6729亿元、短借租赁清偿；这些资本支持后续实际现金，未另加账面权益。已登记激励股计入股本，拟注销87,072股同步退款后779,378,165股。母Q3法定报表、部分内部债务方及理财期限未知，预算与条件压力明确区分；无续贷与锁定叠加未解决路径保持null。母全年法定利润包含当年新确认的子公司分红收益并统一补亏提储；母达到比例后仍继续提储的替代价值27.78元，前五年分配不变。"
+  "scenarios": {
+    "structural_bear": 6.17,
+    "cyclical_bear": 16.58,
+    "base_low": 22.13,
+    "base_high": 25.42,
+    "bull": 37.51,
+    "currency": "CNY",
+    "horizon_note": "截止日普通股价值。四条路径逐年调整订单交付、税后经营率、营运资金、建设成本、融资利率及母子公司实际付款；基准两端共享前五年股息，按11%和10%贯穿各自期限。"
+  },
+  "valuation_note": "主法按母公司可支付的普通股分配、第六至十年过渡及其后正常化现金折现，两端股权折现率为11%和10%，永续名义增长2.3%。辅助无增长盈利能力法估值16.53—23.77元，单列三项扩产的剩余投入和延迟收益。",
+  "return_model_note": "五年分配为运营周转、项目付款、债务与母公司法定留存约束后的每股普通股现金；2026年10月已付0.42元剔除。第五年末每股28.74—32.55元来自后续现金流与剩余金融权益；基准低、高端分别以11%、10%贯穿前五年和续期。",
+  "auxiliary_epv": [
+    16.53,
+    23.77
+  ],
+  "base_midpoint": 23.6688,
+  "base_projection": [
+    {
+      "sales": 85.9377,
+      "legacy": 84.6252,
+      "project_sales": 1.3125,
+      "profit": 14.853,
+      "operating_profit": 15.4828,
+      "net_fixed": 7.2917,
+      "delta_wc": 1.3814,
+      "maintain": 0.3422,
+      "dividend": 1.4484,
+      "cash": 10.0524,
+      "debt": 11.407,
+      "upstream": 0.0,
+      "borrowed": 0.0,
+      "common_sales": 85.5594
+    },
+    {
+      "sales": 93.1208,
+      "legacy": 88.4333,
+      "project_sales": 4.6875,
+      "profit": 16.1952,
+      "operating_profit": 16.5974,
+      "net_fixed": 5.0636,
+      "delta_wc": 2.4541,
+      "maintain": 0.3709,
+      "dividend": 1.1294,
+      "cash": 6.0272,
+      "debt": 7.8775,
+      "upstream": 0,
+      "borrowed": 0.0,
+      "common_sales": 92.7255
+    },
+    {
+      "sales": 102.7253,
+      "legacy": 92.4128,
+      "project_sales": 10.3125,
+      "profit": 17.9281,
+      "operating_profit": 18.2059,
+      "net_fixed": 2.9757,
+      "delta_wc": 3.0627,
+      "maintain": 0.4092,
+      "dividend": 0.9449,
+      "cash": 6.6503,
+      "debt": 4.384,
+      "upstream": 0,
+      "borrowed": 0.0,
+      "common_sales": 102.3122
+    },
+    {
+      "sales": 111.1094,
+      "legacy": 96.1094,
+      "project_sales": 15.0,
+      "profit": 19.5712,
+      "operating_profit": 19.7257,
+      "net_fixed": 1.3736,
+      "delta_wc": 2.7173,
+      "maintain": 0.4427,
+      "dividend": 1.5292,
+      "cash": 7.1942,
+      "debt": 1.808,
+      "upstream": 0,
+      "borrowed": 0.0,
+      "common_sales": 110.6797
+    },
+    {
+      "sales": 118.2232,
+      "legacy": 99.4732,
+      "project_sales": 18.75,
+      "profit": 21.069,
+      "operating_profit": 21.1328,
+      "net_fixed": 0.8765,
+      "delta_wc": 2.3503,
+      "maintain": 0.4711,
+      "dividend": 1.9377,
+      "cash": 7.6556,
+      "debt": 0.0,
+      "upstream": 1.8411,
+      "borrowed": 0.0,
+      "common_sales": 117.7785
+    }
+  ],
+  "diagnostics": {
+    "base": {
+      "value": 23.6688,
+      "terminal_weight": 0.7829,
+      "incremental_return": 0.246
+    },
+    "structural_bear": {
+      "value": 6.1665,
+      "terminal_weight": 0.7065,
+      "incremental_return": -0.0648
+    },
+    "cyclical_bear": {
+      "value": 16.5843,
+      "terminal_weight": 0.7651,
+      "incremental_return": 0.2776
+    },
+    "bull": {
+      "value": 37.5065,
+      "terminal_weight": 0.835,
+      "incremental_return": 0.3146
+    }
+  },
+  "sensitivity": {
+    "legacy_margin_minus_2pt": 20.88,
+    "sales_project_minus_25pct": 23.04,
+    "wc_plus_20pct": 23.24,
+    "funding_plus_2pt": 23.6,
+    "chongqing_60pct_sales_full_fixed": 23.6,
+    "all_announced_fixed_unpaid": 23.63,
+    "extra_unmatched_h1_commitment_per_share_max": 0.45,
+    "full_repayment_year1_group_gap": 0
+  },
+  "opening": {
+    "sales": 82.1604,
+    "wc": 35.81915,
+    "common": 0.99553,
+    "debt": 17.86142,
+    "shares": 7.7936,
+    "refund": 0.01136
+  }
 }

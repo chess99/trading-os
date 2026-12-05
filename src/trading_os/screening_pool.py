@@ -524,6 +524,10 @@ class QualityPoolStore:
                                if company.symbol in excluded or (eligible is not None and company.symbol not in eligible))
             if conflicts:
                 raise QualityPoolError(f"港股通不可买标的仅供独立研究：{', '.join(conflicts)}")
+            if snapshot and snapshot.get("asOf") == pool.as_of:
+                missing = sorted(eligible - pool.universe["securities"].keys())
+                if missing:
+                    raise QualityPoolError(f"本轮证券母表遗漏当日港股通股票：{', '.join(missing)}")
         path = (self.root / pool.methodology).resolve()
         if not path.is_relative_to(self.root) or not path.is_file():
             raise QualityPoolError("methodology 必须指向仓库内存在的文件")

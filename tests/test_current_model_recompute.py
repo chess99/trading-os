@@ -81,3 +81,27 @@ def test_hk_model_uses_only_its_registered_mainland_issuer(tmp_path):
     bridge.write_text(json.dumps({"ahPairs": []}))
     with pytest.raises(ValueError, match="同一发行人"):
         verifier.verify(tmp_path, period, recompute=True)
+
+
+def test_legacy_issuer_engine_is_bound_to_pair_and_period(tmp_path):
+    spec = importlib.util.spec_from_file_location("legacy_issuer_verifier", ROOT / "scripts/verify-models.py")
+    verifier = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(verifier)
+    root = tmp_path / "repo"
+    name = "research/companies/CN/000333/models/2026-Q3-engine.py"
+    source = root / name
+    source.parent.mkdir(parents=True)
+    source.write_text("CURRENCY = 'CNY'\n")
+    bridge = root / "research/markets/ah-southbound-bridge.json"
+    bridge.parent.mkdir()
+    bridge.write_text(json.dumps({"ahPairs": [{"aSymbol": "CN:000333", "hSymbol": "HK:00300"}]}))
+    isolated = tmp_path / "isolated"
+    target = isolated / "research/companies/HK/00300/models"
+    target.mkdir(parents=True)
+    config = target / "2026-Q3-input.json"
+    config.write_text(json.dumps({"issuer_engine": name}))
+    verifier.copy_issuer_inputs(root, isolated, "HK:00300", "2026-Q3", target)
+    assert (isolated / name).read_bytes() == source.read_bytes()
+    config.write_text(json.dumps({"issuer_engine": name.replace("2026-Q3", "2026-H1")}))
+    with pytest.raises(ValueError, match="同一期"):
+        verifier.copy_issuer_inputs(root, isolated, "HK:00300", "2026-Q3", target)

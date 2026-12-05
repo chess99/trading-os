@@ -1,32 +1,238 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:600585",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-03T00:00:00+00:00",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": {
-    "low": 7.403761808033912,
-    "high": 11.853903621385971,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 6.67,
+    "high": 9.81
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-11-03T00:00:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
       0.9,
       0.9,
-      0.23179918644125844,
-      0.2746750601085748,
-      0.31744295167993464
+      0.294882,
+      0.326742,
+      0.366001
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 8.957768000829095,
-        "high": 14.413278666223624
+        "low": 7.150484,
+        "high": 11.587456
       }
     }
   },
-  "valuation_note": "主条件reference_no_fee：参考汇率下已披露对价、未计未知费用。主法单位经济预算，辅助资产更新收益预算独列、不平均；新增两笔H库存对应现金同时计入，旧10月29日已预留不双扣。20bp费用及50bp不利FX仅未校准诊断，真实成本可能在三条件之外。FX为已保存官方域名历史表搜索回传，不是实际银行结算；日期公告打开未成功。信息版本Nov3，周年现金及既有经营预算起点仍为Oct29。",
-  "return_model_note": "以主条件主法base前五年实际模拟普通股现金及同一完整base Y5后分叉的条件TV5构成holder；不取core路径自己的Y5、不取辅助端点、不加净现金plug。经济股数5,222,153,744，H库存未注销、注册资本不变；旧中期权利不倒改，回购款不算持续持有人D。前两期0.90是规划/盈利/法定现金条件预算，不是无条件宣派。逐主体税、补亏公积、外债、少数和实际到账持续递推；持续亏损池支持取决于母有资金且愿意支持。400年经济现金收敛不代表毛支持债权或累计亏损归零。信息版本Nov3，现金周年网格仍从Oct29，不虚构五日现金。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 1.46,
+    "cyclical_bear": 5.23,
+    "base_low": 6.67,
+    "base_high": 9.81,
+    "bull": 14.55,
+    "horizon_note": "四条经营路径共用9月末资产和11月末库存股权利。前五年显性扣除资本、税费、营运资金和融资利差，基准两端共用五年分配，第六年起以不同销量、吨价差和存量现金返还速度估计终值。"
+  },
+  "valuation_note": "主法从水泥熟料自产吨现金制造价差推算必要资本后的普通股现金，分年处理既有储备。基准两端普通股折现率10%和9%。辅助采用正常化ROE与人民币普通股账面价值，单独检验。",
+  "return_model_note": "前两年的现金按2026—2027财年分红修订议案获批且满足分配条件估计，首个年度包含2026末期和下一次中期。后续按盈利、资本开支和可用资金预算。第五年末将稳定经营现金与尚未分配储备的未来返还折现，持续持有人现金不含库存购回。",
+  "historical_bridge": {
+    "2025-FY": {
+      "net_price": 230.0588566037736,
+      "cash_spread": 79.7188566037736,
+      "ebitda": 17.076122999999995,
+      "other_net_ebitda": -4.049374000000007
+    },
+    "2026-H1": {
+      "net_price": 208.25707438016528,
+      "cash_spread": 60.72707438016528,
+      "ebitda": 6.402708000000004,
+      "other_net_ebitda": -0.9452679999999951
+    }
+  },
+  "opening_bridge": {
+    "shares_bn": 5.217543744,
+    "post_q3_buyback_estimate": 0.07938993425999999,
+    "gross_financial": 79.64578399999999,
+    "debt": 25.499446,
+    "common_reserve": 40.62463116573999,
+    "minority_share_of_net_cash": 2.1423169
+  },
+  "pb_roe_check": {
+    "low": 9.996053718390922,
+    "high": 14.539714499477705
+  },
+  "sensitivity_low": {
+    "steady_spread_minus_5": 5.7258,
+    "release_half": 6.2296,
+    "plan_rejected": 6.0653
+  },
+  "paths": {
+    "structural_bear": {
+      "terminal_share": 0.6641,
+      "steady_common_fcf": 0.2143,
+      "terminal_operating": 0.3571,
+      "terminal_reserve": 1.3111,
+      "annual": [
+        {
+          "common_fcf": -2.6661,
+          "closing_reserve": 34.1259,
+          "common_income": -1.0075
+        },
+        {
+          "common_fcf": -2.3186,
+          "closing_reserve": 30.1059,
+          "common_income": -1.1565
+        },
+        {
+          "common_fcf": -1.5509,
+          "closing_reserve": 28.826,
+          "common_income": -0.6949
+        },
+        {
+          "common_fcf": -0.713,
+          "closing_reserve": 28.3725,
+          "common_income": -0.1835
+        },
+        {
+          "common_fcf": -0.3257,
+          "closing_reserve": 28.1683,
+          "common_income": 0.3346
+        }
+      ]
+    },
+    "cyclical_bear": {
+      "terminal_share": 0.7183,
+      "steady_common_fcf": 2.3118,
+      "terminal_operating": 4.2199,
+      "terminal_reserve": 1.9729,
+      "annual": [
+        {
+          "common_fcf": -1.985,
+          "closing_reserve": 33.7608,
+          "common_income": -0.4032
+        },
+        {
+          "common_fcf": -1.8291,
+          "closing_reserve": 27.9551,
+          "common_income": -0.6973
+        },
+        {
+          "common_fcf": -0.6525,
+          "closing_reserve": 27.5276,
+          "common_income": 0.179
+        },
+        {
+          "common_fcf": 0.8769,
+          "closing_reserve": 28.0034,
+          "common_income": 1.4216
+        },
+        {
+          "common_fcf": 2.0183,
+          "closing_reserve": 29.1231,
+          "common_income": 2.4274
+        }
+      ]
+    },
+    "base_low": {
+      "terminal_share": 0.6653,
+      "steady_common_fcf": 2.4427,
+      "terminal_operating": 4.6818,
+      "terminal_reserve": 2.4687,
+      "annual": [
+        {
+          "common_fcf": -0.1285,
+          "closing_reserve": 35.2273,
+          "common_income": 1.8325
+        },
+        {
+          "common_fcf": 0.7308,
+          "closing_reserve": 30.6936,
+          "common_income": 2.2081
+        },
+        {
+          "common_fcf": 1.6024,
+          "closing_reserve": 31.1027,
+          "common_income": 2.6527
+        },
+        {
+          "common_fcf": 2.1664,
+          "closing_reserve": 31.9142,
+          "common_income": 2.9393
+        },
+        {
+          "common_fcf": 2.8394,
+          "closing_reserve": 33.2031,
+          "common_income": 3.2925
+        }
+      ]
+    },
+    "base_high": {
+      "terminal_share": 0.7676,
+      "steady_common_fcf": 3.9712,
+      "terminal_operating": 8.4569,
+      "terminal_reserve": 3.1305,
+      "annual": [
+        {
+          "common_fcf": -0.1285,
+          "closing_reserve": 35.2273,
+          "common_income": 1.8325
+        },
+        {
+          "common_fcf": 0.7308,
+          "closing_reserve": 30.6936,
+          "common_income": 2.2081
+        },
+        {
+          "common_fcf": 1.6024,
+          "closing_reserve": 31.1027,
+          "common_income": 2.6527
+        },
+        {
+          "common_fcf": 2.1664,
+          "closing_reserve": 31.9142,
+          "common_income": 2.9393
+        },
+        {
+          "common_fcf": 2.8394,
+          "closing_reserve": 33.2031,
+          "common_income": 3.2925
+        }
+      ]
+    },
+    "bull": {
+      "terminal_share": 0.7935,
+      "steady_common_fcf": 6.0142,
+      "terminal_operating": 13.561,
+      "terminal_reserve": 3.7999,
+      "annual": [
+        {
+          "common_fcf": 0.8156,
+          "closing_reserve": 36.1714,
+          "common_income": 3.2937
+        },
+        {
+          "common_fcf": 1.667,
+          "closing_reserve": 32.5845,
+          "common_income": 3.9539
+        },
+        {
+          "common_fcf": 3.0184,
+          "closing_reserve": 32.9383,
+          "common_income": 4.889
+        },
+        {
+          "common_fcf": 4.1178,
+          "closing_reserve": 34.0319,
+          "common_income": 5.4753
+        },
+        {
+          "common_fcf": 5.2448,
+          "closing_reserve": 35.8499,
+          "common_income": 6.1447
+        }
+      ]
+    }
+  }
 }

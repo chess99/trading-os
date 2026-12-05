@@ -1,56 +1,68 @@
 {
   "symbol": "HK:01276",
   "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": {
-    "low": 19.59,
-    "high": 29.46,
+    "low": 15.91,
+    "high": 19.7,
     "currency": "HKD"
   },
   "scenarios": {
-    "structural_bear": 7.68,
-    "cyclical_bear": 19.17,
-    "base_low": 19.59,
-    "base_high": 29.46,
-    "bull": 39.56,
     "currency": "HKD",
-    "horizon_note": "各情景均为当前每股港元普通股权益；周期承压保留新品恢复与再投资，结构承压削弱长期毛利与授权能力，并约束资金上划。"
+    "structural_bear": 4.84,
+    "cyclical_bear": 13.74,
+    "base_low": 15.91,
+    "base_high": 19.7,
+    "bull": 33.04,
+    "horizon_note": "采用与A股一致的药品销售、许可收款和研发路径，以资料日中间价换算一股H股权益。结构性不利包含研发回报下滑，周期性弱保留新品入院恢复，基准两端共用同组五年分配。"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "HKD",
-    "model_as_of": "2026-11-27T19:00:00+08:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      0.32715,
-      0.300549,
-      0.330081,
-      0.417203,
-      0.4879
+      0.235428,
+      0.205392,
+      0.249588,
+      0.315128,
+      0.353956
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 30.725862,
-        "high": 40.037463
+        "low": 24.337237,
+        "high": 29.132514
       }
     }
   },
-  "southbound_net_distributions": [
-    0.26172,
-    0.240439,
-    0.264065,
-    0.333762,
-    0.39032
+  "valuation_note": "主方法折现发行人普通股分配和留存资金，基准两端采用10.3%和9.3%。辅助方法核对第五年税后经营盈利与新增资本回报，折合13.86—18.17港元。每港元折0.85603元人民币。",
+  "return_model_note": "每股股息及第五年末普通股终值均为税前港元金额。前五年股息从集团现金扣除，未来终值含其后分配和逐步释放的留存资金。港股通内地个人只对实际股息扣20%红利税。",
+  "secondary_hkd": {
+    "low": 13.86,
+    "high": 18.17
+  },
+  "discounts": {
+    "low": 0.103,
+    "high": 0.093
+  },
+  "southbound_net_distributions_hkd": [
+    0.188342,
+    0.164314,
+    0.19967,
+    0.252102,
+    0.283165
   ],
-  "issued_shares": 6637199874,
-  "current_dividend_eligible_shares": 6623373988,
-  "diluted_shares": 6638199874,
-  "november_purchases_cny": 35411306.32,
-  "remaining_employee_purchase_budget_cny_bn": 1.3907037936800002,
-  "auxiliary_range_hkd": [
-    13.18,
-    13.83
-  ],
-  "central_value_hkd": 24.86,
-  "post_year10_pv_weight": 0.852,
-  "post_year50_pv_weight": 0.0487
+  "southbound_dividend_tax_rate": 0.2,
+  "historic_net_dividend_hkd": 0.182624,
+  "fully_diluted_shares": 6638199874,
+  "fx_sensitivity": {
+    "cny_per_hkd_up_5pct": [
+      15.15,
+      18.76
+    ],
+    "cny_per_hkd_down_5pct": [
+      16.74,
+      20.74
+    ]
+  }
 }

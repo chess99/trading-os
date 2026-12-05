@@ -1,0 +1,49 @@
+{
+  "symbol": "HK:02097", "report_period": "2026-H1", "as_of": "2026-12-01T16:00:00+08:00",
+  "units": "经营及资产金额为人民币十亿元，股数为十亿股，每股结果为港元。预测以截至资料日的未来12个月为Y1。",
+  "sources": {
+    "interim": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300280.pdf",
+    "fy": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042301901.pdf",
+    "dividend": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002265.pdf",
+    "awards": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092801979.pdf",
+    "repurchase": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700235.pdf",
+    "fx": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/fx/ccpr.json",
+    "franchise": "https://www.mxbc.com/franchised.html", "peer": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0921/2026092100618.pdf"
+  },
+  "facts": {
+    "revenue_component_order": ["goods", "equipment", "service"],
+    "fy25": [31.439469, 1.326564, 0.793890], "h125": [13.843184,0.651504,0.380121], "h126": [14.264907,0.532656,0.418241],
+    "source_revenue": "2025年报附注5，2026中报附注5印刷第60页；FY25减H125加H126为最近十二个月。",
+    "common_shares": 0.3796188, "award_new_shares": 0.0120233, "award_price_hkd": 18.47, "cny_per_hkd": 0.85603,
+    "time_cash_and_wealth": 21.6407, "restricted_cash": 0.011488, "special_per_original_share": 2.65, "bank_debt": 0.0,
+    "group_net_profit": 2.319272, "parent_net_profit": 2.296314, "parent_reserves_fy25": 2.000630, "standalone_profit_fy25": 0.270995,
+    "source_capital": "中报印刷第8、34–35、44、46–47、64–66、69页；2025年报印刷第39、243–245页；9月28日股份奖励第1–3页，9月30日特别派息表第1、3页，11月27日回购意向第1页；中国外汇交易中心12月1日9:15中间价。"
+  },
+  "common": {
+    "tax": 0.23, "operating_cash_floor": 4.0, "cash_yield_after_tax": 0.012, "capital_yield_note": "维持经营缓冲约相当于近两个月销售成本，另有按增长计提的增量周转投入。理财及存款净收益统一按1.2%预测，仅对留存非经营现金计息。已授股份全数视同稀释，认购低价款简化为Y1–3等额到账。",
+    "base_rates": [0.105,0.09], "normal_multiple": [12,15], "normal_multiple_note": "经营归母盈利前瞻倍数校验；成熟企业2%–3%增长、18%–25%增量回报与9%–10.5%权益成本给出约10–15倍，再考虑仍可扩展的网络选12–15倍。",
+    "parameter_notes": "经营规模增速与全网络店均补货增速分别作用于商品收入；配套设备及服务收入按收入项独立增长。EBIT为毛利扣销售、管理、研发及正常经营费用，包含折旧、研发及租赁使用费，剔除利息理财。经营净再投资是新增固定资本、营运资本和维持性支出超折旧的补差。5年后增长和超额维护平滑向成熟期收敛。"
+  },
+  "paths": {
+    "base": {
+      "network_growth":[0.07,0.07,0.06,0.05,0.04], "goods_per_store_growth":[-0.04,-0.01,0,0.005,0.005], "equipment_growth":[-0.03,0,0.03,0.03,0.02], "service_growth":[0.06,0.06,0.05,0.045,0.04],
+      "ebit_margin":[0.18,0.184,0.188,0.19,0.19], "net_fixed_per_revenue":0.29, "working_per_revenue":0.14, "extra_maintenance":0.12, "terminal_margin":0.18, "terminal_growth":0.022, "mature_capital_per_revenue":0.64,
+      "dividend_fraction":[0,0,0.10,0.15,0.20], "upstream_fraction":0.15, "mature_new_cash_payout":0.65, "mature_stored_cash_payout":0.13
+    },
+    "structural_bear": {
+      "rate":0.12, "network_growth":[0.015,-0.02,-0.025,-0.02,-0.01], "goods_per_store_growth":[-0.10,-0.07,-0.04,-0.02,-0.01], "equipment_growth":[-0.18,-0.12,-0.05,-0.03,0], "service_growth":[0.01,-0.02,-0.025,-0.02,-0.01],
+      "ebit_margin":[0.155,0.14,0.128,0.12,0.12], "net_fixed_per_revenue":0.38, "working_per_revenue":0.20, "extra_maintenance":0.38, "terminal_margin":0.115, "terminal_growth":0, "mature_capital_per_revenue":0.85,
+      "dividend_fraction":[0,0,0,0.03,0.05], "upstream_fraction":0.035, "mature_new_cash_payout":0.45, "mature_stored_cash_payout":0.07
+    },
+    "cyclical_bear": {
+      "rate":0.11, "network_growth":[0.045,0.035,0.045,0.045,0.04], "goods_per_store_growth":[-0.075,-0.04,0.01,0.015,0.01], "equipment_growth":[-0.10,-0.05,0.03,0.03,0.03], "service_growth":[0.04,0.03,0.04,0.04,0.04],
+      "ebit_margin":[0.16,0.15,0.165,0.175,0.18], "net_fixed_per_revenue":0.32, "working_per_revenue":0.18, "extra_maintenance":0.2, "terminal_margin":0.173, "terminal_growth":0.018, "mature_capital_per_revenue":0.70,
+      "dividend_fraction":[0,0,0.035,0.10,0.15], "upstream_fraction":0.10, "mature_new_cash_payout":0.55, "mature_stored_cash_payout":0.10
+    },
+    "bull": {
+      "rate":0.09, "network_growth":[0.09,0.09,0.075,0.065,0.055], "goods_per_store_growth":[-0.01,0.02,0.025,0.02,0.015], "equipment_growth":[0.04,0.06,0.06,0.05,0.04], "service_growth":[0.085,0.085,0.07,0.06,0.055],
+      "ebit_margin":[0.19,0.20,0.21,0.214,0.215], "net_fixed_per_revenue":0.31, "working_per_revenue":0.15, "extra_maintenance":0.15, "terminal_margin":0.198, "terminal_growth":0.03, "mature_capital_per_revenue":0.61,
+      "dividend_fraction":[0,0.05,0.15,0.22,0.28], "upstream_fraction":0.28, "mature_new_cash_payout":0.75, "mature_stored_cash_payout":0.18
+    }
+  }
+}

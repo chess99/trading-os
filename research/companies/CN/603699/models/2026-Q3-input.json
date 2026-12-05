@@ -1,0 +1,311 @@
+{
+  "symbol": "CN:603699",
+  "report_period": "2026-Q3",
+  "as_of": "2026-12-01T16:00:00+08:00",
+  "units": "人民币亿元、亿股；利润率为扣除研发和现金人才成本后的税后经营利润率，未含理财或利息",
+  "actual": {
+    "revenue_2025": 77.6773614673,
+    "revenue_9m_prior": 56.0313150995,
+    "revenue_9m": 60.5143496927,
+    "common_profit_9m": 11.1442986093,
+    "prior_common_profit_9m": 11.1377885342,
+    "cash_ops_9m": 6.8745078352,
+    "capex_9m": 2.1649787953,
+    "cash_equivalents": 8.8100642903,
+    "treasury_products": 16.545818083,
+    "dividend_paid_oct": 3.2737539954,
+    "short_debt": 17.8300243638,
+    "lease_current": 0.0620576879,
+    "lease_long": 0.0495449147,
+    "minority_equity": 0.2125846746,
+    "total_equity": 47.5505491904,
+    "registered_shares": 779465237,
+    "cancellations": [
+      [
+        12500,
+        3.26
+      ],
+      [
+        74572,
+        13.9
+      ],
+      [
+        17948,
+        3.26
+      ]
+    ],
+    "receivables": 29.7328265055,
+    "notes_receivable": 0.6727459145,
+    "receivables_financing": 0.4130278425,
+    "inventory": 28.9682982722,
+    "contract_assets": 1.2415228804,
+    "prepayments": 0.6749353894,
+    "supplier_payables": 15.0511010417,
+    "supplier_notes": 8.3304131764,
+    "customer_advances": 2.5026943313,
+    "parent_cash_h1": 5.6683771229,
+    "parent_treasury_h1": 17.3274074294,
+    "group_money_h1": 10.3818144632,
+    "group_treasury_h1": 17.3774968913,
+    "parent_profit_h1": 5.636609644,
+    "common_profit_h1": 7.333757343,
+    "parent_retained_h1": 19.9041896995,
+    "parent_statutory_reserve": 3.877984635,
+    "parent_debt_h1": 8.8387964288,
+    "capex_commitments_h1": 3.5098
+  },
+  "projects": {
+    "suzhou": {
+      "fixed_budget": 7.3044,
+      "estimated_already_paid": 0.25,
+      "wc_ratio": 0.187824,
+      "payment_weights": [
+        0.59,
+        0.29,
+        0.12,
+        0,
+        0
+      ],
+      "parent": true
+    },
+    "phase_two": {
+      "fixed_budget": 5.0,
+      "estimated_already_paid": 0.15,
+      "wc_ratio": 0.38,
+      "payment_weights": [
+        0.46,
+        0.34,
+        0.16,
+        0.04,
+        0
+      ],
+      "parent": false
+    },
+    "chongqing": {
+      "fixed_budget": 2.40186,
+      "estimated_already_paid": 0,
+      "wc_ratio": 0.24,
+      "payment_weights": [
+        0.18,
+        0.27,
+        0.25,
+        0.2,
+        0.1
+      ],
+      "parent": false
+    }
+  },
+  "operating_assumptions": {
+    "parent_share_legacy": 0.77,
+    "parent_share_debt": 0.5,
+    "cash_floor_ratio": 0.065,
+    "maintenance_above_depreciation_ratio": 0.004,
+    "incremental_fixed_ratio": 0.19,
+    "equity_rate_base_low": 0.11,
+    "equity_rate_base_high": 0.1,
+    "tax": 0.18,
+    "debt_repayment_weights": [
+      0.38,
+      0.37,
+      0.25
+    ],
+    "description": "原业务增量按期初经营周转比率预付，需求收缩时仅回收40%销减对应周转。项目产出与资本按各计划单列，五年后均按同一收入增速与普通固定资本强度延续。"
+  },
+  "paths": {
+    "base": {
+      "legacy_growth": [
+        0.03,
+        0.045,
+        0.045,
+        0.04,
+        0.035
+      ],
+      "legacy_margin": [
+        0.183,
+        0.184,
+        0.185,
+        0.185,
+        0.185
+      ],
+      "y5_project_sales": [
+        13.0,
+        4.5,
+        1.25
+      ],
+      "project_margin": 0.15,
+      "ramp": [
+        0.07,
+        0.25,
+        0.55,
+        0.8,
+        1
+      ],
+      "fixed_multiplier": 1.0,
+      "wc_multiplier": 1.0,
+      "cash_drag_first_two": [
+        0,
+        0
+      ],
+      "funding_rate": 0.043,
+      "payout": 0.76,
+      "upstream": 0.76,
+      "terminal_g": 0.023,
+      "rate": 0.105
+    },
+    "structural_bear": {
+      "legacy_growth": [
+        -0.13,
+        -0.05,
+        0,
+        0.005,
+        0.008
+      ],
+      "legacy_margin": [
+        0.132,
+        0.12,
+        0.118,
+        0.118,
+        0.118
+      ],
+      "y5_project_sales": [
+        5.0,
+        1.6,
+        0.45
+      ],
+      "project_margin": 0.075,
+      "ramp": [
+        0,
+        0.1,
+        0.35,
+        0.66,
+        1
+      ],
+      "fixed_multiplier": 1.12,
+      "wc_multiplier": 1.24,
+      "cash_drag_first_two": [
+        2.1,
+        1.5
+      ],
+      "funding_rate": 0.06,
+      "payout": 0.5,
+      "upstream": 0.48,
+      "terminal_g": 0.005,
+      "rate": 0.128
+    },
+    "cyclical_bear": {
+      "legacy_growth": [
+        -0.055,
+        0.01,
+        0.055,
+        0.049,
+        0.04
+      ],
+      "legacy_margin": [
+        0.158,
+        0.16,
+        0.174,
+        0.178,
+        0.18
+      ],
+      "y5_project_sales": [
+        9.5,
+        3.3,
+        0.9
+      ],
+      "project_margin": 0.125,
+      "ramp": [
+        0.02,
+        0.12,
+        0.34,
+        0.65,
+        1
+      ],
+      "fixed_multiplier": 1.06,
+      "wc_multiplier": 1.12,
+      "cash_drag_first_two": [
+        1.3,
+        0.7
+      ],
+      "funding_rate": 0.05,
+      "payout": 0.67,
+      "upstream": 0.66,
+      "terminal_g": 0.018,
+      "rate": 0.115
+    },
+    "bull": {
+      "legacy_growth": [
+        0.055,
+        0.065,
+        0.06,
+        0.055,
+        0.045
+      ],
+      "legacy_margin": [
+        0.194,
+        0.198,
+        0.201,
+        0.2,
+        0.198
+      ],
+      "y5_project_sales": [
+        18,
+        6.4,
+        1.8
+      ],
+      "project_margin": 0.177,
+      "ramp": [
+        0.1,
+        0.34,
+        0.65,
+        0.86,
+        1
+      ],
+      "fixed_multiplier": 1.04,
+      "wc_multiplier": 0.93,
+      "cash_drag_first_two": [
+        0,
+        0
+      ],
+      "funding_rate": 0.039,
+      "payout": 0.79,
+      "upstream": 0.81,
+      "terminal_g": 0.028,
+      "rate": 0.092
+    }
+  },
+  "auxiliary": {
+    "low": {
+      "normalized_sales": 80,
+      "normalized_ebit_margin": 0.214,
+      "cap_rate": 0.1,
+      "mature_incremental_after_tax_cash": 1.9,
+      "delay": 4
+    },
+    "high": {
+      "normalized_sales": 84,
+      "normalized_ebit_margin": 0.242,
+      "cap_rate": 0.09,
+      "mature_incremental_after_tax_cash": 2.95,
+      "delay": 3
+    },
+    "project_wc": 5.2
+  },
+  "sources": {
+    "Q3": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225643742.PDF",
+    "H1": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225489351.PDF",
+    "FY": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225117385.PDF",
+    "suzhou": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225117301.PDF",
+    "phase_two": "https://static.cninfo.com.cn/finalpage/2025-01-09/1222268724.PDF",
+    "chongqing": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225643709.PDF",
+    "approval_cq": "https://static.cninfo.com.cn/finalpage/2026-11-17/1225672761.PDF",
+    "unlock": "https://static.cninfo.com.cn/finalpage/2026-11-24/1225683975.PDF",
+    "cancellation": "https://static.cninfo.com.cn/finalpage/2026-11-19/1225677830.PDF",
+    "refund_prices": "https://static.cninfo.com.cn/finalpage/2026-11-19/1225677850.PDF",
+    "october_dividend": "https://static.cninfo.com.cn/finalpage/2026-10-13/1225601510.PDF",
+    "approval_suzhou": "https://static.cninfo.com.cn/finalpage/2026-05-16/1225309002.PDF",
+    "approval_phase_two": "https://static.cninfo.com.cn/finalpage/2025-01-25/1222430893.PDF",
+    "registration": "https://static.cninfo.com.cn/finalpage/2026-09-25/1225581063.PDF",
+    "earlier_cancellation_2023": "https://static.cninfo.com.cn/finalpage/2026-09-12/1225559263.PDF",
+    "earlier_cancellation_2025": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225489284.PDF"
+  }
+}

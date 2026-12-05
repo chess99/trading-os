@@ -1,32 +1,136 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:600276",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-27T11:26:39+00:00",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": {
-    "low": 16.8,
-    "high": 25.2,
+    "low": 13.62,
+    "high": 16.87,
     "currency": "CNY"
   },
-  "valuation_note": "主方法逐年普通股实际分配折现，核心16.8—25.2元。基准k9.5%/g2.5%，低端10.25%/2%并降低非肿瘤增速、提高销售研发费率，高端9%/2.5%及相反经营差异。未来所有研发费用化，实体投入与营运资金、必要现金、真实母子分配容量联动。辅助Y3正常化全研发盈利资本化，排除旧递延确认，Y4起成熟增长2%—2.5%，以再投资导出约10.88—11.45倍并走同一实际付款桥，11.28—11.83元；低于主法因放弃后续超常新品扩张，不平均。货币资金非CCE差额单列收回时点及收益，未即期加值。",
+  "valuation_note": "主方法折现十年实际股息及其后扣足研发和净投资的普通股现金。基准两端折现率分别为10.3%和9.3%，长期增长分别为2%和2.5%。第五年经济盈利与新增资本回报交叉估值为11.87—15.56元。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-27T11:26:39+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      0.28,
-      0.2572,
-      0.2825,
-      0.357,
-      0.4175
+      0.2015,
+      0.1758,
+      0.2137,
+      0.2698,
+      0.303
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 26.3,
-        "high": 34.26
+        "low": 20.8334,
+        "high": 24.9383
       }
     }
   },
-  "return_model_note": "五年每股现金分配为实际母公司付款预算而非承诺；第五年末26.30—34.26元由Y6以后同一基准经营资本和母子约束现金折回，不复制当前价值。完全稀释66.38199874亿股；员工回购不当作注销。集团与母现金、旧应计利息和受限款结算、金融本金及收益、子公司亏损弥补和公积上限、垫款回收与实际上划分别建账，内部本金/旧应收结算不再次产生利润，必要现金内部划分不作外部支付。"
+  "return_model_note": "分配受集团研发和经营储备、母公司现金与留存利润约束。第五年终值包括以后年度股利、成熟经营现金及分期返还的留存，已付股利从余额扣除。A/H共用66.382亿股完全稀释预算，员工持股回购未计净注销。",
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 4.14,
+    "cyclical_bear": 11.76,
+    "base_low": 13.62,
+    "base_high": 16.87,
+    "bull": 28.28,
+    "horizon_note": "按未来十年预估国内肿瘤、非肿瘤、仿制药销售及国际许可收款。四种经营路径分别调整研发、准入成本、投资、股利和资金返还期，基准端点采用相同前五年分配。"
+  },
+  "secondary": {
+    "low": 11.87,
+    "high": 15.56
+  },
+  "case_economics": {
+    "structural_bear": {
+      "discount": 0.115,
+      "terminal_growth": 0.005,
+      "year5_sales_by_product": [
+        114.63,
+        72.83,
+        53.67
+      ],
+      "year5_license_cash": 11,
+      "year5_rd": 79.3,
+      "year5_nopat": 30.45,
+      "year5_free_cash": 27.29,
+      "year5_excess_cash": 446.44,
+      "pv_terminal_fraction": 0.9377
+    },
+    "cyclical_bear": {
+      "discount": 0.102,
+      "terminal_growth": 0.02,
+      "year5_sales_by_product": [
+        165.94,
+        128.23,
+        63.5
+      ],
+      "year5_license_cash": 23,
+      "year5_rd": 114.06,
+      "year5_nopat": 60.05,
+      "year5_free_cash": 36.48,
+      "year5_excess_cash": 466.17,
+      "pv_terminal_fraction": 0.9513
+    },
+    "base": {
+      "discount": 0.096,
+      "terminal_growth": 0.025,
+      "year5_sales_by_product": [
+        193.22,
+        148.44,
+        69.47
+      ],
+      "year5_license_cash": 28,
+      "year5_rd": 129.05,
+      "year5_nopat": 77.36,
+      "year5_free_cash": 55.56,
+      "year5_excess_cash": 489.45,
+      "pv_terminal_fraction": 0.9454
+    },
+    "bull": {
+      "discount": 0.089,
+      "terminal_growth": 0.03,
+      "year5_sales_by_product": [
+        225.6,
+        195.28,
+        78.17
+      ],
+      "year5_license_cash": 45,
+      "year5_rd": 154.15,
+      "year5_nopat": 112.32,
+      "year5_free_cash": 76.66,
+      "year5_excess_cash": 489.85,
+      "pv_terminal_fraction": 0.9541
+    },
+    "base_low": {
+      "discount": 0.103,
+      "terminal_growth": 0.02,
+      "year5_sales_by_product": [
+        193.22,
+        148.44,
+        69.47
+      ],
+      "year5_license_cash": 28,
+      "year5_rd": 129.05,
+      "year5_nopat": 77.36,
+      "year5_free_cash": 55.56,
+      "year5_excess_cash": 489.45,
+      "pv_terminal_fraction": 0.9373
+    },
+    "base_high": {
+      "discount": 0.093,
+      "terminal_growth": 0.025,
+      "year5_sales_by_product": [
+        193.22,
+        148.44,
+        69.47
+      ],
+      "year5_license_cash": 28,
+      "year5_rd": 129.05,
+      "year5_nopat": 77.36,
+      "year5_free_cash": 55.56,
+      "year5_excess_cash": 489.45,
+      "pv_terminal_fraction": 0.9479
+    }
+  }
 }

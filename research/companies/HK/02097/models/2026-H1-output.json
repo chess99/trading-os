@@ -1,0 +1,133 @@
+{
+  "symbol": "HK:02097",
+  "report_period": "2026-H1",
+  "value_range": {
+    "low": 140.75,
+    "high": 181.89,
+    "currency": "HKD"
+  },
+  "return_model": {
+    "schema_version": 1,
+    "method": "annual_common_equity_irr_v1",
+    "currency": "HKD",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
+    "base_case_distributions_per_share": [
+      0.0,
+      0.0,
+      1.3546,
+      2.205,
+      3.1714
+    ],
+    "base_case_terminal_equity_value_range_per_share": {
+      "year_5": {
+        "low": 224.62,
+        "high": 272.67
+      }
+    }
+  },
+  "scenarios": {
+    "currency": "HKD",
+    "structural_bear": 34.6,
+    "cyclical_bear": 97.9,
+    "base_low": 140.75,
+    "base_high": 181.89,
+    "bull": 279.18,
+    "horizon_note": "各情景均为资料日一股H股税前港元现值。结构性受损时店均供货、经营利润率和上划能力长期下降；周期偏弱时承受两年压力再修复；基准与较乐观路径分别反映缓慢企稳与冷链利用率改善。五年后按五年显性过渡及成熟期资本需求计价。"
+  },
+  "valuation_note": "普通股股利与留存现金释放折现为主，基准采用同一经营及分配路径，以10.5%与9.0%折现。正常化经营盈利倍数作校验。集团资金先扣营运底金与已付特别股息，再按流动速度计价。",
+  "return_model_note": "首两年不预计常规分配，后三年按归属普通股的经营自由现金的10%、15%、20%预算，受母公司法定利润约束。终值含第六年以后经营股利与积余现金的逐年释放；9月已授奖励全额稀释，11月回购意向无常态净注销。港元值税前，港股通内地个人股息按20%扣缴。",
+  "audit": {
+    "opening_bridge": {
+      "parent_share": 0.990101,
+      "special": 1.00599,
+      "surplus": 16.448714,
+      "diluted_shares": 0.391642,
+      "award_proceeds": 0.190099,
+      "parent_legal_opening": 0.99464,
+      "ttm_parts": [
+        31.861191999999996,
+        1.207716,
+        0.8320099999999999
+      ]
+    },
+    "normal_earnings_check_hkd": [
+      199.71,
+      244.51
+    ],
+    "base_rates_low_high": [
+      0.105,
+      0.09
+    ],
+    "year5_terminal_pv_share": [
+      0.9687,
+      0.9743
+    ],
+    "year10_continuation_pv_share": [
+      0.6892,
+      0.7317
+    ],
+    "years_1_5_base": [
+      {
+        "year": 1,
+        "revenue": 34.7812,
+        "growth": 0.026,
+        "margin": 0.18,
+        "reinvestment": 0.4985,
+        "nopat": 4.8207,
+        "free": 4.2794,
+        "dividend": 0.0,
+        "cash": 20.9888
+      },
+      {
+        "year": 2,
+        "revenue": 36.7749,
+        "growth": 0.0573,
+        "margin": 0.184,
+        "reinvestment": 0.9773,
+        "nopat": 5.2103,
+        "free": 4.1911,
+        "dividend": 0.0,
+        "cash": 25.4951
+      },
+      {
+        "year": 3,
+        "revenue": 38.9369,
+        "growth": 0.0588,
+        "margin": 0.188,
+        "reinvestment": 1.0497,
+        "nopat": 5.6365,
+        "free": 4.5414,
+        "dividend": 0.4541,
+        "cash": 29.9517
+      },
+      {
+        "year": 4,
+        "revenue": 41.0476,
+        "growth": 0.0542,
+        "margin": 0.19,
+        "reinvestment": 1.0276,
+        "nopat": 6.0053,
+        "free": 4.9284,
+        "dividend": 0.7393,
+        "cash": 34.5003
+      },
+      {
+        "year": 5,
+        "revenue": 42.8663,
+        "growth": 0.0443,
+        "margin": 0.19,
+        "reinvestment": 0.902,
+        "nopat": 6.2713,
+        "free": 5.3162,
+        "dividend": 1.0632,
+        "cash": 39.1672
+      }
+    ],
+    "incremental_operating_return_y1_to_y5": 0.3666,
+    "mid_rate_sensitivity_hkd": {
+      "base": 159.27,
+      "margin_minus_1pp": 150.45,
+      "mature_release_halved": 138.78
+    }
+  }
+}

@@ -97,6 +97,7 @@ def main():
     retained["C"]["cash"] += bridge["clou_funded_bn"]
     result = {
         "symbol": "HK:00300", "report_period": "2026-Q3", "information_cutoff": DATA["cutoff"],
+        "valuation_note": DATA["valuation_note"], "return_model_note": DATA["return_model_note"],
         "value_range": {"low": anchors["base_low"], "high": anchors["base_high"], "currency": "HKD"},
         "return_model": {"schema_version": 1, "method": "annual_common_equity_irr_v1", "currency": "HKD",
                          "model_as_of": DATA["cutoff"], "base_case_distributions_per_share": ds,

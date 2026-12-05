@@ -1,32 +1,216 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:000513",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-26T08:13:00+00:00",
   "value_range": {
-    "low": 24.7,
-    "high": 29.1,
+    "low": 19.72,
+    "high": 23.19,
     "currency": "CNY"
   },
-  "valuation_note": "实际普通股现金折现为核心，辅助归属经营现金流加资产桥；低端r10.2%/g1.5%/增量回报12%，高端9.2%/2%/15%。来源为有证据边界的经济预算，母法定与合并利润孰低及实际现金限制逐年执行；周期/结构/乐观不混入核心。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-26T08:13:00+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      2.1,
-      1.5,
-      1.6,
-      1.7,
-      1.8
+      2.25249,
+      2.25249,
+      1.41047,
+      1.03956,
+      1.1336
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 29.455820002255482,
-        "high": 34.65595766149488
+        "low": 21.71274,
+        "high": 25.92738
       }
     }
   },
-  "return_model_note": "未来五年实际D2.10/1.50/1.60/1.70/1.80元；TV5由Y6后同一分配现金折现得到29.455820002255482—34.65595766149488元。初始及未来股数887907171固定，已分现金、债务和少数不重复；金融本金扣税费处置后按母法定容量付款；Bio认缴、运营贷款及银行还本息贷款分别滚动，有限处置结清债权/成本。来源是经济可实现预算而非伪造逐法人法定账；跨境摩擦和延迟实际重算。"
+  "scenarios": {
+    "structural_bear": 7.44,
+    "cyclical_bear": 16.74,
+    "bull": 30.03,
+    "currency": "CNY",
+    "base_low": 19.72,
+    "base_high": 23.19,
+    "horizon_note": "以当前每股价值列示。五年内各路径分别改变制剂净收入、推广负担、资本占用、母公司现金上划与偿债；结构受损路径的经营收益长期零增长。"
+  },
+  "valuation_note": "以五年普通股实际分配与剩余经营权益折现为主，低端10.2%、高端9.2%。另以去除一次性周转释放的经营现金、正常资本需求及可回收金融资产复核。",
+  "return_model_note": "按8.8791亿股计算，首两年检验2026—2028年回报规划，后续依据可持续经营利润及母公司可支付现金分配。此前已除权的中期与三季度股息全部排除。第五年末另计经营价值、剩余金融权利、可上划余款及未偿外债。",
+  "base_years": [
+    {
+      "year": 1,
+      "revenue": 97.5,
+      "owner_operating_profit": 14.1316673544,
+      "operating_cash": 9.433770842279998,
+      "investment": 2.3000000000000003,
+      "debt_service": 3.79054433856,
+      "parent_received": 7.673615254691999,
+      "legacy_cash_upstream": 2.7603440653080007,
+      "group_available_cash": 24.591262521879997,
+      "parent_available_cash": 0.0,
+      "parent_legal": 42.256529824691995,
+      "gross_dividend": 20
+    },
+    {
+      "year": 2,
+      "revenue": 100,
+      "owner_operating_profit": 14.676287832000002,
+      "operating_cash": 10.314710378492801,
+      "investment": 2.55,
+      "debt_service": 3.7039033251071998,
+      "parent_received": 8.28646083728352,
+      "legacy_cash_upstream": 11.71353916271648,
+      "group_available_cash": 12.1984412299728,
+      "parent_available_cash": 0.0,
+      "parent_legal": 28.942990661975514,
+      "gross_dividend": 20
+    },
+    {
+      "year": 3,
+      "revenue": 104,
+      "owner_operating_profit": 15.68684686608,
+      "operating_cash": 11.561246600353599,
+      "investment": 2.8,
+      "debt_service": 3.6172623116544,
+      "parent_received": 9.13834343695824,
+      "legacy_cash_upstream": 3.3853436011755207,
+      "group_available_cash": 8.528469121792638,
+      "parent_available_cash": 0.0,
+      "parent_legal": 24.257647060799997,
+      "gross_dividend": 12.52368703813376
+    },
+    {
+      "year": 4,
+      "revenue": 108.5,
+      "owner_operating_profit": 16.803146187120003,
+      "operating_cash": 12.963424323410402,
+      "investment": 3.0,
+      "debt_service": 3.5306212982016,
+      "parent_received": 10.130303387709363,
+      "legacy_cash_upstream": 0.0,
+      "group_available_cash": 9.554058387093676,
+      "parent_available_cash": 0.0,
+      "parent_legal": 24.157647060799995,
+      "gross_dividend": 9.230303387709363
+    },
+    {
+      "year": 5,
+      "revenue": 113,
+      "owner_operating_profit": 17.87275499184,
+      "operating_cash": 13.9689551498352,
+      "investment": 3.1500000000000004,
+      "debt_service": 3.4439802847487995,
+      "parent_received": 10.76528113149168,
+      "legacy_cash_upstream": 0.0,
+      "group_available_cash": 10.750200735037197,
+      "parent_available_cash": 0.0,
+      "parent_legal": 24.157647060799995,
+      "gross_dividend": 10.06528113149168
+    }
+  ],
+  "opening_bridge": {
+    "cash": 37.86502335,
+    "parent": 14.366040680000001,
+    "debt": 33.84414588,
+    "legal": 56.38291457,
+    "group_legal": 107.50812126000001
+  },
+  "base_endpoints": {
+    "low": {
+      "value": 19.715165184590937,
+      "dps": [
+        2.252487720926403,
+        2.252487720926403,
+        1.4104725637060724,
+        1.039557252062036,
+        1.1335961078178611
+      ],
+      "terminal": 21.71273901632343,
+      "terminal_weight": 0.677651212106629,
+      "rate": 0.102,
+      "terminal_operating": 180.56173494490787,
+      "terminal_financial": 22.77854624874668,
+      "terminal_cash": 9.755173080796004,
+      "terminal_debt": 20.30648752799999,
+      "next_owner_cash": 15.85562903105706
+    },
+    "high": {
+      "value": 23.19319709793492,
+      "dps": [
+        2.252487720926403,
+        2.252487720926403,
+        1.4104725637060724,
+        1.039557252062036,
+        1.1335961078178611
+      ],
+      "terminal": 25.927378478147077,
+      "terminal_weight": 0.71992092509179,
+      "rate": 0.092,
+      "terminal_operating": 217.34523328084626,
+      "terminal_financial": 23.327800839315824,
+      "terminal_cash": 9.84450616761648,
+      "terminal_debt": 20.30648752799999,
+      "next_owner_cash": 15.781817160577443
+    }
+  },
+  "alternative_range": [
+    16.63,
+    23.7
+  ],
+  "paths": {
+    "structural": {
+      "value": 7.436518677502821,
+      "dps": [
+        0.22277001829479756,
+        0.22816027019743473,
+        0.24596212013423271,
+        0.10590330551250149,
+        0.06593924320856955
+      ],
+      "terminal": 11.665351776649397,
+      "terminal_weight": 0.9102356266572582,
+      "rate": 0.115,
+      "terminal_operating": 82.64920962171149,
+      "terminal_financial": 9.980447807729501,
+      "terminal_cash": 14.332252105804905,
+      "terminal_debt": 3.3844145879999994,
+      "next_owner_cash": 10.663271299001998
+    },
+    "cyclical": {
+      "value": 16.739213467893315,
+      "dps": [
+        1.7926678381676242,
+        0.9503632177894926,
+        0.9144459925587421,
+        0.9652870015799848,
+        0.8603295734161697
+      ],
+      "terminal": 20.147241620557935,
+      "terminal_weight": 0.7439503496430938,
+      "rate": 0.101,
+      "terminal_operating": 160.99631750152471,
+      "terminal_financial": 18.97929681029052,
+      "terminal_cash": 15.835261735815282,
+      "terminal_debt": 16.922072940000007,
+      "next_owner_cash": 14.87551714462848
+    },
+    "bull": {
+      "value": 30.029890253968873,
+      "dps": [
+        2.252487720926403,
+        2.252487720926403,
+        1.7823529174031167,
+        1.7370329954109662,
+        1.516351480415428
+      ],
+      "terminal": 34.58077039684042,
+      "terminal_weight": 0.7484252474187071,
+      "rate": 0.09,
+      "terminal_operating": 292.63721493081783,
+      "terminal_financial": 27.64224479536815,
+      "terminal_cash": 7.072167942405269,
+      "terminal_debt": 20.30648752799999,
+      "next_owner_cash": 19.100273309855776
+    }
+  }
 }

@@ -1,52 +1,67 @@
 {
   "symbol": "HK:01211",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-27T19:00:00+08:00",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
+  "valuation_note": "共享发行人的销量、分业务利润和资本预算，以母公司可向普通股实际支付的现金折现为主，生产资本收益率法辅助。每股H股对应一股普通股，按1港元兑0.85603元人民币折算，两端以10.5%及9.5%折现。",
+  "return_model_note": "持有人五年输入为每股税前现金股息与第五年末剩余普通权益。第六年以后可支付股息分别以10.5%及9.5%折至第五年。内地个人经港股通现金股息税率20%，个税仅在展示层作用于股息。",
   "value_range": {
-    "low": 41.68,
-    "high": 50.54,
-    "currency": "HKD"
+    "currency": "HKD",
+    "low": 42.56,
+    "high": 49.54
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "HKD",
-    "model_as_of": "2026-11-27T19:00:00+08:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      0.461971,
-      0.508329,
-      0.562321,
-      0.621804,
-      0.691604
+      0.461847,
+      0.508193,
+      0.56217,
+      0.621637,
+      0.691418
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 66.69,
-        "high": 74.63
+        "low": 66.67,
+        "high": 74.61
       }
     }
   },
   "scenarios": {
     "currency": "HKD",
-    "structural_bear": 25.42,
-    "cyclical_bear": 40.71,
-    "base_low": 41.68,
-    "base_high": 50.54,
-    "bull": 51.89,
-    "horizon_note": "税前每股港元现值。结构弱情景削减汽车利润率并永久降低子公司上划能力，周期弱情景压低前三年销量、利润率和周转速度。较乐观路径提高汽车利润率并沿用资本、税与母公司分配约束。"
+    "structural_bear": 20.96,
+    "cyclical_bear": 40.46,
+    "base_low": 42.56,
+    "base_high": 49.54,
+    "bull": 58.15,
+    "horizon_note": "同一基准现金流换算的截止日税前每股港元现值。结构性不利反映长期单位利润、资本周转及母公司上划转弱，周期低谷在第三年后恢复，乐观情景为更快出口承担更多固定资本。"
   },
-  "entitled_ordinary_shares": 9117197565,
-  "primary_central_hkd": 45.87,
-  "secondary_method_hkd": 45.48,
+  "ordinary_shares": 9117197565,
+  "cny_per_hkd": 0.85603,
+  "primary_central_hkd": 45.85,
+  "secondary_hkd": 45.47,
   "terminal_pv_share": 0.9539,
-  "fx_sensitivity": {
-    "0.81301": {
-      "low": 43.87,
-      "high": 53.2
+  "five_year_pv": {
+    "low": {
+      "discount_rate": 0.105,
+      "dividend_pv": 2.087466,
+      "terminal_pv": 40.470211
     },
-    "0.89859": {
-      "low": 39.69,
-      "high": 48.13
+    "high": {
+      "discount_rate": 0.095,
+      "dividend_pv": 2.145398,
+      "terminal_pv": 47.394173
+    }
+  },
+  "fx_sensitivity": {
+    "0.81323": {
+      "low": 44.8,
+      "high": 52.15
+    },
+    "0.89883": {
+      "low": 40.53,
+      "high": 47.18
     }
   }
 }

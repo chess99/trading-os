@@ -38,9 +38,20 @@ def copy_issuer_inputs(root, isolated_root, symbol, period, target):
     if not symbol.startswith("HK:") or not config.is_file():
         return
     data = json.loads(config.read_text(encoding="utf-8"))
-    issuer = data.get("issuer_model_symbol") if isinstance(data, dict) else None
-    if issuer is None:
+    if not isinstance(data, dict):
         return
+    issuer = data.get("issuer_model_symbol")
+    legacy_engine = data.get("issuer_engine")
+    if issuer is None and legacy_engine is None:
+        return
+    names = (f"{period}.py", f"{period}-input.json")
+    if legacy_engine is not None:
+        expected = rf"research/companies/CN/([0-9]{{6}})/models/{re.escape(period)}-engine\.py"
+        match = re.fullmatch(expected, legacy_engine) if isinstance(legacy_engine, str) else None
+        if issuer is not None or not match:
+            raise ValueError(f"{symbol}: 旧式发行人引擎必须指向同一期 A 股模型")
+        issuer = f"CN:{match[1]}"
+        names = (f"{period}-engine.py",)
     if not isinstance(issuer, str) or not re.fullmatch(r"CN:[0-9]{6}", issuer):
         raise ValueError(f"{symbol}: 无效的共享模型发行人")
     bridge = json.loads((root / "research/markets/ah-southbound-bridge.json").read_text(encoding="utf-8"))
@@ -49,7 +60,7 @@ def copy_issuer_inputs(root, isolated_root, symbol, period, target):
     relative = Path("research", "companies", "CN", issuer[3:], "models")
     destination = isolated_root / relative
     destination.mkdir(parents=True, exist_ok=True)
-    for name in (f"{period}.py", f"{period}-input.json"):
+    for name in names:
         source = root / relative / name
         if source.resolve() != source or not source.is_file():
             raise ValueError(f"{symbol}: 缺少同一期可直接读取的发行人模型 {name}")

@@ -88,6 +88,8 @@ test("decision-index.json follows schema v1, covers active A+H only, and stays d
   assert.equal(index.globalBenchmarks.length, 25);
   const bridge = JSON.parse(await readFile(new URL("../../research/markets/ah-southbound-bridge.json", import.meta.url), "utf8"));
   assert.deepEqual(index.ahPairs, bridge.ahPairs);
+  assert.equal(index.tradingProfile.hkEligibilityAsOf, bridge.eligibility.asOf);
+  assert.deepEqual(index.tradingProfile.hkAnnouncedChanges, bridge.eligibility.announcedChanges ?? []);
   const buyable = new Set(bridge.eligibility.stocks);
   assert.equal(buyable.size, bridge.eligibility.stocks.length);
   assert.ok(bridge.eligibility.etfs.every(symbol => !buyable.has(symbol)));
@@ -479,5 +481,9 @@ test("execution observations match the quote time, currency, source and specific
   const event = { kind: "breaker", condition: company.decisionProfile.thesis_breakers[0], status: "near", note: "公告数据接近阈值", date: "2026-12-01", observedAt, source };
   const data = { securities: { [company.symbol]: { events: [event, { ...event, condition: "无关条件" }, { ...event, source: "" }] } } };
   assert.deepEqual(checkedEvents(data, company, now), [event]);
+  const notice = { ...event, kind: "notice", publishedAt: "2026-12-01T14:10:00+08:00" };
+  data.securities[company.symbol].events = [notice, { ...notice, publishedAt: "2026-12-01T14:21:00+08:00" }];
+  assert.deepEqual(checkedEvents(data, { ...company, informationCutoff: "2026-12-01T14:00:00+08:00" }, now), [notice]);
+  assert.deepEqual(checkedEvents(data, { ...company, informationCutoff: observedAt }, now), []);
   assert.equal(checkedTurnover({ turnover: { [company.symbol]: { amount: 8000000, currency: "CNY", periodEnd: "2026-11-30", observedAt, source } } }, company, now), null);
 });

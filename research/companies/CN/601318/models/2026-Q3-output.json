@@ -1,19 +1,18 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:601318",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-28T11:43:35+00:00",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
   "value_range": {
-    "low": 49.0,
-    "high": 67.8,
+    "low": 45.28,
+    "high": 65.84,
     "currency": "CNY"
   },
-  "valuation_note": "主法为分部经营、监管资本及法人付款约束下的长期普通股股利折现；核心端点新CSM420/500亿元、银行经营ROE10%/11%、股权成本11%/10%，未来完全稀释191.57641995亿股。80年后尾值现值不超过约0.22元。辅助独立精算利润出现路径经相同资本、法定与母付款桥为41.11—56.51元；未施付款桥的84.1—95.8元仅资产参照，不作为同口径验证或现金底。重大经营情景不混入核心。",
+  "valuation_note": "主法按分部税后收益、监管与法人分配约束计算普通股现金。核心低高端股权成本11%/10%，未来首年新业务CSM预算420—500亿元。辅助精算利润经同一付款约束折现为38.35—55.04元；内含价值与CSM均不另加。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-28T11:43:35+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
       2.7,
       2.754,
@@ -23,10 +22,246 @@
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 65.11,
-        "high": 92.15
+        "low": 58.87,
+        "high": 88.94
       }
     }
   },
-  "return_model_note": "五个完整未来年度普通现金股息2.700000/2.754000/2.809080/2.865262/2.922567元；不含已宣派给原登记股东的0.98元。首年以10.50亿新增H股为转换条件预算，完全稀释191.57641995亿股，债券及转换权负债同步消除且无新现金；原股数本金回售及较高现金替代另算。第五年终值65.11—92.15元由第5年之后业务与资本状态独立计算，不复制当前价值；分配后现金及权益同步扣减。子公司归属、其他权益工具、法定留存与母现金均已处理，未来分配为预算不是承诺。"
+  "return_model_note": "未来五个完整年度只列税前普通现金股息。按首年转股、完全稀释191.58亿股推算。第五年分配后，以剩余保单和资本继续产生的现金折现，终值为58.87—88.94元。现金回售时保留原股数并扣本金；10月支付的已宣派中期股息不计入未来收益。",
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 18.12,
+    "cyclical_bear": 42.85,
+    "base_low": 45.28,
+    "base_high": 65.84,
+    "bull": 77.99,
+    "horizon_note": "结构性损伤永久降低新签、投资利差和银行回报。周期走弱在较低的正常经营假设上仅冲击前三年，两项下行均按两个回售日以现金还本。基准与上行按实物转股。全部为同一截止日的人民币普通股现值。"
+  },
+  "discount_rates": {
+    "low": 0.11,
+    "high": 0.1
+  },
+  "ordinary_cash_units": "金额人民币十亿元，股数十亿股，比例为小数，每股人民币元。",
+  "case_financials": {
+    "structural_bear": {
+      "value": 18.1199,
+      "tv5": 21.2711,
+      "dps": [
+        0.8209,
+        1.2728,
+        1.9754,
+        2.102,
+        2.1231
+      ],
+      "tv5_pv_share": 0.6812,
+      "year_1": {
+        "group_profit": 35.7205,
+        "parent_declared": 8.9886,
+        "parent_received": 8.9886,
+        "capital_injections": 18.2736,
+        "redemption": 25.2,
+        "dividend": 14.8654,
+        "parent_cash": 20.0,
+        "parent_legal": 108.1359,
+        "extra_debt": 0.0,
+        "shares": 18.1076
+      }
+    },
+    "cyclical_bear": {
+      "value": 42.8477,
+      "tv5": 58.5165,
+      "dps": [
+        1.8563,
+        1.0282,
+        2.8091,
+        2.8209,
+        2.8679
+      ],
+      "tv5_pv_share": 0.8105,
+      "year_1": {
+        "group_profit": 68.0647,
+        "parent_declared": 24.3296,
+        "parent_received": 19.4637,
+        "capital_injections": 10.0,
+        "redemption": 25.2,
+        "dividend": 33.6141,
+        "parent_cash": 20.0,
+        "parent_legal": 104.7283,
+        "extra_debt": 0.0,
+        "shares": 18.1076
+      }
+    },
+    "base_low": {
+      "value": 45.2776,
+      "tv5": 58.8661,
+      "dps": [
+        2.7,
+        2.754,
+        2.8091,
+        2.8653,
+        2.9226
+      ],
+      "tv5_pv_share": 0.7716,
+      "year_1": {
+        "group_profit": 135.1,
+        "parent_declared": 54.5041,
+        "parent_received": 54.5041,
+        "capital_injections": 10.0,
+        "redemption": 0.0,
+        "dividend": 51.7256,
+        "parent_cash": 62.3494,
+        "parent_legal": 113.36,
+        "extra_debt": 0.0,
+        "shares": 19.1576
+      }
+    },
+    "base": {
+      "value": 55.2414,
+      "tv5": 73.7474,
+      "dps": [
+        2.7,
+        2.754,
+        2.8091,
+        2.8653,
+        2.9226
+      ],
+      "tv5_pv_share": 0.8103,
+      "year_1": {
+        "group_profit": 142.4719,
+        "parent_declared": 57.3214,
+        "parent_received": 57.3214,
+        "capital_injections": 10.0,
+        "redemption": 0.0,
+        "dividend": 51.7256,
+        "parent_cash": 65.1666,
+        "parent_legal": 116.1773,
+        "extra_debt": 0.0,
+        "shares": 19.1576
+      }
+    },
+    "base_high": {
+      "value": 65.8352,
+      "tv5": 88.9363,
+      "dps": [
+        2.7,
+        2.754,
+        2.8091,
+        2.8653,
+        2.9226
+      ],
+      "tv5_pv_share": 0.8388,
+      "year_1": {
+        "group_profit": 148.1428,
+        "parent_declared": 59.4242,
+        "parent_received": 59.4242,
+        "capital_injections": 10.0,
+        "redemption": 0.0,
+        "dividend": 51.7256,
+        "parent_cash": 67.2694,
+        "parent_legal": 118.2801,
+        "extra_debt": 0.0,
+        "shares": 19.1576
+      }
+    },
+    "bull": {
+      "value": 77.9905,
+      "tv5": 108.5124,
+      "dps": [
+        2.7,
+        2.754,
+        2.8091,
+        2.8653,
+        2.9226
+      ],
+      "tv5_pv_share": 0.8639,
+      "year_1": {
+        "group_profit": 157.0144,
+        "parent_declared": 64.0648,
+        "parent_received": 64.0648,
+        "capital_injections": 10.0,
+        "redemption": 0.0,
+        "dividend": 51.7256,
+        "parent_cash": 71.91,
+        "parent_legal": 122.9207,
+        "extra_debt": 0.0,
+        "shares": 19.1576
+      }
+    }
+  },
+  "method_two_cny": {
+    "base_low": 38.35,
+    "base_high": 55.04
+  },
+  "base_five_year_bridges": [
+    {
+      "group_profit": 142.4719,
+      "parent_declared": 57.3214,
+      "parent_received": 57.3214,
+      "capital_injections": 10.0,
+      "redemption": 0.0,
+      "dividend": 51.7256,
+      "parent_cash": 65.1666,
+      "parent_legal": 116.1773,
+      "extra_debt": 0.0,
+      "shares": 19.1576
+    },
+    {
+      "group_profit": 145.9756,
+      "parent_declared": 59.0156,
+      "parent_received": 59.0156,
+      "capital_injections": 8.0,
+      "redemption": 0.0,
+      "dividend": 52.7601,
+      "parent_cash": 61.8068,
+      "parent_legal": 120.8174,
+      "extra_debt": 0.0,
+      "shares": 19.1576
+    },
+    {
+      "group_profit": 149.6408,
+      "parent_declared": 60.5705,
+      "parent_received": 60.5705,
+      "capital_injections": 6.0,
+      "redemption": 0.0,
+      "dividend": 53.8153,
+      "parent_cash": 60.8627,
+      "parent_legal": 125.8733,
+      "extra_debt": 0.0,
+      "shares": 19.1576
+    },
+    {
+      "group_profit": 153.4674,
+      "parent_declared": 62.1093,
+      "parent_received": 62.1093,
+      "capital_injections": 4.0,
+      "redemption": 0.0,
+      "dividend": 54.8917,
+      "parent_cash": 62.3575,
+      "parent_legal": 131.3681,
+      "extra_debt": 0.0,
+      "shares": 19.1576
+    },
+    {
+      "group_profit": 157.4557,
+      "parent_declared": 63.6558,
+      "parent_received": 63.6558,
+      "capital_injections": 4.0,
+      "redemption": 0.0,
+      "dividend": 55.9895,
+      "parent_cash": 64.3383,
+      "parent_legal": 137.3489,
+      "extra_debt": 0.0,
+      "shares": 19.1576
+    }
+  ],
+  "sensitivities_cny": {
+    "required_return_plus_1pt": 48.5,
+    "bank_and_life_capital_growth_5pct": 51.02,
+    "cap_remittance_at_initial_targets": 35.88,
+    "csm_open_minus_20bn": 54.89,
+    "current_conversion_terms": 55.55,
+    "cash_put_at_par": 57.15,
+    "full_market_cash_substitution_80bn": 55.12,
+    "life_group_profit_share_92pct": 54.39
+  }
 }

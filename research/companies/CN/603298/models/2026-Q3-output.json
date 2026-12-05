@@ -1,32 +1,218 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:603298",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-27T20:19:55+00:00",
   "value_range": {
-    "low": 18.2,
-    "high": 22.2,
+    "low": 16.23,
+    "high": 19.74,
     "currency": "CNY"
   },
-  "valuation_note": "主方法为十年普通股分配及持续经营价值，核心同一路径18.220896/22.167450元：增长8%逐降3%、金融前归属制造率10.5%升11%后回落，必要再投及24.55亿项目完整支付；尾期增长2.5%、资本成本10.5%/9.5%、新增回报9.5%/11.5%。辅助正常化增长留存及逐笔两年延迟兑现法14.075868—16.908590元，中枢低约23%因不预奖扩张盈利，不平均两法，情景包络不充当核心区间。",
+  "valuation_note": "主法折现未来普通股实付现金和独立的持续经营终值，基准五年折现率低端10.5%、高端9.5%，稳态制造增量回报9.5%—11.5%。辅助法按现有制造与联营盈利资本化，折现必要投入及上划时滞，得到12.03—14.92元。",
+  "return_model_note": "五个完整周年按税前普通股实际现金预算分配，第五年末22.62—27.04元来自第六至十年分配及其后持续经营利益。基准自筹扩建并维持13.098亿股，集团、母公司支付能力与法定余额同时约束派息，11月已派0.20元已扣。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-27T20:19:55+00:00",
+    "model_as_of": "2026-12-01T16:00:00+08:00",
     "base_case_distributions_per_share": [
-      0.65,
-      0.7,
-      0.75,
-      0.8,
-      0.85
+      0.6,
+      0.63,
+      0.67,
+      0.72,
+      0.76
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 25.5,
-        "high": 30.4
+        "low": 22.62,
+        "high": 27.04
       }
     }
   },
-  "return_model_note": "五项为未来五完整周年税前普通股实际现金预算而非承诺或FCF。第五年末25.454638—30.418058元由第6—10年分配及第十年权益独立折回。基准13.09812049亿股，对拟议债券预算第1年初发行、第6年末还本六期息；第三年初转股替代同步取消债并增股、提公积，自筹路径另算。集团CCE扣必要流动性和估计少数金融归属，金融债单列，经营少数不重复扣；联营股利不重复利润，金融本金十年返还，必要资本继续运营。母有符号利润先弥亏后公积，现金底线/募集专户/偿债准备与法定容量同时约束。"
+  "scenarios": {
+    "currency": "CNY",
+    "base_low": 16.23,
+    "base_high": 19.74,
+    "structural_bear": 6.24,
+    "cyclical_bear": 14.41,
+    "bull": 24.18,
+    "horizon_note": "均为截至资料日每股普通股折现价值。结构弱持续压低制造利润率并增加信用损失，周期弱先占款后恢复，基准自行支付项目预算，上行加快投产和销售并承担新增资本。"
+  },
+  "opening_equity_bridge": {
+    "revenue0": 188.9101,
+    "cash0": 20.5186,
+    "debt0": 11.0612,
+    "common_book0": 124.6261,
+    "assoc_book0": 32.5848,
+    "parent_cash_budget0": 14.3935,
+    "initial_parent_legal_reserve": 77.8763
+  },
+  "normalized_method": {
+    "low": 12.03,
+    "high": 14.92
+  },
+  "scenario_details": {
+    "base_low": {
+      "end_of_year_5": 22.62,
+      "distributions_first_5": [
+        0.6,
+        0.63,
+        0.67,
+        0.72,
+        0.76
+      ],
+      "year_10_terminal_pv_fraction": 0.684,
+      "year_1_to_5_incremental_manufacturing_return": 0.1369,
+      "minimum_parent_cash": 15.359
+    },
+    "base_high": {
+      "end_of_year_5": 27.04,
+      "distributions_first_5": [
+        0.6,
+        0.63,
+        0.67,
+        0.72,
+        0.76
+      ],
+      "year_10_terminal_pv_fraction": 0.7269,
+      "year_1_to_5_incremental_manufacturing_return": 0.1369,
+      "minimum_parent_cash": 15.359
+    },
+    "structural_bear": {
+      "end_of_year_5": 9.09,
+      "distributions_first_5": [
+        0.3,
+        0.3,
+        0.3,
+        0.2398,
+        0.1449
+      ],
+      "year_10_terminal_pv_fraction": 0.6521,
+      "year_1_to_5_incremental_manufacturing_return": -0.0225,
+      "minimum_parent_cash": 8.0
+    },
+    "cyclical_bear": {
+      "end_of_year_5": 20.19,
+      "distributions_first_5": [
+        0.45,
+        0.5,
+        0.59,
+        0.68,
+        0.73
+      ],
+      "year_10_terminal_pv_fraction": 0.6841,
+      "year_1_to_5_incremental_manufacturing_return": 0.2057,
+      "minimum_parent_cash": 10.109
+    },
+    "bull": {
+      "end_of_year_5": 33.31,
+      "distributions_first_5": [
+        0.64,
+        0.72,
+        0.8,
+        0.88,
+        0.97
+      ],
+      "year_10_terminal_pv_fraction": 0.734,
+      "year_1_to_5_incremental_manufacturing_return": 0.2196,
+      "minimum_parent_cash": 12.26
+    }
+  },
+  "sensitivities": {
+    "自筹基准中心": 17.88,
+    "发行债券并六周年还本": 17.83,
+    "第三年初按30元假设价转股": 17.44,
+    "制造归属利润率各年少一个百分点": 16.33,
+    "联营长期现金权益仅能实现一半": 16.9,
+    "联营额外本金延后二十年回收": 17.76,
+    "项目收益慢两年且半数达产": 17.12
+  },
+  "base_first_five": [
+    {
+      "year": 1,
+      "revenue": 202.134,
+      "operating_profit": 20.153,
+      "common_earnings": 23.882,
+      "normal_net_reinvestment": 6.064,
+      "project_capital": 3.306,
+      "project_working_capital": 1.14,
+      "project_rd": 0.464,
+      "fcf": 9.644,
+      "associate_distribution": 0.18,
+      "distribution": 7.859,
+      "parent_cash_budget": 15.602
+    },
+    {
+      "year": 2,
+      "revenue": 216.283,
+      "operating_profit": 21.797,
+      "common_earnings": 25.668,
+      "normal_net_reinvestment": 6.488,
+      "project_capital": 4.958,
+      "project_working_capital": 1.71,
+      "project_rd": 0.697,
+      "fcf": 8.64,
+      "associate_distribution": 0.25,
+      "distribution": 8.252,
+      "parent_cash_budget": 15.359
+    },
+    {
+      "year": 3,
+      "revenue": 229.26,
+      "operating_profit": 23.376,
+      "common_earnings": 27.379,
+      "normal_net_reinvestment": 6.878,
+      "project_capital": 4.958,
+      "project_working_capital": 1.71,
+      "project_rd": 0.697,
+      "fcf": 9.83,
+      "associate_distribution": 0.35,
+      "distribution": 8.776,
+      "parent_cash_budget": 15.793
+    },
+    {
+      "year": 4,
+      "revenue": 241.869,
+      "operating_profit": 25.174,
+      "common_earnings": 29.319,
+      "normal_net_reinvestment": 7.256,
+      "project_capital": 3.306,
+      "project_working_capital": 1.14,
+      "project_rd": 0.464,
+      "fcf": 13.472,
+      "associate_distribution": 0.55,
+      "distribution": 9.431,
+      "parent_cash_budget": 19.323
+    },
+    {
+      "year": 5,
+      "revenue": 253.963,
+      "operating_profit": 26.92,
+      "common_earnings": 31.241,
+      "normal_net_reinvestment": 7.619,
+      "project_capital": 0.0,
+      "project_working_capital": 0.0,
+      "project_rd": 0.0,
+      "fcf": 19.301,
+      "associate_distribution": 0.8,
+      "distribution": 9.955,
+      "parent_cash_budget": 28.361
+    }
+  ],
+  "terminal_center": {
+    "operating_profit11": 31.375,
+    "operating_reinvestment11": 7.47,
+    "operating_value": 318.727,
+    "associate_profit11": 4.864,
+    "associate_reinvestment11": 1.013,
+    "associate_operating_value": 51.346,
+    "associate_financial_value": 15.627,
+    "financial_value": 43.168,
+    "cash": 77.167,
+    "debt": 11.061,
+    "shares": 13.098
+  },
+  "tests": {
+    "constant_one_yuan_perpetuity": 10,
+    "annual_cash_and_equity_rollforwards": true,
+    "five_and_ten_year_pv_reconcile": true
+  }
 }
