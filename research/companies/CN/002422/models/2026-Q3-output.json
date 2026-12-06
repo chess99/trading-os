@@ -1,32 +1,4122 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:002422",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-28T11:45:00+00:00",
   "value_range": {
-    "low": 10.59,
-    "high": 14.2,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 9.82,
+    "high": 12.2
   },
-  "valuation_note": "主法分离法律来源资金桶实际普通股分配折现；低端成熟正常利润95%/增长1%、博泰销售95%/版税7%/直接实益、k11%；高端105%/2.5%、销售105%/版税9%/H1经济归属滚动、k10%。辅法独立零增长正常盈利能力加较窄有限创新权益10.19—11.02元；不平均。股数1590.781208百万，现金及债务只经同一资金桥计一次。 其他成熟来源用零起始留存和隔离亏损预算，不以跨主体抵销创造可分利润；川宁采用公开单体留存/储备/股本。末期逐到期收款至稳定可分状态，无已收pending加回。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-28T11:45:00+00:00",
+    "model_as_of": "2026-12-06T19:24:14+08:00",
     "base_case_distributions_per_share": [
-      0.55,
-      0.6,
-      0.66,
-      0.73,
-      0.8
+      0.55004421,
+      0.56575976,
+      0.59090464,
+      0.61604952,
+      0.64433751
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 13.76,
-        "high": 18.86
+        "low": 12.88009261,
+        "high": 15.85281881
       }
     }
   },
-  "return_model_note": "分配为未来五个12个月年度的持有人税前现金预算，10月21日历史分红已从起点扣除。第五年终值由其后普通股分配、成熟稳态、有限药物期限和退出资本回收独立推导；不复制当前值、不另加集团现金或子公司市值。母股数1590.781208百万含潜在库存股交付；博泰435064已授RSU计稀释，实际经济归属与控制比例分开。母公司法定利润及到账现金双约束，正常续作债务持续付息；压力不足时下调分配。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 3.43,
+    "cyclical_bear": 7.91,
+    "base_low": 9.82,
+    "base_high": 12.2,
+    "bull": 19.55,
+    "horizon_note": "五笔基准分红及期初股本、现金与债务一致。基准两端以11.00%与9.75%的股权回报要求及1.2%与2.2%的成熟稳态增长，折现独立第五年剩余权益。结构性不利含输液长期价差收窄及海外商业化落空，周期性弱含集采落地及川宁去库存延后，较乐观含国内扩大医保采用、海外多适应症放量及相应研发、产能与周转投入。"
+  },
+  "return_model_note": "以可分配利润、最低经营现金和债务偿付约束母公司五年现金分红，两端使用同一五笔税前分配。第五年剩余权益折现第六年起母股东现金，并对成熟业务稳态计续值。川宁和博泰单体现金留存，按可验证实益股权与已授稀释计归属；科伦药业约15.91亿完全稀释股统一分母，历史分红、资金用途受限和已收授权款随起点处理。",
+  "cross_check_per_share": [
+    10.23,
+    11.88
+  ],
+  "parent_shares_billion": 1.590781208,
+  "biotech_sensitivities_at_base_low_per_share": {
+    "foreign_patients_thousands": 9.74,
+    "royalty": 9.79,
+    "china_net_price_thousands": 9.79,
+    "eligible_reserve_offset_year": 10.14,
+    "exit_cash_realisation": 9.71
+  },
+  "audit": {
+    "structural_bear": {
+      "equity_rate": 0.145,
+      "debt_rate": 0.047,
+      "years_2_to_5_net_investment_cny_bn": {
+        "mature": -0.10051799999999983,
+        "chuanning": 0.11128999999999996
+      },
+      "terminal_growth": 0,
+      "cash_5_cny_bn": [
+        0.56,
+        0.5,
+        0.46,
+        0.44,
+        0.43
+      ],
+      "year_5_equity_cny_bn": 7.491905546312061,
+      "terminal_pv_fraction": 0.697449605150562,
+      "steady_equity_at_year_28_cny_bn": 6.658119451122538,
+      "operating_samples_cny_bn": [
+        {
+          "year": 1,
+          "mature_infusions": 3.82,
+          "mature_price": 1.72,
+          "mature_sales": 11.020399999999999,
+          "mature_nopat": 1.2364888799999998,
+          "mature_capex_net": 0.115,
+          "mature_wc": -0.13851200000000038,
+          "chuanning_sales": 3.53584,
+          "chuanning_nopat": 0.2734972239999999,
+          "chuanning_capex_net": 0.05,
+          "chuanning_wc": -0.14103999999999994,
+          "chuanning_fcf": 0.3315731478915679,
+          "mature_fcf": 1.158284207546182,
+          "business": {
+            "eq_treated_china_k": 20,
+            "china_net_price_cny_k": 52,
+            "china_sales": 1.24,
+            "foreign_sales": 0.0,
+            "foreign_patients_k": 0,
+            "royalty": 0.0,
+            "royalty_cash": 0.0,
+            "milestone_cash": 0,
+            "rd": 1.5,
+            "profit": -1.3923999999999999,
+            "fcf": -1.4707999999999999,
+            "net_capex": 0.11,
+            "working_capital": 0.1984,
+            "related_services_within_selling": 0.02
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.5979850505967725,
+          "upstream_chuanning": 0.10408078398020153,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.06,
+          "ordinary_profit_proxy": 0.5639745772153422,
+          "owner_cash_pre_finance_ex_biotech": 1.4997381979952389,
+          "distribution": 0.56,
+          "closing": {
+            "parent": {
+              "cash": 1.8893166594768736,
+              "legal": 9.012222579476873,
+              "debt": 1.9964323980000003
+            },
+            "other": {
+              "cash": 0.6116055486498683,
+              "legal": 0.09606185551755375,
+              "debt": 0.31466703764
+            },
+            "chuanning": {
+              "cash": 0.8752532591566272,
+              "legal": 2.114690467240965,
+              "debt": 0.77813331936
+            },
+            "biotech": {
+              "cash": 5.7792,
+              "legal": -5.709446,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 2,
+          "mature_infusions": 3.75,
+          "mature_price": 1.65,
+          "mature_sales": 10.5875,
+          "mature_nopat": 1.1294215625000001,
+          "mature_capex_net": 0.09,
+          "mature_wc": -0.09523799999999963,
+          "chuanning_sales": 3.4778249999999997,
+          "chuanning_nopat": 0.24536055374999993,
+          "chuanning_capex_net": 0.039,
+          "chuanning_wc": -0.014503750000000037,
+          "chuanning_fcf": 0.18977787764156798,
+          "mature_fcf": 1.0423311400461817,
+          "business": {
+            "eq_treated_china_k": 21.0,
+            "china_net_price_cny_k": 47.0,
+            "china_sales": 1.222,
+            "foreign_sales": 0.0,
+            "foreign_patients_k": 0.0,
+            "royalty": 0.0,
+            "royalty_cash": 0.0,
+            "milestone_cash": 0,
+            "rd": 1.425,
+            "profit": -1.29839,
+            "fcf": -1.38051,
+            "net_capex": 0.08499999999999999,
+            "working_capital": 0.19552,
+            "related_services_within_selling": 0.02
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.5474369204729226,
+          "upstream_chuanning": 0.09271827765569259,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.06,
+          "ordinary_profit_proxy": 0.5030212287447118,
+          "owner_cash_pre_finance_ex_biotech": 1.279055204948954,
+          "distribution": 0.5,
+          "closing": {
+            "parent": {
+              "cash": 2.2354986345553884,
+              "legal": 9.516623634555387,
+              "debt": 1.8364323980000004
+            },
+            "other": {
+              "cash": 0.6646466667762362,
+              "legal": 0.1840035294891076,
+              "debt": 0.23966703763999997
+            },
+            "chuanning": {
+              "cash": 0.8894666602132546,
+              "legal": 2.1918291531919296,
+              "debt": 0.7311333193599999
+            },
+            "biotech": {
+              "cash": 4.39869,
+              "legal": -7.007835999999999,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 3,
+          "mature_infusions": 3.68,
+          "mature_price": 1.58,
+          "mature_sales": 10.1644,
+          "mature_nopat": 1.02812906,
+          "mature_capex_net": 0.065,
+          "mature_wc": -0.09308199999999996,
+          "chuanning_sales": 3.4202199999999996,
+          "chuanning_nopat": 0.21803902499999997,
+          "chuanning_capex_net": 0.028,
+          "chuanning_wc": -0.014401250000000032,
+          "chuanning_fcf": 0.175231498891568,
+          "mature_fcf": 0.9732708875461816,
+          "business": {
+            "eq_treated_china_k": 22.0,
+            "china_net_price_cny_k": 42.0,
+            "china_sales": 1.194,
+            "foreign_sales": 0.0,
+            "foreign_patients_k": 0.0,
+            "royalty": 0.0,
+            "royalty_cash": 0.0,
+            "milestone_cash": 0,
+            "rd": 1.35,
+            "profit": -1.2076200000000001,
+            "fcf": -1.2631400000000002,
+            "net_capex": 0.06,
+            "working_capital": 0.19104,
+            "related_services_within_selling": 0.0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.49973588964037247,
+          "upstream_chuanning": 0.08170849014403118,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.06,
+          "ordinary_profit_proxy": 0.44636423577035905,
+          "owner_cash_pre_finance_ex_biotech": 1.1939396035979162,
+          "distribution": 0.46,
+          "closing": {
+            "parent": {
+              "cash": 2.542689300439692,
+              "legal": 9.974266420439688,
+              "debt": 1.6764323980000004
+            },
+            "other": {
+              "cash": 0.721909168622104,
+              "legal": 0.2642823872626615,
+              "debt": 0.16466703763999996
+            },
+            "chuanning": {
+              "cash": 0.9044000097698819,
+              "legal": 2.259808042792894,
+              "debt": 0.6841333193599999
+            },
+            "biotech": {
+              "cash": 3.1355500000000003,
+              "legal": -8.215456,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 4,
+          "mature_infusions": 3.615,
+          "mature_price": 1.525,
+          "mature_sales": 9.797875000000001,
+          "mature_nopat": 0.9494140875,
+          "mature_capex_net": 0.052500000000000005,
+          "mature_wc": -0.08063549999999985,
+          "chuanning_sales": 3.4933025,
+          "chuanning_nopat": 0.23160595575,
+          "chuanning_capex_net": 0.0215,
+          "chuanning_wc": 0.018270625000000096,
+          "chuanning_fcf": 0.16450420464156792,
+          "mature_fcf": 0.9039976650461818,
+          "business": {
+            "eq_treated_china_k": 20.5,
+            "china_net_price_cny_k": 39.5,
+            "china_sales": 1.08475,
+            "foreign_sales": 0.0,
+            "foreign_patients_k": 0.0,
+            "royalty": 0.0,
+            "royalty_cash": 0.0,
+            "milestone_cash": 0,
+            "rd": 1.095,
+            "profit": -0.9404225,
+            "fcf": -0.9654425000000001,
+            "net_capex": 0.042499999999999996,
+            "working_capital": 0.17356000000000002,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.4631660326484226,
+          "upstream_chuanning": 0.08839149448998597,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.06,
+          "ordinary_profit_proxy": 0.5320459829563963,
+          "owner_cash_pre_finance_ex_biotech": 1.1113793400358543,
+          "distribution": 0.44,
+          "closing": {
+            "parent": {
+              "cash": 2.8196402130280007,
+              "legal": 10.401651263027999,
+              "debt": 1.5164323980000005
+            },
+            "other": {
+              "cash": 0.7708845230534719,
+              "legal": 0.33868656921421536,
+              "debt": 0.08966703763999996
+            },
+            "chuanning": {
+              "cash": 0.899339316626509,
+              "legal": 2.3333469814638588,
+              "debt": 0.6371333193599998
+            },
+            "biotech": {
+              "cash": 2.1701075000000003,
+              "legal": -9.1558785,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 5,
+          "mature_infusions": 3.55,
+          "mature_price": 1.47,
+          "mature_sales": 9.4385,
+          "mature_nopat": 0.8744770249999999,
+          "mature_capex_net": 0.04,
+          "mature_wc": -0.0790625000000004,
+          "chuanning_sales": 3.5669999999999997,
+          "chuanning_nopat": 0.24558794999999997,
+          "chuanning_capex_net": 0.015,
+          "chuanning_wc": 0.018424374999999937,
+          "chuanning_fcf": 0.18671009889156803,
+          "mature_fcf": 0.8493758525461823,
+          "business": {
+            "eq_treated_china_k": 19.0,
+            "china_net_price_cny_k": 37.0,
+            "china_sales": 0.983,
+            "foreign_sales": 0.0,
+            "foreign_patients_k": 0.0,
+            "royalty": 0.0,
+            "royalty_cash": 0.0,
+            "milestone_cash": 0,
+            "rd": 0.84,
+            "profit": -0.6752699999999999,
+            "fcf": -0.6839899999999999,
+            "net_capex": 0.025,
+            "working_capital": 0.15728,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.4284587608446726,
+          "upstream_chuanning": 0.09525410042042187,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.06,
+          "ordinary_profit_proxy": 0.6204919901702466,
+          "owner_cash_pre_finance_ex_biotech": 1.0662542883187354,
+          "distribution": 0.43,
+          "closing": {
+            "parent": {
+              "cash": 3.063375038492995,
+              "legal": 10.792104838492994,
+              "debt": 1.3564323980000006
+            },
+            "other": {
+              "cash": 0.8191731215723401,
+              "legal": 0.4075152858157692,
+              "debt": 0.014667037639999964
+            },
+            "chuanning": {
+              "cash": 0.9069687311831364,
+              "legal": 2.4125953920648233,
+              "debt": 0.5901333193599998
+            },
+            "biotech": {
+              "cash": 1.4861175000000004,
+              "legal": -9.8311485,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 6,
+          "mature_infusions": 3.53,
+          "mature_price": 1.464,
+          "mature_sales": 9.37792,
+          "mature_nopat": 0.8624873024,
+          "mature_capex_net": 0.035,
+          "mature_wc": -0.013327599999999969,
+          "chuanning_sales": 3.588402,
+          "chuanning_nopat": 0.24645144935999996,
+          "chuanning_capex_net": 0.014,
+          "chuanning_wc": 0.005350500000000036,
+          "chuanning_fcf": 0.20352512325156794,
+          "mature_fcf": 0.7860394799461821,
+          "business": {
+            "eq_treated_china_k": 16.8,
+            "china_net_price_cny_k": 35.2,
+            "china_sales": 0.8513600000000001,
+            "foreign_sales": 0.0,
+            "foreign_patients_k": 0.0,
+            "royalty": 0.0,
+            "royalty_cash": 0.0,
+            "milestone_cash": 0,
+            "rd": 0.742,
+            "profit": -0.60267296,
+            "fcf": -0.6036105600000001,
+            "net_capex": 0.022000000000000002,
+            "working_capital": 0.13621760000000002,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.5576881103244631,
+          "upstream_chuanning": 0.22826311443292685,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.06,
+          "ordinary_profit_proxy": 0.6581181982316111,
+          "owner_cash_pre_finance_ex_biotech": 1.0091020436969986,
+          "distribution": 1.6398200807458383,
+          "closing": {
+            "parent": {
+              "cash": 2.2011937750204473,
+              "legal": 10.237292191020444,
+              "debt": 1.0564323980000005
+            },
+            "other": {
+              "cash": 0.7392045154465521,
+              "legal": 0.3280847177584669,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.6939809880105089,
+              "legal": 2.3100431239621333,
+              "debt": 0.4901333193599998
+            },
+            "biotech": {
+              "cash": 0.8825069400000003,
+              "legal": -10.433821459999999,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 8,
+          "mature_infusions": 3.49,
+          "mature_price": 1.452,
+          "mature_sales": 9.25748,
+          "mature_nopat": 0.8388202627999999,
+          "mature_capex_net": 0.025,
+          "mature_wc": -0.013222000000000058,
+          "chuanning_sales": 3.631206,
+          "chuanning_nopat": 0.24815661804,
+          "chuanning_capex_net": 0.012,
+          "chuanning_wc": 0.005350500000000147,
+          "chuanning_fcf": 0.21522029193156786,
+          "mature_fcf": 0.7968227884999,
+          "business": {
+            "eq_treated_china_k": 0,
+            "china_net_price_cny_k": 0,
+            "china_sales": 0,
+            "foreign_sales": 0,
+            "foreign_patients_k": 0,
+            "royalty": 0,
+            "royalty_cash": 0,
+            "milestone_cash": 0,
+            "rd": 0,
+            "profit": 0,
+            "fcf": 0,
+            "net_capex": 0,
+            "working_capital": 0,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.5064069448463656,
+          "upstream_chuanning": 0.13500079054497413,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.06,
+          "ordinary_profit_proxy": 0.9809643233913858,
+          "owner_cash_pre_finance_ex_biotech": 0.9989104961369872,
+          "distribution": 1.0166542142603916,
+          "closing": {
+            "parent": {
+              "cash": 1.2765043699461396,
+              "legal": 9.922293873946137,
+              "debt": 0.4564323980000005
+            },
+            "other": {
+              "cash": 0.6910951182873428,
+              "legal": 0.2430365019462576,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.4971551154799867,
+              "legal": 2.330506345917086,
+              "debt": 0.29013331935999986
+            },
+            "biotech": {
+              "cash": 0,
+              "legal": 0,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 10,
+          "mature_infusions": 3.45,
+          "mature_price": 1.44,
+          "mature_sales": 9.138,
+          "mature_nopat": 0.8155665,
+          "mature_capex_net": 0.015,
+          "mature_wc": -0.013116400000000148,
+          "chuanning_sales": 3.67401,
+          "chuanning_nopat": 0.24983267999999997,
+          "chuanning_capex_net": 0.01,
+          "chuanning_wc": 0.005350500000000147,
+          "chuanning_fcf": 0.22688635389156783,
+          "mature_fcf": 0.8074334256999001,
+          "business": {
+            "eq_treated_china_k": 0,
+            "china_net_price_cny_k": 0,
+            "china_sales": 0,
+            "foreign_sales": 0,
+            "foreign_patients_k": 0,
+            "royalty": 0,
+            "royalty_cash": 0,
+            "milestone_cash": 0,
+            "rd": 0,
+            "profit": 0,
+            "fcf": 0,
+            "net_capex": 0,
+            "working_capital": 0,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.4859540616149732,
+          "upstream_chuanning": 0.0964882024482137,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.06,
+          "ordinary_profit_proxy": 0.9901862906603036,
+          "owner_cash_pre_finance_ex_biotech": 0.9890839578902417,
+          "distribution": 0.910317321925833,
+          "closing": {
+            "parent": {
+              "cash": 0.8858230963022439,
+              "legal": 9.991007894302241,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.6800358282749556,
+              "legal": 0.18351933653607022,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.45,
+              "legal": 2.4958664578313736,
+              "debt": 0.09013331935999985
+            },
+            "biotech": {
+              "cash": 0,
+              "legal": 0,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 13,
+          "mature_infusions": 3.45,
+          "mature_price": 1.44,
+          "mature_sales": 9.138,
+          "mature_nopat": 0.8155665,
+          "mature_capex_net": 0.015,
+          "mature_wc": 0.0,
+          "chuanning_sales": 3.67401,
+          "chuanning_nopat": 0.24983267999999997,
+          "chuanning_capex_net": 0.01,
+          "chuanning_wc": 0.0,
+          "chuanning_fcf": 0.23983267999999996,
+          "mature_fcf": 0.8005665,
+          "business": {
+            "eq_treated_china_k": 0,
+            "china_net_price_cny_k": 0,
+            "china_sales": 0,
+            "foreign_sales": 0,
+            "foreign_patients_k": 0,
+            "royalty": 0,
+            "royalty_cash": 0,
+            "milestone_cash": 0,
+            "rd": 0,
+            "profit": 0,
+            "fcf": 0,
+            "net_capex": 0,
+            "working_capital": 0,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.4789086184832342,
+          "upstream_chuanning": 0.1340479870400864,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.06,
+          "ordinary_profit_proxy": 1.0019137316029285,
+          "owner_cash_pre_finance_ex_biotech": 0.9806919200575803,
+          "distribution": 0.987415305889015,
+          "closing": {
+            "parent": {
+              "cash": 0.6784941678220037,
+              "legal": 9.798978965821998,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.6596365990553905,
+              "legal": 0.11207902381650492,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.5938929151999999,
+              "legal": 2.730056803835711,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 0,
+              "legal": 0,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 16,
+          "mature_infusions": 3.45,
+          "mature_price": 1.44,
+          "mature_sales": 9.138,
+          "mature_nopat": 0.8155665,
+          "mature_capex_net": 0.015,
+          "mature_wc": 0.0,
+          "chuanning_sales": 3.67401,
+          "chuanning_nopat": 0.24983267999999997,
+          "chuanning_capex_net": 0.01,
+          "chuanning_wc": 0.0,
+          "chuanning_fcf": 0.23983267999999996,
+          "mature_fcf": 0.8005665,
+          "business": {
+            "eq_treated_china_k": 0,
+            "china_net_price_cny_k": 0,
+            "china_sales": 0,
+            "foreign_sales": 0,
+            "foreign_patients_k": 0,
+            "royalty": 0,
+            "royalty_cash": 0,
+            "milestone_cash": 0,
+            "rd": 0,
+            "profit": 0,
+            "fcf": 0,
+            "net_capex": 0,
+            "working_capital": 0,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.47626487837637843,
+          "upstream_chuanning": 0.1645572075018016,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.06,
+          "ordinary_profit_proxy": 1.0019137316029285,
+          "owner_cash_pre_finance_ex_biotech": 0.9806919200575803,
+          "distribution": 0.9846220209448587,
+          "closing": {
+            "parent": {
+              "cash": 0.6215564608381176,
+              "legal": 9.757341258838112,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.6552303655439642,
+              "legal": 0.056631706805078785,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.6573496908031999,
+              "legal": 2.793533657838912,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 0,
+              "legal": 0,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 20,
+          "mature_infusions": 3.45,
+          "mature_price": 1.44,
+          "mature_sales": 9.138,
+          "mature_nopat": 0.8155665,
+          "mature_capex_net": 0.015,
+          "mature_wc": 0.0,
+          "chuanning_sales": 3.67401,
+          "chuanning_nopat": 0.24983267999999997,
+          "chuanning_capex_net": 0.01,
+          "chuanning_wc": 0.0,
+          "chuanning_fcf": 0.23983267999999996,
+          "mature_fcf": 0.8005665,
+          "business": {
+            "eq_treated_china_k": 0,
+            "china_net_price_cny_k": 0,
+            "china_sales": 0,
+            "foreign_sales": 0,
+            "foreign_patients_k": 0,
+            "royalty": 0,
+            "royalty_cash": 0,
+            "milestone_cash": 0,
+            "rd": 0,
+            "profit": 0,
+            "fcf": 0,
+            "net_capex": 0,
+            "working_capital": 0,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.4643991651299497,
+          "upstream_chuanning": 0.17187344309595137,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.06,
+          "ordinary_profit_proxy": 1.0019137316029285,
+          "owner_cash_pre_finance_ex_biotech": 0.9806919200575803,
+          "distribution": 0.970537198296085,
+          "closing": {
+            "parent": {
+              "cash": 0.6038479629874841,
+              "legal": 9.760032760987478,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.6666534367388852,
+              "legal": 0.0,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.6725668846000946,
+              "legal": 2.8087776228358075,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 0,
+              "legal": 0,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 24,
+          "mature_infusions": 3.45,
+          "mature_price": 1.44,
+          "mature_sales": 9.138,
+          "mature_nopat": 0.8155665,
+          "mature_capex_net": 0.015,
+          "mature_wc": 0.0,
+          "chuanning_sales": 3.67401,
+          "chuanning_nopat": 0.24983267999999997,
+          "chuanning_capex_net": 0.01,
+          "chuanning_wc": 0.0,
+          "chuanning_fcf": 0.23983267999999996,
+          "mature_fcf": 0.8005665,
+          "business": {
+            "eq_treated_china_k": 0,
+            "china_net_price_cny_k": 0,
+            "china_sales": 0,
+            "foreign_sales": 0,
+            "foreign_patients_k": 0,
+            "royalty": 0,
+            "royalty_cash": 0,
+            "milestone_cash": 0,
+            "rd": 0,
+            "profit": 0,
+            "fcf": 0,
+            "net_capex": 0,
+            "working_capital": 0,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.4602241759499999,
+          "upstream_chuanning": 0.1728216272289532,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.06,
+          "ordinary_profit_proxy": 1.0019137316029285,
+          "owner_cash_pre_finance_ex_biotech": 0.9806919200575803,
+          "distribution": 0.9656082745713562,
+          "closing": {
+            "parent": {
+              "cash": 0.6006868854430344,
+              "legal": 9.777271683443026,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7347082147388854,
+              "legal": 0.0,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.6745390329161721,
+              "legal": 2.8107765423518862,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 0,
+              "legal": 0,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 28,
+          "mature_infusions": 3.45,
+          "mature_price": 1.44,
+          "mature_sales": 9.138,
+          "mature_nopat": 0.8155665,
+          "mature_capex_net": 0.015,
+          "mature_wc": 0.0,
+          "chuanning_sales": 3.67401,
+          "chuanning_nopat": 0.24983267999999997,
+          "chuanning_capex_net": 0.01,
+          "chuanning_wc": 0.0,
+          "chuanning_fcf": 0.23983267999999996,
+          "mature_fcf": 0.8005665,
+          "business": {
+            "eq_treated_china_k": 0,
+            "china_net_price_cny_k": 0,
+            "china_sales": 0,
+            "foreign_sales": 0,
+            "foreign_patients_k": 0,
+            "royalty": 0,
+            "royalty_cash": 0,
+            "milestone_cash": 0,
+            "rd": 0,
+            "profit": 0,
+            "fcf": 0,
+            "net_capex": 0,
+            "working_capital": 0,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.4602241759499999,
+          "upstream_chuanning": 0.17294451189259027,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.06,
+          "ordinary_profit_proxy": 1.0019137316029285,
+          "owner_cash_pre_finance_ex_biotech": 0.9806919200575803,
+          "distribution": 0.9654273204127679,
+          "closing": {
+            "parent": {
+              "cash": 0.6001226133446154,
+              "legal": 9.797107411344607,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.8027629927388858,
+              "legal": 0.0,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.6747946233379358,
+              "legal": 2.81105890397365,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 0,
+              "legal": 0,
+              "debt": 0
+            }
+          }
+        }
+      ]
+    },
+    "cyclical_bear": {
+      "equity_rate": 0.12,
+      "debt_rate": 0.037,
+      "years_2_to_5_net_investment_cny_bn": {
+        "mature": 0.7507099999999993,
+        "chuanning": 0.42662
+      },
+      "terminal_growth": 0.009,
+      "cash_5_cny_bn": [
+        0.65,
+        0.7,
+        0.8,
+        0.89,
+        0.96
+      ],
+      "year_5_equity_cny_bn": 17.221258122012888,
+      "terminal_pv_fraction": 0.7761583501799717,
+      "steady_equity_at_year_28_cny_bn": 20.715422194364432,
+      "operating_samples_cny_bn": [
+        {
+          "year": 1,
+          "mature_infusions": 3.83,
+          "mature_price": 1.75,
+          "mature_sales": 11.1925,
+          "mature_nopat": 1.2938530000000001,
+          "mature_capex_net": 0.12,
+          "mature_wc": -0.1006499999999999,
+          "chuanning_sales": 3.39152,
+          "chuanning_nopat": 0.24503732,
+          "chuanning_capex_net": 0.025,
+          "chuanning_wc": -0.17711999999999994,
+          "chuanning_fcf": 0.371206877106128,
+          "mature_fcf": 1.194428172749122,
+          "business": {
+            "eq_treated_china_k": 21,
+            "china_net_price_cny_k": 59,
+            "china_sales": 1.489,
+            "foreign_sales": 0.0,
+            "foreign_patients_k": 0,
+            "royalty": 0.0,
+            "royalty_cash": 0.0,
+            "milestone_cash": 0,
+            "rd": 1.51,
+            "profit": -1.28308,
+            "fcf": -1.42632,
+            "net_capex": 0.135,
+            "working_capital": 0.23824,
+            "related_services_within_selling": 0.02
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.6287408998946677,
+          "upstream_chuanning": 0.09480079618489555,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.075,
+          "ordinary_profit_proxy": 0.6952560846737651,
+          "owner_cash_pre_finance_ex_biotech": 1.5518081765695555,
+          "distribution": 0.65,
+          "closing": {
+            "parent": {
+              "cash": 1.859052917162463,
+              "legal": 8.996531917162462,
+              "debt": 1.9964323980000003
+            },
+            "other": {
+              "cash": 0.5903159517832578,
+              "legal": 0.10100255419994675,
+              "debt": 0.31466703764
+            },
+            "chuanning": {
+              "cash": 0.9277547508424513,
+              "legal": 2.106969809758206,
+              "debt": 0.77813331936
+            },
+            "biotech": {
+              "cash": 5.8236799999999995,
+              "legal": -5.600126,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 2,
+          "mature_infusions": 3.88,
+          "mature_price": 1.76,
+          "mature_sales": 11.4138,
+          "mature_nopat": 1.3582422,
+          "mature_capex_net": 0.12,
+          "mature_wc": 0.04868599999999987,
+          "chuanning_sales": 3.6389549999999997,
+          "chuanning_nopat": 0.29384561625,
+          "chuanning_capex_net": 0.0325,
+          "chuanning_wc": 0.06185874999999996,
+          "chuanning_fcf": 0.17501457335612805,
+          "mature_fcf": 1.1168721227491223,
+          "business": {
+            "eq_treated_china_k": 26.5,
+            "china_net_price_cny_k": 54.5,
+            "china_sales": 1.79925,
+            "foreign_sales": 1.30625,
+            "foreign_patients_k": 5.5,
+            "royalty": 0.1045,
+            "royalty_cash": 0.07356800000000001,
+            "milestone_cash": 0.14,
+            "rd": 1.565,
+            "profit": -0.9802725,
+            "fcf": -1.1708045,
+            "net_capex": 0.1225,
+            "working_capital": 0.28788,
+            "related_services_within_selling": 0.02
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.6622480495286678,
+          "upstream_chuanning": 0.11656017860331248,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.075,
+          "ordinary_profit_proxy": 0.9563121226042548,
+          "owner_cash_pre_finance_ex_biotech": 1.3299116593167086,
+          "distribution": 0.7,
+          "closing": {
+            "parent": {
+              "cash": 2.194522454377343,
+              "legal": 9.549354694377342,
+              "debt": 1.8364323980000004
+            },
+            "other": {
+              "cash": 0.5546955993065157,
+              "legal": 0.20738778303989347,
+              "debt": 0.23966703763999997
+            },
+            "chuanning": {
+              "cash": 0.8941453301849027,
+              "legal": 2.2039442061664123,
+              "debt": 0.7311333193599999
+            },
+            "biotech": {
+              "cash": 4.6528754999999995,
+              "legal": -6.5803985,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 3,
+          "mature_infusions": 3.93,
+          "mature_price": 1.77,
+          "mature_sales": 11.636099999999999,
+          "mature_nopat": 1.4242586399999997,
+          "mature_capex_net": 0.12,
+          "mature_wc": 0.04890599999999974,
+          "chuanning_sales": 3.8949999999999996,
+          "chuanning_nopat": 0.34762874999999993,
+          "chuanning_capex_net": 0.04,
+          "chuanning_wc": 0.06401124999999996,
+          "chuanning_fcf": 0.22062335710612802,
+          "mature_fcf": 1.190059312749122,
+          "business": {
+            "eq_treated_china_k": 32.0,
+            "china_net_price_cny_k": 50.0,
+            "china_sales": 2.06,
+            "foreign_sales": 2.585,
+            "foreign_patients_k": 11.0,
+            "royalty": 0.2068,
+            "royalty_cash": 0.16397920000000002,
+            "milestone_cash": 0.09,
+            "rd": 1.62,
+            "profit": -0.8676160000000002,
+            "fcf": -1.0373408000000002,
+            "net_capex": 0.11,
+            "working_capital": 0.3296,
+            "related_services_within_selling": 0.0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.6965574610274676,
+          "upstream_chuanning": 0.1404722164528533,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.075,
+          "ordinary_profit_proxy": 1.1235745643735158,
+          "owner_cash_pre_finance_ex_biotech": 1.4231917156748866,
+          "distribution": 0.8,
+          "closing": {
+            "parent": {
+              "cash": 2.515616230540564,
+              "legal": 10.087876510540562,
+              "debt": 1.6764323980000004
+            },
+            "other": {
+              "cash": 0.5267380788977737,
+              "legal": 0.31928456392784,
+              "debt": 0.16466703763999996
+            },
+            "chuanning": {
+              "cash": 0.8729879230273541,
+              "legal": 2.320812664724618,
+              "debt": 0.6841333193599999
+            },
+            "biotech": {
+              "cash": 3.6155346999999995,
+              "legal": -7.4480145,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 4,
+          "mature_infusions": 4.015,
+          "mature_price": 1.8,
+          "mature_sales": 12.027,
+          "mature_nopat": 1.5078851249999998,
+          "mature_capex_net": 0.12,
+          "mature_wc": 0.08599800000000006,
+          "chuanning_sales": 4.157399999999999,
+          "chuanning_nopat": 0.42052100999999986,
+          "chuanning_capex_net": 0.045,
+          "chuanning_wc": 0.06559999999999988,
+          "chuanning_fcf": 0.288405017106128,
+          "mature_fcf": 1.2439845477491218,
+          "business": {
+            "eq_treated_china_k": 40.0,
+            "china_net_price_cny_k": 48.0,
+            "china_sales": 2.5,
+            "foreign_sales": 5.175,
+            "foreign_patients_k": 22.5,
+            "royalty": 0.414,
+            "royalty_cash": 0.3278528,
+            "milestone_cash": 0.18,
+            "rd": 1.695,
+            "profit": -0.40568,
+            "fcf": -0.6125472,
+            "net_capex": 0.1,
+            "working_capital": 0.4,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.7395489769121677,
+          "upstream_chuanning": 0.17265293934107004,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.075,
+          "ordinary_profit_proxy": 1.5027329249124926,
+          "owner_cash_pre_finance_ex_biotech": 1.5144717665563976,
+          "distribution": 0.89,
+          "closing": {
+            "parent": {
+              "cash": 2.8427359703767014,
+              "legal": 10.645035570376699,
+              "debt": 1.5164323980000005
+            },
+            "other": {
+              "cash": 0.4840837176060314,
+              "legal": 0.4380876124277865,
+              "debt": 0.08966703763999996
+            },
+            "chuanning": {
+              "cash": 0.8749899298698053,
+              "legal": 2.4644544708828238,
+              "debt": 0.6371333193599998
+            },
+            "biotech": {
+              "cash": 3.0029874999999997,
+              "legal": -7.8536945000000005,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 5,
+          "mature_infusions": 4.1,
+          "mature_price": 1.83,
+          "mature_sales": 12.422999999999998,
+          "mature_nopat": 1.5944920499999997,
+          "mature_capex_net": 0.12,
+          "mature_wc": 0.08711999999999978,
+          "chuanning_sales": 4.428,
+          "chuanning_nopat": 0.5005854,
+          "chuanning_capex_net": 0.05,
+          "chuanning_wc": 0.06765000000000021,
+          "chuanning_fcf": 0.36289755710612775,
+          "mature_fcf": 1.336860222749122,
+          "business": {
+            "eq_treated_china_k": 48.0,
+            "china_net_price_cny_k": 46.0,
+            "china_sales": 2.9080000000000004,
+            "foreign_sales": 7.65,
+            "foreign_patients_k": 34.0,
+            "royalty": 0.612,
+            "royalty_cash": 0.503712,
+            "milestone_cash": 0.21,
+            "rd": 1.77,
+            "profit": 0.004352000000000208,
+            "fcf": -0.18577599999999983,
+            "net_capex": 0.09,
+            "working_capital": 0.4652800000000001,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.7840099093256676,
+          "upstream_chuanning": 0.2079371052256112,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.075,
+          "ordinary_profit_proxy": 1.8628511513439003,
+          "owner_cash_pre_finance_ex_biotech": 1.6469712885842533,
+          "distribution": 0.96,
+          "closing": {
+            "parent": {
+              "cash": 3.2136976830108805,
+              "legal": 11.246418083010877,
+              "debt": 1.3564323980000006
+            },
+            "other": {
+              "cash": 0.45080712079928953,
+              "legal": 0.5640329793877331,
+              "debt": 0.014667037639999964
+            },
+            "chuanning": {
+              "cash": 0.9025589527122564,
+              "legal": 2.63745159144103,
+              "debt": 0.5901333193599998
+            },
+            "biotech": {
+              "cash": 2.8172115,
+              "legal": -7.84969066,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 6,
+          "mature_infusions": 4.128,
+          "mature_price": 1.84,
+          "mature_sales": 12.57152,
+          "mature_nopat": 1.6221032255999999,
+          "mature_capex_net": 0.11399999999999999,
+          "mature_wc": 0.03267440000000029,
+          "chuanning_sales": 4.4868760000000005,
+          "chuanning_nopat": 0.51029240748,
+          "chuanning_capex_net": 0.049,
+          "chuanning_wc": 0.014719000000000149,
+          "chuanning_fcf": 0.4280137145861279,
+          "mature_fcf": 1.4323077483491213,
+          "business": {
+            "eq_treated_china_k": 50.0,
+            "china_net_price_cny_k": 45.6,
+            "china_sales": 3.048,
+            "foreign_sales": 8.47392,
+            "foreign_patients_k": 38.8,
+            "royalty": 0.6779136,
+            "royalty_cash": 0.5849631744,
+            "milestone_cash": 0.16,
+            "rd": 1.746,
+            "profit": 0.10005532800000005,
+            "fcf": -0.021945465599999853,
+            "net_capex": 0.088,
+            "working_capital": 0.48768,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.7996753208577239,
+          "upstream_chuanning": 0.34332781530149725,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.075,
+          "ordinary_profit_proxy": 1.9536385332605823,
+          "owner_cash_pre_finance_ex_biotech": 1.775110848701375,
+          "distribution": 2.291783326999929,
+          "closing": {
+            "parent": {
+              "cash": 2.2989034939570727,
+              "legal": 10.681493189957067,
+              "debt": 1.0564323980000005
+            },
+            "other": {
+              "cash": 0.5209336954351513,
+              "legal": 0.6921253531354838,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.7545094574618048,
+              "legal": 2.6334517876071333,
+              "debt": 0.4901333193599998
+            },
+            "biotech": {
+              "cash": 2.7952660344,
+              "legal": -7.75763975824,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 8,
+          "mature_infusions": 4.184,
+          "mature_price": 1.8599999999999999,
+          "mature_sales": 12.870239999999999,
+          "mature_nopat": 1.6781505936,
+          "mature_capex_net": 0.102,
+          "mature_wc": 0.03292079999999956,
+          "chuanning_sales": 4.605611999999999,
+          "chuanning_nopat": 0.5300598850799999,
+          "chuanning_capex_net": 0.047,
+          "chuanning_wc": 0.014882999999999758,
+          "chuanning_fcf": 0.45590719218612813,
+          "mature_fcf": 1.5194399946829005,
+          "business": {
+            "eq_treated_china_k": 54.0,
+            "china_net_price_cny_k": 44.8,
+            "china_sales": 3.3232,
+            "foreign_sales": 9.931679999999998,
+            "foreign_patients_k": 48.4,
+            "royalty": 0.7945343999999999,
+            "royalty_cash": 0.689373696,
+            "milestone_cash": 0.12,
+            "rd": 1.698,
+            "profit": 0.3351801919999998,
+            "fcf": 0.21947561599999993,
+            "net_capex": 0.084,
+            "working_capital": 0.531712,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.8758763308488564,
+          "upstream_chuanning": 0.28803135589517687,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.075,
+          "ordinary_profit_proxy": 2.1663570574806226,
+          "owner_cash_pre_finance_ex_biotech": 1.8540169737309111,
+          "distribution": 1.8263165625261675,
+          "closing": {
+            "parent": {
+              "cash": 1.317786726196864,
+              "legal": 10.394120678196856,
+              "debt": 0.4564323980000005
+            },
+            "other": {
+              "cash": 0.6300983105888945,
+              "legal": 0.8734355048424273,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.6283044383381718,
+              "legal": 2.79103106799981,
+              "debt": 0.29013331935999986
+            },
+            "biotech": {
+              "cash": 2.9957312376,
+              "legal": -7.357419091360001,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 10,
+          "mature_infusions": 4.24,
+          "mature_price": 1.88,
+          "mature_sales": 13.171199999999999,
+          "mature_nopat": 1.7353055999999998,
+          "mature_capex_net": 0.09,
+          "mature_wc": 0.0331672,
+          "chuanning_sales": 4.7256599999999995,
+          "chuanning_nopat": 0.550303107,
+          "chuanning_capex_net": 0.045,
+          "chuanning_wc": 0.015047000000000255,
+          "chuanning_fcf": 0.4842764141061277,
+          "mature_fcf": 1.6072186010829,
+          "business": {
+            "eq_treated_china_k": 58.0,
+            "china_net_price_cny_k": 44.0,
+            "china_sales": 3.592,
+            "foreign_sales": 11.136,
+            "foreign_patients_k": 58.0,
+            "royalty": 0.89088,
+            "royalty_cash": 0.7759420416,
+            "milestone_cash": 0,
+            "rd": 1.65,
+            "profit": 0.49237840000000016,
+            "fcf": 0.38297004160000025,
+            "net_capex": 0.08,
+            "working_capital": 0.57472,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.9327132933469546,
+          "upstream_chuanning": 0.28123226007255553,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.075,
+          "ordinary_profit_proxy": 2.3395069086652374,
+          "owner_cash_pre_finance_ex_biotech": 1.9343007308640063,
+          "distribution": 1.8390168927121964,
+          "closing": {
+            "parent": {
+              "cash": 0.9032648918181752,
+              "legal": 10.521783049818167,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.6920324803782583,
+              "legal": 0.9882465424953908,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.6027322435752636,
+              "legal": 3.043458056650812,
+              "debt": 0.09013331935999985
+            },
+            "biotech": {
+              "cash": 3.63018126,
+              "legal": -6.5695174312,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 13,
+          "mature_infusions": 4.355513410959999,
+          "mature_price": 1.88,
+          "mature_sales": 13.530032603404795,
+          "mature_nopat": 1.7825817954985814,
+          "mature_capex_net": 0.09245193560999997,
+          "mature_wc": 0.02655050996505544,
+          "chuanning_sales": 4.854404600386138,
+          "chuanning_nopat": 0.5652954157149658,
+          "chuanning_capex_net": 0.04622596780499998,
+          "chuanning_wc": 0.010824985481534766,
+          "chuanning_fcf": 0.508244462428431,
+          "mature_fcf": 1.6635793499235259,
+          "business": {
+            "eq_treated_china_k": 45.25,
+            "china_net_price_cny_k": 38.0,
+            "china_sales": 2.587,
+            "foreign_sales": 7.938,
+            "foreign_patients_k": 49.0,
+            "royalty": 0.6350399999999999,
+            "royalty_cash": 0.5729996799999999,
+            "milestone_cash": 0,
+            "rd": 1.29,
+            "profit": 0.2398252000000001,
+            "fcf": 0.25711968,
+            "net_capex": 0.04775,
+            "working_capital": 0.41392000000000007,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.9793232009859896,
+          "upstream_chuanning": 0.3217519007629305,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.07704327967499996,
+          "ordinary_profit_proxy": 2.274392782738244,
+          "owner_cash_pre_finance_ex_biotech": 1.9973627207036388,
+          "distribution": 1.9885806562755315,
+          "closing": {
+            "parent": {
+              "cash": 0.683284120915566,
+              "legal": 10.422105294357639,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7389219369908693,
+              "legal": 1.0937592174120563,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.7795199507257032,
+              "legal": 3.412891058252315,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 4.6116579,
+              "legal": -5.694460535199999,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 16,
+          "mature_infusions": 4.474173837984058,
+          "mature_price": 1.88,
+          "mature_sales": 13.898641145013116,
+          "mature_nopat": 1.831145970855478,
+          "mature_capex_net": 0.09497067108928423,
+          "mature_wc": 0.027273844863355344,
+          "chuanning_sales": 4.98665668377541,
+          "chuanning_nopat": 0.5806961708256465,
+          "chuanning_capex_net": 0.04748533554464211,
+          "chuanning_wc": 0.011119898452422783,
+          "chuanning_fcf": 0.5220909368285817,
+          "mature_fcf": 1.7089014549028385,
+          "business": {
+            "eq_treated_china_k": 26.5,
+            "china_net_price_cny_k": 29.0,
+            "china_sales": 1.3885,
+            "foreign_sales": 1.748,
+            "foreign_patients_k": 23.0,
+            "royalty": 0.13984,
+            "royalty_cash": 0.15382400000000002,
+            "milestone_cash": 0,
+            "rd": 0.725,
+            "profit": -0.0874033,
+            "fcf": -0.007398499999999961,
+            "net_capex": 0.0185,
+            "working_capital": 0.22216000000000002,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.0112259252513796,
+          "upstream_chuanning": 0.3646721298569642,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.07914222590773685,
+          "ordinary_profit_proxy": 2.1627595578953454,
+          "owner_cash_pre_finance_ex_biotech": 2.051778329381191,
+          "distribution": 2.048382415063435,
+          "closing": {
+            "parent": {
+              "cash": 0.6228719017064375,
+              "legal": 10.485273593341176,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7554970952349291,
+              "legal": 1.1705547090327535,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.859535988506483,
+              "legal": 3.5980954027728402,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 4.909522565625,
+              "legal": -5.6074292908249985,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 20,
+          "mature_infusions": 4.637431620682708,
+          "mature_price": 1.88,
+          "mature_sales": 14.405787585456624,
+          "mature_nopat": 1.89796251438391,
+          "mature_capex_net": 0.09843604855222729,
+          "mature_wc": 0.028269038076514798,
+          "chuanning_sales": 5.168614413347981,
+          "chuanning_nopat": 0.6018851484343725,
+          "chuanning_capex_net": 0.049218024276113645,
+          "chuanning_wc": 0.011525651565939432,
+          "chuanning_fcf": 0.5411414725923194,
+          "mature_fcf": 1.7712574277551678,
+          "business": {
+            "eq_treated_china_k": 7.5,
+            "china_net_price_cny_k": 17.5,
+            "china_sales": 0.40125,
+            "foreign_sales": 0.0,
+            "foreign_patients_k": 0.0,
+            "royalty": 0.0,
+            "royalty_cash": 0.0,
+            "milestone_cash": 0,
+            "rd": 0.18000000000000002,
+            "profit": -0.047400000000000025,
+            "fcf": -0.024790000000000034,
+            "net_capex": 0.0,
+            "working_capital": 0.06420000000000001,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.049385481117673,
+          "upstream_chuanning": 0.3862257849140261,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.0820300404601894,
+          "ordinary_profit_proxy": 2.264141602224788,
+          "owner_cash_pre_finance_ex_biotech": 2.1266455099543187,
+          "distribution": 2.122067250530791,
+          "closing": {
+            "parent": {
+              "cash": 0.6040827774039847,
+              "legal": 10.63651151083248,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7687460407324347,
+              "legal": 1.2666572085500005,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.8916329627739441,
+              "legal": 3.774914675407512,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 4.835107330625,
+              "legal": -5.855166365824998,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 24,
+          "mature_infusions": 4.80664650397173,
+          "mature_price": 1.88,
+          "mature_sales": 14.931439253092558,
+          "mature_nopat": 1.9672171215949443,
+          "mature_capex_net": 0.10202787390506028,
+          "mature_wc": 0.02930054481776299,
+          "chuanning_sales": 5.357211584424302,
+          "chuanning_nopat": 0.62384728900621,
+          "chuanning_capex_net": 0.05101393695253014,
+          "chuanning_wc": 0.011946210173394034,
+          "chuanning_fcf": 0.5608871418802859,
+          "mature_fcf": 1.835888702872121,
+          "business": {
+            "eq_treated_china_k": 0.0,
+            "china_net_price_cny_k": 0.0,
+            "china_sales": 0.0,
+            "foreign_sales": 0.0,
+            "foreign_patients_k": 0.0,
+            "royalty": 0.0,
+            "royalty_cash": 0.0,
+            "milestone_cash": 0,
+            "rd": 0.0,
+            "profit": 0.0,
+            "fcf": 0.010360000000000001,
+            "net_capex": 0.0,
+            "working_capital": 0.0,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 2.1880163215625004,
+          "upstream_other": 1.0878398537507135,
+          "upstream_chuanning": 0.4013875798596074,
+          "upstream_biotech": 1.138029429634449,
+          "affiliate": 0.0850232282542169,
+          "ordinary_profit_proxy": 2.3723109279628116,
+          "owner_cash_pre_finance_ex_biotech": 2.204244513281739,
+          "distribution": 3.336874681936107,
+          "closing": {
+            "parent": {
+              "cash": 0.60072880128397,
+              "legal": 10.809388680067512,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.78064911878918,
+              "legal": 1.3644370775430172,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.9099707605226663,
+              "legal": 3.9432555322614142,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 0,
+              "legal": 0,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 28,
+          "mature_infusions": 4.982035856033254,
+          "mature_price": 1.88,
+          "mature_sales": 15.476271383722922,
+          "mature_nopat": 2.038998754805495,
+          "mature_capex_net": 0.10575076109504547,
+          "mature_wc": 0.030369690128613805,
+          "chuanning_sales": 5.55269046307125,
+          "chuanning_nopat": 0.6466108044246471,
+          "chuanning_capex_net": 0.052875380547522735,
+          "chuanning_wc": 0.012382114511308329,
+          "chuanning_fcf": 0.5813533093658161,
+          "mature_fcf": 1.9028783035818355,
+          "business": {
+            "eq_treated_china_k": 0,
+            "china_net_price_cny_k": 0,
+            "china_sales": 0,
+            "foreign_sales": 0,
+            "foreign_patients_k": 0,
+            "royalty": 0,
+            "royalty_cash": 0,
+            "milestone_cash": 0,
+            "rd": 0,
+            "profit": 0,
+            "fcf": 0,
+            "net_capex": 0,
+            "working_capital": 0,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.1275551380820292,
+          "upstream_chuanning": 0.416172300829719,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.08812563424587122,
+          "ordinary_profit_proxy": 2.45887399770386,
+          "owner_cash_pre_finance_ex_biotech": 2.284675020632384,
+          "distribution": 2.2789017478438574,
+          "closing": {
+            "parent": {
+              "cash": 0.6001300955841966,
+              "legal": 10.991451604338483,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7927494491279357,
+              "legal": 1.465547750392305,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.9270427100290526,
+              "legal": 4.1158039908805835,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 0,
+              "legal": 0,
+              "debt": 0
+            }
+          }
+        }
+      ]
+    },
+    "base_low": {
+      "equity_rate": 0.11,
+      "debt_rate": 0.027,
+      "years_2_to_5_net_investment_cny_bn": {
+        "mature": 0.7504200000000004,
+        "chuanning": 0.43376000000000015
+      },
+      "terminal_growth": 0.012,
+      "cash_5_cny_bn": [
+        0.875,
+        0.9,
+        0.94,
+        0.98,
+        1.025
+      ],
+      "year_5_equity_cny_bn": 20.48940928567211,
+      "terminal_pv_fraction": 0.7784859287257773,
+      "steady_equity_at_year_28_cny_bn": 25.393146131173975,
+      "operating_samples_cny_bn": [
+        {
+          "year": 1,
+          "mature_infusions": 3.9,
+          "mature_price": 1.82,
+          "mature_sales": 11.798,
+          "mature_nopat": 1.5243016,
+          "mature_capex_net": 0.15,
+          "mature_wc": 0.03255999999999993,
+          "chuanning_sales": 3.97536,
+          "chuanning_nopat": 0.40548671999999997,
+          "chuanning_capex_net": 0.04,
+          "chuanning_wc": -0.031159999999999966,
+          "chuanning_fcf": 0.37770991032068796,
+          "mature_fcf": 1.2833086179520619,
+          "business": {
+            "eq_treated_china_k": 25,
+            "china_net_price_cny_k": 61,
+            "china_sales": 1.825,
+            "foreign_sales": 0.48,
+            "foreign_patients_k": 2,
+            "royalty": 0.0384,
+            "royalty_cash": 0.027033599999999998,
+            "milestone_cash": 0.18,
+            "rd": 1.57,
+            "profit": -0.9804580000000003,
+            "fcf": -1.1992164000000003,
+            "net_capex": 0.15,
+            "working_capital": 0.292,
+            "related_services_within_selling": 0.02
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.7448308595221629,
+          "upstream_chuanning": 0.16726350636624324,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.085,
+          "ordinary_profit_proxy": 1.2199764195740561,
+          "owner_cash_pre_finance_ex_biotech": 1.62424079387205,
+          "distribution": 0.875,
+          "closing": {
+            "parent": {
+              "cash": 1.873796386354306,
+              "legal": 9.066766786354306,
+              "debt": 1.9964323980000003
+            },
+            "other": {
+              "cash": 0.5090167535726475,
+              "legal": 0.11965154369833941,
+              "debt": 0.31466703764
+            },
+            "chuanning": {
+              "cash": 0.8337799641282752,
+              "legal": 2.1672565017154475,
+              "debt": 0.77813331936
+            },
+            "biotech": {
+              "cash": 6.0507836,
+              "legal": -5.297504000000001,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 2,
+          "mature_infusions": 3.9699999999999998,
+          "mature_price": 1.8250000000000002,
+          "mature_sales": 12.010250000000001,
+          "mature_nopat": 1.56703736875,
+          "mature_capex_net": 0.14500000000000002,
+          "mature_wc": 0.04669500000000021,
+          "chuanning_sales": 4.159655,
+          "chuanning_nopat": 0.450802610625,
+          "chuanning_capex_net": 0.052500000000000005,
+          "chuanning_wc": 0.046073750000000024,
+          "chuanning_fcf": 0.334370700945688,
+          "mature_fcf": 1.322302636702062,
+          "business": {
+            "eq_treated_china_k": 31.5,
+            "china_net_price_cny_k": 57.0,
+            "china_sales": 2.2205000000000004,
+            "foreign_sales": 2.1375,
+            "foreign_patients_k": 9.0,
+            "royalty": 0.171,
+            "royalty_cash": 0.1271424,
+            "milestone_cash": 0.12,
+            "rd": 1.625,
+            "profit": -0.80455,
+            "fcf": -1.0261676,
+            "net_capex": 0.135,
+            "working_capital": 0.35528000000000004,
+            "related_services_within_selling": 0.02
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.767186221981288,
+          "upstream_chuanning": 0.18733882738947338,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.085,
+          "ordinary_profit_proxy": 1.3900647597141618,
+          "owner_cash_pre_finance_ex_biotech": 1.623590588778522,
+          "distribution": 0.9,
+          "closing": {
+            "parent": {
+              "cash": 2.2751197175659676,
+              "legal": 9.693266417565967,
+              "debt": 1.8364323980000004
+            },
+            "other": {
+              "cash": 0.48209197289904504,
+              "legal": 0.24289431028167885,
+              "debt": 0.23966703763999997
+            },
+            "chuanning": {
+              "cash": 0.8613839945065505,
+              "legal": 2.3231165040558954,
+              "debt": 0.7311333193599999
+            },
+            "biotech": {
+              "cash": 5.024616,
+              "legal": -6.102054000000001,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 3,
+          "mature_infusions": 4.04,
+          "mature_price": 1.83,
+          "mature_sales": 12.2232,
+          "mature_nopat": 1.6104066,
+          "mature_capex_net": 0.14,
+          "mature_wc": 0.04684899999999985,
+          "chuanning_sales": 4.34805,
+          "chuanning_nopat": 0.4989387375,
+          "chuanning_capex_net": 0.065,
+          "chuanning_wc": 0.04709874999999997,
+          "chuanning_fcf": 0.370060477820688,
+          "mature_fcf": 1.375911117952062,
+          "business": {
+            "eq_treated_china_k": 38.0,
+            "china_net_price_cny_k": 53.0,
+            "china_sales": 2.564,
+            "foreign_sales": 3.76,
+            "foreign_patients_k": 16.0,
+            "royalty": 0.3008,
+            "royalty_cash": 0.24185920000000002,
+            "milestone_cash": 0.18,
+            "rd": 1.68,
+            "profit": -0.506616,
+            "fcf": -0.7044207999999998,
+            "net_capex": 0.12,
+            "working_capital": 0.41024,
+            "related_services_within_selling": 0.0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.7898538941221629,
+          "upstream_chuanning": 0.208634489153605,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.085,
+          "ordinary_profit_proxy": 1.6262467278622998,
+          "owner_cash_pre_finance_ex_biotech": 1.693584507205486,
+          "distribution": 0.94,
+          "closing": {
+            "parent": {
+              "cash": 2.7004715613076358,
+              "legal": 10.342146921307636,
+              "debt": 1.6764323980000004
+            },
+            "other": {
+              "cash": 0.46352419247169274,
+              "legal": 0.3697784699800183,
+              "debt": 0.16466703763999996
+            },
+            "chuanning": {
+              "cash": 0.8951489356348257,
+              "legal": 2.496693826071343,
+              "debt": 0.6841333193599999
+            },
+            "biotech": {
+              "cash": 4.320195200000001,
+              "legal": -6.608670000000001,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 4,
+          "mature_infusions": 4.095000000000001,
+          "mature_price": 1.8450000000000002,
+          "mature_sales": 12.465275000000002,
+          "mature_nopat": 1.6581932068750003,
+          "mature_capex_net": 0.135,
+          "mature_wc": 0.05325650000000035,
+          "chuanning_sales": 4.5176875,
+          "chuanning_nopat": 0.5376048125,
+          "chuanning_capex_net": 0.0675,
+          "chuanning_wc": 0.04240937500000008,
+          "chuanning_fcf": 0.41199457782068793,
+          "mature_fcf": 1.4276834748270621,
+          "business": {
+            "eq_treated_china_k": 46.5,
+            "china_net_price_cny_k": 50.5,
+            "china_sales": 3.02325,
+            "foreign_sales": 6.67,
+            "foreign_patients_k": 29.0,
+            "royalty": 0.5336,
+            "royalty_cash": 0.42859519999999995,
+            "milestone_cash": 0.25,
+            "rd": 1.7650000000000001,
+            "profit": -0.0272705625000004,
+            "fcf": -0.25172336250000044,
+            "net_capex": 0.11,
+            "working_capital": 0.48372,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.8144129794458194,
+          "upstream_chuanning": 0.22583237715090643,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.085,
+          "ordinary_profit_proxy": 1.954080484493965,
+          "owner_cash_pre_finance_ex_biotech": 1.7663667736267754,
+          "distribution": 0.98,
+          "closing": {
+            "parent": {
+              "cash": 3.1470212747077615,
+              "legal": 11.012703844707762,
+              "debt": 1.5164323980000005
+            },
+            "other": {
+              "cash": 0.44999999999999996,
+              "legal": 0.5009721471071424,
+              "debt": 0.08966703763999996
+            },
+            "chuanning": {
+              "cash": 0.9470011417631008,
+              "legal": 2.6845792490867906,
+              "debt": 0.6371333193599998
+            },
+            "biotech": {
+              "cash": 4.0684718375,
+              "legal": -6.635940562500001,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 5,
+          "mature_infusions": 4.15,
+          "mature_price": 1.86,
+          "mature_sales": 12.709000000000001,
+          "mature_nopat": 1.7068187000000004,
+          "mature_capex_net": 0.13,
+          "mature_wc": 0.053619499999999896,
+          "chuanning_sales": 4.6904,
+          "chuanning_nopat": 0.5780918,
+          "chuanning_capex_net": 0.07,
+          "chuanning_wc": 0.04317812500000007,
+          "chuanning_fcf": 0.4502914653206879,
+          "mature_fcf": 1.4863392179520623,
+          "business": {
+            "eq_treated_china_k": 55.0,
+            "china_net_price_cny_k": 48.0,
+            "china_sales": 3.4400000000000004,
+            "foreign_sales": 9.45,
+            "foreign_patients_k": 42.0,
+            "royalty": 0.756,
+            "royalty_cash": 0.6261376000000001,
+            "milestone_cash": 0.25,
+            "rd": 1.85,
+            "profit": 0.3329200000000001,
+            "fcf": 0.12709760000000006,
+            "net_capex": 0.1,
+            "working_capital": 0.5504000000000001,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.8354282521375459,
+          "upstream_chuanning": 0.2438181898156419,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.085,
+          "ordinary_profit_proxy": 2.222036223273826,
+          "owner_cash_pre_finance_ex_biotech": 1.8429550336955272,
+          "distribution": 1.025,
+          "closing": {
+            "parent": {
+              "cash": 3.6093533211268487,
+              "legal": 11.697466521126849,
+              "debt": 1.3564323980000006
+            },
+            "other": {
+              "cash": 0.44999999999999996,
+              "legal": 0.6409388929328343,
+              "debt": 0.014667037639999964
+            },
+            "chuanning": {
+              "cash": 1.012210852891376,
+              "legal": 2.887428301602238,
+              "debt": 0.5901333193599998
+            },
+            "biotech": {
+              "cash": 4.1955694375,
+              "legal": -6.329654162500001,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 6,
+          "mature_infusions": 4.172000000000001,
+          "mature_price": 1.866,
+          "mature_sales": 12.826952000000002,
+          "mature_nopat": 1.7204790717600003,
+          "mature_capex_net": 0.124,
+          "mature_wc": 0.02594944000000016,
+          "chuanning_sales": 4.724512,
+          "chuanning_nopat": 0.57988660288,
+          "chuanning_capex_net": 0.067,
+          "chuanning_wc": 0.008527999999999869,
+          "chuanning_fcf": 0.4908150432006882,
+          "mature_fcf": 1.539062899712062,
+          "business": {
+            "eq_treated_china_k": 56.4,
+            "china_net_price_cny_k": 47.4,
+            "china_sales": 3.54336,
+            "foreign_sales": 10.17744,
+            "foreign_patients_k": 46.6,
+            "royalty": 0.8141952000000001,
+            "royalty_cash": 0.7062494208000002,
+            "milestone_cash": 0.2,
+            "rd": 1.824,
+            "profit": 0.41008739200000016,
+            "fcf": 0.28630743680000026,
+            "net_capex": 0.097,
+            "working_capital": 0.5669376,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.8479791453992781,
+          "upstream_chuanning": 0.40724390664702553,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.085,
+          "ordinary_profit_proxy": 2.2822246623720677,
+          "owner_cash_pre_finance_ex_biotech": 1.9156085955884077,
+          "distribution": 2.596346665705001,
+          "closing": {
+            "parent": {
+              "cash": 2.5560796587324512,
+              "legal": 10.99517566833245,
+              "debt": 1.0564323980000005
+            },
+            "other": {
+              "cash": 0.5293468603641195,
+              "legal": 0.7771604423945658,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.8383357290151008,
+              "legal": 2.8664274559979352,
+              "debt": 0.4901333193599998
+            },
+            "biotech": {
+              "cash": 4.4818768743,
+              "legal": -5.952373761860001,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 8,
+          "mature_infusions": 4.216,
+          "mature_price": 1.878,
+          "mature_sales": 13.063648,
+          "mature_nopat": 1.74778546592,
+          "mature_capex_net": 0.112,
+          "mature_wc": 0.026065599999999984,
+          "chuanning_sales": 4.792735999999999,
+          "chuanning_nopat": 0.5833718259199998,
+          "chuanning_capex_net": 0.061000000000000006,
+          "chuanning_wc": 0.008527999999999647,
+          "chuanning_fcf": 0.5048902662406881,
+          "mature_fcf": 1.5923597423859,
+          "business": {
+            "eq_treated_china_k": 59.2,
+            "china_net_price_cny_k": 46.2,
+            "china_sales": 3.7450400000000004,
+            "foreign_sales": 11.450159999999999,
+            "foreign_patients_k": 55.8,
+            "royalty": 0.9160127999999998,
+            "royalty_cash": 0.797558784,
+            "milestone_cash": 0.14,
+            "rd": 1.772,
+            "profit": 0.5888990960000001,
+            "fcf": 0.47336661600000013,
+            "net_capex": 0.09100000000000001,
+            "working_capital": 0.5992064,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.9146610945101981,
+          "upstream_chuanning": 0.33181835051509273,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.085,
+          "ordinary_profit_proxy": 2.420628891985832,
+          "owner_cash_pre_finance_ex_biotech": 1.9590528383968555,
+          "distribution": 2.0064321982656237,
+          "closing": {
+            "parent": {
+              "cash": 1.4264436558144613,
+              "legal": 10.561444526214462,
+              "debt": 0.4564323980000005
+            },
+            "other": {
+              "cash": 0.643258073446757,
+              "legal": 0.962336549027603,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.6834189013834766,
+              "legal": 3.0077739756430564,
+              "debt": 0.29013331935999986
+            },
+            "biotech": {
+              "cash": 5.1921762647,
+              "legal": -5.0825247209,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 10,
+          "mature_infusions": 4.26,
+          "mature_price": 1.89,
+          "mature_sales": 13.3014,
+          "mature_nopat": 1.77507183,
+          "mature_capex_net": 0.1,
+          "mature_wc": 0.026181759999999804,
+          "chuanning_sales": 4.8609599999999995,
+          "chuanning_nopat": 0.5867178719999999,
+          "chuanning_capex_net": 0.055,
+          "chuanning_wc": 0.008527999999999869,
+          "chuanning_fcf": 0.518826312320688,
+          "mature_fcf": 1.6452999464659,
+          "business": {
+            "eq_treated_china_k": 62.0,
+            "china_net_price_cny_k": 45.0,
+            "china_sales": 3.94,
+            "foreign_sales": 12.48,
+            "foreign_patients_k": 65.0,
+            "royalty": 0.9984000000000001,
+            "royalty_cash": 0.8717693952000002,
+            "milestone_cash": 0,
+            "rd": 1.72,
+            "profit": 0.686842,
+            "fcf": 0.5795569952000003,
+            "net_capex": 0.085,
+            "working_capital": 0.6304,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.9566448009225633,
+          "upstream_chuanning": 0.31109340026860893,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.085,
+          "ordinary_profit_proxy": 2.5165496736435897,
+          "owner_cash_pre_finance_ex_biotech": 2.0023780013098853,
+          "distribution": 1.9413542351548618,
+          "closing": {
+            "parent": {
+              "cash": 0.9491724445816101,
+              "legal": 10.628429562581612,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7017145765526054,
+              "legal": 1.074570041915131,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.6423446141624916,
+              "legal": 3.2503253684732165,
+              "debt": 0.09013331935999985
+            },
+            "biotech": {
+              "cash": 6.240316517499999,
+              "legal": -3.9170374409,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 13,
+          "mature_infusions": 4.41520768128,
+          "mature_price": 1.89,
+          "mature_sales": 13.7860195896192,
+          "mature_nopat": 1.8397443142346823,
+          "mature_capex_net": 0.10364337280000001,
+          "mature_wc": 0.03596352936422395,
+          "chuanning_sales": 5.03806289445888,
+          "chuanning_nopat": 0.6080941913611868,
+          "chuanning_capex_net": 0.05700385504,
+          "chuanning_wc": 0.014934969054720248,
+          "chuanning_fcf": 0.5361553672664665,
+          "mature_fcf": 1.7001374120704582,
+          "business": {
+            "eq_treated_china_k": 47.75,
+            "china_net_price_cny_k": 39.75,
+            "china_sales": 2.8680624999999997,
+            "foreign_sales": 8.829,
+            "foreign_patients_k": 54.5,
+            "royalty": 0.7063200000000001,
+            "royalty_cash": 0.6377113600000002,
+            "milestone_cash": 0,
+            "rd": 1.3375,
+            "profit": 0.37225273281249993,
+            "fcf": 0.39166249281250015,
+            "net_capex": 0.051250000000000004,
+            "working_capital": 0.45888999999999996,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.0044077588885265,
+          "upstream_chuanning": 0.34513793012877425,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.08809686688,
+          "ordinary_profit_proxy": 2.438579943221559,
+          "owner_cash_pre_finance_ex_biotech": 2.0626903565290795,
+          "distribution": 2.0673231512437624,
+          "closing": {
+            "parent": {
+              "cash": 0.6958914825932245,
+              "legal": 10.515865788648743,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7265737851029828,
+              "legal": 1.1926026213010958,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.7918737912526241,
+              "legal": 3.6312286553201716,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 7.682124266250001,
+              "legal": -2.6231571056499994,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 16,
+          "mature_infusions": 4.576070157003266,
+          "mature_price": 1.89,
+          "mature_sales": 14.288295677550057,
+          "mature_nopat": 1.9067730581690547,
+          "mature_capex_net": 0.1074194872535978,
+          "mature_wc": 0.03727381481100025,
+          "chuanning_sales": 5.221618307602487,
+          "chuanning_nopat": 0.63024932972762,
+          "chuanning_capex_net": 0.05908071798947879,
+          "chuanning_wc": 0.015479105654947922,
+          "chuanning_fcf": 0.5556895060831933,
+          "mature_fcf": 1.7620797561044566,
+          "business": {
+            "eq_treated_china_k": 28.0,
+            "china_net_price_cny_k": 30.5,
+            "china_sales": 1.5539999999999998,
+            "foreign_sales": 1.938,
+            "foreign_patients_k": 25.5,
+            "royalty": 0.15504,
+            "royalty_cash": 0.17054400000000003,
+            "milestone_cash": 0,
+            "rd": 0.755,
+            "profit": -0.025414800000000154,
+            "fcf": 0.06339399999999991,
+            "net_capex": 0.02,
+            "working_capital": 0.24863999999999997,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.0430352827112077,
+          "upstream_chuanning": 0.38883085275162776,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.09130656416555814,
+          "ordinary_profit_proxy": 2.3135378127888684,
+          "owner_cash_pre_finance_ex_biotech": 2.1378418559270824,
+          "distribution": 2.1364597696923817,
+          "closing": {
+            "parent": {
+              "cash": 0.6263341984071649,
+              "legal": 10.59215254427274,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7400390737184344,
+              "legal": 1.3026359340020013,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.8690530602476636,
+              "legal": 3.8547088862510552,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 8.259279386875,
+              "legal": -2.2941008362749993,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 20,
+          "mature_infusions": 4.79970697384139,
+          "mature_price": 1.89,
+          "mature_sales": 14.986578014519687,
+          "mature_nopat": 1.9999588360376523,
+          "mature_capex_net": 0.112669177789704,
+          "mature_wc": 0.039095420907442675,
+          "chuanning_sales": 5.476803664686395,
+          "chuanning_nopat": 0.6610502023276478,
+          "chuanning_capex_net": 0.0619680477843372,
+          "chuanning_wc": 0.01623558398622449,
+          "chuanning_fcf": 0.5828465705570861,
+          "mature_fcf": 1.8481942373405056,
+          "business": {
+            "eq_treated_china_k": 8.0,
+            "china_net_price_cny_k": 18.0,
+            "china_sales": 0.45399999999999996,
+            "foreign_sales": 0.0,
+            "foreign_patients_k": 0.0,
+            "royalty": 0.0,
+            "royalty_cash": 0.0,
+            "milestone_cash": 0,
+            "rd": 0.195,
+            "profit": -0.03708000000000006,
+            "fcf": -0.01128000000000004,
+            "net_capex": 0.0,
+            "working_capital": 0.07264,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.0945014689151207,
+          "upstream_chuanning": 0.4153646644085637,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.0957688011212484,
+          "ordinary_profit_proxy": 2.421181279946602,
+          "owner_cash_pre_finance_ex_biotech": 2.242320181468301,
+          "distribution": 2.236552185373853,
+          "closing": {
+            "parent": {
+              "cash": 0.6047008190044192,
+              "legal": 10.773276810313941,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7550336855497037,
+              "legal": 1.4518828965926256,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.9051970542206121,
+              "legal": 4.094245755290613,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 8.295413664375001,
+              "legal": -2.4512535987749993,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 24,
+          "mature_infusions": 5.034273130512503,
+          "mature_price": 1.89,
+          "mature_sales": 15.718986060610096,
+          "mature_nopat": 2.097698689788417,
+          "mature_capex_net": 0.11817542559888505,
+          "mature_wc": 0.041006050592895846,
+          "chuanning_sales": 5.744460168191563,
+          "chuanning_nopat": 0.6933563423007215,
+          "chuanning_capex_net": 0.06499648407938678,
+          "chuanning_wc": 0.01702903211914486,
+          "chuanning_fcf": 0.6113308261021899,
+          "mature_fcf": 1.938517213596636,
+          "business": {
+            "eq_treated_china_k": 0.0,
+            "china_net_price_cny_k": 0.0,
+            "china_sales": 0.0,
+            "foreign_sales": 0.0,
+            "foreign_patients_k": 0.0,
+            "royalty": 0.0,
+            "royalty_cash": 0.0,
+            "milestone_cash": 0,
+            "rd": 0.0,
+            "profit": 0.0,
+            "fcf": 0.01196,
+            "net_capex": 0.0,
+            "working_capital": 0.0,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 3.9253724571875006,
+          "upstream_other": 1.1480545500282635,
+          "upstream_chuanning": 0.43663997754653916,
+          "upstream_biotech": 2.0416618169309495,
+          "affiliate": 0.1004491117590523,
+          "ordinary_profit_proxy": 2.559735215465909,
+          "owner_cash_pre_finance_ex_biotech": 2.351904460229414,
+          "distribution": 4.386353145734342,
+          "closing": {
+            "parent": {
+              "cash": 0.6008391255724082,
+              "legal": 10.982081717578078,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7700472553556488,
+              "legal": 1.6077098547615363,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.929473075453892,
+              "legal": 4.331854651106864,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 0,
+              "legal": 0,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 28,
+          "mature_infusions": 5.280302754048432,
+          "mature_price": 1.89,
+          "mature_sales": 16.487187571056296,
+          "mature_nopat": 2.200215181357463,
+          "mature_capex_net": 0.12395076887437635,
+          "mature_wc": 0.04301005453319085,
+          "chuanning_sales": 6.025197294675884,
+          "chuanning_nopat": 0.7272413134673791,
+          "chuanning_capex_net": 0.068172922880907,
+          "chuanning_wc": 0.017861256802398806,
+          "chuanning_fcf": 0.6412071337840732,
+          "mature_fcf": 2.033254357949896,
+          "business": {
+            "eq_treated_china_k": 0,
+            "china_net_price_cny_k": 0,
+            "china_sales": 0,
+            "foreign_sales": 0,
+            "foreign_patients_k": 0,
+            "royalty": 0,
+            "royalty_cash": 0,
+            "milestone_cash": 0,
+            "rd": 0,
+            "profit": 0,
+            "fcf": 0,
+            "net_capex": 0,
+            "working_capital": 0,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.2041693117585994,
+          "upstream_chuanning": 0.45810547719039746,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.10535815354321991,
+          "ordinary_profit_proxy": 2.6848318630029144,
+          "owner_cash_pre_finance_ex_biotech": 2.4668442249067835,
+          "distribution": 2.4590200798962942,
+          "closing": {
+            "parent": {
+              "cash": 0.6001497891592105,
+              "legal": 11.204452196998844,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7857020383088853,
+              "legal": 1.7710597077087529,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.9531684749864054,
+              "legal": 4.57930870178647,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 0,
+              "legal": 0,
+              "debt": 0
+            }
+          }
+        }
+      ]
+    },
+    "base_high": {
+      "equity_rate": 0.0975,
+      "debt_rate": 0.027,
+      "years_2_to_5_net_investment_cny_bn": {
+        "mature": 0.7504200000000004,
+        "chuanning": 0.43376000000000015
+      },
+      "terminal_growth": 0.022,
+      "cash_5_cny_bn": [
+        0.875,
+        0.9,
+        0.94,
+        0.98,
+        1.025
+      ],
+      "year_5_equity_cny_bn": 25.218366260497092,
+      "terminal_pv_fraction": 0.8158541866619093,
+      "steady_equity_at_year_28_cny_bn": 38.95801723112576,
+      "operating_samples_cny_bn": [
+        {
+          "year": 1,
+          "mature_infusions": 3.9,
+          "mature_price": 1.82,
+          "mature_sales": 11.798,
+          "mature_nopat": 1.5243016,
+          "mature_capex_net": 0.15,
+          "mature_wc": 0.03255999999999993,
+          "chuanning_sales": 3.97536,
+          "chuanning_nopat": 0.40548671999999997,
+          "chuanning_capex_net": 0.04,
+          "chuanning_wc": -0.031159999999999966,
+          "chuanning_fcf": 0.37770991032068796,
+          "mature_fcf": 1.2833086179520619,
+          "business": {
+            "eq_treated_china_k": 25,
+            "china_net_price_cny_k": 61,
+            "china_sales": 1.825,
+            "foreign_sales": 0.48,
+            "foreign_patients_k": 2,
+            "royalty": 0.0384,
+            "royalty_cash": 0.027033599999999998,
+            "milestone_cash": 0.18,
+            "rd": 1.57,
+            "profit": -0.9804580000000003,
+            "fcf": -1.1992164000000003,
+            "net_capex": 0.15,
+            "working_capital": 0.292,
+            "related_services_within_selling": 0.02
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.7448308595221629,
+          "upstream_chuanning": 0.16726350636624324,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.085,
+          "ordinary_profit_proxy": 1.2199764195740561,
+          "owner_cash_pre_finance_ex_biotech": 1.62424079387205,
+          "distribution": 0.875,
+          "closing": {
+            "parent": {
+              "cash": 1.873796386354306,
+              "legal": 9.066766786354306,
+              "debt": 1.9964323980000003
+            },
+            "other": {
+              "cash": 0.5090167535726475,
+              "legal": 0.11965154369833941,
+              "debt": 0.31466703764
+            },
+            "chuanning": {
+              "cash": 0.8337799641282752,
+              "legal": 2.1672565017154475,
+              "debt": 0.77813331936
+            },
+            "biotech": {
+              "cash": 6.0507836,
+              "legal": -5.297504000000001,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 2,
+          "mature_infusions": 3.9699999999999998,
+          "mature_price": 1.8250000000000002,
+          "mature_sales": 12.010250000000001,
+          "mature_nopat": 1.56703736875,
+          "mature_capex_net": 0.14500000000000002,
+          "mature_wc": 0.04669500000000021,
+          "chuanning_sales": 4.159655,
+          "chuanning_nopat": 0.450802610625,
+          "chuanning_capex_net": 0.052500000000000005,
+          "chuanning_wc": 0.046073750000000024,
+          "chuanning_fcf": 0.334370700945688,
+          "mature_fcf": 1.322302636702062,
+          "business": {
+            "eq_treated_china_k": 31.5,
+            "china_net_price_cny_k": 57.0,
+            "china_sales": 2.2205000000000004,
+            "foreign_sales": 2.1375,
+            "foreign_patients_k": 9.0,
+            "royalty": 0.171,
+            "royalty_cash": 0.1271424,
+            "milestone_cash": 0.12,
+            "rd": 1.625,
+            "profit": -0.80455,
+            "fcf": -1.0261676,
+            "net_capex": 0.135,
+            "working_capital": 0.35528000000000004,
+            "related_services_within_selling": 0.02
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.767186221981288,
+          "upstream_chuanning": 0.18733882738947338,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.085,
+          "ordinary_profit_proxy": 1.3900647597141618,
+          "owner_cash_pre_finance_ex_biotech": 1.623590588778522,
+          "distribution": 0.9,
+          "closing": {
+            "parent": {
+              "cash": 2.2751197175659676,
+              "legal": 9.693266417565967,
+              "debt": 1.8364323980000004
+            },
+            "other": {
+              "cash": 0.48209197289904504,
+              "legal": 0.24289431028167885,
+              "debt": 0.23966703763999997
+            },
+            "chuanning": {
+              "cash": 0.8613839945065505,
+              "legal": 2.3231165040558954,
+              "debt": 0.7311333193599999
+            },
+            "biotech": {
+              "cash": 5.024616,
+              "legal": -6.102054000000001,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 3,
+          "mature_infusions": 4.04,
+          "mature_price": 1.83,
+          "mature_sales": 12.2232,
+          "mature_nopat": 1.6104066,
+          "mature_capex_net": 0.14,
+          "mature_wc": 0.04684899999999985,
+          "chuanning_sales": 4.34805,
+          "chuanning_nopat": 0.4989387375,
+          "chuanning_capex_net": 0.065,
+          "chuanning_wc": 0.04709874999999997,
+          "chuanning_fcf": 0.370060477820688,
+          "mature_fcf": 1.375911117952062,
+          "business": {
+            "eq_treated_china_k": 38.0,
+            "china_net_price_cny_k": 53.0,
+            "china_sales": 2.564,
+            "foreign_sales": 3.76,
+            "foreign_patients_k": 16.0,
+            "royalty": 0.3008,
+            "royalty_cash": 0.24185920000000002,
+            "milestone_cash": 0.18,
+            "rd": 1.68,
+            "profit": -0.506616,
+            "fcf": -0.7044207999999998,
+            "net_capex": 0.12,
+            "working_capital": 0.41024,
+            "related_services_within_selling": 0.0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.7898538941221629,
+          "upstream_chuanning": 0.208634489153605,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.085,
+          "ordinary_profit_proxy": 1.6262467278622998,
+          "owner_cash_pre_finance_ex_biotech": 1.693584507205486,
+          "distribution": 0.94,
+          "closing": {
+            "parent": {
+              "cash": 2.7004715613076358,
+              "legal": 10.342146921307636,
+              "debt": 1.6764323980000004
+            },
+            "other": {
+              "cash": 0.46352419247169274,
+              "legal": 0.3697784699800183,
+              "debt": 0.16466703763999996
+            },
+            "chuanning": {
+              "cash": 0.8951489356348257,
+              "legal": 2.496693826071343,
+              "debt": 0.6841333193599999
+            },
+            "biotech": {
+              "cash": 4.320195200000001,
+              "legal": -6.608670000000001,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 4,
+          "mature_infusions": 4.095000000000001,
+          "mature_price": 1.8450000000000002,
+          "mature_sales": 12.465275000000002,
+          "mature_nopat": 1.6581932068750003,
+          "mature_capex_net": 0.135,
+          "mature_wc": 0.05325650000000035,
+          "chuanning_sales": 4.5176875,
+          "chuanning_nopat": 0.5376048125,
+          "chuanning_capex_net": 0.0675,
+          "chuanning_wc": 0.04240937500000008,
+          "chuanning_fcf": 0.41199457782068793,
+          "mature_fcf": 1.4276834748270621,
+          "business": {
+            "eq_treated_china_k": 46.5,
+            "china_net_price_cny_k": 50.5,
+            "china_sales": 3.02325,
+            "foreign_sales": 6.67,
+            "foreign_patients_k": 29.0,
+            "royalty": 0.5336,
+            "royalty_cash": 0.42859519999999995,
+            "milestone_cash": 0.25,
+            "rd": 1.7650000000000001,
+            "profit": -0.0272705625000004,
+            "fcf": -0.25172336250000044,
+            "net_capex": 0.11,
+            "working_capital": 0.48372,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.8144129794458194,
+          "upstream_chuanning": 0.22583237715090643,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.085,
+          "ordinary_profit_proxy": 1.954080484493965,
+          "owner_cash_pre_finance_ex_biotech": 1.7663667736267754,
+          "distribution": 0.98,
+          "closing": {
+            "parent": {
+              "cash": 3.1470212747077615,
+              "legal": 11.012703844707762,
+              "debt": 1.5164323980000005
+            },
+            "other": {
+              "cash": 0.44999999999999996,
+              "legal": 0.5009721471071424,
+              "debt": 0.08966703763999996
+            },
+            "chuanning": {
+              "cash": 0.9470011417631008,
+              "legal": 2.6845792490867906,
+              "debt": 0.6371333193599998
+            },
+            "biotech": {
+              "cash": 4.0684718375,
+              "legal": -6.635940562500001,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 5,
+          "mature_infusions": 4.15,
+          "mature_price": 1.86,
+          "mature_sales": 12.709000000000001,
+          "mature_nopat": 1.7068187000000004,
+          "mature_capex_net": 0.13,
+          "mature_wc": 0.053619499999999896,
+          "chuanning_sales": 4.6904,
+          "chuanning_nopat": 0.5780918,
+          "chuanning_capex_net": 0.07,
+          "chuanning_wc": 0.04317812500000007,
+          "chuanning_fcf": 0.4502914653206879,
+          "mature_fcf": 1.4863392179520623,
+          "business": {
+            "eq_treated_china_k": 55.0,
+            "china_net_price_cny_k": 48.0,
+            "china_sales": 3.4400000000000004,
+            "foreign_sales": 9.45,
+            "foreign_patients_k": 42.0,
+            "royalty": 0.756,
+            "royalty_cash": 0.6261376000000001,
+            "milestone_cash": 0.25,
+            "rd": 1.85,
+            "profit": 0.3329200000000001,
+            "fcf": 0.12709760000000006,
+            "net_capex": 0.1,
+            "working_capital": 0.5504000000000001,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.8354282521375459,
+          "upstream_chuanning": 0.2438181898156419,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.085,
+          "ordinary_profit_proxy": 2.222036223273826,
+          "owner_cash_pre_finance_ex_biotech": 1.8429550336955272,
+          "distribution": 1.025,
+          "closing": {
+            "parent": {
+              "cash": 3.6093533211268487,
+              "legal": 11.697466521126849,
+              "debt": 1.3564323980000006
+            },
+            "other": {
+              "cash": 0.44999999999999996,
+              "legal": 0.6409388929328343,
+              "debt": 0.014667037639999964
+            },
+            "chuanning": {
+              "cash": 1.012210852891376,
+              "legal": 2.887428301602238,
+              "debt": 0.5901333193599998
+            },
+            "biotech": {
+              "cash": 4.1955694375,
+              "legal": -6.329654162500001,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 6,
+          "mature_infusions": 4.172000000000001,
+          "mature_price": 1.866,
+          "mature_sales": 12.826952000000002,
+          "mature_nopat": 1.7204790717600003,
+          "mature_capex_net": 0.124,
+          "mature_wc": 0.02594944000000016,
+          "chuanning_sales": 4.724512,
+          "chuanning_nopat": 0.57988660288,
+          "chuanning_capex_net": 0.067,
+          "chuanning_wc": 0.008527999999999869,
+          "chuanning_fcf": 0.4908150432006882,
+          "mature_fcf": 1.539062899712062,
+          "business": {
+            "eq_treated_china_k": 56.4,
+            "china_net_price_cny_k": 47.4,
+            "china_sales": 3.54336,
+            "foreign_sales": 10.17744,
+            "foreign_patients_k": 46.6,
+            "royalty": 0.8141952000000001,
+            "royalty_cash": 0.7062494208000002,
+            "milestone_cash": 0.2,
+            "rd": 1.824,
+            "profit": 0.41008739200000016,
+            "fcf": 0.28630743680000026,
+            "net_capex": 0.097,
+            "working_capital": 0.5669376,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.8479791453992781,
+          "upstream_chuanning": 0.40724390664702553,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.085,
+          "ordinary_profit_proxy": 2.2822246623720677,
+          "owner_cash_pre_finance_ex_biotech": 1.9156085955884077,
+          "distribution": 2.596346665705001,
+          "closing": {
+            "parent": {
+              "cash": 2.5560796587324512,
+              "legal": 10.99517566833245,
+              "debt": 1.0564323980000005
+            },
+            "other": {
+              "cash": 0.5293468603641195,
+              "legal": 0.7771604423945658,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.8383357290151008,
+              "legal": 2.8664274559979352,
+              "debt": 0.4901333193599998
+            },
+            "biotech": {
+              "cash": 4.4818768743,
+              "legal": -5.952373761860001,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 8,
+          "mature_infusions": 4.216,
+          "mature_price": 1.878,
+          "mature_sales": 13.063648,
+          "mature_nopat": 1.74778546592,
+          "mature_capex_net": 0.112,
+          "mature_wc": 0.026065599999999984,
+          "chuanning_sales": 4.792735999999999,
+          "chuanning_nopat": 0.5833718259199998,
+          "chuanning_capex_net": 0.061000000000000006,
+          "chuanning_wc": 0.008527999999999647,
+          "chuanning_fcf": 0.5048902662406881,
+          "mature_fcf": 1.5923597423859,
+          "business": {
+            "eq_treated_china_k": 59.2,
+            "china_net_price_cny_k": 46.2,
+            "china_sales": 3.7450400000000004,
+            "foreign_sales": 11.450159999999999,
+            "foreign_patients_k": 55.8,
+            "royalty": 0.9160127999999998,
+            "royalty_cash": 0.797558784,
+            "milestone_cash": 0.14,
+            "rd": 1.772,
+            "profit": 0.5888990960000001,
+            "fcf": 0.47336661600000013,
+            "net_capex": 0.09100000000000001,
+            "working_capital": 0.5992064,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.9146610945101981,
+          "upstream_chuanning": 0.33181835051509273,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.085,
+          "ordinary_profit_proxy": 2.420628891985832,
+          "owner_cash_pre_finance_ex_biotech": 1.9590528383968555,
+          "distribution": 2.0064321982656237,
+          "closing": {
+            "parent": {
+              "cash": 1.4264436558144613,
+              "legal": 10.561444526214462,
+              "debt": 0.4564323980000005
+            },
+            "other": {
+              "cash": 0.643258073446757,
+              "legal": 0.962336549027603,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.6834189013834766,
+              "legal": 3.0077739756430564,
+              "debt": 0.29013331935999986
+            },
+            "biotech": {
+              "cash": 5.1921762647,
+              "legal": -5.0825247209,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 10,
+          "mature_infusions": 4.26,
+          "mature_price": 1.89,
+          "mature_sales": 13.3014,
+          "mature_nopat": 1.77507183,
+          "mature_capex_net": 0.1,
+          "mature_wc": 0.026181759999999804,
+          "chuanning_sales": 4.8609599999999995,
+          "chuanning_nopat": 0.5867178719999999,
+          "chuanning_capex_net": 0.055,
+          "chuanning_wc": 0.008527999999999869,
+          "chuanning_fcf": 0.518826312320688,
+          "mature_fcf": 1.6452999464659,
+          "business": {
+            "eq_treated_china_k": 62.0,
+            "china_net_price_cny_k": 45.0,
+            "china_sales": 3.94,
+            "foreign_sales": 12.48,
+            "foreign_patients_k": 65.0,
+            "royalty": 0.9984000000000001,
+            "royalty_cash": 0.8717693952000002,
+            "milestone_cash": 0,
+            "rd": 1.72,
+            "profit": 0.686842,
+            "fcf": 0.5795569952000003,
+            "net_capex": 0.085,
+            "working_capital": 0.6304,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.9566448009225633,
+          "upstream_chuanning": 0.31109340026860893,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.085,
+          "ordinary_profit_proxy": 2.5165496736435897,
+          "owner_cash_pre_finance_ex_biotech": 2.0023780013098853,
+          "distribution": 1.9413542351548618,
+          "closing": {
+            "parent": {
+              "cash": 0.9491724445816101,
+              "legal": 10.628429562581612,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7017145765526054,
+              "legal": 1.074570041915131,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.6423446141624916,
+              "legal": 3.2503253684732165,
+              "debt": 0.09013331935999985
+            },
+            "biotech": {
+              "cash": 6.240316517499999,
+              "legal": -3.9170374409,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 13,
+          "mature_infusions": 4.54739088048,
+          "mature_price": 1.89,
+          "mature_sales": 14.198747666107199,
+          "mature_nopat": 1.8948228760420056,
+          "mature_capex_net": 0.1067462648,
+          "mature_wc": 0.06724260147158376,
+          "chuanning_sales": 5.188893233422079,
+          "chuanning_nopat": 0.6262994132740449,
+          "chuanning_capex_net": 0.058710445640000004,
+          "chuanning_wc": 0.027924572195519914,
+          "chuanning_fcf": 0.539664395438525,
+          "mature_fcf": 1.7208340097704218,
+          "business": {
+            "eq_treated_china_k": 47.75,
+            "china_net_price_cny_k": 39.75,
+            "china_sales": 2.8680624999999997,
+            "foreign_sales": 8.829,
+            "foreign_patients_k": 54.5,
+            "royalty": 0.7063200000000001,
+            "royalty_cash": 0.6377113600000002,
+            "milestone_cash": 0,
+            "rd": 1.3375,
+            "profit": 0.37225273281249993,
+            "fcf": 0.39166249281250015,
+            "net_capex": 0.051250000000000004,
+            "working_capital": 0.45888999999999996,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.021464245466254,
+          "upstream_chuanning": 0.3486526124765917,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.09073432508000001,
+          "ordinary_profit_proxy": 2.5057900411072764,
+          "owner_cash_pre_finance_ex_biotech": 2.087189081969266,
+          "distribution": 2.0975686215872953,
+          "closing": {
+            "parent": {
+              "cash": 0.6958914825932245,
+              "legal": 10.548824392050044,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.6932309268193748,
+              "legal": 1.2196433984862705,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.7753852490166028,
+              "legal": 3.6543827387389767,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 7.682124266250001,
+              "legal": -2.6231571056499994,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 16,
+          "mature_infusions": 4.854169910768233,
+          "mature_price": 1.89,
+          "mature_sales": 15.156632781946614,
+          "mature_nopat": 2.0226526447507758,
+          "mature_capex_net": 0.1139476504875172,
+          "mature_wc": 0.07177896542526664,
+          "chuanning_sales": 5.538949711138017,
+          "chuanning_nopat": 0.6685512301343585,
+          "chuanning_capex_net": 0.06267120776813447,
+          "chuanning_wc": 0.02980843778009712,
+          "chuanning_fcf": 0.5760715845861268,
+          "mature_fcf": 1.8369260288379916,
+          "business": {
+            "eq_treated_china_k": 28.0,
+            "china_net_price_cny_k": 30.5,
+            "china_sales": 1.5539999999999998,
+            "foreign_sales": 1.938,
+            "foreign_patients_k": 25.5,
+            "royalty": 0.15504,
+            "royalty_cash": 0.17054400000000003,
+            "milestone_cash": 0,
+            "rd": 0.755,
+            "profit": -0.025414800000000154,
+            "fcf": 0.06339399999999991,
+            "net_capex": 0.02,
+            "working_capital": 0.24863999999999997,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.087074666686376,
+          "upstream_chuanning": 0.4014482759059759,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.09685550291438963,
+          "ordinary_profit_proxy": 2.454940894161237,
+          "owner_cash_pre_finance_ex_biotech": 2.2279963843156008,
+          "distribution": 2.2241132483001316,
+          "closing": {
+            "parent": {
+              "cash": 0.6263341984071644,
+              "legal": 10.664659528105974,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7041394931908476,
+              "legal": 1.3944683334263601,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.8582255345322096,
+              "legal": 3.9302209901246496,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 8.259279386875,
+              "legal": -2.2941008362749993,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 20,
+          "mature_infusions": 5.295641258259975,
+          "mature_price": 1.89,
+          "mature_sales": 16.53508043019231,
+          "mature_nopat": 2.2066064834091637,
+          "mature_capex_net": 0.12431082765868487,
+          "mature_wc": 0.07830703452263314,
+          "chuanning_sales": 6.042699608157608,
+          "chuanning_nopat": 0.7293538427046231,
+          "chuanning_capex_net": 0.06837095521227668,
+          "chuanning_wc": 0.032519420591846426,
+          "chuanning_fcf": 0.6284634669005,
+          "mature_fcf": 2.0039886212278457,
+          "business": {
+            "eq_treated_china_k": 8.0,
+            "china_net_price_cny_k": 18.0,
+            "china_sales": 0.45399999999999996,
+            "foreign_sales": 0.0,
+            "foreign_patients_k": 0.0,
+            "royalty": 0.0,
+            "royalty_cash": 0.0,
+            "milestone_cash": 0,
+            "rd": 0.195,
+            "profit": -0.03708000000000006,
+            "fcf": -0.01128000000000004,
+            "net_capex": 0.0,
+            "working_capital": 0.07264,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.1851358044355431,
+          "upstream_chuanning": 0.44509808996279215,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.10566420350988215,
+          "ordinary_profit_proxy": 2.673344883206225,
+          "owner_cash_pre_finance_ex_biotech": 2.430625584378949,
+          "distribution": 2.419785439358834,
+          "closing": {
+            "parent": {
+              "cash": 0.6047008190044192,
+              "legal": 10.90981570567552,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7259112517074338,
+              "legal": 1.6521244678729137,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.9102016732970932,
+              "legal": 4.259931470691745,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 8.295413664375001,
+              "legal": -2.4512535987749993,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 24,
+          "mature_infusions": 5.777263023689049,
+          "mature_price": 1.89,
+          "mature_sales": 18.03889351720599,
+          "mature_nopat": 2.4072903398711394,
+          "mature_capex_net": 0.13561650290349883,
+          "mature_wc": 0.08542881078598541,
+          "chuanning_sales": 6.592263959537916,
+          "chuanning_nopat": 0.7956862599162263,
+          "chuanning_capex_net": 0.07458907659692436,
+          "chuanning_wc": 0.035476958686358806,
+          "chuanning_fcf": 0.6856202246329431,
+          "mature_fcf": 2.186245026181655,
+          "business": {
+            "eq_treated_china_k": 0.0,
+            "china_net_price_cny_k": 0.0,
+            "china_sales": 0.0,
+            "foreign_sales": 0.0,
+            "foreign_patients_k": 0.0,
+            "royalty": 0.0,
+            "royalty_cash": 0.0,
+            "milestone_cash": 0,
+            "rd": 0.0,
+            "profit": 0.0,
+            "fcf": 0.01196,
+            "net_capex": 0.0,
+            "working_capital": 0.0,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 3.9253724571875006,
+          "upstream_other": 1.2928158355709392,
+          "upstream_chuanning": 0.48650361063997194,
+          "upstream_biotech": 2.0416618169309495,
+          "affiliate": 0.11527402746797401,
+          "ordinary_profit_proxy": 2.937517140481496,
+          "owner_cash_pre_finance_ex_biotech": 2.651683267094849,
+          "distribution": 4.680030436358278,
+          "closing": {
+            "parent": {
+              "cash": 0.6008391255724082,
+              "legal": 11.197007232700678,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7508306561112659,
+              "legal": 1.9343811835609195,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.9539800270526912,
+              "legal": 4.606703223178766,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 0,
+              "legal": 0,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 28,
+          "mature_infusions": 6.302686760139712,
+          "mature_price": 1.89,
+          "mature_sales": 19.679473631765813,
+          "mature_nopat": 2.6262257561591476,
+          "mature_capex_net": 0.14795039343050967,
+          "mature_wc": 0.09319828999779482,
+          "chuanning_sales": 7.191809444499702,
+          "chuanning_nopat": 0.868051399951114,
+          "chuanning_capex_net": 0.08137271638678031,
+          "chuanning_wc": 0.03870347548409803,
+          "chuanning_fcf": 0.7479752080802357,
+          "mature_fcf": 2.3850770727308426,
+          "business": {
+            "eq_treated_china_k": 0,
+            "china_net_price_cny_k": 0,
+            "china_sales": 0,
+            "foreign_sales": 0,
+            "foreign_patients_k": 0,
+            "royalty": 0,
+            "royalty_cash": 0,
+            "milestone_cash": 0,
+            "rd": 0,
+            "profit": 0,
+            "fcf": 0,
+            "net_capex": 0,
+            "working_capital": 0,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.4103798143083517,
+          "upstream_chuanning": 0.5308694839478725,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.12575783441593322,
+          "ordinary_profit_proxy": 3.2046750014808896,
+          "owner_cash_pre_finance_ex_biotech": 2.8928454444732683,
+          "distribution": 2.8780139931017565,
+          "closing": {
+            "parent": {
+              "cash": 0.60014978915921,
+              "legal": 11.513841483416815,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7781677187896567,
+              "legal": 2.2424595692620324,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 1.0000648225977926,
+              "legal": 4.983337705446431,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 0,
+              "legal": 0,
+              "debt": 0
+            }
+          }
+        }
+      ]
+    },
+    "bull": {
+      "equity_rate": 0.091,
+      "debt_rate": 0.023,
+      "years_2_to_5_net_investment_cny_bn": {
+        "mature": 1.31974,
+        "chuanning": 0.8491974999999998
+      },
+      "terminal_growth": 0.026,
+      "cash_5_cny_bn": [
+        0.89,
+        0.98,
+        1.07,
+        1.23,
+        1.44
+      ],
+      "year_5_equity_cny_bn": 41.4731793695591,
+      "terminal_pv_fraction": 0.8629053287103388,
+      "steady_equity_at_year_28_cny_bn": 62.82006897644492,
+      "operating_samples_cny_bn": [
+        {
+          "year": 1,
+          "mature_infusions": 3.98,
+          "mature_price": 1.85,
+          "mature_sales": 12.253,
+          "mature_nopat": 1.666408,
+          "mature_capex_net": 0.2,
+          "mature_wc": 0.13265999999999994,
+          "chuanning_sales": 4.22382,
+          "chuanning_nopat": 0.5062248269999999,
+          "chuanning_capex_net": 0.09,
+          "chuanning_wc": 0.030955000000000066,
+          "chuanning_fcf": 0.36913847060651184,
+          "mature_fcf": 1.283971756033238,
+          "business": {
+            "eq_treated_china_k": 30,
+            "china_net_price_cny_k": 64,
+            "china_sales": 2.28,
+            "foreign_sales": 1.06,
+            "foreign_patients_k": 4,
+            "royalty": 0.10600000000000001,
+            "royalty_cash": 0.07462400000000001,
+            "milestone_cash": 0.34,
+            "rd": 1.77,
+            "profit": -0.8143199999999999,
+            "fcf": -1.157776,
+            "net_capex": 0.19,
+            "working_capital": 0.36479999999999996,
+            "related_services_within_selling": 0.02
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.785390120472724,
+          "upstream_chuanning": 0.21206770497718905,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.11,
+          "ordinary_profit_proxy": 1.5473132864011723,
+          "owner_cash_pre_finance_ex_biotech": 1.6335699706432907,
+          "distribution": 0.89,
+          "closing": {
+            "parent": {
+              "cash": 1.9737738920690129,
+              "legal": 9.217778292069012,
+              "debt": 1.9964323980000003
+            },
+            "other": {
+              "cash": 0.4600000000000001,
+              "legal": 0.16494503552929307,
+              "debt": 0.31466703764
+            },
+            "chuanning": {
+              "cash": 0.7630823882426048,
+              "legal": 2.2045321834183444,
+              "debt": 0.77813331936
+            },
+            "biotech": {
+              "cash": 6.092224,
+              "legal": -5.131366,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 2,
+          "mature_infusions": 4.08,
+          "mature_price": 1.88,
+          "mature_sales": 12.6854,
+          "mature_nopat": 1.7629534649999998,
+          "mature_capex_net": 0.21500000000000002,
+          "mature_wc": 0.09512799999999988,
+          "chuanning_sales": 4.541775,
+          "chuanning_nopat": 0.58293682125,
+          "chuanning_capex_net": 0.115,
+          "chuanning_wc": 0.07948875000000011,
+          "chuanning_fcf": 0.3732355648565119,
+          "mature_fcf": 1.407643471033238,
+          "business": {
+            "eq_treated_china_k": 40.0,
+            "china_net_price_cny_k": 60.0,
+            "china_sales": 2.965,
+            "foreign_sales": 4.585,
+            "foreign_patients_k": 17.5,
+            "royalty": 0.4585,
+            "royalty_cash": 0.34144,
+            "milestone_cash": 0.27,
+            "rd": 1.8399999999999999,
+            "profit": -0.3094699999999997,
+            "fcf": -0.6661099999999999,
+            "net_capex": 0.185,
+            "working_capital": 0.4744,
+            "related_services_within_selling": 0.02
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.7989417596827242,
+          "upstream_chuanning": 0.24565924610742584,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.11,
+          "ordinary_profit_proxy": 1.9605024859125542,
+          "owner_cash_pre_finance_ex_biotech": 1.7470804128108992,
+          "distribution": 0.98,
+          "closing": {
+            "parent": {
+              "cash": 2.443305302578263,
+              "legal": 9.952753222578261,
+              "debt": 1.8364323980000004
+            },
+            "other": {
+              "cash": 0.44999999999999996,
+              "legal": 0.3767596382135858,
+              "debt": 0.23966703763999997
+            },
+            "chuanning": {
+              "cash": 0.7486833641852094,
+              "legal": 2.4089129367666886,
+              "debt": 0.7311333193599999
+            },
+            "biotech": {
+              "cash": 5.426114,
+              "legal": -5.440835999999999,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 3,
+          "mature_infusions": 4.18,
+          "mature_price": 1.91,
+          "mature_sales": 13.1238,
+          "mature_nopat": 1.8629234099999998,
+          "mature_capex_net": 0.23,
+          "mature_wc": 0.09644799999999994,
+          "chuanning_sales": 4.8712100000000005,
+          "chuanning_nopat": 0.6666250885000001,
+          "chuanning_capex_net": 0.14,
+          "chuanning_wc": 0.08235875000000004,
+          "chuanning_fcf": 0.42997268210651207,
+          "mature_fcf": 1.495887666033238,
+          "business": {
+            "eq_treated_china_k": 50.0,
+            "china_net_price_cny_k": 56.0,
+            "china_sales": 3.57,
+            "foreign_sales": 8.029,
+            "foreign_patients_k": 31.0,
+            "royalty": 0.8029000000000001,
+            "royalty_cash": 0.6459376000000001,
+            "milestone_cash": 0.36,
+            "rd": 1.91,
+            "profit": 0.30026200000000014,
+            "fcf": -0.03715239999999986,
+            "net_capex": 0.18,
+            "working_capital": 0.5712,
+            "related_services_within_selling": 0.0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.8409494520127243,
+          "upstream_chuanning": 0.2822694812075567,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.11,
+          "ordinary_profit_proxy": 2.436472454568354,
+          "owner_cash_pre_finance_ex_biotech": 1.8654645438603878,
+          "distribution": 1.07,
+          "closing": {
+            "parent": {
+              "cash": 2.933023621817644,
+              "legal": 10.713463861817642,
+              "debt": 1.6764323980000004
+            },
+            "other": {
+              "cash": 0.44999999999999996,
+              "legal": 0.6059731202128786,
+              "debt": 0.16466703763999996
+            },
+            "chuanning": {
+              "cash": 0.7402571870278143,
+              "legal": 2.643752252325033,
+              "debt": 0.6841333193599999
+            },
+            "biotech": {
+              "cash": 5.3889616,
+              "legal": -5.164594959999999,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 4,
+          "mature_infusions": 4.29,
+          "mature_price": 1.93,
+          "mature_sales": 13.5947,
+          "mature_nopat": 1.9702118974999998,
+          "mature_capex_net": 0.235,
+          "mature_wc": 0.10359800000000007,
+          "chuanning_sales": 5.142629999999999,
+          "chuanning_nopat": 0.7321819462499997,
+          "chuanning_capex_net": 0.14500000000000002,
+          "chuanning_wc": 0.06785499999999955,
+          "chuanning_fcf": 0.5059521398565121,
+          "mature_fcf": 1.5956204035332378,
+          "business": {
+            "eq_treated_china_k": 61.5,
+            "china_net_price_cny_k": 54.0,
+            "china_sales": 4.281000000000001,
+            "foreign_sales": 13.61575,
+            "foreign_patients_k": 53.5,
+            "royalty": 1.3615750000000002,
+            "royalty_cash": 1.0998592,
+            "milestone_cash": 0.38,
+            "rd": 2.08,
+            "profit": 0.9302380000000005,
+            "fcf": 0.5331512000000003,
+            "net_capex": 0.185,
+            "working_capital": 0.6849600000000001,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.8987813385877241,
+          "upstream_chuanning": 0.31103409780575514,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.11,
+          "ordinary_profit_proxy": 2.9167312053782966,
+          "owner_cash_pre_finance_ex_biotech": 2.0084561869426176,
+          "distribution": 1.23,
+          "closing": {
+            "parent": {
+              "cash": 3.384813529980223,
+              "legal": 11.440377089980222,
+              "debt": 1.5164323980000005
+            },
+            "other": {
+              "cash": 0.44999999999999996,
+              "legal": 0.8395917696246717,
+              "debt": 0.08966703763999996
+            },
+            "chuanning": {
+              "cash": 0.7679250429704194,
+              "legal": 2.9025228226733772,
+              "debt": 0.6371333193599998
+            },
+            "biotech": {
+              "cash": 5.922112800000001,
+              "legal": -4.308775999999998,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 5,
+          "mature_infusions": 4.4,
+          "mature_price": 1.95,
+          "mature_sales": 14.07,
+          "mature_nopat": 2.0809529999999996,
+          "mature_capex_net": 0.24,
+          "mature_wc": 0.10456600000000016,
+          "chuanning_sales": 5.420609999999999,
+          "chuanning_nopat": 0.8017082189999998,
+          "chuanning_capex_net": 0.15,
+          "chuanning_wc": 0.06949500000000008,
+          "chuanning_fcf": 0.5697572626065117,
+          "mature_fcf": 1.7049877560332374,
+          "business": {
+            "eq_treated_china_k": 73.0,
+            "china_net_price_cny_k": 52.0,
+            "china_sales": 4.946,
+            "foreign_sales": 19.0,
+            "foreign_patients_k": 76.0,
+            "royalty": 1.9000000000000001,
+            "royalty_cash": 1.5772372000000003,
+            "milestone_cash": 0.46,
+            "rd": 2.25,
+            "profit": 1.619968,
+            "fcf": 1.2288052000000005,
+            "net_capex": 0.19,
+            "working_capital": 0.79136,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 0.9623361864727238,
+          "upstream_chuanning": 0.34151631477947053,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.11,
+          "ordinary_profit_proxy": 3.434156572141758,
+          "owner_cash_pre_finance_ex_biotech": 2.151666659463854,
+          "distribution": 1.44,
+          "closing": {
+            "parent": {
+              "cash": 3.7593913578515177,
+              "legal": 12.092107357851516,
+              "debt": 1.3564323980000006
+            },
+            "other": {
+              "cash": 0.44999999999999996,
+              "legal": 1.0734215301539647,
+              "debt": 0.014667037639999964
+            },
+            "chuanning": {
+              "cash": 0.8171309480130241,
+              "legal": 3.1866536372117213,
+              "debt": 0.5901333193599998
+            },
+            "biotech": {
+              "cash": 7.150918000000001,
+              "legal": -2.818405439999998,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 6,
+          "mature_infusions": 4.442,
+          "mature_price": 1.96,
+          "mature_sales": 14.27232,
+          "mature_nopat": 2.1181550112,
+          "mature_capex_net": 0.23199999999999998,
+          "mature_wc": 0.04451040000000006,
+          "chuanning_sales": 5.542084799999999,
+          "chuanning_nopat": 0.8253272684159997,
+          "chuanning_capex_net": 0.143,
+          "chuanning_wc": 0.030368699999999915,
+          "chuanning_fcf": 0.6404214620225117,
+          "mature_fcf": 1.8148396172332377,
+          "business": {
+            "eq_treated_china_k": 76.8,
+            "china_net_price_cny_k": 51.6,
+            "china_sales": 5.192880000000001,
+            "foreign_sales": 20.59804,
+            "foreign_patients_k": 83.8,
+            "royalty": 2.059804,
+            "royalty_cash": 1.7845020160000005,
+            "milestone_cash": 0.35,
+            "rd": 2.24,
+            "profit": 1.7842635439999996,
+            "fcf": 1.53463724,
+            "net_capex": 0.182,
+            "working_capital": 0.8308608000000001,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.0440785884041848,
+          "upstream_chuanning": 0.458041245539283,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.11,
+          "ordinary_profit_proxy": 3.5765004229694486,
+          "owner_cash_pre_finance_ex_biotech": 2.3002762999399193,
+          "distribution": 3.0175477236185992,
+          "closing": {
+            "parent": {
+              "cash": 2.6536043826034863,
+              "legal": 11.380333918603487,
+              "debt": 1.0564323980000005
+            },
+            "other": {
+              "cash": 0.49044434471704346,
+              "legal": 1.2411449981707015,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.7224259336168193,
+              "legal": 3.332765716334616,
+              "debt": 0.4901333193599998
+            },
+            "biotech": {
+              "cash": 8.685555240000001,
+              "legal": -1.1768829795199982,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 8,
+          "mature_infusions": 4.526000000000001,
+          "mature_price": 1.98,
+          "mature_sales": 14.679480000000002,
+          "mature_nopat": 2.1935546964,
+          "mature_capex_net": 0.216,
+          "mature_wc": 0.044880000000000135,
+          "chuanning_sales": 5.787199199999999,
+          "chuanning_nopat": 0.8736355912319996,
+          "chuanning_capex_net": 0.129,
+          "chuanning_wc": 0.030729500000000076,
+          "chuanning_fcf": 0.7062789848385116,
+          "mature_fcf": 1.9178864430190998,
+          "business": {
+            "eq_treated_china_k": 84.4,
+            "china_net_price_cny_k": 50.8,
+            "china_sales": 5.67752,
+            "foreign_sales": 23.59756,
+            "foreign_patients_k": 99.4,
+            "royalty": 2.3597560000000004,
+            "royalty_cash": 2.0507660800000003,
+            "milestone_cash": 0.32,
+            "rd": 2.22,
+            "profit": 2.2661714479999997,
+            "fcf": 2.035824248,
+            "net_capex": 0.166,
+            "working_capital": 0.9084032000000001,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.1134329045067966,
+          "upstream_chuanning": 0.4418842153903596,
+          "upstream_biotech": 1.084385062856047,
+          "affiliate": 0.11,
+          "ordinary_profit_proxy": 3.947220248137366,
+          "owner_cash_pre_finance_ex_biotech": 2.4299737855417347,
+          "distribution": 3.5592183231905965,
+          "closing": {
+            "parent": {
+              "cash": 1.4676478516499731,
+              "legal": 10.974432955649974,
+              "debt": 0.4564323980000005
+            },
+            "other": {
+              "cash": 0.5772136504155276,
+              "legal": 1.5339089109951856,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.6763506220537423,
+              "legal": 3.7447398567086188,
+              "debt": 0.29013331935999986
+            },
+            "biotech": {
+              "cash": 9.71274614592,
+              "legal": 0.0,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 10,
+          "mature_infusions": 4.61,
+          "mature_price": 2.0,
+          "mature_sales": 15.09,
+          "mature_nopat": 2.2702904999999998,
+          "mature_capex_net": 0.2,
+          "mature_wc": 0.04524959999999982,
+          "chuanning_sales": 6.035199999999999,
+          "chuanning_nopat": 0.9233855999999998,
+          "chuanning_capex_net": 0.115,
+          "chuanning_wc": 0.031090299999999793,
+          "chuanning_fcf": 0.773578193606512,
+          "mature_fcf": 2.0219826466190995,
+          "business": {
+            "eq_treated_china_k": 92.0,
+            "china_net_price_cny_k": 50.0,
+            "china_sales": 6.1499999999999995,
+            "foreign_sales": 26.335,
+            "foreign_patients_k": 115.0,
+            "royalty": 2.6335,
+            "royalty_cash": 2.293967104,
+            "milestone_cash": 0.24,
+            "rd": 2.2,
+            "profit": 2.694255,
+            "fcf": 2.483186903999999,
+            "net_capex": 0.15,
+            "working_capital": 0.984,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.1767936198885474,
+          "upstream_chuanning": 0.46717136790666025,
+          "upstream_biotech": 1.2892272030448857,
+          "affiliate": 0.11,
+          "ordinary_profit_proxy": 4.291974575980681,
+          "owner_cash_pre_finance_ex_biotech": 2.5619589224684898,
+          "distribution": 3.769605331709561,
+          "closing": {
+            "parent": {
+              "cash": 0.9665812173221133,
+              "legal": 11.099225615322114,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.6386868540642463,
+              "legal": 1.7757021190975038,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.7157551032452748,
+              "legal": 4.21065151117867,
+              "debt": 0.09013331935999985
+            },
+            "biotech": {
+              "cash": 9.676003584,
+              "legal": 0.0,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 13,
+          "mature_infusions": 4.97901010536,
+          "mature_price": 2.0,
+          "mature_sales": 16.29788774184,
+          "mature_nopat": 2.4520172107598275,
+          "mature_capex_net": 0.21600911520000002,
+          "mature_wc": 0.09086151840479985,
+          "chuanning_sales": 6.5182910602751996,
+          "chuanning_nopat": 0.9972985322221054,
+          "chuanning_capex_net": 0.12420524124000001,
+          "chuanning_wc": 0.04129521626880028,
+          "chuanning_fcf": 0.8317980747133051,
+          "mature_fcf": 2.1451465771550273,
+          "business": {
+            "eq_treated_china_k": 78.5,
+            "china_net_price_cny_k": 44.0,
+            "china_sales": 4.801500000000001,
+            "foreign_sales": 20.31325,
+            "foreign_patients_k": 105.25,
+            "royalty": 2.0313250000000003,
+            "royalty_cash": 1.8215208000000005,
+            "milestone_cash": 0,
+            "rd": 1.75,
+            "profit": 1.857520687500001,
+            "fcf": 1.870515487500001,
+            "net_capex": 0.09,
+            "working_capital": 0.7682400000000001,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.273707748198614,
+          "upstream_chuanning": 0.5474237433621286,
+          "upstream_biotech": 0.8888417022678402,
+          "affiliate": 0.11880501336,
+          "ordinary_profit_proxy": 4.094354280167239,
+          "owner_cash_pre_finance_ex_biotech": 2.7222490122843785,
+          "distribution": 3.6123362409328,
+          "closing": {
+            "parent": {
+              "cash": 0.7006723668070851,
+              "legal": 11.138459835064717,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.6306054177844254,
+              "legal": 2.123307116622302,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 0.924448546564903,
+              "legal": 4.87690578371533,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 10.161689614,
+              "legal": 0.0,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 16,
+          "mature_infusions": 5.377557837153363,
+          "mature_price": 2.0,
+          "mature_sales": 17.602461553718925,
+          "mature_nopat": 2.6482903407570118,
+          "mature_capex_net": 0.23329968924743438,
+          "mature_wc": 0.09813458098174742,
+          "chuanning_sales": 7.040051422730579,
+          "chuanning_nopat": 1.0771278676777785,
+          "chuanning_capex_net": 0.13414732131727478,
+          "chuanning_wc": 0.04460071564108081,
+          "chuanning_fcf": 0.8983798307194228,
+          "mature_fcf": 2.31685607052783,
+          "business": {
+            "eq_treated_china_k": 50.0,
+            "china_net_price_cny_k": 33.5,
+            "china_sales": 2.64,
+            "foreign_sales": 9.64275,
+            "foreign_patients_k": 64.5,
+            "royalty": 0.964275,
+            "royalty_cash": 0.9209739000000001,
+            "milestone_cash": 0,
+            "rd": 1.105,
+            "profit": 0.7336707500000004,
+            "fcf": 0.8952626500000005,
+            "net_capex": 0.0425,
+            "working_capital": 0.42240000000000005,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.3726576446069012,
+          "upstream_chuanning": 0.6276873795182251,
+          "upstream_biotech": 0.35106858444295147,
+          "affiliate": 0.1283148290860889,
+          "ordinary_profit_proxy": 3.760218613984619,
+          "owner_cash_pre_finance_ex_biotech": 2.9401530024881124,
+          "distribution": 3.2823464278752263,
+          "closing": {
+            "parent": {
+              "cash": 0.627647148734396,
+              "legal": 11.39500304007084,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.6400541258931427,
+              "legal": 2.516913384004917,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 1.038228340894132,
+              "legal": 5.387447908357753,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 10.812138659,
+              "legal": 0.0,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 20,
+          "mature_infusions": 5.95901574804586,
+          "mature_price": 2.0,
+          "mature_sales": 19.50575870672712,
+          "mature_nopat": 2.934641397427095,
+          "mature_capex_net": 0.25852562898246684,
+          "mature_wc": 0.10874555536303987,
+          "chuanning_sales": 7.801269380174917,
+          "chuanning_nopat": 1.1935942151667622,
+          "chuanning_capex_net": 0.14865223666491842,
+          "chuanning_wc": 0.049423246560562184,
+          "chuanning_fcf": 0.9955187319412817,
+          "mature_fcf": 2.5673702130815883,
+          "business": {
+            "eq_treated_china_k": 15.5,
+            "china_net_price_cny_k": 20.0,
+            "china_sales": 0.7250000000000001,
+            "foreign_sales": 0.7965,
+            "foreign_patients_k": 13.5,
+            "royalty": 0.07965,
+            "royalty_cash": 0.087615,
+            "milestone_cash": 0,
+            "rd": 0.37,
+            "profit": -0.02465800000000004,
+            "fcf": 0.029264999999999923,
+            "net_capex": 0.0075,
+            "working_capital": 0.11600000000000002,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.5203436454890522,
+          "upstream_chuanning": 0.7044722624190104,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.14218909594035675,
+          "ordinary_profit_proxy": 3.7311167145687913,
+          "owner_cash_pre_finance_ex_biotech": 3.258062223421015,
+          "distribution": 3.2425682856735736,
+          "closing": {
+            "parent": {
+              "cash": 0.6049351888437693,
+              "legal": 11.853112200193255,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.6593790226725296,
+              "legal": 3.096701768717974,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 1.120374229610506,
+              "legal": 6.048446911271154,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 11.236180949000001,
+              "legal": -0.02465800000000004,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 24,
+          "mature_infusions": 6.6033448194870354,
+          "mature_price": 2.0,
+          "mature_sales": 21.614853216064937,
+          "mature_nopat": 3.2519546663569696,
+          "mature_capex_net": 0.2864791678736241,
+          "mature_wc": 0.12050386003498133,
+          "chuanning_sales": 8.64479536975448,
+          "chuanning_nopat": 1.3226536915724352,
+          "chuanning_capex_net": 0.16472552152733386,
+          "chuanning_wc": 0.05476722212807461,
+          "chuanning_fcf": 1.1031609479170268,
+          "mature_fcf": 2.8449716384483636,
+          "business": {
+            "eq_treated_china_k": 0.0,
+            "china_net_price_cny_k": 0.0,
+            "china_sales": 0.0,
+            "foreign_sales": 0.0,
+            "foreign_patients_k": 0.0,
+            "royalty": 0.0,
+            "royalty_cash": 0.0,
+            "milestone_cash": 0,
+            "rd": 0.0,
+            "profit": 0.0,
+            "fcf": 0.0174,
+            "net_capex": 0.0,
+            "working_capital": 0.0,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 5.397683049500001,
+          "upstream_other": 1.684638220315333,
+          "upstream_chuanning": 0.7817999606741891,
+          "upstream_biotech": 2.8074389124224615,
+          "affiliate": 0.15756354233049324,
+          "ordinary_profit_proxy": 4.148762117045855,
+          "owner_cash_pre_finance_ex_biotech": 3.6103459386977943,
+          "distribution": 6.399205356997598,
+          "closing": {
+            "parent": {
+              "cash": 0.6008809620535427,
+              "legal": 12.381868723731934,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.6818597329922731,
+              "legal": 3.7402470685669673,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 1.195262752889827,
+              "legal": 6.7647780610664965,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 0,
+              "legal": 0,
+              "debt": 0
+            }
+          }
+        },
+        {
+          "year": 28,
+          "mature_infusions": 7.317343106425819,
+          "mature_price": 2.0,
+          "mature_sales": 23.95199728328972,
+          "mature_nopat": 3.6035779912709383,
+          "mature_capex_net": 0.3174552323828989,
+          "mature_wc": 0.13353355210567103,
+          "chuanning_sales": 9.579529092386355,
+          "chuanning_nopat": 1.4656679511351123,
+          "chuanning_capex_net": 0.18253675862016686,
+          "chuanning_wc": 0.06068902446443669,
+          "chuanning_fcf": 1.2224421680505086,
+          "mature_fcf": 3.1525892067823684,
+          "business": {
+            "eq_treated_china_k": 0,
+            "china_net_price_cny_k": 0,
+            "china_sales": 0,
+            "foreign_sales": 0,
+            "foreign_patients_k": 0,
+            "royalty": 0,
+            "royalty_cash": 0,
+            "milestone_cash": 0,
+            "rd": 0,
+            "profit": 0,
+            "fcf": 0,
+            "net_capex": 0,
+            "working_capital": 0,
+            "related_services_within_selling": 0
+          },
+          "biotech_exit": 0.0,
+          "upstream_other": 1.86678034891104,
+          "upstream_chuanning": 0.8664831972572339,
+          "upstream_biotech": 0.0,
+          "affiliate": 0.17460037781059437,
+          "ordinary_profit_proxy": 4.597354326821956,
+          "owner_cash_pre_finance_ex_biotech": 4.000720951052042,
+          "distribution": 3.979828931256257,
+          "closing": {
+            "parent": {
+              "cash": 0.6001572572325693,
+              "legal": 12.971566869886122,
+              "debt": 0.0
+            },
+            "other": {
+              "cash": 0.7069093989492137,
+              "legal": 4.453515026475843,
+              "debt": 0.0
+            },
+            "chuanning": {
+              "cash": 1.2761570459788536,
+              "legal": 7.556472094228659,
+              "debt": 0.0
+            },
+            "biotech": {
+              "cash": 0,
+              "legal": 0,
+              "debt": 0
+            }
+          }
+        }
+      ]
+    }
+  }
 }

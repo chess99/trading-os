@@ -1,0 +1,459 @@
+{
+  "symbol": "CN:688029",
+  "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-06T19:36:43+08:00",
+  "units": "金额人民币亿元，除非标识为股、元/股或比例",
+  "historical": {
+    "fy25": {
+      "revenue": 31.8378390037,
+      "net_profit_parent": 5.70327371,
+      "cfo": 6.8794575363,
+      "gross_capex": 2.5493023113,
+      "d_and_a_ex_rou": 1.253,
+      "cme_cash_paid_net": 2.4028043295
+    },
+    "ytd25_q3": {
+      "revenue": 23.8054040229,
+      "net_profit_parent": 5.0926396074,
+      "cfo": 4.7752850046,
+      "gross_capex": 2.1027974227
+    },
+    "ytd26_q3": {
+      "revenue": 25.1587895783,
+      "net_profit_parent": 4.1606725397,
+      "cfo": 4.6907694606,
+      "gross_capex": 1.3357774613,
+      "reported_forex_loss": 1.05,
+      "issuer_fx_adjusted_net_profit_parent": 5.03
+    },
+    "h126": {
+      "revenue": 17.2794741923,
+      "net_profit_parent": 3.0342574712,
+      "cfo": 2.4996225225,
+      "gross_capex": 1.1357918208,
+      "parent_cash": 8.4208156895,
+      "parent_retained_earnings": 17.3951293186,
+      "capital_commitments": 0.618094945
+    },
+    "q3_balance": {
+      "cash_equivalents": 16.3465848436,
+      "trading_assets": 1.3128217269,
+      "other_current_assets": 3.4487478053,
+      "maturing_noncurrent": 0.2167333333,
+      "other_noncurrent_assets": 3.4663793357,
+      "borrowings_ex_lease": 2.6813967272,
+      "post_q3_paid_dividend": 0.93303008,
+      "nci_book_equity": 2.0079205578,
+      "share_capital": 187847422,
+      "treasury_shares": 1241406,
+      "trade_receivables_and_notes": 5.5810848478,
+      "inventories": 6.0136758057,
+      "prepaid": 0.3447175935,
+      "trade_payables_and_notes": 4.0456841228,
+      "contract_liabilities": 0.3343841334,
+      "fixed_assets_and_cip": 10.1138653731,
+      "intangibles_and_long_prepaids": 2.9501458835
+    }
+  },
+  "asset_bridge_budget": {
+    "operating_cash_reserve": 3.6,
+    "nci_cash_reserve": 0.4,
+    "other_current_nonfinancial_reserve": 0.16,
+    "other_noncurrent_nonfinancial_reserve": 0.12,
+    "financial_asset_retained_yield_after_tax": 0.015,
+    "parent_operating_cash_reserve": 2.5,
+    "parent_share_of_borrowing": 2.0,
+    "incentive_buyback_y1": 0.25,
+    "nonbank_investments": 1.21,
+    "nonbank_investment_recoverability": 0.65,
+    "nonbank_fund_call_y1": 0.944,
+    "nci_share_of_borrowing": 0.1,
+    "minority_debt_attribution_note": "归属借款为合并2.68亿元扣0.10亿元少数份额的量级预算。H1母公司有2.00亿元借款，Q3子公司明细未披露，少数份额区间0–0.20亿元，按经营归属分部后不重复扣少数净资产。",
+    "nonbank_fund_call_forecast_note": "H1拟投南京宁杰1.20亿元，已投0.256亿元，剩额0.944亿元；三季报非流动金融资产较H1增幅很小，模型保守假设Y1全部缴付并形成带折扣权益。"
+  },
+  "opening_segments": {
+    "china_ex_kangyou": {
+      "revenue": 9.65,
+      "ownership": 1.0,
+      "opening_nwc": 1.55,
+      "opening_fixed_operating_capital": 4.25
+    },
+    "foreign_ex_cme_kangyou": {
+      "revenue": 18.65,
+      "ownership": 1.0,
+      "opening_nwc": 4.75,
+      "opening_fixed_operating_capital": 7.55
+    },
+    "cme": {
+      "revenue": 2.9,
+      "ownership": 0.51,
+      "opening_nwc": 0.7,
+      "opening_fixed_operating_capital": 0.9
+    },
+    "kangyou": {
+      "revenue": 2.0,
+      "ownership": 0.5358,
+      "opening_nwc": 0.56,
+      "opening_fixed_operating_capital": 0.36
+    }
+  },
+  "model": {
+    "d_and_a_ex_lease_as_revenue": 0.04,
+    "transition_weights": [
+      0.66,
+      0.4,
+      0.19
+    ],
+    "base_low_terminal_growth": 0.015,
+    "base_high_terminal_growth": 0.025,
+    "auxiliary_y5_multiple_on_y6_operating_cash": 14.0,
+    "base_research_and_development_included_in_margin_as_revenue_approx": 0.055
+  },
+  "scenarios": {
+    "base": {
+      "discount_rate": 0.105,
+      "debt_cost_after_tax": 0.035,
+      "terminal_roiic": 0.16,
+      "payout_target_nopat": 0.53,
+      "upstream_fraction": 0.58,
+      "retained_asset_realization": 0.95,
+      "integration_and_contract_reserve_y1": 0.3,
+      "domestic_net_price": [
+        -0.15,
+        -0.03,
+        -0.01,
+        0,
+        0
+      ],
+      "domestic_volume_mix": [
+        0.13,
+        0.063,
+        0.0606,
+        0.05,
+        0.04
+      ],
+      "foreign_growth": [
+        0.13,
+        0.11,
+        0.09,
+        0.075,
+        0.06
+      ],
+      "cme_growth": [
+        0.08,
+        0.07,
+        0.06,
+        0.05,
+        0.04
+      ],
+      "kangyou_growth": [
+        -0.03,
+        0.01,
+        0.04,
+        0.04,
+        0.04
+      ],
+      "margins_after_tax": {
+        "china_ex_kangyou": [
+          0.115,
+          0.125,
+          0.135,
+          0.14,
+          0.145
+        ],
+        "foreign_ex_cme_kangyou": [
+          0.192,
+          0.198,
+          0.205,
+          0.208,
+          0.21
+        ],
+        "cme": [
+          0.13,
+          0.132,
+          0.135,
+          0.135,
+          0.135
+        ],
+        "kangyou": [
+          0.07,
+          0.075,
+          0.08,
+          0.09,
+          0.1
+        ]
+      },
+      "nwc_as_revenue": [
+        0.175,
+        0.25,
+        0.245,
+        0.275
+      ],
+      "maintenance_capex_as_revenue": 0.047,
+      "fixed_growth_capex_as_incremental_sales": 0.25
+    },
+    "structural_bear": {
+      "discount_rate": 0.12,
+      "debt_cost_after_tax": 0.055,
+      "terminal_growth": 0.005,
+      "terminal_roiic": 0.1,
+      "payout_target_nopat": 0.38,
+      "upstream_fraction": 0.4,
+      "retained_asset_realization": 0.8,
+      "integration_and_contract_reserve_y1": 0.6,
+      "domestic_net_price": [
+        -0.23,
+        -0.08,
+        -0.05,
+        -0.04,
+        -0.04
+      ],
+      "domestic_volume_mix": [
+        0.07,
+        0.055,
+        0.04,
+        0.04,
+        0.04
+      ],
+      "foreign_growth": [
+        0.05,
+        0.035,
+        0.03,
+        0.02,
+        0.02
+      ],
+      "cme_growth": [
+        0.03,
+        0.02,
+        0.015,
+        0.01,
+        0.01
+      ],
+      "kangyou_growth": [
+        -0.12,
+        -0.07,
+        -0.04,
+        0,
+        0.01
+      ],
+      "margins_after_tax": {
+        "china_ex_kangyou": [
+          0.07,
+          0.065,
+          0.06,
+          0.06,
+          0.06
+        ],
+        "foreign_ex_cme_kangyou": [
+          0.161,
+          0.152,
+          0.145,
+          0.143,
+          0.143
+        ],
+        "cme": [
+          0.1,
+          0.09,
+          0.085,
+          0.08,
+          0.08
+        ],
+        "kangyou": [
+          0.035,
+          0.025,
+          0.025,
+          0.025,
+          0.025
+        ]
+      },
+      "nwc_as_revenue": [
+        0.215,
+        0.295,
+        0.3,
+        0.31
+      ],
+      "maintenance_capex_as_revenue": 0.045,
+      "fixed_growth_capex_as_incremental_sales": 0.24
+    },
+    "cyclical_bear": {
+      "discount_rate": 0.112,
+      "debt_cost_after_tax": 0.045,
+      "terminal_growth": 0.012,
+      "terminal_roiic": 0.14,
+      "payout_target_nopat": 0.48,
+      "upstream_fraction": 0.51,
+      "retained_asset_realization": 0.91,
+      "integration_and_contract_reserve_y1": 0.42,
+      "domestic_net_price": [
+        -0.19,
+        -0.04,
+        -0.02,
+        0,
+        0
+      ],
+      "domestic_volume_mix": [
+        0.1,
+        0.058,
+        0.0714,
+        0.05,
+        0.04
+      ],
+      "foreign_growth": [
+        0.085,
+        0.075,
+        0.08,
+        0.075,
+        0.06
+      ],
+      "cme_growth": [
+        0.05,
+        0.05,
+        0.06,
+        0.05,
+        0.04
+      ],
+      "kangyou_growth": [
+        -0.08,
+        -0.02,
+        0.03,
+        0.04,
+        0.04
+      ],
+      "margins_after_tax": {
+        "china_ex_kangyou": [
+          0.085,
+          0.102,
+          0.119,
+          0.128,
+          0.135
+        ],
+        "foreign_ex_cme_kangyou": [
+          0.173,
+          0.18,
+          0.192,
+          0.199,
+          0.203
+        ],
+        "cme": [
+          0.112,
+          0.12,
+          0.126,
+          0.13,
+          0.13
+        ],
+        "kangyou": [
+          0.045,
+          0.05,
+          0.06,
+          0.07,
+          0.08
+        ]
+      },
+      "nwc_as_revenue": [
+        0.193,
+        0.277,
+        0.267,
+        0.288
+      ],
+      "maintenance_capex_as_revenue": 0.047,
+      "fixed_growth_capex_as_incremental_sales": 0.22
+    },
+    "bull": {
+      "discount_rate": 0.0975,
+      "debt_cost_after_tax": 0.031,
+      "terminal_growth": 0.03,
+      "terminal_roiic": 0.2,
+      "payout_target_nopat": 0.58,
+      "upstream_fraction": 0.66,
+      "retained_asset_realization": 0.98,
+      "integration_and_contract_reserve_y1": 0.15,
+      "domestic_net_price": [
+        -0.12,
+        -0.02,
+        0,
+        0,
+        0
+      ],
+      "domestic_volume_mix": [
+        0.19,
+        0.093,
+        0.07,
+        0.06,
+        0.05
+      ],
+      "foreign_growth": [
+        0.17,
+        0.145,
+        0.12,
+        0.1,
+        0.08
+      ],
+      "cme_growth": [
+        0.11,
+        0.1,
+        0.09,
+        0.07,
+        0.06
+      ],
+      "kangyou_growth": [
+        0.04,
+        0.06,
+        0.065,
+        0.06,
+        0.05
+      ],
+      "margins_after_tax": {
+        "china_ex_kangyou": [
+          0.138,
+          0.151,
+          0.157,
+          0.16,
+          0.163
+        ],
+        "foreign_ex_cme_kangyou": [
+          0.21,
+          0.221,
+          0.23,
+          0.232,
+          0.235
+        ],
+        "cme": [
+          0.14,
+          0.145,
+          0.15,
+          0.152,
+          0.155
+        ],
+        "kangyou": [
+          0.085,
+          0.105,
+          0.115,
+          0.12,
+          0.125
+        ]
+      },
+      "nwc_as_revenue": [
+        0.17,
+        0.247,
+        0.238,
+        0.268
+      ],
+      "maintenance_capex_as_revenue": 0.049,
+      "fixed_growth_capex_as_incremental_sales": 0.27
+    }
+  },
+  "evidence": {
+    "FY": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225210151.PDF，pp.9,18,30–32,38,107,179,198–200",
+    "H1": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225514427.PDF，pp.7,10–13,40,47–49,53–56,97,127,153–154,159–163,184–185",
+    "Q3": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225644969.PDF，pp.1–2,4–5,6–12",
+    "investor_record": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12688031&stockid=688029，10月30日公司纪要，11月2日披露，pp.2–5",
+    "exchange_inquiry": "https://static.cninfo.com.cn/finalpage/2026-06-30/1225397678.PDF，pp.2–9",
+    "interim_dividend": "https://static.cninfo.com.cn/finalpage/2026-10-19/1225610028.PDF",
+    "buyback": "https://static.cninfo.com.cn/finalpage/2026-11-17/1225673982.PDF 及 https://static.cninfo.com.cn/finalpage/2026-12-03/1225703083.PDF",
+    "opening_segments": "Q3 LTM 与 FY 区域桥按 H1/Q3 公司经营交流口径近似，国内与海外剔除康友、海外剔除 CME。开盘四组经营资本按 Q3 集团原表与 H1 附注作研究分配。此为分段建模起点。",
+    "asset_bridge_budget": "外币、海外少数权益与本体可用现金保护性预算。非银行投资用Q3长期股权投资及其他非流动金融资产账面约数；H1 p.25、110列南京宁杰投资。模型锁定已知10月股利之外的季度净资金变动，未使用未披露的年末资产。",
+    "Q1": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12218744&stockid=688029，pp.1，11–12，与H1差分计算Q2。",
+    "CONMED": "https://us.mtmed.com/micro-tech-acquires-duraclip-precisor-optibite/ 与 https://www.sec.gov/Archives/edgar/data/816956/000081695626000102/cnmd-20260630.htm，卖方披露为自身GI资产出售，不将全部金额认作本公司支付。",
+    "procurement": "https://www.nhsa.gov.cn/art/2026/9/10/art_14_22086.html 与 https://hsa.sz.gov.cn/szsylbzjwzgkml/szsylbzjwzgkml/qt/tzgg/content/post_13088336.html"
+  }
+}

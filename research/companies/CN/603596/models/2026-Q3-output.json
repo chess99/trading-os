@@ -1,32 +1,1048 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:603596",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-31T23:59:59+08:00",
   "value_range": {
-    "low": 15.66,
-    "high": 21.12,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 12.05,
+    "high": 16.21
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T23:59:59+08:00",
+    "model_as_of": "2026-12-06T19:32:20+08:00",
     "base_case_distributions_per_share": [
-      0.291051,
-      0.370831,
-      0.45213,
-      0.522567,
-      0.559044
+      0.19519399,
+      0.21669757,
+      0.27640139,
+      0.33537998,
+      0.37451411
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 22.47,
-        "high": 28.72
+        "low": 18.85,
+        "high": 23.6
       }
     }
   },
-  "valuation_note": "主法为归属FCFF十年加两月短桩DCF，JV股权现金与金融/债务桥另列；基准18.00元，核心两端保持base经营/资本/归属及到期偿债，只将名义经营资本成本设10.5%/8.5%，永续增长2.5%。电控2027—31增长18/15/12/9/6%，EBIT率约11%后逐步衰减至9%；维护1.10倍D&A、核心NWC23%，5年后继续投入。辅法当前资本经济利润支持15.73元，差12.62%，不平均；主法终端现值占经营价值56.89%。结构压力8.95元和转股/回售不纳核心端点。金融NCI、母子分池和豫北预算是估计而非精确披露。",
-  "return_model_note": "D为2027—2031日历年度实际现金分配预算，按897641828个截止时点经济股；先有2026年末两月短桩，因此2031-12-31终值实际距起点5年2个月，年度V1展示不是恰好五周年。终值沿同base经营和已分配/偿债后的现金状态，r10.5%/8.5%给22.47—28.72元，中枢25.15元；中枢未来经营194.85亿元、JV2.82亿元、净金融28.07亿元，未重复计已付D。2031到期付面值110%含末息，基准无转股增发；若转换须同时取消偿本并增股，独立变体约977328802经济股。已批未实施10转4.2财富中性；员工回购不计D或永久缩股。派息率18%递增至25%，受母体RE、现金、偿债缓冲及用途限制；母体75/25初始分池、上划和0.85十亿元专项余额均属预算，非董事会承诺。未提供三年终值或现价IRR。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 2.36,
+    "cyclical_bear": 8.93,
+    "base_low": 12.05,
+    "base_high": 16.21,
+    "bull": 22.89,
+    "horizon_note": "以转增后同一股本、银行债/转债和归属权益口径估值。结构性不利含平台流失、质保现金和融资约束；周期性弱保留认证位置，需求、账期和海外利用率分两年修复；乐观要求电控制动复用、海外利用率和转向回款同步改善。核心两端共用基准经营、五笔实际现金及送转后分母，各自折现独立第五年权益。"
+  },
+  "return_model_note": "以2026年12月6日为起点，2027—2031按五个约十二个月的模型年度列实际普通股现金，采用11月转增后的12.7309亿经济股。五笔现金两端相同，按母公司可分配留存、在账资金与到期预留约束。2031年按面值110%兑付伯25转债，与银行债及已付分配同账；两端按11.25%、9.25%折现对应的五笔现金和独立第五年权益。第五年权益包括其后经营现金价值及当时的普通股金融权益，子公司现金按上划折扣，未支完专款不给自由现金价值。暂按万达增购在第一年完成。回购供员工持股或激励，不计普通股现金分配或净注销增厚。",
+  "audit": {
+    "units": "CNY billion, billion ordinary shares, rates as decimals",
+    "base": {
+      "rate": 0.1025,
+      "annual": [
+        {
+          "year": 2027,
+          "sales": [
+            8.496,
+            5.589,
+            3.042,
+            1.0355
+          ],
+          "growth": [
+            0.18,
+            0.035,
+            0.69,
+            0.09
+          ],
+          "margin": [
+            0.112,
+            0.092,
+            0.055,
+            0.064
+          ],
+          "gross_revenue": 18.1625,
+          "nopat": 1.5940992,
+          "depreciation": 0.6509901,
+          "capex": 1.3830693,
+          "growth_capex": 0.68,
+          "working_capital_investment": 0.8047429,
+          "attributable_nwc": 3.1870227,
+          "attributable_plant": 4.2820792,
+          "quality_incident": 0.0,
+          "operating_cash": 0.0572772,
+          "parent_free_cash": 2.2068186,
+          "subsidiary_cash": 1.0574497,
+          "restricted_cash": 0.74,
+          "parent_bank_debt": 0.92,
+          "total_bank_debt": 1.3960288,
+          "cash_bond_payments": 0.0084054,
+          "bank_interest": 0.0530491,
+          "bank_draw": 0.0,
+          "intra_group_transfer": 0.0057277,
+          "parent_retained_profit": 4.5289119,
+          "distribution": 0.2485,
+          "owner_normalized_profit": 1.5326447,
+          "wanda_payment": 0.14,
+          "restricted_cash_used": 0.66,
+          "deposit_interest": 0.0562813
+        },
+        {
+          "year": 2028,
+          "sales": [
+            9.7704,
+            5.818149,
+            3.37662,
+            1.107985
+          ],
+          "growth": [
+            0.15,
+            0.041,
+            0.11,
+            0.07
+          ],
+          "margin": [
+            0.115,
+            0.095,
+            0.06,
+            0.069
+          ],
+          "gross_revenue": 20.073154,
+          "nopat": 1.8292825,
+          "depreciation": 0.7185164,
+          "capex": 1.3959977,
+          "growth_capex": 0.62,
+          "working_capital_investment": 0.3427948,
+          "attributable_nwc": 3.5298176,
+          "attributable_plant": 4.9595605,
+          "quality_incident": 0.0,
+          "operating_cash": 0.8090064,
+          "parent_free_cash": 2.9751171,
+          "subsidiary_cash": 1.3000392,
+          "restricted_cash": 0.25,
+          "parent_bank_debt": 0.92,
+          "total_bank_debt": 1.3960288,
+          "cash_bond_payments": 0.0168108,
+          "bank_interest": 0.0530491,
+          "bank_draw": 0.0,
+          "intra_group_transfer": 0.0809006,
+          "parent_retained_profit": 5.4193761,
+          "distribution": 0.2758761,
+          "owner_normalized_profit": 1.7594227,
+          "wanda_payment": 0.0,
+          "restricted_cash_used": 0.49,
+          "deposit_interest": 0.0576176
+        },
+        {
+          "year": 2029,
+          "sales": [
+            10.942848,
+            6.0392387,
+            3.714282,
+            1.1744641
+          ],
+          "growth": [
+            0.12,
+            0.038,
+            0.1,
+            0.06
+          ],
+          "margin": [
+            0.117,
+            0.095,
+            0.06,
+            0.071
+          ],
+          "gross_revenue": 21.8708328,
+          "nopat": 2.0218386,
+          "depreciation": 0.7816711,
+          "capex": 1.3742048,
+          "growth_capex": 0.53,
+          "working_capital_investment": 0.3200374,
+          "attributable_nwc": 3.849855,
+          "attributable_plant": 5.5520942,
+          "quality_incident": 0.0,
+          "operating_cash": 1.1092675,
+          "parent_free_cash": 3.5480838,
+          "subsidiary_cash": 1.636831,
+          "restricted_cash": 0.09,
+          "parent_bank_debt": 0.92,
+          "total_bank_debt": 1.3960288,
+          "cash_bond_payments": 0.028018,
+          "bank_interest": 0.0530491,
+          "bank_draw": 0.0,
+          "intra_group_transfer": 0.1109267,
+          "parent_retained_profit": 6.3798854,
+          "distribution": 0.3518845,
+          "owner_normalized_profit": 1.9407715,
+          "wanda_payment": 0.0,
+          "restricted_cash_used": 0.16,
+          "deposit_interest": 0.0734427
+        },
+        {
+          "year": 2030,
+          "sales": [
+            11.9277043,
+            6.2445728,
+            4.0114246,
+            1.2390596
+          ],
+          "growth": [
+            0.09,
+            0.034,
+            0.08,
+            0.055
+          ],
+          "margin": [
+            0.118,
+            0.093,
+            0.06,
+            0.071
+          ],
+          "gross_revenue": 23.4227613,
+          "nopat": 2.1680809,
+          "depreciation": 0.8359925,
+          "capex": 1.3228719,
+          "growth_capex": 0.42,
+          "working_capital_investment": 0.2746801,
+          "attributable_nwc": 4.1245351,
+          "attributable_plant": 6.0389736,
+          "quality_incident": 0.0,
+          "operating_cash": 1.4065214,
+          "parent_free_cash": 4.1591795,
+          "subsidiary_cash": 2.0685245,
+          "restricted_cash": 0.02,
+          "parent_bank_debt": 0.92,
+          "total_bank_debt": 1.3960288,
+          "cash_bond_payments": 0.042027,
+          "bank_interest": 0.0530491,
+          "bank_draw": 0.0,
+          "intra_group_transfer": 0.1406521,
+          "parent_retained_profit": 7.3779168,
+          "distribution": 0.4269697,
+          "owner_normalized_profit": 2.0730048,
+          "wanda_payment": 0.0,
+          "restricted_cash_used": 0.07,
+          "deposit_interest": 0.0883136
+        },
+        {
+          "year": 2031,
+          "sales": [
+            12.7626436,
+            6.43191,
+            4.25211,
+            1.3010126
+          ],
+          "growth": [
+            0.07,
+            0.03,
+            0.06,
+            0.05
+          ],
+          "margin": [
+            0.118,
+            0.091,
+            0.06,
+            0.07
+          ],
+          "gross_revenue": 24.7476762,
+          "nopat": 2.2805367,
+          "depreciation": 0.8825229,
+          "capex": 1.2931247,
+          "growth_capex": 0.34,
+          "working_capital_investment": 0.2350815,
+          "attributable_nwc": 4.3596166,
+          "attributable_plant": 6.4495754,
+          "quality_incident": 0.0,
+          "operating_cash": 1.6348534,
+          "parent_free_cash": 1.8005518,
+          "subsidiary_cash": 2.5760563,
+          "restricted_cash": 0.0,
+          "parent_bank_debt": 0.92,
+          "total_bank_debt": 1.3960288,
+          "cash_bond_payments": 3.08198,
+          "bank_interest": 0.0530491,
+          "bank_draw": 0.0,
+          "intra_group_transfer": 0.1634853,
+          "parent_retained_profit": 8.1884991,
+          "distribution": 0.4767911,
+          "owner_normalized_profit": 1.9473077,
+          "wanda_payment": 0.0,
+          "restricted_cash_used": 0.02,
+          "deposit_interest": 0.105871
+        }
+      ],
+      "opening_financial_cash": 4.3406644,
+      "distributions": [
+        0.195194,
+        0.2166976,
+        0.2764014,
+        0.33538,
+        0.3745141
+      ],
+      "y5_per_share": 20.9265326,
+      "y5_operating_equity": 23.3930717,
+      "y5_financial_bridge": 3.2483399,
+      "y5_affiliates": 0.3394314,
+      "y5_strategic_investments": 0.1859348,
+      "y5_equity": 26.6414116,
+      "y5_shares": 1.2730925,
+      "value": 13.8655725,
+      "forever_cash_share_of_value": 0.5729769,
+      "matrix_value": 14.0582388,
+      "matrix_y5_normalized_nopat": 2.0689226,
+      "transition_operating_cash": [
+        1.5874388,
+        1.7314572,
+        1.8708543,
+        2.0020893,
+        2.1216304
+      ],
+      "y11_nopat": 2.5316173,
+      "y1_to_y5_incremental_nopat": 0.6864375,
+      "y1_to_y5_incremental_capital": 3.3400901
+    },
+    "endpoints": {
+      "low": {
+        "rate": 0.1125,
+        "y5_equity": 23.9927475,
+        "y5_operating_equity": 20.7444077,
+        "y5_financial_bridge": 3.2483399,
+        "forever_cash_share_of_value": 0.5358624
+      },
+      "high": {
+        "rate": 0.0925,
+        "y5_equity": 30.0442467,
+        "y5_operating_equity": 26.7959069,
+        "y5_financial_bridge": 3.2483399,
+        "forever_cash_share_of_value": 0.6129544
+      }
+    },
+    "alternate_cases": {
+      "structural_bear": {
+        "rate": 0.1325,
+        "value": 2.3560852,
+        "annual": [
+          {
+            "year": 2027,
+            "sales": [
+              6.984,
+              5.076,
+              2.682,
+              0.8835
+            ],
+            "growth": [
+              -0.03,
+              -0.06,
+              0.49,
+              -0.07
+            ],
+            "margin": [
+              0.071,
+              0.054,
+              0.021,
+              0.033
+            ],
+            "gross_revenue": 15.6255,
+            "nopat": 0.8176279,
+            "depreciation": 0.5600401,
+            "capex": 1.1448433,
+            "growth_capex": 0.54,
+            "working_capital_investment": 0.9020208,
+            "attributable_nwc": 3.2843007,
+            "attributable_plant": 4.1348032,
+            "quality_incident": 0.23,
+            "operating_cash": -0.8991961,
+            "parent_free_cash": 1.6985765,
+            "subsidiary_cash": 0.5788008,
+            "restricted_cash": 0.87,
+            "parent_bank_debt": 0.92,
+            "total_bank_debt": 1.3960288,
+            "cash_bond_payments": 0.0084054,
+            "bank_interest": 0.0725935,
+            "bank_draw": 0.0,
+            "intra_group_transfer": 0.0,
+            "parent_retained_profit": 3.9719886,
+            "distribution": 0.1136,
+            "owner_normalized_profit": 0.506629,
+            "wanda_payment": 0.14,
+            "restricted_cash_used": 0.53,
+            "deposit_interest": 0.040508
+          },
+          {
+            "year": 2028,
+            "sales": [
+              6.6348,
+              4.92372,
+              2.682,
+              0.8835
+            ],
+            "growth": [
+              -0.05,
+              -0.03,
+              0.0,
+              0.0
+            ],
+            "margin": [
+              0.063,
+              0.048,
+              0.023,
+              0.036
+            ],
+            "gross_revenue": 15.12402,
+            "nopat": 0.7064479,
+            "depreciation": 0.5398733,
+            "capex": 1.0130631,
+            "growth_capex": 0.43,
+            "working_capital_investment": -0.121563,
+            "attributable_nwc": 3.1627377,
+            "attributable_plant": 4.6079931,
+            "quality_incident": 0.14,
+            "operating_cash": 0.214821,
+            "parent_free_cash": 2.1786137,
+            "subsidiary_cash": 0.653366,
+            "restricted_cash": 0.42,
+            "parent_bank_debt": 0.92,
+            "total_bank_debt": 1.3960288,
+            "cash_bond_payments": 0.0168108,
+            "bank_interest": 0.0725935,
+            "bank_draw": 0.0,
+            "intra_group_transfer": 0.0150375,
+            "parent_retained_profit": 4.1778392,
+            "distribution": 0.0506629,
+            "owner_normalized_profit": 0.4770436,
+            "wanda_payment": 0.0,
+            "restricted_cash_used": 0.45,
+            "deposit_interest": 0.0298485
+          },
+          {
+            "year": 2029,
+            "sales": [
+              6.701148,
+              4.9729572,
+              2.73564,
+              0.90117
+            ],
+            "growth": [
+              0.01,
+              0.01,
+              0.02,
+              0.02
+            ],
+            "margin": [
+              0.065,
+              0.05,
+              0.026,
+              0.038
+            ],
+            "gross_revenue": 15.3109152,
+            "nopat": 0.7427365,
+            "depreciation": 0.545966,
+            "capex": 0.7696433,
+            "growth_capex": 0.18,
+            "working_capital_investment": 0.0355894,
+            "attributable_nwc": 3.1983271,
+            "attributable_plant": 4.8316704,
+            "quality_incident": 0.05,
+            "operating_cash": 0.4334699,
+            "parent_free_cash": 2.5697517,
+            "subsidiary_cash": 0.8228449,
+            "restricted_cash": 0.17,
+            "parent_bank_debt": 0.92,
+            "total_bank_debt": 1.3960288,
+            "cash_bond_payments": 0.028018,
+            "bank_interest": 0.0725935,
+            "bank_draw": 0.0,
+            "intra_group_transfer": 0.0303429,
+            "parent_retained_profit": 4.4486105,
+            "distribution": 0.0572452,
+            "owner_normalized_profit": 0.5921251,
+            "wanda_payment": 0.0,
+            "restricted_cash_used": 0.25,
+            "deposit_interest": 0.0350038
+          },
+          {
+            "year": 2030,
+            "sales": [
+              6.835171,
+              5.0724163,
+              2.7903528,
+              0.9191934
+            ],
+            "growth": [
+              0.02,
+              0.02,
+              0.02,
+              0.02
+            ],
+            "margin": [
+              0.066,
+              0.051,
+              0.027,
+              0.038
+            ],
+            "gross_revenue": 15.6171335,
+            "nopat": 0.7709212,
+            "depreciation": 0.5568853,
+            "capex": 0.7114361,
+            "growth_capex": 0.11,
+            "working_capital_investment": 0.0639665,
+            "attributable_nwc": 3.2622936,
+            "attributable_plant": 4.9862212,
+            "quality_incident": 0.0,
+            "operating_cash": 0.5524038,
+            "parent_free_cash": 2.8511519,
+            "subsidiary_cash": 1.0454992,
+            "restricted_cash": 0.05,
+            "parent_bank_debt": 0.92,
+            "total_bank_debt": 1.3960288,
+            "cash_bond_payments": 0.042027,
+            "bank_interest": 0.0725935,
+            "bank_draw": 0.0,
+            "intra_group_transfer": 0.0386683,
+            "parent_retained_profit": 4.7192694,
+            "distribution": 0.09474,
+            "owner_normalized_profit": 0.6563007,
+            "wanda_payment": 0.0,
+            "restricted_cash_used": 0.12,
+            "deposit_interest": 0.0410112
+          },
+          {
+            "year": 2031,
+            "sales": [
+              6.9718744,
+              5.1738647,
+              2.8461599,
+              0.9375773
+            ],
+            "growth": [
+              0.02,
+              0.02,
+              0.02,
+              0.02
+            ],
+            "margin": [
+              0.065,
+              0.051,
+              0.027,
+              0.038
+            ],
+            "gross_revenue": 15.9294762,
+            "nopat": 0.7793677,
+            "depreciation": 0.568023,
+            "capex": 0.7134648,
+            "growth_capex": 0.1,
+            "working_capital_investment": 0.0652459,
+            "attributable_nwc": 3.3275395,
+            "attributable_plant": 5.131663,
+            "quality_incident": 0.0,
+            "operating_cash": 0.56868,
+            "parent_free_cash": 0.490626,
+            "subsidiary_cash": 1.2778241,
+            "restricted_cash": 0.0,
+            "parent_bank_debt": 1.2905674,
+            "total_bank_debt": 1.7665962,
+            "cash_bond_payments": 3.08198,
+            "bank_interest": 0.0822282,
+            "bank_draw": 0.3705674,
+            "intra_group_transfer": 0.0398076,
+            "parent_retained_profit": 4.8453199,
+            "distribution": 0.0,
+            "owner_normalized_profit": 0.4169595,
+            "wanda_payment": 0.0,
+            "restricted_cash_used": 0.05,
+            "deposit_interest": 0.0467598
+          }
+        ],
+        "y5_per_share": 4.0426344
+      },
+      "cyclical_bear": {
+        "rate": 0.1175,
+        "value": 8.9280809,
+        "annual": [
+          {
+            "year": 2027,
+            "sales": [
+              7.74,
+              5.238,
+              2.754,
+              0.97375
+            ],
+            "growth": [
+              0.075,
+              -0.03,
+              0.53,
+              0.025
+            ],
+            "margin": [
+              0.094,
+              0.07,
+              0.039,
+              0.048
+            ],
+            "gross_revenue": 16.70575,
+            "nopat": 1.1793487,
+            "depreciation": 0.599564,
+            "capex": 1.2475291,
+            "growth_capex": 0.6,
+            "working_capital_investment": 0.7827963,
+            "attributable_nwc": 3.1650762,
+            "attributable_plant": 4.1979651,
+            "quality_incident": 0.04,
+            "operating_cash": -0.2914127,
+            "parent_free_cash": 2.0100294,
+            "subsidiary_cash": 0.9104977,
+            "restricted_cash": 0.8,
+            "parent_bank_debt": 0.92,
+            "total_bank_debt": 1.3960288,
+            "cash_bond_payments": 0.0084054,
+            "bank_interest": 0.0600292,
+            "bank_draw": 0.0,
+            "intra_group_transfer": 0.0,
+            "parent_retained_profit": 4.2855634,
+            "distribution": 0.1704,
+            "owner_normalized_profit": 1.0709141,
+            "wanda_payment": 0.14,
+            "restricted_cash_used": 0.6,
+            "deposit_interest": 0.05011
+          },
+          {
+            "year": 2028,
+            "sales": [
+              8.5914,
+              5.36895,
+              2.8917,
+              1.0175687
+            ],
+            "growth": [
+              0.11,
+              0.025,
+              0.05,
+              0.045
+            ],
+            "margin": [
+              0.099,
+              0.076,
+              0.043,
+              0.05
+            ],
+            "gross_revenue": 17.8696188,
+            "nopat": 1.3550408,
+            "depreciation": 0.6419343,
+            "capex": 1.1832891,
+            "growth_capex": 0.49,
+            "working_capital_investment": 0.2311936,
+            "attributable_nwc": 3.3962698,
+            "attributable_plant": 4.7393199,
+            "quality_incident": 0.02,
+            "operating_cash": 0.5624925,
+            "parent_free_cash": 2.6595544,
+            "subsidiary_cash": 1.0923459,
+            "restricted_cash": 0.34,
+            "parent_bank_debt": 0.92,
+            "total_bank_debt": 1.3960288,
+            "cash_bond_payments": 0.0168108,
+            "bank_interest": 0.0600292,
+            "bank_draw": 0.0,
+            "intra_group_transfer": 0.0532118,
+            "parent_retained_profit": 4.915441,
+            "distribution": 0.1606371,
+            "owner_normalized_profit": 1.2582008,
+            "wanda_payment": 0.0,
+            "restricted_cash_used": 0.46,
+            "deposit_interest": 0.0463579
+          },
+          {
+            "year": 2029,
+            "sales": [
+              9.622368,
+              5.583708,
+              3.151953,
+              1.0786229
+            ],
+            "growth": [
+              0.12,
+              0.04,
+              0.09,
+              0.06
+            ],
+            "margin": [
+              0.107,
+              0.083,
+              0.048,
+              0.055
+            ],
+            "gross_revenue": 19.4366519,
+            "nopat": 1.6087204,
+            "depreciation": 0.6976615,
+            "capex": 1.0934744,
+            "growth_capex": 0.34,
+            "working_capital_investment": 0.3015679,
+            "attributable_nwc": 3.6978377,
+            "attributable_plant": 5.1351328,
+            "quality_incident": 0.0,
+            "operating_cash": 0.9113396,
+            "parent_free_cash": 3.2247018,
+            "subsidiary_cash": 1.3939251,
+            "restricted_cash": 0.14,
+            "parent_bank_debt": 0.92,
+            "total_bank_debt": 1.3960288,
+            "cash_bond_payments": 0.028018,
+            "bank_interest": 0.0600292,
+            "bank_draw": 0.0,
+            "intra_group_transfer": 0.0862127,
+            "parent_retained_profit": 5.6780955,
+            "distribution": 0.2138941,
+            "owner_normalized_profit": 1.5206732,
+            "wanda_payment": 0.0,
+            "restricted_cash_used": 0.2,
+            "deposit_interest": 0.0573285
+          },
+          {
+            "year": 2030,
+            "sales": [
+              10.5846048,
+              5.7958889,
+              3.3883495,
+              1.1379471
+            ],
+            "growth": [
+              0.1,
+              0.038,
+              0.075,
+              0.055
+            ],
+            "margin": [
+              0.112,
+              0.088,
+              0.051,
+              0.061
+            ],
+            "gross_revenue": 20.9067903,
+            "nopat": 1.8287174,
+            "depreciation": 0.7500916,
+            "capex": 1.080099,
+            "growth_capex": 0.27,
+            "working_capital_investment": 0.2835974,
+            "attributable_nwc": 3.9814351,
+            "attributable_plant": 5.4651401,
+            "quality_incident": 0.0,
+            "operating_cash": 1.2151127,
+            "parent_free_cash": 3.8004963,
+            "subsidiary_cash": 1.8019135,
+            "restricted_cash": 0.05,
+            "parent_bank_debt": 0.92,
+            "total_bank_debt": 1.3960288,
+            "cash_bond_payments": 0.042027,
+            "bank_interest": 0.0600292,
+            "bank_draw": 0.0,
+            "intra_group_transfer": 0.1149497,
+            "parent_retained_profit": 6.5136447,
+            "distribution": 0.2889279,
+            "owner_normalized_profit": 1.7266611,
+            "wanda_payment": 0.0,
+            "restricted_cash_used": 0.09,
+            "deposit_interest": 0.0696544
+          },
+          {
+            "year": 2031,
+            "sales": [
+              11.3784502,
+              5.9755615,
+              3.5747087,
+              1.1914306
+            ],
+            "growth": [
+              0.075,
+              0.031,
+              0.055,
+              0.047
+            ],
+            "margin": [
+              0.113,
+              0.087,
+              0.05,
+              0.061
+            ],
+            "gross_revenue": 22.120151,
+            "nopat": 1.9439852,
+            "depreciation": 0.7934556,
+            "capex": 1.0569321,
+            "growth_capex": 0.2,
+            "working_capital_investment": 0.2346324,
+            "attributable_nwc": 4.2160675,
+            "attributable_plant": 5.7286166,
+            "quality_incident": 0.0,
+            "operating_cash": 1.4458764,
+            "parent_free_cash": 1.3842944,
+            "subsidiary_cash": 2.2934199,
+            "restricted_cash": 0.0,
+            "parent_bank_debt": 0.92,
+            "total_bank_debt": 1.3960288,
+            "cash_bond_payments": 3.08198,
+            "bank_interest": 0.0600292,
+            "bank_draw": 0.0,
+            "intra_group_transfer": 0.1367799,
+            "parent_retained_profit": 7.1331648,
+            "distribution": 0.3625988,
+            "owner_normalized_profit": 1.603776,
+            "wanda_payment": 0.0,
+            "restricted_cash_used": 0.05,
+            "deposit_interest": 0.0840361
+          }
+        ],
+        "y5_per_share": 14.426433
+      },
+      "bull": {
+        "rate": 0.0925,
+        "value": 22.8857152,
+        "annual": [
+          {
+            "year": 2027,
+            "sales": [
+              8.856,
+              5.7348,
+              3.204,
+              1.0735
+            ],
+            "growth": [
+              0.23,
+              0.062,
+              0.78,
+              0.13
+            ],
+            "margin": [
+              0.119,
+              0.099,
+              0.066,
+              0.071
+            ],
+            "gross_revenue": 18.8683,
+            "nopat": 1.7789401,
+            "depreciation": 0.6752115,
+            "capex": 1.5292285,
+            "growth_capex": 0.8,
+            "working_capital_investment": 0.7857765,
+            "attributable_nwc": 3.1680564,
+            "attributable_plant": 4.4040169,
+            "quality_incident": 0.0,
+            "operating_cash": 0.1391467,
+            "parent_free_cash": 2.3163383,
+            "subsidiary_cash": 1.0797484,
+            "restricted_cash": 0.69,
+            "parent_bank_debt": 0.92,
+            "total_bank_debt": 1.3960288,
+            "cash_bond_payments": 0.0084054,
+            "bank_interest": 0.048861,
+            "bank_draw": 0.0,
+            "intra_group_transfer": 0.0158627,
+            "parent_retained_profit": 4.6830102,
+            "distribution": 0.2556,
+            "owner_normalized_profit": 1.7216737,
+            "wanda_payment": 0.14,
+            "restricted_cash_used": 0.71,
+            "deposit_interest": 0.059142
+          },
+          {
+            "year": 2028,
+            "sales": [
+              10.6272,
+              6.16491,
+              3.71664,
+              1.1969525
+            ],
+            "growth": [
+              0.2,
+              0.075,
+              0.16,
+              0.115
+            ],
+            "margin": [
+              0.126,
+              0.104,
+              0.071,
+              0.077
+            ],
+            "gross_revenue": 21.7057025,
+            "nopat": 2.1745928,
+            "depreciation": 0.7752209,
+            "capex": 1.6672385,
+            "growth_capex": 0.83,
+            "working_capital_investment": 0.4845761,
+            "attributable_nwc": 3.6526325,
+            "attributable_plant": 5.2960346,
+            "quality_incident": 0.0,
+            "operating_cash": 0.797999,
+            "parent_free_cash": 3.0620381,
+            "subsidiary_cash": 1.2947906,
+            "restricted_cash": 0.18,
+            "parent_bank_debt": 0.92,
+            "total_bank_debt": 1.3960288,
+            "cash_bond_payments": 0.0168108,
+            "bank_interest": 0.048861,
+            "bank_draw": 0.0,
+            "intra_group_transfer": 0.0909719,
+            "parent_retained_profit": 5.7721982,
+            "distribution": 0.3443347,
+            "owner_normalized_profit": 2.108921,
+            "wanda_payment": 0.0,
+            "restricted_cash_used": 0.51,
+            "deposit_interest": 0.0627496
+          },
+          {
+            "year": 2029,
+            "sales": [
+              12.433824,
+              6.6087835,
+              4.2183864,
+              1.3166478
+            ],
+            "growth": [
+              0.17,
+              0.072,
+              0.135,
+              0.1
+            ],
+            "margin": [
+              0.133,
+              0.106,
+              0.075,
+              0.079
+            ],
+            "gross_revenue": 24.5776417,
+            "nopat": 2.5831064,
+            "depreciation": 0.8769186,
+            "capex": 1.6770721,
+            "growth_capex": 0.73,
+            "working_capital_investment": 0.4927572,
+            "attributable_nwc": 4.1453897,
+            "attributable_plant": 6.0961881,
+            "quality_incident": 0.0,
+            "operating_cash": 1.2901957,
+            "parent_free_cash": 3.6295187,
+            "subsidiary_cash": 1.6446279,
+            "restricted_cash": 0.07,
+            "parent_bank_debt": 0.92,
+            "total_bank_debt": 1.3960288,
+            "cash_bond_payments": 0.028018,
+            "bank_interest": 0.048861,
+            "bank_draw": 0.0,
+            "intra_group_transfer": 0.1470823,
+            "parent_retained_profit": 7.0312833,
+            "distribution": 0.4850518,
+            "owner_normalized_profit": 2.5062274,
+            "wanda_payment": 0.0,
+            "restricted_cash_used": 0.11,
+            "deposit_interest": 0.0790529
+          },
+          {
+            "year": 2030,
+            "sales": [
+              14.0502211,
+              7.0053105,
+              4.7035008,
+              1.4285628
+            ],
+            "growth": [
+              0.13,
+              0.06,
+              0.115,
+              0.085
+            ],
+            "margin": [
+              0.137,
+              0.106,
+              0.076,
+              0.08
+            ],
+            "gross_revenue": 27.1875953,
+            "nopat": 2.9239386,
+            "depreciation": 0.9686894,
+            "capex": 1.6561845,
+            "growth_capex": 0.61,
+            "working_capital_investment": 0.4443701,
+            "attributable_nwc": 4.5897598,
+            "attributable_plant": 6.7836832,
+            "quality_incident": 0.0,
+            "operating_cash": 1.7920733,
+            "parent_free_cash": 4.3596279,
+            "subsidiary_cash": 2.1342617,
+            "restricted_cash": 0.02,
+            "parent_bank_debt": 0.92,
+            "total_bank_debt": 1.3960288,
+            "cash_bond_payments": 0.042027,
+            "bank_interest": 0.048861,
+            "bank_draw": 0.0,
+            "intra_group_transfer": 0.2042964,
+            "parent_retained_profit": 8.4131491,
+            "distribution": 0.6265569,
+            "owner_normalized_profit": 2.8330506,
+            "wanda_payment": 0.0,
+            "restricted_cash_used": 0.05,
+            "deposit_interest": 0.0951146
+          },
+          {
+            "year": 2031,
+            "sales": [
+              15.4552432,
+              7.3695867,
+              5.1268159,
+              1.5285622
+            ],
+            "growth": [
+              0.1,
+              0.052,
+              0.09,
+              0.07
+            ],
+            "margin": [
+              0.137,
+              0.104,
+              0.073,
+              0.079
+            ],
+            "gross_revenue": 29.480208,
+            "nopat": 3.1530662,
+            "depreciation": 1.0493843,
+            "capex": 1.6233351,
+            "growth_capex": 0.49,
+            "working_capital_investment": 0.3901958,
+            "attributable_nwc": 4.9799556,
+            "attributable_plant": 7.357634,
+            "quality_incident": 0.0,
+            "operating_cash": 2.1889196,
+            "parent_free_cash": 2.2139951,
+            "subsidiary_cash": 2.73827,
+            "restricted_cash": 0.0,
+            "parent_bank_debt": 0.92,
+            "total_bank_debt": 1.3960288,
+            "cash_bond_payments": 3.08198,
+            "bank_interest": 0.048861,
+            "bank_draw": 0.0,
+            "intra_group_transfer": 0.2495368,
+            "parent_retained_profit": 9.6470871,
+            "distribution": 0.7365931,
+            "owner_normalized_profit": 2.8240252,
+            "wanda_payment": 0.0,
+            "restricted_cash_used": 0.02,
+            "deposit_interest": 0.11689
+          }
+        ],
+        "y5_per_share": 33.4084706
+      }
+    },
+    "fully_converted": {
+      "value": 14.1629917,
+      "y5_per_share": 21.4415683,
+      "y5_shares": 1.3862508
+    },
+    "wanda_transaction_fails": {
+      "value": 13.819549,
+      "y5_per_share": 20.8633522
+    },
+    "base_price_sensitivity_per_share": {
+      "electronic_margin_minus_1pp": -0.9587546,
+      "nwc_sales_plus_3pp": -0.3277242,
+      "extra_growth_capex_200m_y1_y3": -0.294503
+    }
+  }
 }

@@ -1,32 +1,599 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:688100",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-03T07:30:00+00:00",
   "value_range": {
-    "low": 11.025566065494672,
-    "high": 16.964527091498383,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 12.33655509969599,
+    "high": 14.83711233628881
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-11-03T07:30:00+00:00",
+    "model_as_of": "2026-12-06T20:46:15+08:00",
     "base_case_distributions_per_share": [
-      0.39049377480213837,
-      0.3840012205285303,
-      0.41830349915297643,
-      0.4524373870728974,
-      0.4818953619216684
+      0.3933200141737037,
+      0.4486337421094709,
+      0.5100182296527449,
+      0.5678800464138459,
+      0.6224495481280272
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 14.161112700818645,
-        "high": 16.78802578181431
+        "low": 17.476669672167382,
+        "high": 20.346867646610875
       }
     }
   },
-  "valuation_note": "当前主法基准11.025566065495元，核心端点来自cases/0, cases/4；辅助当前值为9.479574052868, 9.814543331533, 14.161476158060元。主法五期经营加三期过渡，资本成本10%/8.5%、稳定增长2%/2.5%；辅助十年有限增长后零增长，不平均。仅三条selected更新，未选分类/压力范围为历史诊断。",
-  "return_model_note": "D1–5及两个Y5端点均来自cases/0的同一五期现金、资产桥和股数；只改变后续资本成本0.10/0.085，成熟增长0.02。不是cases/4恢复端拼接。M0至少309.1189364999276百万元、U0至少192百万元是条件门槛，最新母现金/法定利润未核实，不表示已经融资或已经可支付。新增成交金额披露精度100元且不含费用。 信息版本为2026年11月3日，原金融预算锚为2026-11-01T00:00:00+00:00；原年度窗口与日期滚存保留，不宣称重新估算至新日期。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 2.425376297703664,
+    "cyclical_bear": 8.783020953839445,
+    "base_low": 12.33655509969599,
+    "base_high": 14.83711233628881,
+    "bull": 25.289280166151386,
+    "horizon_note": "各档使用相同起点、完全稀释股数和权益桥；订单验收、利润率、营运资本、资本开支和上划同步变化。结构性不利按集采份额与定价长期受损建模，周期性弱保留国内准入并允许交付恢复。"
+  },
+  "return_model_note": "按4.917亿完全稀释股计算，两端使用同一五笔普通股分红和各自第五年末权益，以10.75%/9.50%复算，五年后含渐进收敛及留存现金。母公司现金按半年报、已完成回购和运营留存估算，法定利润与母公司经营现金必须同时覆盖分红，预测未将激励回购当作净注销。",
+  "opening_common_equity_bridge": {
+    "working_capital": 1497.4713369299998,
+    "fixed_capital": 644.12185816,
+    "parent_cash": 30.704701169999964,
+    "subsidiary_cash": 840.41273357,
+    "parent_earnings": 1200,
+    "post_h1_buyback_cash": 235.0663,
+    "post_q3_buyback_cash": 42.8168,
+    "cash_excluded_from_equivalents": 50.775443859999996,
+    "cash_and_deposits_after_buyback": 1092.60870104,
+    "group_excess_cash": 871.1174347399999,
+    "treasury_shares_rollforward": 13.861054000000001,
+    "currently_cash_eligible_shares_estimate": 477.824121,
+    "full_diluted_shares": 491.685175
+  },
+  "paths": {
+    "structural_bear": {
+      "five_year_rows": [
+        {
+          "revenue": 2540,
+          "gross_margin": 0.3355984251968504,
+          "operating_profit": 319.02,
+          "nopat": 271.167,
+          "depreciation": 61.1915765252,
+          "capex": 82.06971836520006,
+          "working_investment": 232.52866307000022,
+          "fcfe": 17.760195089999684,
+          "working_capital": 1730,
+          "fixed_capital": 665,
+          "parent_cash": 25.229302118955076,
+          "subsidiary_cash": 858.083776707405,
+          "parent_earnings": 1359.2390241404555,
+          "dividends": 17.760195089999684,
+          "subsidiary_upstream": 0.31080341407499446,
+          "domestic_revenue": 1980,
+          "foreign_revenue": 560
+        },
+        {
+          "revenue": 2470,
+          "gross_margin": 0.32536842105263153,
+          "operating_profit": 277.54999999999984,
+          "nopat": 235.91749999999985,
+          "depreciation": 63.175000000000004,
+          "capex": 56.174999999999955,
+          "working_investment": 80,
+          "fcfe": 162.9174999999999,
+          "working_capital": 1810,
+          "fixed_capital": 658,
+          "parent_cash": 70.63221859862043,
+          "subsidiary_cash": 924.2670183313088,
+          "parent_earnings": 1452.0919406201208,
+          "dividends": 63.69772499999996,
+          "subsidiary_upstream": 2.8510562499999983,
+          "domestic_revenue": 1880,
+          "foreign_revenue": 590
+        },
+        {
+          "revenue": 2475,
+          "gross_margin": 0.3205535353535354,
+          "operating_profit": 268.6700000000002,
+          "nopat": 228.36950000000016,
+          "depreciation": 62.51,
+          "capex": 54.50999999999999,
+          "working_investment": 40,
+          "fcfe": 196.3695000000002,
+          "working_capital": 1850,
+          "fixed_capital": 650,
+          "parent_cash": 141.0379459090012,
+          "subsidiary_cash": 1002.4996153379471,
+          "parent_earnings": 1543.2976679305016,
+          "dividends": 61.65976500000005,
+          "subsidiary_upstream": 3.436466250000003,
+          "domestic_revenue": 1840,
+          "foreign_revenue": 635
+        },
+        {
+          "revenue": 2510,
+          "gross_margin": 0.3180159362549801,
+          "operating_profit": 271.12,
+          "nopat": 230.452,
+          "depreciation": 61.75,
+          "capex": 56.75,
+          "working_investment": 50,
+          "fcfe": 185.452,
+          "working_capital": 1900,
+          "fixed_capital": 645,
+          "parent_cash": 204.57964715172722,
+          "subsidiary_cash": 1078.1973999526783,
+          "parent_earnings": 1636.0893691732274,
+          "dividends": 62.22204000000001,
+          "subsidiary_upstream": 3.2454099999999997,
+          "domestic_revenue": 1830,
+          "foreign_revenue": 680
+        },
+        {
+          "revenue": 2550,
+          "gross_margin": 0.31711372549019606,
+          "operating_profit": 278.24,
+          "nopat": 236.504,
+          "depreciation": 61.275,
+          "capex": 56.27499999999998,
+          "working_investment": 25,
+          "fcfe": 216.50400000000002,
+          "working_capital": 1925,
+          "fixed_capital": 640,
+          "parent_cash": 288.10410221185134,
+          "subsidiary_cash": 1165.2797435520158,
+          "parent_earnings": 1732.6138242333516,
+          "dividends": 63.85608,
+          "subsidiary_upstream": 3.78882,
+          "domestic_revenue": 1820,
+          "foreign_revenue": 730
+        }
+      ],
+      "five_distributions_per_share": [
+        0.03612107094748115,
+        0.1295498181331173,
+        0.12540497077220206,
+        0.12654853789317524,
+        0.12987188397535068
+      ],
+      "endpoints": [
+        {
+          "discount_rate": 0.125,
+          "year_5_equity_per_share": 3.6973365409402605,
+          "current_per_share": 2.425376297703664,
+          "year_5_equity_pv_weight": 0.8459549610583431,
+          "steady_operating_value_pv_weight": 0.3013122332866596
+        }
+      ],
+      "terminal_bridge": {
+        "year_10_revenue": 2722.9700462865144,
+        "year_10_recoverable_retained_cash": 1280.5548265016605,
+        "year_11_nopat": 233.8053095165671,
+        "year_11_capex": 71.47796371502102,
+        "year_11_working_investment": 20.558423849463452,
+        "year_11_fcfe_unadjusted": 206.43946055138736,
+        "year_11_owner_fcfe": 134.18564935840178,
+        "steady_growth": 0.01
+      }
+    },
+    "cyclical_bear": {
+      "five_year_rows": [
+        {
+          "revenue": 2550,
+          "gross_margin": 0.3486666666666667,
+          "operating_profit": 389.3,
+          "nopat": 330.905,
+          "depreciation": 61.1915765252,
+          "capex": 92.06971836520006,
+          "working_investment": 162.52866307000022,
+          "fcfe": 137.49819508999968,
+          "working_capital": 1660,
+          "fixed_capital": 675,
+          "parent_cash": 17.75397232842974,
+          "subsidiary_cash": 887.24055158793,
+          "parent_earnings": 1322.43403459543,
+          "dividends": 115.81674999999998,
+          "subsidiary_upstream": 6.187418779049986,
+          "domestic_revenue": 1970,
+          "foreign_revenue": 580
+        },
+        {
+          "revenue": 2765,
+          "gross_margin": 0.35833815551537074,
+          "operating_profit": 479.2800000000001,
+          "nopat": 407.3880000000001,
+          "depreciation": 64.125,
+          "capex": 93.125,
+          "working_investment": 50,
+          "fcfe": 328.3880000000001,
+          "working_capital": 1710,
+          "fixed_capital": 704,
+          "parent_cash": 120.06578794102776,
+          "subsidiary_cash": 983.4008593101611,
+          "parent_earnings": 1480.045850208028,
+          "dividends": 142.58580000000003,
+          "subsidiary_upstream": 14.777460000000007,
+          "domestic_revenue": 2110,
+          "foreign_revenue": 655
+        },
+        {
+          "revenue": 3130,
+          "gross_margin": 0.3695814696485623,
+          "operating_profit": 605.91,
+          "nopat": 515.0235,
+          "depreciation": 66.88,
+          "capex": 117.88,
+          "working_investment": 90,
+          "fcfe": 374.0235,
+          "working_capital": 1800,
+          "fixed_capital": 755,
+          "parent_cash": 220.13599147220208,
+          "subsidiary_cash": 1092.5444638405033,
+          "parent_earnings": 1678.8160537392023,
+          "dividends": 180.25822499999998,
+          "subsidiary_upstream": 16.831057500000004,
+          "domestic_revenue": 2360,
+          "foreign_revenue": 770
+        },
+        {
+          "revenue": 3440,
+          "gross_margin": 0.37559302325581395,
+          "operating_profit": 703.8000000000001,
+          "nopat": 598.23,
+          "depreciation": 71.725,
+          "capex": 136.72500000000002,
+          "working_investment": 155,
+          "fcfe": 378.23,
+          "working_capital": 1955,
+          "fixed_capital": 820,
+          "parent_cash": 295.6187453528129,
+          "subsidiary_cash": 1204.2887363342704,
+          "parent_earnings": 1908.2988076198128,
+          "dividends": 209.38049999999998,
+          "subsidiary_upstream": 17.020350000000004,
+          "domestic_revenue": 2540,
+          "foreign_revenue": 900
+        },
+        {
+          "revenue": 3720,
+          "gross_margin": 0.3775913978494624,
+          "operating_profit": 779.6800000000002,
+          "nopat": 662.7280000000002,
+          "depreciation": 77.9,
+          "capex": 142.89999999999998,
+          "working_investment": 160,
+          "fcfe": 437.7280000000002,
+          "working_capital": 2115,
+          "fixed_capital": 885,
+          "parent_cash": 393.90996778775235,
+          "subsidiary_cash": 1332.7694186429503,
+          "parent_earnings": 2164.0900300547523,
+          "dividends": 231.95480000000003,
+          "subsidiary_upstream": 19.697760000000013,
+          "domestic_revenue": 2680,
+          "foreign_revenue": 1040
+        }
+      ],
+      "five_distributions_per_share": [
+        0.23555062444174768,
+        0.28999410039157686,
+        0.3666130974967874,
+        0.42584261361957876,
+        0.4717547158097659
+      ],
+      "endpoints": [
+        {
+          "discount_rate": 0.115,
+          "year_5_equity_per_share": 12.967839282790596,
+          "current_per_share": 8.783020953839445,
+          "year_5_equity_pv_weight": 0.8567406306293976,
+          "steady_operating_value_pv_weight": 0.47966637780987836
+        }
+      ],
+      "terminal_bridge": {
+        "year_10_revenue": 4704.601550108713,
+        "year_10_recoverable_retained_cash": 2033.3567345887095,
+        "year_11_nopat": 770.7962698896055,
+        "year_11_capex": 128.76494442647572,
+        "year_11_working_investment": 62.10074046143518,
+        "year_11_fcfe_unadjusted": 682.7261288715699,
+        "year_11_owner_fcfe": 559.8354256746873,
+        "steady_growth": 0.024
+      }
+    },
+    "base": {
+      "five_year_rows": [
+        {
+          "revenue": 2790,
+          "gross_margin": 0.3708960573476702,
+          "operating_profit": 554.9200000000001,
+          "nopat": 471.6820000000001,
+          "depreciation": 61.1915765252,
+          "capex": 107.06971836520006,
+          "working_investment": 32.52866307000022,
+          "fcfe": 393.2751950899998,
+          "working_capital": 1530,
+          "fixed_capital": 690,
+          "parent_cash": 153.93820383873978,
+          "subsidiary_cash": 929.2604500776199,
+          "parent_earnings": 1379.6864022039401,
+          "dividends": 193.38962,
+          "subsidiary_upstream": 33.03511638755999,
+          "domestic_revenue": 2140,
+          "foreign_revenue": 650
+        },
+        {
+          "revenue": 3080,
+          "gross_margin": 0.37550649350649357,
+          "operating_profit": 632.9600000000003,
+          "nopat": 538.0160000000002,
+          "depreciation": 65.55,
+          "capex": 120.54999999999995,
+          "working_investment": 120,
+          "fcfe": 363.0160000000002,
+          "working_capital": 1650,
+          "fixed_capital": 745,
+          "parent_cash": 227.37164269248228,
+          "subsidiary_cash": 1013.4212323787067,
+          "parent_earnings": 1579.1198410576826,
+          "dividends": 220.58656000000008,
+          "subsidiary_upstream": 30.493344000000015,
+          "domestic_revenue": 2320,
+          "foreign_revenue": 760
+        },
+        {
+          "revenue": 3415,
+          "gross_margin": 0.3787071742313324,
+          "operating_profit": 719.5650000000002,
+          "nopat": 611.6302500000002,
+          "depreciation": 70.775,
+          "capex": 130.77499999999998,
+          "working_investment": 140,
+          "fcfe": 411.63025000000016,
+          "working_capital": 1790,
+          "fixed_capital": 805,
+          "parent_cash": 310.73716419017705,
+          "subsidiary_cash": 1108.2886586320085,
+          "parent_earnings": 1806.4853625553772,
+          "dividends": 250.76840250000006,
+          "subsidiary_upstream": 34.57694100000001,
+          "domestic_revenue": 2515,
+          "foreign_revenue": 900
+        },
+        {
+          "revenue": 3740,
+          "gross_margin": 0.3802245989304813,
+          "operating_profit": 801.2,
+          "nopat": 681.02,
+          "depreciation": 76.475,
+          "capex": 136.47500000000002,
+          "working_investment": 160,
+          "fcfe": 461.02,
+          "working_capital": 1950,
+          "fixed_capital": 865,
+          "parent_cash": 406.5293644888396,
+          "subsidiary_cash": 1214.1646198528567,
+          "parent_earnings": 2060.67756285404,
+          "dividends": 279.21819999999997,
+          "subsidiary_upstream": 38.72568,
+          "domestic_revenue": 2690,
+          "foreign_revenue": 1050
+        },
+        {
+          "revenue": 4070,
+          "gross_margin": 0.3807714987714988,
+          "operating_profit": 878.19,
+          "nopat": 746.4615,
+          "depreciation": 82.175,
+          "capex": 142.17499999999995,
+          "working_investment": 180,
+          "fcfe": 506.4615,
+          "working_capital": 2130,
+          "fixed_capital": 925,
+          "parent_cash": 513.3666065916833,
+          "subsidiary_cash": 1330.4293785307968,
+          "parent_earnings": 2340.3148049568836,
+          "dividends": 306.049215,
+          "subsidiary_upstream": 42.542766,
+          "domestic_revenue": 2870,
+          "foreign_revenue": 1200
+        }
+      ],
+      "five_distributions_per_share": [
+        0.3933200141737037,
+        0.4486337421094709,
+        0.5100182296527449,
+        0.5678800464138459,
+        0.6224495481280272
+      ],
+      "endpoints": [
+        {
+          "discount_rate": 0.1075,
+          "year_5_equity_per_share": 17.476669672167382,
+          "current_per_share": 12.33655509969599,
+          "year_5_equity_pv_weight": 0.8502489424043671,
+          "steady_operating_value_pv_weight": 0.5093405317974944
+        },
+        {
+          "discount_rate": 0.095,
+          "year_5_equity_per_share": 20.346867646610875,
+          "current_per_share": 14.83711233628881,
+          "year_5_equity_pv_weight": 0.871119186672449,
+          "steady_operating_value_pv_weight": 0.5579265636912858
+        }
+      ],
+      "terminal_bridge": {
+        "year_10_revenue": 5201.277039055557,
+        "year_10_recoverable_retained_cash": 2295.359106149646,
+        "year_11_nopat": 886.6155755503288,
+        "year_11_capex": 134.93152894717923,
+        "year_11_working_investment": 63.66363095804036,
+        "year_11_fcfe_unadjusted": 795.7388631239498,
+        "year_11_owner_fcfe": 716.1649768115549,
+        "steady_growth": 0.024
+      }
+    },
+    "bull": {
+      "five_year_rows": [
+        {
+          "revenue": 2940,
+          "gross_margin": 0.38047619047619047,
+          "operating_profit": 618.8,
+          "nopat": 525.9799999999999,
+          "depreciation": 61.1915765252,
+          "capex": 142.06971836520006,
+          "working_investment": 52.52866307000022,
+          "fcfe": 392.5731950899997,
+          "working_capital": 1550,
+          "fixed_capital": 725,
+          "parent_cash": 129.8581048712757,
+          "subsidiary_cash": 909.337169045084,
+          "parent_earnings": 1384.686703236476,
+          "dividends": 236.69099999999997,
+          "subsidiary_upstream": 52.76183742009596,
+          "domestic_revenue": 2240,
+          "foreign_revenue": 700
+        },
+        {
+          "revenue": 3370,
+          "gross_margin": 0.3876053412462908,
+          "operating_profit": 743.44,
+          "nopat": 631.924,
+          "depreciation": 68.875,
+          "capex": 158.875,
+          "working_investment": 160,
+          "fcfe": 381.924,
+          "working_capital": 1710,
+          "fixed_capital": 815,
+          "parent_cash": 173.6261839394736,
+          "subsidiary_cash": 977.6760238117151,
+          "parent_earnings": 1595.8163023046739,
+          "dividends": 284.3658,
+          "subsidiary_upstream": 51.3305856,
+          "domestic_revenue": 2500,
+          "foreign_revenue": 870
+        },
+        {
+          "revenue": 3880,
+          "gross_margin": 0.3920721649484536,
+          "operating_profit": 884.9200000000001,
+          "nopat": 752.182,
+          "depreciation": 77.425,
+          "capex": 162.42499999999995,
+          "working_investment": 185,
+          "fcfe": 482.182,
+          "working_capital": 1895,
+          "fixed_capital": 900,
+          "parent_cash": 249.55135131462623,
+          "subsidiary_cash": 1061.5691873450792,
+          "parent_earnings": 1851.097829679826,
+          "dividends": 338.4819,
+          "subsidiary_upstream": 64.8052608,
+          "domestic_revenue": 2800,
+          "foreign_revenue": 1080
+        },
+        {
+          "revenue": 4430,
+          "gross_margin": 0.396823927765237,
+          "operating_profit": 1040.27,
+          "nopat": 884.2294999999999,
+          "depreciation": 85.5,
+          "capex": 175.5,
+          "working_investment": 205,
+          "fcfe": 589.2294999999999,
+          "working_capital": 2100,
+          "fixed_capital": 990,
+          "parent_cash": 358.57948003303085,
+          "subsidiary_cash": 1162.2229711679101,
+          "parent_earnings": 2154.8413683982303,
+          "dividends": 397.90327499999995,
+          "subsidiary_upstream": 79.1924448,
+          "domestic_revenue": 3110,
+          "foreign_revenue": 1320
+        },
+        {
+          "revenue": 5040,
+          "gross_margin": 0.3982222222222222,
+          "operating_profit": 1195.6,
+          "nopat": 1016.2599999999999,
+          "depreciation": 94.05,
+          "capex": 184.04999999999995,
+          "working_investment": 240,
+          "fcfe": 686.26,
+          "working_capital": 2340,
+          "fixed_capital": 1080,
+          "parent_cash": 492.62313675349327,
+          "subsidiary_cash": 1278.413548764261,
+          "parent_earnings": 2506.159825118693,
+          "dividends": 457.31699999999995,
+          "subsidiary_upstream": 92.233344,
+          "domestic_revenue": 3440,
+          "foreign_revenue": 1600
+        }
+      ],
+      "five_distributions_per_share": [
+        0.4813873023525673,
+        0.5783493472220308,
+        0.6884118480895829,
+        0.8092643326087673,
+        0.930101258391612
+      ],
+      "endpoints": [
+        {
+          "discount_rate": 0.09,
+          "year_5_equity_per_share": 34.85209412809559,
+          "current_per_share": 25.289280166151386,
+          "year_5_equity_pv_weight": 0.8956945276122016,
+          "steady_operating_value_pv_weight": 0.6452814610382231
+        }
+      ],
+      "terminal_bridge": {
+        "year_10_revenue": 7143.50817211864,
+        "year_10_recoverable_retained_cash": 2503.525900742985,
+        "year_11_nopat": 1375.7684922597714,
+        "year_11_capex": 183.01667936967942,
+        "year_11_working_investment": 88.72237149771354,
+        "year_11_fcfe_unadjusted": 1246.5424294261452,
+        "year_11_owner_fcfe": 1196.6807322490993,
+        "steady_growth": 0.027
+      }
+    }
+  },
+  "method_two": [
+    {
+      "multiple": 12.0,
+      "year_5_equity_per_share": 21.562109490779054,
+      "current_per_share": 14.788553276613557
+    },
+    {
+      "multiple": 14.0,
+      "year_5_equity_per_share": 24.59844874994016,
+      "current_per_share": 17.537834274313152
+    }
+  ],
+  "sensitivity": {
+    "较基准多占用期末100百万元营运资本": 12.204690975367289,
+    "基准国内毛利率各年及稳态下降2个百分点": 11.388663283919682,
+    "显性期无子公司上划": {
+      "first_five_distributions": [
+        0.3933200141737037,
+        0.4486337421094709,
+        0.5100182296527449,
+        0.5678800464138459,
+        0.6224495481280272
+      ],
+      "current_low_per_share": 12.282214624155529
+    },
+    "分配日前母公司只收到35%全年自由现金且子公司不上划": {
+      "first_five_distributions": [
+        0.2643164975808207,
+        0.4486337421094709,
+        0.5100182296527449,
+        0.5678800464138459,
+        0.6224495481280272
+      ],
+      "current_low_per_share": 12.195240927168314
+    },
+    "存单完全排除": 12.132607371106566
+  }
 }

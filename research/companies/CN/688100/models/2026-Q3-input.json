@@ -1,843 +1,383 @@
 {
   "symbol": "CN:688100",
-  "information_cutoff": "2026-11-03T07:30:00+00:00",
-  "valuation_note": "当前主法基准11.025566065495元，核心端点来自cases/0, cases/4；辅助当前值为9.479574052868, 9.814543331533, 14.161476158060元。主法五期经营加三期过渡，资本成本10%/8.5%、稳定增长2%/2.5%；辅助十年有限增长后零增长，不平均。仅三条selected更新，未选分类/压力范围为历史诊断。",
-  "return_model_note": "D1–5及两个Y5端点均来自cases/0的同一五期现金、资产桥和股数；只改变后续资本成本0.10/0.085，成熟增长0.02。不是cases/4恢复端拼接。M0至少309.1189364999276百万元、U0至少192百万元是条件门槛，最新母现金/法定利润未核实，不表示已经融资或已经可支付。新增成交金额披露精度100元且不含费用。 信息版本为2026年11月3日，原金融预算锚为2026-11-01T00:00:00+00:00；原年度窗口与日期滚存保留，不宣称重新估算至新日期。",
-  "financial_inputs": {
-    "code": "688100",
-    "event": {
-      "unit": "1000000",
-      "event_date": "2026-10-31",
-      "announcement": "1225652215",
-      "new_paid": "12887600",
-      "new_shares": "532000",
-      "registered": "491685175",
-      "old_employee_treasury": "12103054",
-      "old_pending_cancellation": "0",
-      "new_kind": "employee_treasury",
-      "old_future": "0",
-      "new_future": "0",
-      "same_plan_offset": false,
-      "event_fee_budget_rate": "0",
-      "future_fee_budget_rate": "0",
-      "fee_fact": "Disclosed consideration excludes fees, rounded to CNY100; zero additional modeled fees is not confirmation of zero actual fees. 42.8705m minimum remainder is historical diagnostic only.",
-      "old_total_consideration": null,
-      "cash_precision_CNY": "100",
-      "cash_point_status": "published rounded consideration, not exact-cent actual"
+  "report_period": "2026-Q3",
+  "as_of": "2026-12-06T20:46:15+08:00",
+  "units": "人民币百万元、百万股、人民币元/股。五期为截止后完整年度窗口，业务预算以2027至2031年近似，不滚入未披露四季度现金。",
+  "filings": {
+    "q3": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225640004.PDF",
+    "h1": "https://static.cninfo.com.cn/finalpage/2026-08-17/1225476092.PDF",
+    "fy": "https://static.cninfo.com.cn/finalpage/2026-02-28/1224988226.PDF",
+    "july_buyback": "https://static.cninfo.com.cn/finalpage/2026-07-21/1225432941.PDF",
+    "november_buyback": "https://static.cninfo.com.cn/finalpage/2026-11-28/1225691927.PDF"
+  },
+  "opening": {
+    "legal_shares": 491.685175,
+    "q3_treasury_shares": 12.103054,
+    "q3_buyback_august_plan_shares": 6.119375,
+    "november_buyback_august_plan_shares": 7.877375,
+    "q3_buyback_august_plan_cost": 157.1295,
+    "november_buyback_august_plan_cost": 199.9463,
+    "july_completed_program_cost": 50,
+    "july_program_paid_by_h1": 14.88,
+    "common_book_equity": 3535.76573953,
+    "cash_and_equivalents": 750.42550104,
+    "cash_reported": 801.2009449,
+    "structured_deposits": 60,
+    "short_term_deposits": 40,
+    "long_term_deposits_h1_inherited": 285,
+    "other_noncurrent_assets_q3": 289.3988568,
+    "other_noncurrent_financial_assets_excluded": 112.712,
+    "lease_debt": 1.4912663,
+    "minority_equity": 0,
+    "preferred_equity": 0,
+    "operating_cash_reserve": 220,
+    "parent_cash_reserve_part_of_group": 90,
+    "h1_parent_cash_equivalents": 355.77100117,
+    "h1_parent_retained_earnings": 1413.31701634,
+    "h1_parent_statutory_reserve": 245.8425875,
+    "parent_legal_earnings_budget": 1200,
+    "nw_capital_assets": {
+      "accounts_receivable": 2754.69607516,
+      "notes_receivable": 11.62023335,
+      "receivables_financing": 3.44145983,
+      "prepayments": 17.51236954,
+      "inventory": 568.20093906,
+      "contract_assets": 209.59986277
     },
-    "cases": [
-      {
-        "key": "cases/0",
-        "path": "base_cautious",
-        "financial_share_condition": 0.0,
-        "overrides": {}
-      },
-      {
-        "key": "cases/1",
-        "path": "base_cautious",
-        "financial_share_condition": 0.5,
-        "overrides": {}
-      },
-      {
-        "key": "cases/4",
-        "path": "base_recovery",
-        "financial_share_condition": 0.5,
-        "overrides": {}
-      }
-    ],
-    "original_inputs": {
-      "units": "CNY_million_except_ratios_and_shares_million",
-      "model_as_of": "2026-11-01T00:00:00Z",
-      "balance_date": "2026-09-30",
-      "period_end_dates": [
-        "2027-11-01",
-        "2028-11-01",
-        "2029-11-01",
-        "2030-11-01",
-        "2031-11-01"
-      ],
-      "snapshot_convention": "September balances proxy November opening; explicit gap_cash and gap_nwc conditions, not verified October activity",
-      "facts": {
-        "shares_million": 491.685175,
-        "treasury_shares_million": 12.103054,
-        "cash_equivalents": 750.42550104,
-        "cash_difference": 50.77544386,
-        "trading_financial": 60.0,
-        "unknown_current": 40.0,
-        "unknown_noncurrent": 289.3988568,
-        "noncurrent_financial": 112.712,
-        "investment_property": 74.96657216,
-        "bank_debt": 0.0,
-        "receivables": 2754.69607516,
-        "receivable_notes": 11.62023335,
-        "receivable_financing": 3.44145983,
-        "contract_assets": 209.59986277,
-        "inventory": 568.20093906,
-        "prepayments": 17.51236954,
-        "payables": 1576.34011661,
-        "payable_notes": 450.0793383,
-        "contract_liabilities": 41.18014787,
-        "other_current_assets": 109.37244632,
-        "other_receivables": 30.50937552,
-        "interest_receivable": 12.91844107,
-        "wages_payable": 49.15730031,
-        "taxes_payable": 26.16782315,
-        "other_payables": 66.84424462,
-        "other_current_liabilities": 4.67119346,
-        "ppe": 476.53918581,
-        "cip": 44.80380487,
-        "intangibles": 122.77886748,
-        "long_deferred": 13.23893177,
-        "mother_fy25_distributable": 1401.37015491,
-        "fy25_final_declared": 146.2361253,
-        "statutory_gap_conditional_max": 38.20396951
-      },
-      "common": {
-        "opening_operating_cash_buffer": 250.0,
-        "reference_revenue": 2700.0,
-        "cash_buffer_revenue_ratio": 0.09,
-        "cash_yield_after_tax": 0.01275,
-        "deposit_yield_after_tax": 0.01275,
-        "property_net_cash_yield": 0.07,
-        "other_financial_cash_yield": 0.0,
-        "tax_rate": 0.15,
-        "tax_surcharge_ratio": 0.0065,
-        "prepayment_revenue_ratio": 0.007,
-        "notes_revenue_ratio": 0.005,
-        "contract_asset_revenue_ratio": 0.08,
-        "contract_liability_revenue_ratio": 0.015,
-        "dividend_payout": 0.4,
-        "seed_profit_for_first_dividend": 480.0,
-        "cash_before_dividend_fraction": 0.4,
-        "mother_cash_buffer": 100.0,
-        "mother_cash_before_dividend_fraction": 0.35,
-        "mother_initial_cash": null,
-        "mother_initial_distributable": null,
-        "mother_upstream_cash": [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "mother_upstream_new_profit": [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "reserve_policy": "cap_conditional",
-        "reserve_gap": 38.20396951,
-        "unknown_financial_share_conditions": [
-          0.0,
-          0.5,
-          1.0
-        ],
-        "cash_difference_financial_share": 0.0,
-        "unknown_noncurrent_maturity_year": 3,
-        "gap_cash": 0.0,
-        "gap_nwc": 0.0,
-        "extra_commitment_payments": [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "extra_growth_capex": [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "future_buybacks": [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "transition_growth": [
-          0.05,
-          0.035,
-          0.025
-        ],
-        "terminal_fixed_capital_revenue_ratio": 0.26,
-        "terminal_maintenance_revenue_ratio": 0.018,
-        "terminal_other_operating_income_ratio": 0.005,
-        "terminal_net_working_other_ratio": 0.0,
-        "receivable_ratio_shift": 0.0
-      },
-      "paths": {
-        "base_cautious": {
-          "role": "core_operating_lower",
-          "domestic_revenue": [
-            2180,
-            2300,
-            2410,
-            2510,
-            2610
-          ],
-          "international_revenue": [
-            540,
-            600,
-            670,
-            750,
-            840
-          ],
-          "domestic_gross_margin": [
-            0.395,
-            0.398,
-            0.4,
-            0.4,
-            0.4
-          ],
-          "international_gross_margin": [
-            0.31,
-            0.315,
-            0.32,
-            0.325,
-            0.33
-          ],
-          "rd_ratio": [
-            0.098,
-            0.096,
-            0.094,
-            0.093,
-            0.092
-          ],
-          "sales_ratio": [
-            0.056,
-            0.056,
-            0.056,
-            0.056,
-            0.056
-          ],
-          "admin_ratio": [
-            0.021,
-            0.021,
-            0.021,
-            0.021,
-            0.021
-          ],
-          "credit_inventory_loss_ratio": [
-            0.012,
-            0.012,
-            0.012,
-            0.012,
-            0.012
-          ],
-          "other_operating_income": [
-            35,
-            36,
-            37,
-            38,
-            39
-          ],
-          "receivable_revenue_ratio": [
-            1.02,
-            1.0,
-            0.98,
-            0.96,
-            0.94
-          ],
-          "inventory_cost_ratio": [
-            0.34,
-            0.33,
-            0.32,
-            0.31,
-            0.3
-          ],
-          "payables_cost_ratio": [
-            1.12,
-            1.09,
-            1.06,
-            1.03,
-            1.0
-          ],
-          "maintenance_capex": [
-            55,
-            55,
-            60,
-            60,
-            65
-          ],
-          "growth_capex": [
-            40,
-            45,
-            45,
-            50,
-            50
-          ],
-          "depreciation": [
-            45,
-            49,
-            53,
-            57,
-            61
-          ],
-          "mother_operating_cash": [
-            200,
-            250,
-            285,
-            315,
-            340
-          ],
-          "mother_capex": [
-            45,
-            50,
-            50,
-            55,
-            55
-          ],
-          "mother_subsidiary_funding": [
-            20,
-            20,
-            20,
-            20,
-            20
-          ],
-          "mother_profit": [
-            280,
-            310,
-            340,
-            360,
-            380
-          ],
-          "discount_rate": 0.1,
-          "terminal_growth": 0.02,
-          "terminal_domestic_gross_margin": 0.38,
-          "terminal_international_gross_margin": 0.31,
-          "terminal_rd_ratio": 0.095,
-          "terminal_sales_ratio": 0.06,
-          "terminal_admin_ratio": 0.022,
-          "terminal_loss_ratio": 0.014,
-          "terminal_receivable_ratio": 1.0,
-          "terminal_inventory_ratio": 0.32,
-          "terminal_payables_ratio": 0.9,
-          "aux_normal_owner_cash": 330,
-          "aux_growth": 0.025
-        },
-        "base_recovery": {
-          "role": "core_operating_upper",
-          "domestic_revenue": [
-            2250,
-            2390,
-            2530,
-            2670,
-            2820
-          ],
-          "international_revenue": [
-            600,
-            680,
-            770,
-            870,
-            980
-          ],
-          "domestic_gross_margin": [
-            0.405,
-            0.408,
-            0.41,
-            0.41,
-            0.408
-          ],
-          "international_gross_margin": [
-            0.32,
-            0.325,
-            0.33,
-            0.335,
-            0.335
-          ],
-          "rd_ratio": [
-            0.095,
-            0.093,
-            0.092,
-            0.091,
-            0.09
-          ],
-          "sales_ratio": [
-            0.054,
-            0.054,
-            0.054,
-            0.054,
-            0.054
-          ],
-          "admin_ratio": [
-            0.019,
-            0.019,
-            0.019,
-            0.019,
-            0.019
-          ],
-          "credit_inventory_loss_ratio": [
-            0.01,
-            0.01,
-            0.01,
-            0.01,
-            0.01
-          ],
-          "other_operating_income": [
-            35,
-            37,
-            39,
-            41,
-            43
-          ],
-          "receivable_revenue_ratio": [
-            0.98,
-            0.96,
-            0.94,
-            0.92,
-            0.9
-          ],
-          "inventory_cost_ratio": [
-            0.33,
-            0.32,
-            0.31,
-            0.3,
-            0.29
-          ],
-          "payables_cost_ratio": [
-            1.1,
-            1.08,
-            1.06,
-            1.04,
-            1.02
-          ],
-          "maintenance_capex": [
-            55,
-            55,
-            60,
-            60,
-            65
-          ],
-          "growth_capex": [
-            40,
-            45,
-            45,
-            50,
-            50
-          ],
-          "depreciation": [
-            45,
-            49,
-            53,
-            57,
-            61
-          ],
-          "mother_operating_cash": [
-            240,
-            290,
-            330,
-            360,
-            390
-          ],
-          "mother_capex": [
-            45,
-            50,
-            50,
-            55,
-            55
-          ],
-          "mother_subsidiary_funding": [
-            20,
-            20,
-            20,
-            20,
-            20
-          ],
-          "mother_profit": [
-            320,
-            350,
-            380,
-            410,
-            440
-          ],
-          "discount_rate": 0.085,
-          "terminal_growth": 0.025,
-          "terminal_domestic_gross_margin": 0.39,
-          "terminal_international_gross_margin": 0.32,
-          "terminal_rd_ratio": 0.092,
-          "terminal_sales_ratio": 0.058,
-          "terminal_admin_ratio": 0.021,
-          "terminal_loss_ratio": 0.012,
-          "terminal_receivable_ratio": 0.98,
-          "terminal_inventory_ratio": 0.3,
-          "terminal_payables_ratio": 0.92,
-          "aux_normal_owner_cash": 400,
-          "aux_growth": 0.035
-        },
-        "cycle_delay": {
-          "inherits": "base_cautious",
-          "role": "cyclical_alternative_not_core_endpoint",
-          "domestic_revenue": [
-            2000,
-            2150,
-            2350,
-            2510,
-            2610
-          ],
-          "international_revenue": [
-            500,
-            550,
-            630,
-            720,
-            810
-          ],
-          "domestic_gross_margin": [
-            0.37,
-            0.38,
-            0.39,
-            0.4,
-            0.4
-          ],
-          "receivable_revenue_ratio": [
-            1.1,
-            1.08,
-            1.04,
-            1.0,
-            0.98
-          ],
-          "inventory_cost_ratio": [
-            0.38,
-            0.37,
-            0.35,
-            0.33,
-            0.32
-          ],
-          "growth_capex": [
-            20,
-            25,
-            35,
-            45,
-            50
-          ],
-          "mother_operating_cash": [
-            100,
-            150,
-            230,
-            290,
-            320
-          ],
-          "mother_profit": [
-            200,
-            240,
-            300,
-            340,
-            360
-          ],
-          "aux_normal_owner_cash": 280
-        },
-        "structural_price_credit": {
-          "inherits": "base_cautious",
-          "role": "structural_adverse_not_core_endpoint",
-          "domestic_revenue": [
-            2100,
-            2150,
-            2200,
-            2250,
-            2300
-          ],
-          "international_revenue": [
-            500,
-            530,
-            560,
-            590,
-            620
-          ],
-          "domestic_gross_margin": [
-            0.36,
-            0.355,
-            0.35,
-            0.35,
-            0.35
-          ],
-          "international_gross_margin": [
-            0.29,
-            0.29,
-            0.285,
-            0.285,
-            0.285
-          ],
-          "rd_ratio": [
-            0.105,
-            0.105,
-            0.105,
-            0.103,
-            0.102
-          ],
-          "sales_ratio": [
-            0.065,
-            0.065,
-            0.065,
-            0.065,
-            0.065
-          ],
-          "admin_ratio": [
-            0.024,
-            0.024,
-            0.024,
-            0.024,
-            0.024
-          ],
-          "credit_inventory_loss_ratio": [
-            0.02,
-            0.02,
-            0.02,
-            0.02,
-            0.02
-          ],
-          "other_operating_income": [
-            15,
-            15,
-            15,
-            15,
-            15
-          ],
-          "receivable_revenue_ratio": [
-            1.1,
-            1.1,
-            1.1,
-            1.1,
-            1.1
-          ],
-          "inventory_cost_ratio": [
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4
-          ],
-          "payables_cost_ratio": [
-            1.0,
-            0.95,
-            0.9,
-            0.88,
-            0.85
-          ],
-          "growth_capex": [
-            10,
-            10,
-            10,
-            10,
-            10
-          ],
-          "mother_operating_cash": [
-            110,
-            120,
-            130,
-            140,
-            150
-          ],
-          "mother_profit": [
-            120,
-            130,
-            140,
-            150,
-            160
-          ],
-          "discount_rate": 0.1,
-          "terminal_growth": 0.01,
-          "terminal_domestic_gross_margin": 0.345,
-          "terminal_international_gross_margin": 0.285,
-          "terminal_rd_ratio": 0.102,
-          "terminal_sales_ratio": 0.065,
-          "terminal_admin_ratio": 0.024,
-          "terminal_loss_ratio": 0.02,
-          "terminal_receivable_ratio": 1.1,
-          "terminal_inventory_ratio": 0.4,
-          "terminal_payables_ratio": 0.85,
-          "transition_growth_override": [
-            0.02,
-            0.015,
-            0.01
-          ],
-          "aux_normal_owner_cash": 200,
-          "aux_growth": 0.01
-        },
-        "validated_expansion": {
-          "inherits": "base_recovery",
-          "role": "conditional_upside_not_core_endpoint",
-          "domestic_revenue": [
-            2300,
-            2470,
-            2640,
-            2800,
-            2960
-          ],
-          "international_revenue": [
-            630,
-            740,
-            860,
-            990,
-            1120
-          ],
-          "domestic_gross_margin": [
-            0.41,
-            0.415,
-            0.415,
-            0.415,
-            0.41
-          ],
-          "international_gross_margin": [
-            0.33,
-            0.34,
-            0.345,
-            0.35,
-            0.35
-          ],
-          "growth_capex": [
-            50,
-            55,
-            60,
-            65,
-            70
-          ],
-          "mother_operating_cash": [
-            270,
-            330,
-            380,
-            420,
-            460
-          ],
-          "mother_profit": [
-            350,
-            390,
-            430,
-            470,
-            510
-          ],
-          "aux_normal_owner_cash": 450
-        }
-      },
-      "diagnostics": [
-        {
-          "name": "unknown_assets_financial_late_recovery",
-          "path": "base_cautious",
-          "financial_share": 1.0,
-          "common_overrides": {
-            "unknown_noncurrent_maturity_year": 7
-          }
-        },
-        {
-          "name": "all_financial_requires_additional_capacity",
-          "path": "base_cautious",
-          "financial_share": 1.0,
-          "common_overrides": {
-            "extra_growth_capex": [
-              60,
-              60,
-              40,
-              0,
-              0
-            ]
-          }
-        },
-        {
-          "name": "separate_unverified_commitment_150",
-          "path": "base_cautious",
-          "financial_share": 0.0,
-          "common_overrides": {
-            "extra_commitment_payments": [
-              75,
-              75,
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        {
-          "name": "october_gap_cash_down75",
-          "path": "base_cautious",
-          "financial_share": 0.5,
-          "common_overrides": {
-            "gap_cash": -75
-          }
-        },
-        {
-          "name": "october_collection_timing",
-          "path": "base_cautious",
-          "financial_share": 0.5,
-          "common_overrides": {
-            "gap_cash": -75,
-            "gap_nwc": 75
-          }
-        },
-        {
-          "name": "reserve_continue10pct",
-          "path": "base_cautious",
-          "financial_share": 0.5,
-          "common_overrides": {
-            "reserve_policy": "continue10pct"
-          }
-        },
-        {
-          "name": "reserve_already_cap_condition",
-          "path": "base_cautious",
-          "financial_share": 0.5,
-          "common_overrides": {
-            "reserve_gap": 0
-          }
-        },
-        {
-          "name": "cash_difference_financial",
-          "path": "base_cautious",
-          "financial_share": 0.5,
-          "common_overrides": {
-            "cash_difference_financial_share": 1.0
-          }
-        },
-        {
-          "name": "remaining_optional_buyback",
-          "path": "base_cautious",
-          "financial_share": 0.5,
-          "common_overrides": {
-            "future_buybacks": [
-              42.8705,
-              0,
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        {
-          "name": "mother_cash_zero_no_upstream",
-          "path": "base_cautious",
-          "financial_share": 0.5,
-          "common_overrides": {
-            "mother_initial_cash": 0
-          }
-        },
-        {
-          "name": "mother_cash200_conditional",
-          "path": "base_cautious",
-          "financial_share": 0.5,
-          "common_overrides": {
-            "mother_initial_cash": 200
-          }
-        },
-        {
-          "name": "group_operating_buffer350",
-          "path": "base_cautious",
-          "financial_share": 0.5,
-          "common_overrides": {
-            "opening_operating_cash_buffer": 350,
-            "cash_buffer_revenue_ratio": 0.12
-          }
-        },
-        {
-          "name": "receivable_collection_plus10pct_revenue",
-          "path": "base_cautious",
-          "financial_share": 0.5,
-          "common_overrides": {
-            "receivable_ratio_shift": 0.1
-          }
-        }
-      ]
+    "nw_capital_liabilities": {
+      "accounts_payable": 1576.34011661,
+      "notes_payable": 450.0793383,
+      "contract_liabilities": 41.18014787
+    },
+    "productive_assets": {
+      "plant": 476.53918581,
+      "construction_in_progress": 44.80380487,
+      "intangibles": 122.77886748
     }
+  },
+  "forecast": {
+    "tax_rate": 0.15,
+    "depreciation_pct_of_opening_fixed_capital": 0.095,
+    "cash_yield_after_tax": 0.014,
+    "steady_growth": 0.024,
+    "transition_years": 5,
+    "base": {
+      "domestic": [
+        2140,
+        2320,
+        2515,
+        2690,
+        2870
+      ],
+      "foreign": [
+        650,
+        760,
+        900,
+        1050,
+        1200
+      ],
+      "domestic_margin": [
+        0.39,
+        0.395,
+        0.399,
+        0.401,
+        0.402
+      ],
+      "foreign_margin": [
+        0.308,
+        0.316,
+        0.322,
+        0.327,
+        0.33
+      ],
+      "rd_ratio": [
+        0.093,
+        0.092,
+        0.091,
+        0.09,
+        0.09
+      ],
+      "other_operating_cost_ratio": [
+        0.079,
+        0.078,
+        0.077,
+        0.076,
+        0.075
+      ],
+      "working_capital": [
+        1530,
+        1650,
+        1790,
+        1950,
+        2130
+      ],
+      "fixed_capital": [
+        690,
+        745,
+        805,
+        865,
+        925
+      ],
+      "parent_fcfe_share": 0.72,
+      "parent_income_share": 0.72,
+      "subsidiary_upstream_rate": 0.3,
+      "dividend_payout_rate": 0.41,
+      "cash_recovery": 0.85,
+      "persistent_access_rate": 0.9,
+      "transition_payout_of_fcfe": 0.82,
+      "steady_net_working_capital_to_sales": 0.51,
+      "steady_fixed_capital_to_sales": 0.218,
+      "discount_rates": [
+        0.1075,
+        0.095
+      ],
+      "method_two_multiples": [
+        12.0,
+        14.0
+      ],
+      "steady_margins": {
+        "domestic_margin": 0.387,
+        "foreign_margin": 0.325,
+        "rd_ratio": 0.09,
+        "other_operating_cost_ratio": 0.081
+      }
+    },
+    "structural_bear": {
+      "domestic": [
+        1980,
+        1880,
+        1840,
+        1830,
+        1820
+      ],
+      "foreign": [
+        560,
+        590,
+        635,
+        680,
+        730
+      ],
+      "domestic_margin": [
+        0.355,
+        0.344,
+        0.338,
+        0.334,
+        0.332
+      ],
+      "foreign_margin": [
+        0.267,
+        0.266,
+        0.27,
+        0.275,
+        0.28
+      ],
+      "rd_ratio": [
+        0.104,
+        0.107,
+        0.107,
+        0.106,
+        0.104
+      ],
+      "other_operating_cost_ratio": [
+        0.106,
+        0.106,
+        0.105,
+        0.104,
+        0.104
+      ],
+      "working_capital": [
+        1730,
+        1810,
+        1850,
+        1900,
+        1925
+      ],
+      "fixed_capital": [
+        665,
+        658,
+        650,
+        645,
+        640
+      ],
+      "parent_fcfe_share": 0.65,
+      "parent_income_share": 0.65,
+      "subsidiary_upstream_rate": 0.05,
+      "dividend_payout_rate": 0.27,
+      "cash_recovery": 0.6,
+      "persistent_access_rate": 0.65,
+      "transition_payout_of_fcfe": 0.65,
+      "steady_net_working_capital_to_sales": 0.755,
+      "steady_fixed_capital_to_sales": 0.25,
+      "steady_growth": 0.01,
+      "discount_rates": [
+        0.125
+      ],
+      "steady_margins": {
+        "domestic_margin": 0.327,
+        "foreign_margin": 0.28,
+        "rd_ratio": 0.102,
+        "other_operating_cost_ratio": 0.11
+      }
+    },
+    "cyclical_bear": {
+      "domestic": [
+        1970,
+        2110,
+        2360,
+        2540,
+        2680
+      ],
+      "foreign": [
+        580,
+        655,
+        770,
+        900,
+        1040
+      ],
+      "domestic_margin": [
+        0.368,
+        0.378,
+        0.39,
+        0.396,
+        0.398
+      ],
+      "foreign_margin": [
+        0.283,
+        0.295,
+        0.307,
+        0.318,
+        0.325
+      ],
+      "rd_ratio": [
+        0.1,
+        0.097,
+        0.094,
+        0.092,
+        0.091
+      ],
+      "other_operating_cost_ratio": [
+        0.096,
+        0.088,
+        0.082,
+        0.079,
+        0.077
+      ],
+      "working_capital": [
+        1660,
+        1710,
+        1800,
+        1955,
+        2115
+      ],
+      "fixed_capital": [
+        675,
+        704,
+        755,
+        820,
+        885
+      ],
+      "parent_fcfe_share": 0.7,
+      "parent_income_share": 0.7,
+      "subsidiary_upstream_rate": 0.15,
+      "dividend_payout_rate": 0.35,
+      "cash_recovery": 0.75,
+      "persistent_access_rate": 0.82,
+      "transition_payout_of_fcfe": 0.76,
+      "steady_net_working_capital_to_sales": 0.55,
+      "steady_fixed_capital_to_sales": 0.23,
+      "discount_rates": [
+        0.115
+      ],
+      "steady_margins": {
+        "domestic_margin": 0.382,
+        "foreign_margin": 0.32,
+        "rd_ratio": 0.091,
+        "other_operating_cost_ratio": 0.083
+      }
+    },
+    "bull": {
+      "domestic": [
+        2240,
+        2500,
+        2800,
+        3110,
+        3440
+      ],
+      "foreign": [
+        700,
+        870,
+        1080,
+        1320,
+        1600
+      ],
+      "domestic_margin": [
+        0.4,
+        0.408,
+        0.411,
+        0.415,
+        0.416
+      ],
+      "foreign_margin": [
+        0.318,
+        0.329,
+        0.343,
+        0.354,
+        0.36
+      ],
+      "rd_ratio": [
+        0.094,
+        0.093,
+        0.092,
+        0.091,
+        0.091
+      ],
+      "other_operating_cost_ratio": [
+        0.076,
+        0.074,
+        0.072,
+        0.071,
+        0.07
+      ],
+      "working_capital": [
+        1550,
+        1710,
+        1895,
+        2100,
+        2340
+      ],
+      "fixed_capital": [
+        725,
+        815,
+        900,
+        990,
+        1080
+      ],
+      "parent_fcfe_share": 0.72,
+      "parent_income_share": 0.7,
+      "subsidiary_upstream_rate": 0.48,
+      "dividend_payout_rate": 0.45,
+      "cash_recovery": 0.93,
+      "persistent_access_rate": 0.96,
+      "transition_payout_of_fcfe": 0.85,
+      "steady_net_working_capital_to_sales": 0.46,
+      "steady_fixed_capital_to_sales": 0.21,
+      "steady_growth": 0.027,
+      "discount_rates": [
+        0.09
+      ],
+      "steady_margins": {
+        "domestic_margin": 0.404,
+        "foreign_margin": 0.353,
+        "rd_ratio": 0.09,
+        "other_operating_cost_ratio": 0.075
+      }
+    }
+  },
+  "assumption_basis": {
+    "operating": "H1第213–214页与FY第45页约束地区利润；回款延迟先进入净营运资本，持久降价及信用和服务成本进入经营利润。销售、管理、税金附加、经常性补助净额及信用成本统一在其他经营费用率。光模块规模化收益和新发股票均为零。",
+    "bridge": "Q3第6–8、12页货币资金与现金等价物差额不进超额现金；H1第199–200页已识别的银行存单285按Q3相近科目有条件承接。其余非流动金融资产、投资性房地产、利息应收未单独附加；模型的核心经营利润剔除本桥所加资金产生的投资收益。储备覆盖约两个月当前主要现金营业付款，母储备为同一笔储备的一部分。",
+    "parent": "H1第105–107、115–117、265页，FY第139–140、260页。起算母可调配现金以H1现金等价物扣已核半年末后回购和90经营储备作保守条件估计，不视为当前已披露余额，未从子公司推定初始额外上划。初始法定未分配利润预算较H1账面减少213，母子分配以后分别受经营现金、可上划份额及单体法定余额约束。",
+    "rates": "基准股东成本9.5%–10.75%为研究取值，计入电网客户集中、验收和上划不确定性；持久受损12.5%、周期偏弱11.5%、经营证据强化9%。终态增长1%–2.7%，显性过渡五年后按稳定的周转与固定资本比例筹资。预测未把未承诺回购转成每股增厚。 过渡期国内同质化压低地区毛利，业务体量上升仍保留部署和服务所需的销售、管理与信用成本。",
+    "method_two": "第五年正常化普通股经营净利12–14倍，低于华泰公开报告引用的2027年可比公司16.95倍，反映供应商集中和周转/资本约束。仅对经营盈利乘倍数，并加第五年同一桥所留可回收超额现金。"
   }
 }

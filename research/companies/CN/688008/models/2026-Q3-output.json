@@ -1,32 +1,873 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:688008",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-03T07:30:00+00:00",
   "value_range": {
-    "low": 53.7260314745646,
-    "high": 81.4035451152179,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 37.60083802948441,
+    "high": 54.62587388709117
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-11-03T07:30:00+00:00",
+    "model_as_of": "2026-12-06T19:04:21+08:00",
     "base_case_distributions_per_share": [
-      0.44522890197412096,
-      0.6740737472474327,
-      1.2986406917067495,
-      2.262371762301065,
-      3.0401078699859685
+      0.5746061812727205,
+      0.9102580354406345,
+      1.2666163831933503,
+      1.5412144194292583,
+      1.7416109424600499
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 87.91570342368877,
-        "high": 108.73003518191727
+        "low": 55.54624915697614,
+        "high": 79.98461658728952
       }
     }
   },
-  "valuation_note": "当前主法基准65.950246827969元，核心端点来自results/core_low, results/core_high；辅助当前值为32.231763091857元。产品/经营资本/逐主体现金为主，折现9.5%—10.5%；独立正常化盈利为辅，不平均。原Y3授股费用保持，主值仍以Y7合法盈余释放及Y10有限资本返还获批准为条件；仅六条更新。",
-  "return_model_note": "D1–5取results/base，Y5仅取continuations/core_low/core_high，前五完整状态exact；不得取results/core_low/high的不同起点。新实际付款仅借记母P，原HQ分池不改；Y3两个被否决请求原表达式及真实融资门保留。未来Y3授股/费用、H股归属、Y7盈余释放和Y10有条件资本返还仍是预测假设，不是已获批准事实。 信息版本为2026年11月3日，原金融预算锚为2026-10-30T12:00:00+00:00；原年度窗口与日期滚存保留，不宣称重新估算至新日期。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 5.957782719600159,
+    "cyclical_bear": 29.11458269513043,
+    "base_low": 37.60083802948441,
+    "base_high": 54.62587388709117,
+    "bull": 86.17010178319083,
+    "horizon_note": "同一完全稀释股数和期初普通股桥。结构受损含客户二供和份额永久减损，周期弱含备货占用与上划放缓，较乐观随新品增长增加研发、测试和周转投入。正式两端共享五年现金，采用两条第六年起的延续路径。"
+  },
+  "return_model_note": "基准五年分配共享同一经营预算、完全稀释股数与母公司法定留存约束。核心下端按10.75%、上端按9.75%折现各自独立的第五年末权益及同一组五笔每股分配。终值包括第六至第十年过渡经营和可实现净现金，未假定经常性注销。",
+  "opening_cash": {
+    "parent": 1.6,
+    "subsidiary": 8.675807879871005,
+    "earmarked": 6.8,
+    "legal": 0.15
+  },
+  "diluted_shares": 1.206955871,
+  "first_five_common": [
+    {
+      "year": 1,
+      "revenue_by_product": [
+        7.55,
+        1.0,
+        1.15,
+        0.29,
+        0.57
+      ],
+      "gross_profit_by_product": [
+        5.3152,
+        0.687,
+        0.6497499999999999,
+        0.13629999999999998,
+        0.06269999999999999
+      ],
+      "revenue": 10.56,
+      "gross_profit": 6.85095,
+      "rd": 1.48,
+      "operating_cost": 0.9926400000000001,
+      "ebit_after_tax": 3.852912800000001,
+      "capex": 0.6864,
+      "dep": 0.25344,
+      "nwc": 2.1648,
+      "free_cash": 2.855152800000001,
+      "specified_rd_funding": 0.65,
+      "strategic_cost": 0.3,
+      "nonrecurring_cash_cost": 0.0,
+      "upstream": 1.3110861657600004,
+      "withholding_and_remit": 0.04588801580160002,
+      "Hengqin_parent_payments": 0.2,
+      "distribution": 0.6935243040000001,
+      "cash": {
+        "parent": 2.4856013499584,
+        "subsidiary": 10.355947010111006,
+        "earmarked": 5.85,
+        "legal": 1.2193259045625602
+      }
+    },
+    {
+      "year": 2,
+      "revenue_by_product": [
+        8.68,
+        1.47,
+        1.49,
+        0.42,
+        0.57
+      ],
+      "gross_profit_by_product": [
+        6.04996,
+        1.0010700000000001,
+        0.841105,
+        0.20285999999999998,
+        0.064125
+      ],
+      "revenue": 12.629999999999999,
+      "gross_profit": 8.15912,
+      "rd": 1.77,
+      "operating_cost": 1.18722,
+      "ebit_after_tax": 4.577672,
+      "capex": 0.82095,
+      "dep": 0.30312,
+      "nwc": 2.5891499999999996,
+      "free_cash": 3.635492,
+      "specified_rd_funding": 0.83,
+      "strategic_cost": 0.31,
+      "nonrecurring_cash_cost": 0.0,
+      "upstream": 1.6694179264000002,
+      "withholding_and_remit": 0.058429627424000014,
+      "Hengqin_parent_payments": 0.18,
+      "distribution": 1.0986412799999998,
+      "cash": {
+        "parent": 3.472336928934401,
+        "subsidiary": 12.497632523711006,
+        "earmarked": 4.71,
+        "legal": 2.31215695764096
+      }
+    },
+    {
+      "year": 3,
+      "revenue_by_product": [
+        9.65,
+        2.05,
+        1.87,
+        0.54,
+        0.57
+      ],
+      "gross_profit_by_product": [
+        6.6585,
+        1.38375,
+        1.05468,
+        0.26784,
+        0.06554999999999998
+      ],
+      "revenue": 14.68,
+      "gross_profit": 9.43032,
+      "rd": 2.06,
+      "operating_cost": 1.37992,
+      "ebit_after_tax": 5.271552,
+      "capex": 0.9542,
+      "dep": 0.35232,
+      "nwc": 3.0094,
+      "free_cash": 4.249421999999999,
+      "specified_rd_funding": 1.02,
+      "strategic_cost": 0.26,
+      "nonrecurring_cash_cost": 0.0,
+      "upstream": 1.9513345824,
+      "withholding_and_remit": 0.06829671038400001,
+      "Hengqin_parent_payments": 0.12,
+      "distribution": 1.5287500799999998,
+      "cash": {
+        "parent": 4.4715206809504,
+        "subsidiary": 15.050823981311007,
+        "earmarked": 3.4299999999999997,
+        "legal": 3.33213238645536
+      }
+    },
+    {
+      "year": 4,
+      "revenue_by_product": [
+        10.45,
+        2.57,
+        2.13,
+        0.65,
+        0.56
+      ],
+      "gross_profit_by_product": [
+        7.13735,
+        1.71933,
+        1.2002549999999996,
+        0.33085000000000003,
+        0.0658
+      ],
+      "revenue": 16.36,
+      "gross_profit": 10.453584999999999,
+      "rd": 2.31,
+      "operating_cost": 1.5378399999999999,
+      "ebit_after_tax": 5.813055599999998,
+      "capex": 1.0634,
+      "dep": 0.39264,
+      "nwc": 3.3537999999999997,
+      "free_cash": 4.797895599999999,
+      "specified_rd_funding": 1.13,
+      "strategic_cost": 0.0,
+      "nonrecurring_cash_cost": 0.0,
+      "upstream": 2.2031936595199997,
+      "withholding_and_remit": 0.0771117780832,
+      "Hengqin_parent_payments": 0.08,
+      "distribution": 1.8601777919999996,
+      "cash": {
+        "parent": 5.5210459783872,
+        "subsidiary": 17.911904713791003,
+        "earmarked": 2.3,
+        "legal": 4.327143294948479
+      }
+    },
+    {
+      "year": 5,
+      "revenue_by_product": [
+        11.0,
+        3.02,
+        2.4,
+        0.76,
+        0.55
+      ],
+      "gross_profit_by_product": [
+        7.436000000000001,
+        2.00226,
+        1.3511999999999997,
+        0.39672,
+        0.066
+      ],
+      "revenue": 17.73,
+      "gross_profit": 11.252180000000001,
+      "rd": 2.56,
+      "operating_cost": 1.66662,
+      "ebit_after_tax": 6.1824928,
+      "capex": 1.15245,
+      "dep": 0.42552,
+      "nwc": 3.6346499999999997,
+      "free_cash": 5.1747128,
+      "specified_rd_funding": 1.2,
+      "strategic_cost": 0.0,
+      "nonrecurring_cash_cost": 0.0,
+      "upstream": 2.37622811776,
+      "withholding_and_remit": 0.08316798412160001,
+      "Hengqin_parent_payments": 0.06,
+      "distribution": 2.102047552,
+      "cash": {
+        "parent": 6.583506864025599,
+        "subsidiary": 20.978941092031004,
+        "earmarked": 1.0999999999999999,
+        "legal": 5.290413696823039
+      }
+    }
+  ],
+  "primary": {
+    "structural_bear": {
+      "current_value": 5.957782719600159,
+      "year_5_equity": 8.528129630889099,
+      "distribution_per_share": [
+        0.3469419927118447,
+        0.35684449850113875,
+        0.3667470042904328,
+        0.376649510079727,
+        0.38655201586902105
+      ],
+      "rate": 0.128,
+      "g": 0.015,
+      "year_5": {
+        "year": 5,
+        "revenue_by_product": [
+          6.5,
+          0.84,
+          0.65,
+          0.17,
+          0.48
+        ],
+        "gross_profit_by_product": [
+          3.5425000000000004,
+          0.4284,
+          0.28600000000000003,
+          0.068,
+          0.043199999999999995
+        ],
+        "revenue": 8.64,
+        "gross_profit": 4.3681,
+        "rd": 1.3392000000000002,
+        "operating_cost": 1.0540800000000001,
+        "ebit_after_tax": 1.7279675,
+        "capex": 0.65664,
+        "dep": 0.24192000000000002,
+        "nwc": 2.0304,
+        "free_cash": 1.2756474999999998,
+        "specified_rd_funding": 0.52,
+        "strategic_cost": 0.4,
+        "nonrecurring_cash_cost": 0.0,
+        "upstream": 0.4337201499999999,
+        "withholding_and_remit": 0.023854608249999996,
+        "Hengqin_parent_payments": 0.15,
+        "distribution": 0.46655122500000007,
+        "cash": {
+          "parent": 1.0537519675,
+          "subsidiary": 13.738495129871005,
+          "earmarked": 2.1999999999999993,
+          "legal": 0.4397250457500002
+        }
+      },
+      "year_10": {
+        "year": 10,
+        "revenue_by_product": [
+          6.9,
+          1.1,
+          0.8,
+          0.25,
+          0.43
+        ],
+        "gross_profit_by_product": [
+          3.6570000000000005,
+          0.561,
+          0.35200000000000004,
+          0.1025,
+          0.0387
+        ],
+        "revenue": 9.48,
+        "gross_profit": 4.711200000000001,
+        "rd": 1.4694,
+        "operating_cost": 1.15656,
+        "ebit_after_tax": 1.8245850000000006,
+        "capex": 0.72048,
+        "dep": 0.26544,
+        "nwc": 2.2278,
+        "free_cash": 1.3300650000000007,
+        "specified_rd_funding": 0.11999999999999922,
+        "strategic_cost": 0.0,
+        "nonrecurring_cash_cost": 0.0,
+        "upstream": 0.4522221000000003,
+        "withholding_and_remit": 0.024872215500000017,
+        "Hengqin_parent_payments": 0.15,
+        "distribution": 0.4926379500000002,
+        "cash": {
+          "parent": 0.9747005485000007,
+          "subsidiary": 19.274593829871,
+          "earmarked": 0.0,
+          "legal": 1.1252934586500003
+        }
+      },
+      "steady_operating_cash": {
+        "revenue_by_product": [
+          7.0035,
+          1.1165,
+          0.8119999999999999,
+          0.25375,
+          0.43644999999999995
+        ],
+        "gross_profit_by_product": [
+          3.711855,
+          0.569415,
+          0.35728,
+          0.10403749999999998,
+          0.039280499999999996
+        ],
+        "revenue": 9.6222,
+        "gross_profit": 4.781868,
+        "rd": 1.4914409999999998,
+        "operating_cost": 1.1739084,
+        "ebit_after_tax": 1.8519537750000001,
+        "capex": 0.7312871999999999,
+        "dep": 0.2694216,
+        "nwc": 2.261217,
+        "free_cash": 1.3566711750000002
+      },
+      "steady_ordinary_cash": 0.9050033812500002,
+      "ongoing_value_at_year_10": 8.008879480088497,
+      "cash_recovery_at_year_10": 7.682510279572115,
+      "year_5_equity_pv_share": 0.7838331639223708,
+      "steady_business_value_pv_share": 0.33396788775028957
+    },
+    "cyclical_bear": {
+      "current_value": 29.11458269513043,
+      "year_5_equity": 43.73248805054203,
+      "distribution_per_share": [
+        0.6845035089505772,
+        0.7705781480920441,
+        0.9230929906102593,
+        1.0559779814054198,
+        1.136489226290859
+      ],
+      "rate": 0.111,
+      "g": 0.024,
+      "year_5": {
+        "year": 5,
+        "revenue_by_product": [
+          9.5,
+          2.47,
+          1.82,
+          0.56,
+          0.53
+        ],
+        "gross_profit_by_product": [
+          6.2225,
+          1.5635100000000002,
+          0.9664200000000001,
+          0.26936000000000004,
+          0.058300000000000005
+        ],
+        "revenue": 14.88,
+        "gross_profit": 9.08009,
+        "rd": 2.1576,
+        "operating_cost": 1.54752,
+        "ebit_after_tax": 4.729973599999999,
+        "capex": 0.95232,
+        "dep": 0.37200000000000005,
+        "nwc": 3.36288,
+        "free_cash": 3.922785759999999,
+        "specified_rd_funding": 0.85,
+        "strategic_cost": 0.3,
+        "nonrecurring_cash_cost": 0.0,
+        "upstream": 1.6605152122079996,
+        "withholding_and_remit": 0.06642060848831999,
+        "Hengqin_parent_payments": 0.11,
+        "distribution": 1.3716923439999997,
+        "cash": {
+          "parent": 4.12537434450468,
+          "subsidiary": 18.988498603115968,
+          "earmarked": 1.050000000000001,
+          "legal": 2.995866967259012
+        }
+      },
+      "year_10": {
+        "year": 10,
+        "revenue_by_product": [
+          12.3,
+          3.6,
+          2.63,
+          0.93,
+          0.5
+        ],
+        "gross_profit_by_product": [
+          7.995000000000001,
+          2.286,
+          1.4202000000000001,
+          0.4557,
+          0.055
+        ],
+        "revenue": 19.96,
+        "gross_profit": 12.211900000000002,
+        "rd": 2.8942,
+        "operating_cost": 2.07584,
+        "ebit_after_tax": 6.372836800000003,
+        "capex": 1.2774400000000001,
+        "dep": 0.49900000000000005,
+        "nwc": 4.510960000000001,
+        "free_cash": 5.364780800000001,
+        "specified_rd_funding": 0.0,
+        "strategic_cost": 0.0,
+        "nonrecurring_cash_cost": 0.0,
+        "upstream": 2.2709117126400002,
+        "withholding_and_remit": 0.09083646850560001,
+        "Hengqin_parent_payments": 0.11,
+        "distribution": 1.8481226720000006,
+        "cash": {
+          "parent": 9.082879839222121,
+          "subsidiary": 29.772946915851975,
+          "earmarked": 0.0,
+          "legal": 7.834361896184712
+        }
+      },
+      "steady_operating_cash": {
+        "revenue_by_product": [
+          12.5952,
+          3.6864000000000003,
+          2.69312,
+          0.95232,
+          0.512
+        ],
+        "gross_profit_by_product": [
+          8.18688,
+          2.3408640000000003,
+          1.4542848000000002,
+          0.4666368,
+          0.05632
+        ],
+        "revenue": 20.439040000000002,
+        "gross_profit": 12.504985600000001,
+        "rd": 2.9636608,
+        "operating_cost": 2.1256601600000002,
+        "ebit_after_tax": 6.525784883200001,
+        "capex": 1.3080985600000001,
+        "dep": 0.5109760000000001,
+        "nwc": 4.6192230400000005,
+        "free_cash": 5.620399283200001
+      },
+      "steady_ordinary_cash": 4.9042553620480005,
+      "ongoing_value_at_year_10": 56.37075128790806,
+      "cash_recovery_at_year_10": 22.754181054656453,
+      "year_5_equity_pv_share": 0.8874079636444139,
+      "steady_business_value_pv_share": 0.5599010375520139
+    },
+    "base_low": {
+      "current_value": 37.60083802948441,
+      "year_5_equity": 55.54624915697614,
+      "distribution_per_share": [
+        0.5746061812727205,
+        0.9102580354406345,
+        1.2666163831933503,
+        1.5412144194292583,
+        1.7416109424600499
+      ],
+      "rate": 0.1075,
+      "g": 0.025,
+      "year_5": {
+        "year": 5,
+        "revenue_by_product": [
+          11.0,
+          3.02,
+          2.4,
+          0.76,
+          0.55
+        ],
+        "gross_profit_by_product": [
+          7.436000000000001,
+          2.00226,
+          1.3511999999999997,
+          0.39672,
+          0.066
+        ],
+        "revenue": 17.73,
+        "gross_profit": 11.252180000000001,
+        "rd": 2.56,
+        "operating_cost": 1.66662,
+        "ebit_after_tax": 6.1824928,
+        "capex": 1.15245,
+        "dep": 0.42552,
+        "nwc": 3.6346499999999997,
+        "free_cash": 5.1747128,
+        "specified_rd_funding": 1.2,
+        "strategic_cost": 0.0,
+        "nonrecurring_cash_cost": 0.0,
+        "upstream": 2.37622811776,
+        "withholding_and_remit": 0.08316798412160001,
+        "Hengqin_parent_payments": 0.06,
+        "distribution": 2.102047552,
+        "cash": {
+          "parent": 6.583506864025599,
+          "subsidiary": 20.978941092031004,
+          "earmarked": 1.0999999999999999,
+          "legal": 5.290413696823039
+        }
+      },
+      "year_10": {
+        "year": 10,
+        "revenue_by_product": [
+          13.1,
+          4.02,
+          3.1,
+          1.0,
+          0.48
+        ],
+        "gross_profit_by_product": [
+          8.5412,
+          2.5768199999999997,
+          1.6709,
+          0.49,
+          0.0528
+        ],
+        "revenue": 21.7,
+        "gross_profit": 13.331719999999999,
+        "rd": 3.1247999999999996,
+        "operating_cost": 2.1049,
+        "ebit_after_tax": 7.1297776,
+        "capex": 1.3888,
+        "dep": 0.5208,
+        "nwc": 4.5569999999999995,
+        "free_cash": 6.0950376,
+        "specified_rd_funding": 0.0,
+        "strategic_cost": 0.0,
+        "nonrecurring_cash_cost": 0.0,
+        "upstream": 2.8488205742400003,
+        "withholding_and_remit": 0.09970872009840002,
+        "Hengqin_parent_payments": 0.055,
+        "distribution": 3.137102144,
+        "cash": {
+          "parent": 9.63399023305992,
+          "subsidiary": 32.23233083518301,
+          "earmarked": 0.0,
+          "legal": 7.599815194073926
+        }
+      },
+      "steady_operating_cash": {
+        "revenue_by_product": [
+          13.427499999999998,
+          4.120499999999999,
+          3.1774999999999998,
+          1.025,
+          0.49199999999999994
+        ],
+        "gross_profit_by_product": [
+          8.754729999999999,
+          2.6412404999999994,
+          1.7126725,
+          0.50225,
+          0.054119999999999994
+        ],
+        "revenue": 22.242499999999996,
+        "gross_profit": 13.665012999999998,
+        "rd": 3.2029199999999993,
+        "operating_cost": 2.1575225,
+        "ebit_after_tax": 7.308022040000001,
+        "capex": 1.4235199999999997,
+        "dep": 0.53382,
+        "nwc": 4.670924999999999,
+        "free_cash": 6.304397040000002
+      },
+      "steady_ordinary_cash": 5.6244573360000025,
+      "ongoing_value_at_year_10": 68.17524043636368,
+      "cash_recovery_at_year_10": 25.235896172198487,
+      "year_5_equity_pv_share": 0.8866220728015337,
+      "steady_business_value_pv_share": 0.5411285068307138
+    },
+    "base_high": {
+      "current_value": 54.62587388709117,
+      "year_5_equity": 79.98461658728952,
+      "distribution_per_share": [
+        0.5746061812727205,
+        0.9102580354406345,
+        1.2666163831933503,
+        1.5412144194292583,
+        1.7416109424600499
+      ],
+      "rate": 0.0975,
+      "g": 0.03,
+      "year_5": {
+        "year": 5,
+        "revenue_by_product": [
+          11.0,
+          3.02,
+          2.4,
+          0.76,
+          0.55
+        ],
+        "gross_profit_by_product": [
+          7.436000000000001,
+          2.00226,
+          1.3511999999999997,
+          0.39672,
+          0.066
+        ],
+        "revenue": 17.73,
+        "gross_profit": 11.252180000000001,
+        "rd": 2.56,
+        "operating_cost": 1.66662,
+        "ebit_after_tax": 6.1824928,
+        "capex": 1.15245,
+        "dep": 0.42552,
+        "nwc": 3.6346499999999997,
+        "free_cash": 5.1747128,
+        "specified_rd_funding": 1.2,
+        "strategic_cost": 0.0,
+        "nonrecurring_cash_cost": 0.0,
+        "upstream": 2.37622811776,
+        "withholding_and_remit": 0.08316798412160001,
+        "Hengqin_parent_payments": 0.06,
+        "distribution": 2.102047552,
+        "cash": {
+          "parent": 6.583506864025599,
+          "subsidiary": 20.978941092031004,
+          "earmarked": 1.0999999999999999,
+          "legal": 5.290413696823039
+        }
+      },
+      "year_10": {
+        "year": 10,
+        "revenue_by_product": [
+          14.3,
+          4.75,
+          3.68,
+          1.35,
+          0.53
+        ],
+        "gross_profit_by_product": [
+          9.595300000000002,
+          3.1587500000000004,
+          2.116,
+          0.6966000000000001,
+          0.0636
+        ],
+        "revenue": 24.61,
+        "gross_profit": 15.630250000000002,
+        "rd": 3.5192299999999994,
+        "operating_cost": 2.33795,
+        "ebit_after_tax": 8.600301600000003,
+        "capex": 1.67348,
+        "dep": 0.59064,
+        "nwc": 5.06966,
+        "free_cash": 7.234005600000004,
+        "specified_rd_funding": 0.0,
+        "strategic_cost": 0.0,
+        "nonrecurring_cash_cost": 0.0,
+        "upstream": 3.4998119092800017,
+        "withholding_and_remit": 0.10499435727840005,
+        "Hengqin_parent_payments": 0.055,
+        "distribution": 4.2141477840000015,
+        "cash": {
+          "parent": 8.33587200393648,
+          "subsidiary": 32.81551770452701,
+          "earmarked": 0.0,
+          "legal": 6.25576901682283
+        }
+      },
+      "steady_operating_cash": {
+        "revenue_by_product": [
+          14.729000000000001,
+          4.8925,
+          3.7904000000000004,
+          1.3905,
+          0.5459
+        ],
+        "gross_profit_by_product": [
+          9.883159000000001,
+          3.2535125000000003,
+          2.17948,
+          0.7174980000000001,
+          0.06550800000000001
+        ],
+        "revenue": 25.348300000000002,
+        "gross_profit": 16.0991575,
+        "rd": 3.6248069,
+        "operating_cost": 2.4080885000000003,
+        "ebit_after_tax": 8.858310648000002,
+        "capex": 1.7236844000000002,
+        "dep": 0.6083592000000001,
+        "nwc": 5.2217498,
+        "free_cash": 7.590895648000001
+      },
+      "steady_ordinary_cash": 7.0837419091200005,
+      "ongoing_value_at_year_10": 104.94432457955556,
+      "cash_recovery_at_year_10": 26.30933188605929,
+      "year_5_equity_pv_share": 0.9195713351912327,
+      "steady_business_value_pv_share": 0.6278037106601148
+    },
+    "bull": {
+      "current_value": 86.17010178319083,
+      "year_5_equity": 119.39392337662984,
+      "distribution_per_share": [
+        1.6260131823825397,
+        2.103003861687997,
+        2.579994540993455,
+        3.0569852202989116,
+        3.533975899604368
+      ],
+      "rate": 0.093,
+      "g": 0.034,
+      "year_5": {
+        "year": 5,
+        "revenue_by_product": [
+          13.3,
+          4.5,
+          3.65,
+          1.16,
+          0.55
+        ],
+        "gross_profit_by_product": [
+          9.5361,
+          3.195,
+          2.3141,
+          0.6553999999999999,
+          0.07150000000000001
+        ],
+        "revenue": 23.16,
+        "gross_profit": 15.772099999999998,
+        "rd": 3.49716,
+        "operating_cost": 2.17704,
+        "ebit_after_tax": 8.886151999999997,
+        "capex": 1.76016,
+        "dep": 0.5790000000000001,
+        "nwc": 5.00256,
+        "free_cash": 7.043167999999997,
+        "specified_rd_funding": 1.0799999999999996,
+        "strategic_cost": 0.0,
+        "nonrecurring_cash_cost": 0.0,
+        "upstream": 3.580746611199998,
+        "withholding_and_remit": 0.10026090511359995,
+        "Hengqin_parent_payments": 0.09,
+        "distribution": 4.265352959999999,
+        "cash": {
+          "parent": 2.226206679185921,
+          "subsidiary": 21.929570344511006,
+          "earmarked": 0.0,
+          "legal": 0.816422872067327
+        }
+      },
+      "year_10": {
+        "year": 10,
+        "revenue_by_product": [
+          17.8,
+          6.4,
+          5.8,
+          2.25,
+          0.53
+        ],
+        "gross_profit_by_product": [
+          12.2464,
+          4.4479999999999995,
+          3.596,
+          1.215,
+          0.0636
+        ],
+        "revenue": 32.78,
+        "gross_profit": 21.569,
+        "rd": 4.94978,
+        "operating_cost": 3.0813200000000003,
+        "ebit_after_tax": 11.913352,
+        "capex": 2.49128,
+        "dep": 0.8195000000000001,
+        "nwc": 7.0804800000000006,
+        "free_cash": 9.825987999999999,
+        "specified_rd_funding": 0.0,
+        "strategic_cost": 0.0,
+        "nonrecurring_cash_cost": 0.0,
+        "upstream": 4.995532299199999,
+        "withholding_and_remit": 0.13987490437759997,
+        "Hengqin_parent_payments": 0.09,
+        "distribution": 5.71840896,
+        "cash": {
+          "parent": 5.821350136480005,
+          "subsidiary": 35.70507903987101,
+          "earmarked": 0.0,
+          "legal": 3.4129585228319996
+        }
+      },
+      "steady_operating_cash": {
+        "revenue_by_product": [
+          18.4052,
+          6.6176,
+          5.9972,
+          2.3265000000000002,
+          0.5480200000000001
+        ],
+        "gross_profit_by_product": [
+          12.6627776,
+          4.599232,
+          3.718264,
+          1.2563100000000003,
+          0.0657624
+        ],
+        "revenue": 33.89452,
+        "gross_profit": 22.302346,
+        "rd": 5.11807252,
+        "operating_cost": 3.18608488,
+        "ebit_after_tax": 12.318405968000002,
+        "capex": 2.57598352,
+        "dep": 0.8473630000000001,
+        "nwc": 7.3212163199999996,
+        "free_cash": 10.349049128000004
+      },
+      "steady_ordinary_cash": 9.848687162880005,
+      "ongoing_value_at_year_10": 166.9269010657628,
+      "cash_recovery_at_year_10": 27.151408912332162,
+      "year_5_equity_pv_share": 0.8882287127556436,
+      "steady_business_value_pv_share": 0.6595940265443346
+    }
+  },
+  "earnings_matrix": {
+    "base_low": {
+      "terminal_multiple": 13.0,
+      "year_5_value": 81.43462402647926,
+      "current_value": 53.13851592996357
+    },
+    "base_high": {
+      "terminal_multiple": 16.0,
+      "year_5_value": 96.80177940112675,
+      "current_value": 65.18748285609554
+    }
+  },
+  "sensitivity": {
+    "base_low": {
+      "discount_plus_1pp": 32.69714413163986,
+      "all_terminal_gross_margins_minus_5pp": 33.742769797160385,
+      "terminal_existing_sub_cash_recovery_minus_30pp": 35.09441686581974
+    },
+    "base_high": {
+      "discount_plus_1pp": 46.22533102878315,
+      "all_terminal_gross_margins_minus_5pp": 48.711937431966305,
+      "terminal_existing_sub_cash_recovery_minus_30pp": 51.817350285543085
+    }
+  }
 }

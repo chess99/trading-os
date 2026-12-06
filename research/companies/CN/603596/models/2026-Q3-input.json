@@ -1,309 +1,539 @@
 {
   "symbol": "CN:603596",
-  "information_cutoff": "2026-10-31T23:59:59+08:00",
-  "valuation_note": "主法为归属FCFF十年加两月短桩DCF，JV股权现金与金融/债务桥另列；基准18.00元，核心两端保持base经营/资本/归属及到期偿债，只将名义经营资本成本设10.5%/8.5%，永续增长2.5%。电控2027—31增长18/15/12/9/6%，EBIT率约11%后逐步衰减至9%；维护1.10倍D&A、核心NWC23%，5年后继续投入。辅法当前资本经济利润支持15.73元，差12.62%，不平均；主法终端现值占经营价值56.89%。结构压力8.95元和转股/回售不纳核心端点。金融NCI、母子分池和豫北预算是估计而非精确披露。",
-  "return_model_note": "D为2027—2031日历年度实际现金分配预算，按897641828个截止时点经济股；先有2026年末两月短桩，因此2031-12-31终值实际距起点5年2个月，年度V1展示不是恰好五周年。终值沿同base经营和已分配/偿债后的现金状态，r10.5%/8.5%给22.47—28.72元，中枢25.15元；中枢未来经营194.85亿元、JV2.82亿元、净金融28.07亿元，未重复计已付D。2031到期付面值110%含末息，基准无转股增发；若转换须同时取消偿本并增股，独立变体约977328802经济股。已批未实施10转4.2财富中性；员工回购不计D或永久缩股。派息率18%递增至25%，受母体RE、现金、偿债缓冲及用途限制；母体75/25初始分池、上划和0.85十亿元专项余额均属预算，非董事会承诺。未提供三年终值或现价IRR。",
-  "financial_inputs": {
-    "budget": {
-      "schema": "bethel-minimal-static-v2",
-      "task_id": "bethel-2026-Q3",
-      "symbol": "CN:603596",
-      "cutoff": "2026-10-31T23:59:59+08:00",
-      "units": "CNY billion; shares count; per-share outputs CNY",
-      "valuation_date": "2026-10-31",
-      "balance_date": "2026-09-30",
-      "stub_year_fraction": 0.16666666666666666,
-      "first_forecast_year": 2027,
-      "explicit_years": 10,
-      "holder_years": 5,
-      "operating_discount_rate": 0.095,
-      "debt_discount_rate": 0.04,
-      "terminal_growth": 0.025,
-      "tax_rate": 0.16,
-      "shares": 897641828,
-      "pending_bonus_factor": 1.42,
-      "other_operating_profit_2026": 0.2,
-      "other_operating_growth": 0.025,
-      "other_operating_margin_taxed": true,
-      "da_rate": 0.032,
-      "maintenance_da_multiple": 1.1,
-      "incremental_ppe_ratio": [
-        0.2,
-        0.2,
-        0.2,
-        0.2,
-        0.2,
-        0.22,
-        0.24,
-        0.26,
-        0.28,
-        0.3
+  "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-06T19:32:20+08:00",
+  "unit": "CNY billion, billion ordinary shares, rates as decimals",
+  "sources": {
+    "q3": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225645419.PDF",
+    "h1": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225521940.PDF",
+    "fy": "https://www.btl-auto.com/upload/2026-04/15/2025nianniandubaogao.pdf",
+    "distribution": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-04/603596_20261104_VPZZ.pdf",
+    "bond": "https://static.cninfo.com.cn/finalpage/2025-06-27/1224000383.PDF",
+    "put": "https://static.cninfo.com.cn/finalpage/2026-12-04/1225706661.PDF",
+    "funding_change": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-30/603596_20261030_75DU.pdf",
+    "wanda": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-26/603596_20261126_JMMI.pdf",
+    "wanda_review": "https://scjgj.sh.gov.cn/1571/20261204/2c984ad6a21a8c5901a2404226586528.html",
+    "buyback": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12734467&stockid=603596",
+    "hk": "https://www1.hkexnews.hk/app/sehk/2026/108559/2026052100338.htm",
+    "risk_free": "https://yield.chinabond.com.cn/cbweb-czb-web/czb/moreInfo?eqid=f8022441000005cb0000000664acc96b&locale=cn_ZH&nameType=1",
+    "bond_conversion": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12690032&stockid=603596",
+    "charter": "https://www.cfi.net.cn/p20261106000926.html"
+  },
+  "observed": {
+    "q3_group_cash": 2.40837633769,
+    "q3_cash_equivalents": 1.91092107641,
+    "q3_trading_assets": 3.1324303189,
+    "q3_debt_investments": 0.3273129944,
+    "q3_strategic_equity_assets": 0.33806319517,
+    "q3_affiliates_book": 0.95129733268,
+    "q3_bank_and_lease_debt": 1.56602877747,
+    "q3_bond_book": 2.63576548918,
+    "q3_nci_book": 1.32030246227,
+    "h1_parent_retained": 3.82280582065,
+    "h1_parent_cash": 1.56826653691,
+    "h1_parent_trading_assets": 2.25899240419,
+    "h1_parent_bank_and_lease_debt": 0.86831356242,
+    "yubei_ownership": 0.509727,
+    "wanda_ownership_before": 0.45,
+    "wanda_ownership_after": 0.65,
+    "wanda_price": 0.14,
+    "registered_shares": 1.273092495,
+    "unconverted_bond_face": 2.8018,
+    "convert_price": 24.76,
+    "2027_2030_cash_coupon_rates": [
+      0.003,
+      0.006,
+      0.01,
+      0.015
+    ],
+    "2031_redemption_multiple_including_final_coupon": 1.1,
+    "china_10y_2026_12_04": 0.0156
+  },
+  "opening_estimates": {
+    "financial_asset_haircut": 0.2,
+    "operating_cash_excluded": 0.38,
+    "nci_financial_cash_excluded": 0.31,
+    "q4_cash_haircut_including_buyback": 0.14,
+    "parent_cash_including_project_funds": 3.3,
+    "parent_restricted_for_projects": 1.4,
+    "parent_bank_debt": 0.92,
+    "nci_bank_debt_excluded": 0.17,
+    "parent_retained_profit": 3.82,
+    "initial_parent_operating_liquidity_floor": 0.32,
+    "initial_nwc_allocated": [
+      1.16,
+      0.92,
+      0.44,
+      0.12
+    ],
+    "initial_plant_attributable": 3.55,
+    "initial_annualized_revenue": [
+      7.2,
+      5.4,
+      1.8,
+      0.95
+    ],
+    "prior_normalized_owner_earnings": 1.42
+  },
+  "assumptions": {
+    "segments": [
+      "原有智能电控",
+      "其余制动和其他",
+      "豫北转向",
+      "万达方向机"
+    ],
+    "undistributed_wanda_interest_acquired_in_y1": true,
+    "post_y5_operating_fade_years": 5,
+    "base_rate_low_value": 0.1125,
+    "base_rate_high_value": 0.0925,
+    "normalized_dilution_treatment": "库藏股以未来员工解锁回补口径计入经济分母，模型不给净注销。核心路径2031年兑付；全转股另算期末经济分母及兑付。",
+    "base_secondary_operating_profit_multiple": 11.5,
+    "plant_depreciation_sales_ratios": [
+      0.039,
+      0.043,
+      0.039,
+      0.028
+    ],
+    "maintenance_capex_multiple_of_da": 1.08,
+    "minimum_parent_fcf_retention_and_y5_value": "设0.32十亿元母公司现金下限，限留存收益、现金及到期预留后的实际分配。Y5按现金池保守回收和全部银行债扣除估值。",
+    "initial_nwc_note": "以Q3合并贸易性营运资本约24.94亿元为基准，为年末增加1.46亿元做预算，现金同额预留为近似；各经营线分配非附注。"
+  },
+  "cases": {
+    "structural_bear": {
+      "discount_rate": 0.1325,
+      "electronic_growth": [
+        -0.03,
+        -0.05,
+        0.01,
+        0.02,
+        0.02
       ],
-      "pipeline_growth_capex_owned": [
-        0.65,
-        0.12,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
+      "mechanical_growth": [
+        -0.06,
+        -0.03,
+        0.01,
+        0.02,
+        0.02
       ],
-      "stub_pipeline_growth_capex_owned": 0.15,
-      "minimum_cash_ratio": 0.06,
-      "restricted_operating_cash_ratio": 0.022,
-      "opening_owned_nwc": 2.9,
-      "opening_owned_productive_assets": 4.06,
-      "opening_owned_productive_assets_bridge": {
-        "PPE_owned_estimate": 3.35,
-        "CIP_owned_estimate": 0.63,
-        "prepaid_long_assets_owned_estimate": 0.08,
-        "source": "Q326 p7 group PPE3.67266769276/CIP0.67970368727/other_noncurrent0.08547369943; H126 p174 long-asset prepayments, p209 Yubei PPA; ownership allocation estimates, no invented exact entity split"
-      },
-      "opening_purpose_restricted_funds": 0.85,
-      "purpose_funds_policy": "Issuer-controlled use restriction within the already valued cash/financial pool. Release only against same identified pipeline cash payments; no extra capex deduction. Parent payment capacity conservatively bears restriction; not assertion of physical bank-account location.",
-      "opening_owned_intangibles_and_goodwill": 0.52,
-      "opening_owned_intangibles_and_goodwill_bridge": {
-        "owned_identifiable_intangibles_rounded_estimate": 0.35,
-        "yubei_acquisition_goodwill_already_acquirer_share": 0.17094158574,
-        "other_consolidated_goodwill_provisionally_retained": 0.00182138663,
-        "combined_capital_rounding_unit": 0.01,
-        "source": "Q326 p7 intangible0.50201720013/goodwill0.17276297237; H126 p208 purchase1.1214 minus acquired identifiable net-asset FV share0.95045841426 equals goodwill0.17094158574, not multiplied again by0.509727; p209 PPA identifiable intangible0.30348149153 informs the rough0.35 owner intangible estimate. PPA-to-Q3 and other intangible NCI not separately disclosed here. Remaining goodwill ownership uncertainty is bounded by its0.00182138663 residual; retained in base, no invented deduction to preserve old0.44. Sum rounded to0.52, no extra cash/valuation asset addition."
-      },
-      "group_cash": 2.40837633769,
-      "group_trading_financial": 3.1324303189,
-      "other_current_cd_estimate": 0.25,
-      "nci_financial_principal_claim_estimate": 0.5,
-      "opening_owned_restricted_cash": 0.35,
-      "owned_term_cd": 0.3273129944,
-      "term_cd_maturities": {
-        "2028": 0.1,
-        "2029": 0.2273129944
-      },
-      "other_financial_assets": 0.33806319517,
-      "owned_ordinary_debt": 1.36,
-      "ordinary_debt_cash_rate": 0.04,
-      "cash_aftertax_yield": 0.015,
-      "october_owned_fcf_bridge": 0.08,
-      "parent_initial_cash_share": 0.75,
-      "parent_cashflow_share": 0.55,
-      "parent_operating_profit_share": 0.6,
-      "parent_minimum_cash_share": 0.4,
-      "parent_re_disclosed_H126": 3.82280582065,
-      "parent_re_JulOct_budget": 0.4,
-      "parent_legal_reserve": 0.30325541,
-      "legal_reserve_profit_rate": 0.1,
-      "legal_reserve_capital_threshold": 0.5,
-      "stub_legal_reserve_budget": 0.09,
-      "upstream_payout_rates": [
-        0.35,
-        0.4,
+      "yubei_growth": [
+        0.49,
+        0.0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "wanda_growth": [
+        -0.07,
+        0.0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "electronic_nopat_margin": [
+        0.071,
+        0.063,
+        0.065,
+        0.066,
+        0.065
+      ],
+      "mechanical_nopat_margin": [
+        0.054,
+        0.048,
+        0.05,
+        0.051,
+        0.051
+      ],
+      "yubei_nopat_margin": [
+        0.021,
+        0.023,
+        0.026,
+        0.027,
+        0.027
+      ],
+      "wanda_nopat_margin": [
+        0.033,
+        0.036,
+        0.038,
+        0.038,
+        0.038
+      ],
+      "terminal_margins": [
+        0.059,
+        0.047,
+        0.025,
+        0.035
+      ],
+      "nwc_sales_ratio": [
+        0.25,
+        0.225,
+        0.21,
+        0.19
+      ],
+      "terminal_reinvestment_roic": 0.085,
+      "terminal_growth": 0.012,
+      "growth_capex": [
+        0.54,
+        0.43,
+        0.18,
+        0.11,
+        0.1
+      ],
+      "total_special_cash_spend": [
+        0.53,
         0.45,
-        0.5,
-        0.55,
-        0.55,
-        0.55,
-        0.55,
-        0.55,
-        0.55
+        0.25,
+        0.12,
+        0.05
       ],
-      "holder_payout_rates": [
+      "quality_incident_cash_expense_after_tax": [
+        0.23,
+        0.14,
+        0.05,
+        0.0,
+        0.0
+      ],
+      "payout_rate": [
+        0.08,
+        0.1,
+        0.12,
+        0.16,
+        0.18
+      ],
+      "parent_direct_fcf_fraction": 0.5,
+      "parent_upstream_rate": 0.14,
+      "deposit_rate_after_tax": 0.012,
+      "bank_rate": 0.052,
+      "extra_parent_credit_limit": 0.6,
+      "subsidiary_cash_value_fraction": 0.7,
+      "strategic_assets_recovery": 0.38,
+      "affiliate_value_to_book": 0.42
+    },
+    "cyclical_bear": {
+      "discount_rate": 0.1175,
+      "electronic_growth": [
+        0.075,
+        0.11,
+        0.12,
+        0.1,
+        0.075
+      ],
+      "mechanical_growth": [
+        -0.03,
+        0.025,
+        0.04,
+        0.038,
+        0.031
+      ],
+      "yubei_growth": [
+        0.53,
+        0.05,
+        0.09,
+        0.075,
+        0.055
+      ],
+      "wanda_growth": [
+        0.025,
+        0.045,
+        0.06,
+        0.055,
+        0.047
+      ],
+      "electronic_nopat_margin": [
+        0.094,
+        0.099,
+        0.107,
+        0.112,
+        0.113
+      ],
+      "mechanical_nopat_margin": [
+        0.07,
+        0.076,
+        0.083,
+        0.088,
+        0.087
+      ],
+      "yubei_nopat_margin": [
+        0.039,
+        0.043,
+        0.048,
+        0.051,
+        0.05
+      ],
+      "wanda_nopat_margin": [
+        0.048,
+        0.05,
+        0.055,
+        0.061,
+        0.061
+      ],
+      "terminal_margins": [
+        0.102,
+        0.081,
+        0.047,
+        0.058
+      ],
+      "nwc_sales_ratio": [
+        0.218,
+        0.212,
+        0.185,
+        0.17
+      ],
+      "terminal_reinvestment_roic": 0.125,
+      "terminal_growth": 0.02,
+      "growth_capex": [
+        0.6,
+        0.49,
+        0.34,
+        0.27,
+        0.2
+      ],
+      "total_special_cash_spend": [
+        0.6,
+        0.46,
+        0.2,
+        0.09,
+        0.05
+      ],
+      "quality_incident_cash_expense_after_tax": [
+        0.04,
+        0.02,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payout_rate": [
+        0.12,
+        0.15,
+        0.17,
+        0.19,
+        0.21
+      ],
+      "parent_direct_fcf_fraction": 0.57,
+      "parent_upstream_rate": 0.22,
+      "deposit_rate_after_tax": 0.015,
+      "bank_rate": 0.043,
+      "extra_parent_credit_limit": 0.5,
+      "subsidiary_cash_value_fraction": 0.82,
+      "strategic_assets_recovery": 0.48,
+      "affiliate_value_to_book": 0.62
+    },
+    "base": {
+      "discount_rate": 0.1025,
+      "electronic_growth": [
+        0.18,
+        0.15,
+        0.12,
+        0.09,
+        0.07
+      ],
+      "mechanical_growth": [
+        0.035,
+        0.041,
+        0.038,
+        0.034,
+        0.03
+      ],
+      "yubei_growth": [
+        0.69,
+        0.11,
+        0.1,
+        0.08,
+        0.06
+      ],
+      "wanda_growth": [
+        0.09,
+        0.07,
+        0.06,
+        0.055,
+        0.05
+      ],
+      "electronic_nopat_margin": [
+        0.112,
+        0.115,
+        0.117,
+        0.118,
+        0.118
+      ],
+      "mechanical_nopat_margin": [
+        0.092,
+        0.095,
+        0.095,
+        0.093,
+        0.091
+      ],
+      "yubei_nopat_margin": [
+        0.055,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "wanda_nopat_margin": [
+        0.064,
+        0.069,
+        0.071,
+        0.071,
+        0.07
+      ],
+      "terminal_margins": [
+        0.107,
+        0.083,
+        0.054,
+        0.062
+      ],
+      "nwc_sales_ratio": [
+        0.205,
+        0.19,
+        0.18,
+        0.155
+      ],
+      "terminal_reinvestment_roic": 0.15,
+      "terminal_growth": 0.022,
+      "growth_capex": [
+        0.68,
+        0.62,
+        0.53,
+        0.42,
+        0.34
+      ],
+      "total_special_cash_spend": [
+        0.66,
+        0.49,
+        0.16,
+        0.07,
+        0.02
+      ],
+      "quality_incident_cash_expense_after_tax": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payout_rate": [
+        0.175,
         0.18,
         0.2,
         0.22,
-        0.24,
-        0.25,
-        0.25,
-        0.25,
-        0.25,
-        0.25,
-        0.25
+        0.23
       ],
-      "discretionary_employee_buyback": {
-        "2027": 0.05
-      },
-      "bond": {
-        "face": 2.801794,
-        "accounting_carry_Q326": 2.63576548918,
-        "conversion_price_current_unit": 35.16,
-        "maturity_year": 2031,
-        "maturity_redemption_factor_including_final_coupon": 1.1,
-        "coupon_cash_rates": {
-          "2027": 0.003,
-          "2028": 0.006,
-          "2029": 0.01,
-          "2030": 0.015
-        },
-        "parent_non_cash_amortization_budget": 0.06,
-        "base_event": "maturity",
-        "conversion_year": 2027,
-        "contingent_put_year": 2027,
-        "contingent_put_factor_including_accrued_interest": 1.003
-      },
-      "jv": {
-        "opening_group_equity_investment": 0.95129733268,
-        "ownership": 0.509727,
-        "normalised_roe": 0.065,
-        "payout_rate": 0.5,
-        "equity_discount_rate": 0.105,
-        "terminal_growth": 0.025
-      },
-      "blocks": [
-        {
-          "name": "electric",
-          "revenue_2026_normalized": 7.4,
-          "ownership": 1.0,
-          "nwc_ratio": 0.23,
-          "normalised_margin_method2": 0.1,
-          "stub_margin": 0.105,
-          "growth": [
-            0.18,
-            0.15,
-            0.12,
-            0.09,
-            0.06,
-            0.05,
-            0.04,
-            0.035,
-            0.03,
-            0.025
-          ],
-          "margin": [
-            0.11,
-            0.114,
-            0.115,
-            0.113,
-            0.11,
-            0.106,
-            0.102,
-            0.098,
-            0.094,
-            0.09
-          ]
-        },
-        {
-          "name": "mechanical_lightweight",
-          "revenue_2026_normalized": 5.8,
-          "ownership": 1.0,
-          "nwc_ratio": 0.23,
-          "normalised_margin_method2": 0.08,
-          "stub_margin": 0.075,
-          "growth": [
-            0.08,
-            0.07,
-            0.06,
-            0.05,
-            0.04,
-            0.035,
-            0.03,
-            0.025,
-            0.025,
-            0.025
-          ],
-          "margin": [
-            0.078,
-            0.082,
-            0.085,
-            0.085,
-            0.083,
-            0.079,
-            0.075,
-            0.071,
-            0.068,
-            0.065
-          ]
-        },
-        {
-          "name": "legacy_steering",
-          "revenue_2026_normalized": 0.62,
-          "ownership": 0.45,
-          "nwc_ratio": 0.15,
-          "normalised_margin_method2": 0.03,
-          "stub_margin": 0.03,
-          "growth": [
-            0.05,
-            0.05,
-            0.04,
-            0.03,
-            0.03,
-            0.025,
-            0.025,
-            0.025,
-            0.025,
-            0.025
-          ],
-          "margin": [
-            0.03,
-            0.032,
-            0.035,
-            0.035,
-            0.035,
-            0.034,
-            0.033,
-            0.032,
-            0.031,
-            0.03
-          ]
-        },
-        {
-          "name": "yubei_controlled_ex_jv",
-          "revenue_2026_normalized": 3.0,
-          "ownership": 0.509727,
-          "nwc_ratio": 0.0,
-          "normalised_margin_method2": 0.045,
-          "stub_margin": 0.04,
-          "growth": [
-            0.08,
-            0.07,
-            0.06,
-            0.05,
-            0.04,
-            0.03,
-            0.025,
-            0.025,
-            0.025,
-            0.025
-          ],
-          "margin": [
-            0.042,
-            0.045,
-            0.047,
-            0.048,
-            0.048,
-            0.046,
-            0.044,
-            0.042,
-            0.041,
-            0.04
-          ]
-        }
-      ],
-      "scenario_names": [
-        "base_maturity",
-        "operating_stress",
-        "full_conversion_2027",
-        "contingent_full_put_2027"
-      ],
-      "sensitivity_names": [
-        "operating_discount_minus_100bp",
-        "operating_discount_plus_100bp",
-        "core_nwc_plus_3pt",
-        "jv_roe_4_5pct",
-        "jv_roe_8_5pct",
-        "other_current_cd_zero"
-      ]
+      "parent_direct_fcf_fraction": 0.6,
+      "parent_upstream_rate": 0.25,
+      "deposit_rate_after_tax": 0.017,
+      "bank_rate": 0.038,
+      "extra_parent_credit_limit": 0.45,
+      "subsidiary_cash_value_fraction": 0.9,
+      "strategic_assets_recovery": 0.55,
+      "affiliate_value_to_book": 0.7
     },
-    "policy": {
-      "status": "AUTHORING_ONLY_NOT_EXECUTED",
-      "normal_annual_sbc_cash_replacement_2027": 0.015,
-      "sbc_replacement_growth": 0.025,
-      "sbc_policy": "Operating margin retains normal share compensation cost. In cash, assume equal cash replacement cost for employee equity to keep fully issued economic shares stable. Only announced-plan cash above that normal replacement is an extra financing outflow; no expense plus full buyback double count.",
-      "bank_interest_tax_policy": "Budget after-tax cash ordinary interest; bond cash coupon/redemption receive no extra tax benefit in cash forecast (conservative). This is a budget not a tax opinion.",
-      "time_convention": "30E/360: two-month stub then integer annual steps; operating/dividend cash at year-end; bond event at mid-year except full conversion at start2027.",
-      "economic_failure_policy": "Classify parent/timing access, group purpose-restricted payment, or group total funding gaps. Preserve explicitly conditional operating/financial/current equity values; pause D/Y5 without inventing financing.",
-      "numerical_tolerance_billion": 1e-08
+    "bull": {
+      "discount_rate": 0.0925,
+      "electronic_growth": [
+        0.23,
+        0.2,
+        0.17,
+        0.13,
+        0.1
+      ],
+      "mechanical_growth": [
+        0.062,
+        0.075,
+        0.072,
+        0.06,
+        0.052
+      ],
+      "yubei_growth": [
+        0.78,
+        0.16,
+        0.135,
+        0.115,
+        0.09
+      ],
+      "wanda_growth": [
+        0.13,
+        0.115,
+        0.1,
+        0.085,
+        0.07
+      ],
+      "electronic_nopat_margin": [
+        0.119,
+        0.126,
+        0.133,
+        0.137,
+        0.137
+      ],
+      "mechanical_nopat_margin": [
+        0.099,
+        0.104,
+        0.106,
+        0.106,
+        0.104
+      ],
+      "yubei_nopat_margin": [
+        0.066,
+        0.071,
+        0.075,
+        0.076,
+        0.073
+      ],
+      "wanda_nopat_margin": [
+        0.071,
+        0.077,
+        0.079,
+        0.08,
+        0.079
+      ],
+      "terminal_margins": [
+        0.116,
+        0.093,
+        0.061,
+        0.068
+      ],
+      "nwc_sales_ratio": [
+        0.198,
+        0.18,
+        0.17,
+        0.15
+      ],
+      "terminal_reinvestment_roic": 0.18,
+      "terminal_growth": 0.025,
+      "growth_capex": [
+        0.8,
+        0.83,
+        0.73,
+        0.61,
+        0.49
+      ],
+      "total_special_cash_spend": [
+        0.71,
+        0.51,
+        0.11,
+        0.05,
+        0.02
+      ],
+      "quality_incident_cash_expense_after_tax": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payout_rate": [
+        0.18,
+        0.2,
+        0.23,
+        0.25,
+        0.26
+      ],
+      "parent_direct_fcf_fraction": 0.62,
+      "parent_upstream_rate": 0.3,
+      "deposit_rate_after_tax": 0.018,
+      "bank_rate": 0.035,
+      "extra_parent_credit_limit": 0.45,
+      "subsidiary_cash_value_fraction": 0.94,
+      "strategic_assets_recovery": 0.64,
+      "affiliate_value_to_book": 0.81
     }
   }
 }

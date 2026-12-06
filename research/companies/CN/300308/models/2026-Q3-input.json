@@ -1,0 +1,771 @@
+{
+  "symbol": "CN:300308",
+  "report_period": "2026-Q3",
+  "model_as_of": "2026-12-06T18:50:00+08:00",
+  "definitions": {
+    "fiscal_alignment": "Y1–Y5 为估值日起未来五个十二个月，业务规模使用 2027–2031 日历年作近似。Q3 至估值日的未报经营现金净变化取零，不另加完整 Q4 的现金，避免和五年口径重叠。",
+    "facts_units": "人民币十亿元，股数原始单位为股。份额、税率、毛利率和各期资本强度均为比例。Y1–Y5 产品量为百万只、ASP 为元/只，NPO/XPO/2.4T 等下一代与其他业务金额为十亿元。",
+    "route_columns": [
+      "800G 百万只",
+      "800G ASP",
+      "1.6T 百万只",
+      "1.6T ASP",
+      "下一代收入",
+      "其他收入",
+      "总毛利率",
+      "研发占比",
+      "期末生产资本/收入",
+      "期末经营营运资本/收入"
+    ],
+    "finance": "绝对现金余额守恒。期初为 Q3 现金及等价物加投资可实现价值，扣应付股利、设备尾款预算、借款及租赁全额安全预留、已实施新回购和基金承诺。回购额度余额在 Y1 现金桥按情景扣除，股票保留用于激励的经济归属，未计持续注销增厚。已发生研发保留在损益，成本中的股权激励不在模型二次支出，未归属奖励全部计股且行权款取零。 年内短贷或票据资金按设备现金采购和正向营运资本增额的20%临时调度，预计半年还款，利息按情景水平进入普通股现金；各路线第5年只将期末可释放余额按计划可得时间折现一次。",
+    "tera": "经营利润、增量资本和现金按集团共同口径建模后归属普通股。境外少数按集团 NOPAT/经营自由现金中的份额扣除，未另扣普通股账面 NCI； TeraHop 期末 5.0630 十亿元为账面长应付款，回购触发、兑付和取得权益为同一交易。模型给现金保留可支付性，终值仅扣退出支付超过所取得少数权益的估计差额。母公司实际上划为新增利润一定比例的预算，受合并保留现金和法储约束。",
+    "secondary": "各平台实际资本预算与光互连支出分开，以全球非样本客户的光学市场补足；光学预算份额、供应商渗透、成熟普通股利润率、增量资本回报均为明确研究假设。"
+  },
+  "sources": {
+    "q3": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225643953.PDF#page=8",
+    "h1": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225491753.PDF#page=54",
+    "fy": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056459.PDF#page=25",
+    "operating_update": "https://static.cninfo.com.cn/finalpage/2026-11-06/1225660601.PDF",
+    "consensus": "https://basic.10jqka.com.cn/300308/worth.html",
+    "monthly_return": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120102928.pdf",
+    "capital_structure": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082700008_c.pdf#page=3",
+    "dec4_share_return": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120402194.pdf",
+    "buyback": "https://static.cninfo.com.cn/finalpage/2026-11-25/1225686830.PDF",
+    "h_dividend": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0821/2026082101283.pdf",
+    "cny_hkd": "https://www.chinamoney.com.cn/chinese/bkccpr/index.html?tab=2",
+    "meta": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+    "coherent": "https://ir.coherent.com/news-releases/news-release-details/coherent-corp-reports-first-quarter-fiscal-2027-results",
+    "lumentum": "https://www.sec.gov/Archives/edgar/data/1633978/000162828026068655/lite_ex991xq1fy27.htm",
+    "alphabet": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx",
+    "amazon": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm",
+    "microsoft": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
+    "market_liquidity": "https://igu888.com/hangqing/300308.html",
+    "china_dividend": "https://static.cninfo.com.cn/finalpage/2026-09-28/1225584867.PDF",
+    "tera_agreement": "https://pdf.dfcfw.com/pdf/H2_AN202603301820868436_1.pdf"
+  },
+  "facts": {
+    "operating_assets": {
+      "receivables": 17.30899,
+      "notes_receivable": 0.05404,
+      "receivable_financing": 0.12512,
+      "inventory": 23.8777,
+      "advances": 1.56699,
+      "long_term_material_advances_proxy": 1.88
+    },
+    "operating_liabilities": {
+      "trade_payables": 13.97785,
+      "notes_payable": 0.6852,
+      "contract_liabilities": 0.01129,
+      "accrued_payroll": 0.31448,
+      "tax_payable": 1.88714
+    },
+    "productive_assets": {
+      "fixed_assets": 12.45542,
+      "construction_in_progress": 5.49524,
+      "long_term_deferred_operating_costs": 1.27574
+    },
+    "cash_equivalents_q3": 53.48947,
+    "nonoperating_investments_budget": 3.2,
+    "opening_deductions": {
+      "bank_debt_and_leases_reserved": 1.86,
+      "equipment_payments_accrued_budget": 4.15,
+      "dividend_october_remaining_q3": 1.406707894,
+      "buyback_executed_post_q3": 0.22003230985,
+      "guanghesanqi_commitment": 0.05,
+      "nci_existing_cash_claim_allowance": 2.5
+    },
+    "unreported_stub_operating_cash_after_new_investment": 0.0,
+    "q3_registered_a": 1115234641,
+    "shares_cancelled_dec04": 5653063,
+    "a_registered_dec04": 1109581578,
+    "a_treasury_dec04": 447562,
+    "h_registered": 62675000,
+    "unvested_awards": [
+      6220690,
+      8526280
+    ],
+    "tera_put_book_at_q3": 5.063,
+    "nci_carrying_book_at_q3": 4.95108,
+    "cny_per_hkd": 0.85596,
+    "h_dividend_tax": 0.2,
+    "h1_mother_retained": 1.415012439,
+    "gross_h1_dividend": 1.406707894,
+    "mother_statutory_reserve_topup_budget": 0.24
+  },
+  "terms": {
+    "discount_rate": 0.11,
+    "perpetual_growth": 0.025,
+    "net_cash_yield": 0.016,
+    "operating_tax": 0.17,
+    "selling_admin_other": 0.037,
+    "depreciation_ratio": 0.031,
+    "minimum_cash_ratio": 0.061,
+    "vested_fraction": [
+      0.33,
+      0.65,
+      0.9,
+      1.0,
+      1.0
+    ],
+    "remittance_friction": 0.027,
+    "common_distributions": [
+      3.0,
+      4.5,
+      6.0,
+      7.0,
+      8.0
+    ],
+    "working_facility_fraction": 0.2,
+    "facility_duration_years": 0.5
+  },
+  "matrix": {
+    "major_customer_capex_y5_usd_bn": 730,
+    "optical_budget_fraction": 0.135,
+    "other_market_y5_usd_bn": 14,
+    "cny_per_usd": 6.705,
+    "supplier_share": 0.35,
+    "sustainable_parent_earnings_margin": 0.175,
+    "incremental_roic": 0.23
+  },
+  "routes": {
+    "structural_bear": {
+      "product_forecast": [
+        [
+          29,
+          1960,
+          12,
+          3960,
+          0.5,
+          8,
+          0.36,
+          0.045,
+          0.28,
+          0.44
+        ],
+        [
+          25,
+          1600,
+          14,
+          3090,
+          2,
+          8,
+          0.29,
+          0.055,
+          0.29,
+          0.44
+        ],
+        [
+          21,
+          1280,
+          15,
+          2580,
+          6,
+          8,
+          0.25,
+          0.054,
+          0.27,
+          0.39
+        ],
+        [
+          18,
+          1150,
+          16,
+          2200,
+          12,
+          8,
+          0.24,
+          0.051,
+          0.25,
+          0.35
+        ],
+        [
+          15,
+          1020,
+          16,
+          1900,
+          19,
+          8,
+          0.235,
+          0.05,
+          0.24,
+          0.34
+        ]
+      ],
+      "parent_capture": [
+        0.87,
+        0.84,
+        0.84,
+        0.84,
+        0.84
+      ],
+      "growth_year_6": 0.03,
+      "growth_at_year_10": 0.025,
+      "mature_margin": 0.235,
+      "mature_rd_ratio": 0.05,
+      "distribution_plan": [
+        1,
+        0,
+        1,
+        1.2,
+        1.5
+      ],
+      "strategic_commitments": [
+        8.6,
+        3,
+        1,
+        0.5,
+        0.2
+      ],
+      "ringfenced_cash": 7,
+      "terminal_option_loss": 4,
+      "mother_upstream_cap": 0.2,
+      "maintenance_fraction": 0.75,
+      "funding_rate": 0.074,
+      "cash_availability_delay": 4.0
+    },
+    "cyclical_bear": {
+      "product_forecast": [
+        [
+          31,
+          2010,
+          16,
+          4200,
+          0.9,
+          8,
+          0.405,
+          0.036,
+          0.24,
+          0.375
+        ],
+        [
+          31,
+          1690,
+          22,
+          3510,
+          7,
+          8,
+          0.365,
+          0.043,
+          0.25,
+          0.365
+        ],
+        [
+          31,
+          1460,
+          35,
+          3040,
+          25,
+          8,
+          0.358,
+          0.045,
+          0.247,
+          0.339
+        ],
+        [
+          28,
+          1270,
+          43,
+          2610,
+          43,
+          8,
+          0.345,
+          0.046,
+          0.237,
+          0.318
+        ],
+        [
+          25,
+          1120,
+          45,
+          2240,
+          66,
+          8,
+          0.34,
+          0.046,
+          0.233,
+          0.312
+        ]
+      ],
+      "parent_capture": [
+        0.92,
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "growth_year_6": 0.04,
+      "growth_at_year_10": 0.025,
+      "mature_margin": 0.285,
+      "mature_rd_ratio": 0.046,
+      "distribution_plan": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "strategic_commitments": [
+        3.5,
+        0.7,
+        0.4,
+        0.3,
+        0.2
+      ],
+      "ringfenced_cash": 6,
+      "terminal_option_loss": 2.5,
+      "mother_upstream_cap": 0.25,
+      "maintenance_fraction": 0.82,
+      "funding_rate": 0.054,
+      "cash_availability_delay": 2.5
+    },
+    "base_low": {
+      "product_forecast": [
+        [
+          33,
+          1990,
+          17.5,
+          4210,
+          2,
+          8,
+          0.426,
+          0.038,
+          0.235,
+          0.335
+        ],
+        [
+          34,
+          1700,
+          28.5,
+          3520,
+          18,
+          8,
+          0.392,
+          0.044,
+          0.24,
+          0.326
+        ],
+        [
+          33,
+          1480,
+          36,
+          3010,
+          39,
+          8,
+          0.366,
+          0.046,
+          0.233,
+          0.315
+        ],
+        [
+          30,
+          1290,
+          43,
+          2580,
+          60,
+          8,
+          0.346,
+          0.047,
+          0.227,
+          0.306
+        ],
+        [
+          27,
+          1140,
+          45,
+          2250,
+          84,
+          8,
+          0.335,
+          0.047,
+          0.22,
+          0.3
+        ]
+      ],
+      "parent_capture": [
+        0.925,
+        0.919,
+        0.912,
+        0.907,
+        0.902
+      ],
+      "growth_year_6": 0.034,
+      "growth_at_year_10": 0.025,
+      "mature_margin": 0.286,
+      "mature_rd_ratio": 0.047,
+      "distribution_plan": [],
+      "strategic_commitments": [
+        3.15,
+        0.6,
+        0.35,
+        0.3,
+        0.25
+      ],
+      "ringfenced_cash": 5.5,
+      "terminal_option_loss": 1.65,
+      "mother_upstream_cap": 0.27,
+      "maintenance_fraction": 0.9,
+      "funding_rate": 0.047,
+      "cash_availability_delay": 2.5
+    },
+    "base_mid": {
+      "product_forecast": [
+        [
+          35,
+          2050,
+          21,
+          4350,
+          4,
+          8,
+          0.443,
+          0.037,
+          0.23,
+          0.318
+        ],
+        [
+          36,
+          1770,
+          36,
+          3660,
+          22,
+          8,
+          0.416,
+          0.042,
+          0.235,
+          0.31
+        ],
+        [
+          35,
+          1550,
+          43,
+          3100,
+          56,
+          8,
+          0.394,
+          0.044,
+          0.228,
+          0.297
+        ],
+        [
+          30,
+          1350,
+          48,
+          2675,
+          87,
+          8,
+          0.375,
+          0.046,
+          0.22,
+          0.292
+        ],
+        [
+          27,
+          1200,
+          51,
+          2320,
+          112,
+          8,
+          0.36,
+          0.047,
+          0.214,
+          0.285
+        ]
+      ],
+      "parent_capture": [
+        0.928,
+        0.924,
+        0.919,
+        0.914,
+        0.912
+      ],
+      "growth_year_6": 0.037,
+      "growth_at_year_10": 0.025,
+      "mature_margin": 0.31,
+      "mature_rd_ratio": 0.046,
+      "distribution_plan": [],
+      "strategic_commitments": [
+        2.9,
+        0.45,
+        0.3,
+        0.25,
+        0.2
+      ],
+      "ringfenced_cash": 5.2,
+      "terminal_option_loss": 0.95,
+      "mother_upstream_cap": 0.3,
+      "maintenance_fraction": 0.9,
+      "funding_rate": 0.042,
+      "cash_availability_delay": 2.0
+    },
+    "base_high": {
+      "product_forecast": [
+        [
+          37,
+          2090,
+          22.5,
+          4450,
+          5,
+          8,
+          0.459,
+          0.036,
+          0.228,
+          0.3
+        ],
+        [
+          38,
+          1810,
+          40,
+          3720,
+          31,
+          8,
+          0.435,
+          0.04,
+          0.228,
+          0.292
+        ],
+        [
+          35,
+          1580,
+          48,
+          3180,
+          66,
+          8,
+          0.414,
+          0.042,
+          0.22,
+          0.282
+        ],
+        [
+          30,
+          1380,
+          53,
+          2740,
+          100,
+          8,
+          0.393,
+          0.044,
+          0.213,
+          0.274
+        ],
+        [
+          26,
+          1210,
+          55,
+          2370,
+          132,
+          8,
+          0.38,
+          0.045,
+          0.208,
+          0.265
+        ]
+      ],
+      "parent_capture": [
+        0.93,
+        0.929,
+        0.925,
+        0.921,
+        0.917
+      ],
+      "growth_year_6": 0.042,
+      "growth_at_year_10": 0.025,
+      "mature_margin": 0.332,
+      "mature_rd_ratio": 0.045,
+      "distribution_plan": [],
+      "strategic_commitments": [
+        2.65,
+        0.4,
+        0.3,
+        0.2,
+        0.2
+      ],
+      "ringfenced_cash": 5.1,
+      "terminal_option_loss": 0.4,
+      "mother_upstream_cap": 0.35,
+      "maintenance_fraction": 0.9,
+      "funding_rate": 0.038,
+      "cash_availability_delay": 1.5
+    },
+    "bull": {
+      "product_forecast": [
+        [
+          40,
+          2180,
+          25,
+          4700,
+          9,
+          9,
+          0.478,
+          0.038,
+          0.242,
+          0.295
+        ],
+        [
+          43,
+          1950,
+          45,
+          3900,
+          46,
+          9,
+          0.464,
+          0.041,
+          0.24,
+          0.282
+        ],
+        [
+          40,
+          1670,
+          54,
+          3330,
+          95,
+          9,
+          0.453,
+          0.043,
+          0.23,
+          0.27
+        ],
+        [
+          34,
+          1490,
+          61,
+          2870,
+          147,
+          9,
+          0.432,
+          0.046,
+          0.222,
+          0.26
+        ],
+        [
+          29,
+          1300,
+          63,
+          2490,
+          194,
+          9,
+          0.409,
+          0.048,
+          0.215,
+          0.254
+        ]
+      ],
+      "parent_capture": [
+        0.932,
+        0.932,
+        0.93,
+        0.929,
+        0.926
+      ],
+      "growth_year_6": 0.053,
+      "growth_at_year_10": 0.028,
+      "mature_margin": 0.349,
+      "mature_rd_ratio": 0.046,
+      "distribution_plan": [
+        4,
+        7,
+        9,
+        11,
+        13
+      ],
+      "strategic_commitments": [
+        2.4,
+        0.5,
+        0.4,
+        0.3,
+        0.2
+      ],
+      "ringfenced_cash": 5,
+      "terminal_option_loss": 0,
+      "mother_upstream_cap": 0.4,
+      "maintenance_fraction": 0.9,
+      "funding_rate": 0.036,
+      "cash_availability_delay": 1.0
+    }
+  },
+  "market_data": {
+    "source": "https://igu888.com/hangqing/300308.html",
+    "daily_turnover_cny_100m": [
+      [
+        "2026-12-04",
+        252.974575
+      ],
+      [
+        "2026-12-03",
+        150.873412
+      ],
+      [
+        "2026-12-02",
+        179.914338
+      ],
+      [
+        "2026-12-01",
+        218.680125
+      ],
+      [
+        "2026-11-30",
+        349.939925
+      ],
+      [
+        "2026-11-27",
+        333.9678
+      ],
+      [
+        "2026-11-26",
+        197.062475
+      ],
+      [
+        "2026-11-25",
+        170.628388
+      ],
+      [
+        "2026-11-24",
+        285.832325
+      ],
+      [
+        "2026-11-23",
+        227.666075
+      ],
+      [
+        "2026-11-20",
+        149.40766200000002
+      ],
+      [
+        "2026-11-19",
+        166.083762
+      ],
+      [
+        "2026-11-18",
+        164.3862
+      ],
+      [
+        "2026-11-17",
+        204.749312
+      ],
+      [
+        "2026-11-16",
+        235.39365
+      ],
+      [
+        "2026-11-13",
+        258.73665
+      ],
+      [
+        "2026-11-12",
+        336.224475
+      ],
+      [
+        "2026-11-11",
+        312.29065
+      ],
+      [
+        "2026-11-10",
+        185.64295
+      ],
+      [
+        "2026-11-09",
+        217.27765
+      ]
+    ]
+  },
+  "return_model_note": "未来五个完整十二个月的税前普通股现金分红为3、4.5、6、7、8元。两端使用同一组分红，按11%将独立第五年终值复算至核心价值。第五年末股本约11.8656亿股，已留足经营资金并扣分红、少数义务净成本和资金上划延迟。回购是公司支出，未计入持有人现金分红。",
+  "scenario_note": "结构不利档反映平台份额和定价永久下移，周期弱档保留平台资格但延后上量。各档同按当前普通股股本及已披露奖励稀释，重算设备投入、现金占款、资金成本、海外少数与分配约束。核心两端以同一五笔现金分红和各自第五年终值按11%折现。"
+}

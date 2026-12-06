@@ -1,758 +1,462 @@
 {
   "symbol": "CN:688187",
-  "information_cutoff": "2026-10-31T23:59:59+08:00",
-  "valuation_note": "主采用作者冻结base经营及五年实际普通D加同状态经济Y5，中心45.536497895251834元。核心端点为同经营/同D/同股数下ke10%和8%，原值40.05193971515188及52.7690014914094；PPE维护1.2/0.8倍DA分别41.7067027180252/49.366293072478484仅隔离诊断。终端g2%并扣必要再投资，主法经营尾部占核心现值46.91%。辅助零增长OE与有限资本/周转桥给38.07672901338339元持有口径，差16.38%，不平均；辅助的有限周转释放并非保守保证。保守及改善经营另列，特别本金释放仅条件诊断。当前即刻resource48.64534888298759与实际持有中心的差来自五年低收益留存，不再加任意本金折扣。 IGCT1.9207亿元认缴为受控子公司内部资金迁移，原base/core状态可额外圈定上市归属1.49545702亿元而不变原D；初始出资完全损失0.1123809413元/股仅极端诊断，不再乘67%或重复扣集团现金，未计专属增量利润/技术溢价。",
-  "return_model_note": "五个滚动年截至2027—2031年10月31日，年末付款归集近似，人民币税前；D按归普通股经营利润及税后金融收益40%普通派息并经母子现金/RE约束，非董事会承诺。0.68元末期及0.46元中期均于起点前实施，不重复纳入未来D。Y5为分配后普通股F5加剩余经营C及正常尾值，非第五年清算或特别派息；ke10%/8%端点共用相同base经营及D。普通股数固定1,330,703,412，已注销H股纳入起点，无未来回购/发行/未证稀释预算；NCI与债务已在归属现金桥内不再全额扣一次。母体及税池为聚合预算而非逐法人法律证明。 IGCT资金圈定在既存聚合子现金/RE下支持原D，实际成立/实缴/外付与单户现金位置仍未知；内部注资不记集团外流。",
-  "financial_inputs": {
-    "budget": {
-      "schema_version": 2,
-      "symbol": "CN:688187",
-      "cutoff": "2026-10-31T23:59:59+08:00",
-      "status": "STATIC_BUDGET_NOT_EXECUTED",
-      "units": "source_facts in CNY yuan; budget amounts explicitly suffix _bn in CNY billion; ratios decimal",
-      "source_facts": {
-        "shares": 1330703412,
-        "q3_cash": 3132649383,
-        "q3_trading": 100506849,
-        "q3_near_noncurrent": 3341584595,
-        "q3_other_noncurrent": 9249546328,
-        "q3_ar": 16512804284,
-        "q3_notes": 3416476053,
-        "q3_ar_financing": 1654253664,
-        "q3_inventory": 10467255285,
-        "q3_contract_assets": 1116918681,
-        "q3_prepayment": 687897690,
-        "q3_ap": 9592285346,
-        "q3_bill_payable": 4258372127,
-        "q3_contract_liabilities": 1628780834,
-        "q3_ppe": 12950079779,
-        "q3_cip": 1981534261,
-        "q3_development": 325210173,
-        "h1_rou_book": 397374641,
-        "h1_ppe_da": 743101887,
-        "h1_rou_da": 80421614,
-        "h1_land_amort": 6871983,
-        "h1_software_amort": 25177814,
-        "h1_technology_amort": 79385382,
-        "h1_long_deferred_amort": 2652781,
-        "h1_current_tax": 413777123,
-        "h1_deferred_tax": -126713118,
-        "h1_book_tax": 287064005,
-        "h1_parent_re": 24778703919,
-        "h1_parent_legal_reserve": 3852572724,
-        "h1_parent_cash": 2919606803,
-        "h1_parent_intercompany_receivables": 3369561710,
-        "h1_parent_other_payables": 6929433290,
-        "h1_capital_commitment": 2142806318,
-        "h1_equity_commitment": 67365542,
-        "h1_equipment_payable": 1002514250,
-        "october_dividend": 612123569.52,
-        "semi_ownership": 0.7786,
-        "revenue_9m_bn": {
-          "rail": 114.7,
-          "semi": 44.69,
-          "auto": 26.05,
-          "energy": 7.95,
-          "marine": 8.4,
-          "industrial": 5.35,
-          "other": 1.04
-        },
-        "revenue_9m_bn_note": "Original business-table unit is RMB100m; code must divide by 10 to convert these values to RMBbn. Field name retained as source-table token, not already bn."
-      },
-      "source_mapping": {
-        "q3_*": "Original S_Q3 pp5-9, balance sheet as of September 30, not October cash statement",
-        "h1_*": "Original S_H126 pp91-96,128,151-158,168,180-183,193-195,212,217,224-228",
-        "october_dividend": "S_H1DIV implementation, payment October 16 before cutoff",
-        "source_revenue_table": "S_Q3 p5 RMB100m cumulative; never Q3 single quarter"
-      },
-      "common_budget": {
-        "horizon_years": 10,
-        "first_forecast_label": "Rolling holder year 1 ends 2027-10-31; full-year 2027 operating run-rate proxy; no claim it is an audited FY2027 forecast",
-        "q4_2026_revenue_bn": {
-          "rail": 5.9,
-          "semi": 1.85,
-          "auto": 1.4,
-          "energy": 0.4,
-          "marine": 0.4,
-          "industrial": 0.2,
-          "other": 0.05
-        },
-        "q4_basis": "Explicit analyst delivery budget after 9M actual; rail seasonality supported FY25/FY22; not 4/3 annualization. Sensitivity on first full-year run rate kept separate.",
-        "parent_jul_oct_profit_bn": 0.8,
-        "initial_financial_classification_bn": {
-          "other_current_deposit": 0.05,
-          "nonfinancial_near": 0.1,
-          "nonfinancial_long": 2.0,
-          "restricted_cash": 0.62,
-          "operating_min_cash": 0.7
-        },
-        "classification_basis": "H1 exact classification constrains Q3 totals, not exact Q3 disclosure. Nonfinancial-long includes contract assets, prepaid construction and tax assets. Restricted cash retained as recoverable operating asset, not destroyed. October dividend removes cash and declared liability together.",
-        "nci_financial_share": 0.03,
-        "nci_financial_share_range": [
-          0.01,
-          0.05
-        ],
-        "nci_financial_basis": "Unknown subsidiary cash location; 3% is ownership-allocation budget, not governance haircut. Most large deposits sit at parent; semiconductor ownership22.14% minority applied to its separate operating flow. Show range.",
-        "ownership": {
-          "rail": 0.97,
-          "semi": 0.7786,
-          "auto": 0.7,
-          "energy": 0.97,
-          "marine": 1.0,
-          "industrial": 0.97,
-          "other": 0.97
-        },
-        "ownership_basis": "Semi exact legal share; other aggregates are explicit budgets for non-wholly-owned rail/city and nested auto JVs, not invented legal shares. Auto70% bounded60%-80%; rail97% bounded95%-99%. No minor legal-entity precision claimed.",
-        "parent_direct_fraction": {
-          "rail": 0.65,
-          "semi": 0.0,
-          "auto": 0.1,
-          "energy": 0.7,
-          "marine": 0.0,
-          "industrial": 0.6,
-          "other": 0.8
-        },
-        "parent_fraction_basis": "Economic allocation of common attributable profit/cash to direct parent vs subsidiaries, not disclosed segment. Parent is major rail/equipment operating company; semi and marine mainly subsidiaries. Test cash-payability rather than pretending all group cash immediate parent cash.",
-        "parent_financial_share": 0.9,
-        "parent_financial_share_range": [
-          0.85,
-          0.95
-        ],
-        "parent_cash_floor_bn": 0.5,
-        "parent_reserve_rate": 0.1,
-        "subs_regular_upstream_rate": 0.5,
-        "subs_reserve_rate": 0.1,
-        "subs_opening_re_bn": 6.0,
-        "subs_re_basis": "Bounded planning reserve, not statutory actual consolidated RE; legal limits modeled at aggregate common-share subsidiaries only, exclude NCI. Subject to actual-major-subsidiary profitable pool; low4/high8 bn sensitivity if binding.",
-        "parent_intercompany_net_settlement_bn": [
-          -0.3,
-          -0.2,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "settlement_basis": "Normal additional net parent payments to subsidiaries, reducing parent and increasing subsidiary cash; not group cost or legal setoff. Not wholesale immediate settlement of all old balances.",
-        "initial_nonlease_debt_bn": 1.4,
-        "debt_rate": 0.02,
-        "net_debt_repayment_bn": [
-          0.15,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "debt_basis": "Rounded Q3/H1 bridge covering identified related financing and bank debt excluding lease; refinance ordinary remainder, not all liabilities payable immediately. Debt already in equity cash, no separate terminal full debt subtraction.",
-        "initial_long_contract_asset_bn": 1.2,
-        "initial_other_operating_nwc_bn": 0.0,
-        "ppe_da_annual_bn": 1.6,
-        "rou_da_annual_bn": 0.16,
-        "cash_rent_annual_bn": 0.17,
-        "land_amort_annual_bn": 0.014,
-        "other_intangible_amort_annual_bn": 0.21,
-        "lease_improvement_amort_annual_bn": 0.005,
-        "da_basis": "Annual budgeting anchored H1 detailed DA, with Q3 new-line transfers; not automatic exact twice H1. ROU operating-route adjustment and separate land/software/technology buckets.",
-        "ppe_da_allocation": {
-          "rail": 0.3,
-          "semi": 0.55,
-          "auto": 0.07,
-          "energy": 0.02,
-          "marine": 0.03,
-          "industrial": 0.02,
-          "other": 0.01
-        },
-        "new_ppe_life_years": 8,
-        "land_reinvestment_annual_bn": 0.014,
-        "purchased_software_maintenance_bn": 0.06,
-        "technology_maintenance_bn": 0.08,
-        "lease_improvement_maintenance_bn": 0.005,
-        "rd_capitalization_rate": 0.03,
-        "growth_capital_per_incremental_sales": {
-          "rail": 0.12,
-          "semi": 0.55,
-          "auto": 0.25,
-          "energy": 0.12,
-          "marine": 0.15,
-          "industrial": 0.15,
-          "other": 0.1
-        },
-        "growth_capital_basis": "Analyst capital intensity. Semiconductor existing built capacity reduces near-term incremental cash; future growth/maintenance still required. Not measured realized project ROIC.",
-        "remaining_unrecognized_capital_commitment_bn": 1.6,
-        "commitment_payment_fraction": [
-          0.65,
-          0.35,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "capital_equipment_payable_bn": 0.75,
-        "capital_payable_fraction": [
-          0.7,
-          0.3,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "commitment_basis": "H1 commitment2.143bn and equipment payable1.003bn rolled to cutoff using known9M capex direction; 1.60/0.75 are estimates not Q3 actual. First creates new capacity as paid; second settles already booked asset, no second asset creation. Unrecognized existing-project cash replaces first portion of capacity-linked growth capex, not added twice.",
-        "equity_commitment_bn": 0.067365542,
-        "rd_eligible_fraction": 0.5,
-        "normal_tax_rate": 0.15,
-        "rd_extra_general": 1.0,
-        "rd_extra_semi_through_2027": 1.2,
-        "tax_permanent_addback_fraction": 0.01,
-        "net_dta_open_bn": 1.0,
-        "net_dta_changes_bn": [
-          0.06,
-          0.02,
-          -0.02,
-          -0.04,
-          -0.04,
-          -0.04,
-          -0.04,
-          -0.04,
-          -0.04,
-          -0.04
-        ],
-        "tax_payable_fraction": 0.05,
-        "software_vat_refund_bn": 0.05,
-        "temporary_vat_credit_2027_bn": 0.12,
-        "capital_grant_amort_bn": [
-          0.05,
-          0.04,
-          0.03,
-          0.02,
-          0.01,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "new_capital_grant_cash_bn": 0.0,
-        "tax_basis": "Cash tax bridge separate current/deferred and tax-payable timing. Extra deduction only eligible expenses. 2028 semi extra120% ceases; ordinary expense deduction stays. Software refund cash assumed same year; capital grant amort noncash removed from C.",
-        "credit_loss_fraction": 0.008,
-        "financial_pretax_yield": 0.02,
-        "financial_income_tax_rate": 0.15,
-        "buybacks_bn": 0.0,
-        "equity_issuance_bn": 0.0,
-        "aux_revenue_scale_from_2026": {
-          "rail": 1.0,
-          "semi": 1.0,
-          "auto": 1.0,
-          "energy": 1.0,
-          "marine": 1.0,
-          "industrial": 1.0,
-          "other": 1.0
-        },
-        "aux_basis": "Current built run-rate normalized independently from FY25/9M26, no growth and no main Y6 copying. Same tax expiry and steady maintenance; no existing-project growth profit free of capital. Separate normalized profitability parameters below.",
-        "max_output_bytes": 20971520,
-        "expected_runtime_seconds": 30,
-        "expected_peak_memory_mib": 256
-      },
-      "cases": {
-        "conservative": {
-          "mechanism": "Rail procurement/collection pressure persists; semiconductor price and ramp disappoint, no automatic full recovery; ordinary refinancing remains available.",
-          "growth_first5": {
-            "rail": [
-              0.01,
-              0.01,
-              0.02,
-              0.02,
-              0.02
-            ],
-            "semi": [
-              0.04,
-              0.05,
-              0.06,
-              0.05,
-              0.04
-            ],
-            "auto": [
-              0.08,
-              0.08,
-              0.07,
-              0.06,
-              0.05
-            ],
-            "energy": [
-              0,
-              0.03,
-              0.03,
-              0.02,
-              0.02
-            ],
-            "marine": [
-              0.03,
-              0.03,
-              0.03,
-              0.02,
-              0.02
-            ],
-            "industrial": [
-              0.03,
-              0.03,
-              0.03,
-              0.02,
-              0.02
-            ],
-            "other": [
-              0.01,
-              0.01,
-              0.01,
-              0.01,
-              0.01
-            ]
-          },
-          "gm_first5": {
-            "rail": [
-              0.38,
-              0.38,
-              0.38,
-              0.38,
-              0.38
-            ],
-            "semi": [
-              0.22,
-              0.22,
-              0.23,
-              0.23,
-              0.23
-            ],
-            "auto": [
-              0.2,
-              0.2,
-              0.2,
-              0.21,
-              0.21
-            ],
-            "energy": [
-              0.18,
-              0.19,
-              0.2,
-              0.2,
-              0.2
-            ],
-            "marine": [
-              0.23,
-              0.23,
-              0.23,
-              0.23,
-              0.23
-            ],
-            "industrial": [
-              0.23,
-              0.23,
-              0.23,
-              0.23,
-              0.23
-            ],
-            "other": [
-              0.18,
-              0.18,
-              0.18,
-              0.18,
-              0.18
-            ]
-          },
-          "rd_fraction": 0.11,
-          "sga_fraction": 0.065,
-          "nwc_ratio_first5": [
-            0.6,
-            0.6,
-            0.59,
-            0.58,
-            0.57
-          ],
-          "nwc_terminal_ratio": 0.55,
-          "maintenance_ppe_factor": 1.15,
-          "ke": 0.1,
-          "terminal_growth": 0.01,
-          "ordinary_payout": 0.35,
-          "release_fraction": 0.15,
-          "financial_target_revenue_ratio": 0.12,
-          "rd_extra_after_2027": 0.0,
-          "growth_existing_capacity_factor_first2": 0.75,
-          "aux_gm": {
-            "rail": 0.38,
-            "semi": 0.23,
-            "auto": 0.2,
-            "energy": 0.2,
-            "marine": 0.23,
-            "industrial": 0.23,
-            "other": 0.18
-          }
-        },
-        "base": {
-          "mechanism": "Rail keeps reliability/system position with modest growth; IGBT commercial, SiC gradual; auto growth but competition; partial working-capital recovery and gradual excess-cash return.",
-          "growth_first5": {
-            "rail": [
-              0.05,
-              0.04,
-              0.035,
-              0.03,
-              0.025
-            ],
-            "semi": [
-              0.12,
-              0.1,
-              0.08,
-              0.07,
-              0.06
-            ],
-            "auto": [
-              0.16,
-              0.13,
-              0.1,
-              0.08,
-              0.06
-            ],
-            "energy": [
-              0.1,
-              0.08,
-              0.06,
-              0.04,
-              0.03
-            ],
-            "marine": [
-              0.06,
-              0.05,
-              0.04,
-              0.03,
-              0.025
-            ],
-            "industrial": [
-              0.06,
-              0.05,
-              0.04,
-              0.03,
-              0.025
-            ],
-            "other": [
-              0.02,
-              0.02,
-              0.02,
-              0.02,
-              0.02
-            ]
-          },
-          "gm_first5": {
-            "rail": [
-              0.4,
-              0.4,
-              0.395,
-              0.39,
-              0.39
-            ],
-            "semi": [
-              0.24,
-              0.25,
-              0.26,
-              0.26,
-              0.25
-            ],
-            "auto": [
-              0.22,
-              0.22,
-              0.22,
-              0.22,
-              0.22
-            ],
-            "energy": [
-              0.2,
-              0.21,
-              0.22,
-              0.22,
-              0.22
-            ],
-            "marine": [
-              0.25,
-              0.25,
-              0.25,
-              0.25,
-              0.25
-            ],
-            "industrial": [
-              0.25,
-              0.25,
-              0.25,
-              0.25,
-              0.25
-            ],
-            "other": [
-              0.18,
-              0.18,
-              0.18,
-              0.18,
-              0.18
-            ]
-          },
-          "rd_fraction": 0.107,
-          "sga_fraction": 0.062,
-          "nwc_ratio_first5": [
-            0.55,
-            0.54,
-            0.53,
-            0.52,
-            0.51
-          ],
-          "nwc_terminal_ratio": 0.5,
-          "maintenance_ppe_factor": 1.0,
-          "ke": 0.09,
-          "terminal_growth": 0.02,
-          "ordinary_payout": 0.4,
-          "release_fraction": 0.25,
-          "financial_target_revenue_ratio": 0.1,
-          "rd_extra_after_2027": 1.0,
-          "growth_existing_capacity_factor_first2": 0.5,
-          "aux_gm": {
-            "rail": 0.39,
-            "semi": 0.245,
-            "auto": 0.22,
-            "energy": 0.21,
-            "marine": 0.25,
-            "industrial": 0.25,
-            "other": 0.18
-          }
-        },
-        "improvement": {
-          "mechanism": "Observed price letters convert to realized price, yield and validation support built capacity; no free capital, tax or NCI exclusion; faster but gradual cash return.",
-          "growth_first5": {
-            "rail": [
-              0.06,
-              0.06,
-              0.04,
-              0.04,
-              0.03
-            ],
-            "semi": [
-              0.15,
-              0.15,
-              0.1,
-              0.1,
-              0.08
-            ],
-            "auto": [
-              0.2,
-              0.18,
-              0.12,
-              0.1,
-              0.08
-            ],
-            "energy": [
-              0.15,
-              0.12,
-              0.08,
-              0.05,
-              0.04
-            ],
-            "marine": [
-              0.08,
-              0.07,
-              0.05,
-              0.04,
-              0.03
-            ],
-            "industrial": [
-              0.08,
-              0.07,
-              0.05,
-              0.04,
-              0.03
-            ],
-            "other": [
-              0.03,
-              0.03,
-              0.02,
-              0.02,
-              0.02
-            ]
-          },
-          "gm_first5": {
-            "rail": [
-              0.41,
-              0.41,
-              0.41,
-              0.4,
-              0.4
-            ],
-            "semi": [
-              0.25,
-              0.27,
-              0.28,
-              0.28,
-              0.27
-            ],
-            "auto": [
-              0.23,
-              0.24,
-              0.24,
-              0.24,
-              0.24
-            ],
-            "energy": [
-              0.21,
-              0.22,
-              0.23,
-              0.23,
-              0.23
-            ],
-            "marine": [
-              0.26,
-              0.26,
-              0.26,
-              0.26,
-              0.26
-            ],
-            "industrial": [
-              0.26,
-              0.26,
-              0.26,
-              0.26,
-              0.26
-            ],
-            "other": [
-              0.19,
-              0.19,
-              0.19,
-              0.19,
-              0.19
-            ]
-          },
-          "rd_fraction": 0.105,
-          "sga_fraction": 0.06,
-          "nwc_ratio_first5": [
-            0.53,
-            0.51,
-            0.5,
-            0.49,
-            0.49
-          ],
-          "nwc_terminal_ratio": 0.49,
-          "maintenance_ppe_factor": 0.95,
-          "ke": 0.085,
-          "terminal_growth": 0.02,
-          "ordinary_payout": 0.45,
-          "release_fraction": 0.35,
-          "financial_target_revenue_ratio": 0.09,
-          "rd_extra_after_2027": 1.0,
-          "growth_existing_capacity_factor_first2": 0.5,
-          "aux_gm": {
-            "rail": 0.4,
-            "semi": 0.26,
-            "auto": 0.235,
-            "energy": 0.22,
-            "marine": 0.26,
-            "industrial": 0.26,
-            "other": 0.19
-          }
-        }
-      },
-      "sensitivities": [
-        {
-          "name": "ke_lower",
-          "path": "case.ke",
-          "delta": -0.01
-        },
-        {
-          "name": "ke_higher",
-          "path": "case.ke",
-          "delta": 0.01
-        },
-        {
-          "name": "maintenance_lower",
-          "path": "case.maintenance_ppe_factor",
-          "value": 0.8
-        },
-        {
-          "name": "maintenance_higher",
-          "path": "case.maintenance_ppe_factor",
-          "value": 1.2
-        },
-        {
-          "name": "release_slower",
-          "path": "case.release_fraction",
-          "value": 0.15
-        },
-        {
-          "name": "release_faster",
-          "path": "case.release_fraction",
-          "value": 0.35
-        }
+  "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-06T19:19:00+08:00",
+  "units": "财务金额为人民币亿元，股本由实际股数除以1e8，每股为人民币元，利率和比例为小数。",
+  "shares_yi": 13.30703412,
+  "declared_unpaid_dividend_per_share": 0.2,
+  "opening": {
+    "a_shares": 868907512,
+    "h_shares": 461795900,
+    "book_equity_common": 428.89924866,
+    "book_equity_minority": 35.08909271,
+    "cash_equivalents_q3": 25.11982577,
+    "trading_financial_assets_q3": 1.00506849,
+    "current_noncurrent_assets_q3": 33.41584595,
+    "nondeposit_current_h1": 0.88356777,
+    "other_noncurrent_assets_q3": 92.49546328,
+    "nondeposit_long_h1": 18.85855193,
+    "parent_retained_q3": 246.12874706,
+    "subs_legal_start": 0,
+    "h1_dividend_paid_in_october": 6.1212356952,
+    "parent_location_share": 0.9,
+    "sub_surplus_common_share": 0.8,
+    "parent_operating_cash": 14,
+    "sub_operating_cash_attributable": 4,
+    "parent_debt_and_leases": 2.6,
+    "sub_debt_and_leases_attributable": 2.6,
+    "igct_reserve_attributable": 1.5,
+    "affiliate_financing_at_face": 12.41,
+    "spending_payable_proxy": 7.5,
+    "other_investment_payable_proxy": 0.67,
+    "book_operating_fixed_capital": 167.1,
+    "working_capital_components": {
+      "应收账款": 165.12804284,
+      "应收票据": 34.16476053,
+      "应收款项融资": 16.54253664,
+      "存货": 104.67255285,
+      "合同资产流动": 11.16918681,
+      "长期合同资产H1": 12.05719396,
+      "预付账款": 6.8789769,
+      "应付账款": -95.92285346,
+      "应付票据": -42.58372127,
+      "合同负债": -16.28780834
+    }
+  },
+  "opening_sources_and_assumptions": {
+    "quarterly_balance_and_cash": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225647837.PDF 第5–10页",
+    "deposit_composition_and_location": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225481549.PDF 第90–96、146–147、164、169–170、182–184、212–213页。H1母体金融资产占比约九成。9月存款资产中非存款部分按H1绝对额承接。按权益估算子公司金融现金分流比例、集团最低现金、债务及租赁归属。季报现金等价物已排除受限/非即期现金。未开入无授权的子公司旧留存。",
+    "asset_ownership": "H1第193–195页：半导体子公司持有77.86%，用作对外半导体业务近似，并统一应用到盈利和所需资本。其他业务归属与母子经营份额属于估计。",
+    "parent_profit": "https://static.cninfo.com.cn/finalpage/2026-11-28/1225692659.PDF 第1–2页，正式通告母公司9月未分配利润及0.20元分配。2026年10月付的0.46元在Q3应付中，起点现金扣款，在Q3母体未分配利润中按已确认处理。",
+    "september_to_cutoff": "9月末至截止仅处理可核实现金/资本事件，以2026收入运行规模配合首年营运资本预算承接。调整：10月中期分红付现。尚无11–12月母子经营现金或实际净资金流，模型不插补。Q3新增分红从首年付出，因而起点未冲减现金。未发生的公开授权回购不计入正式路径。",
+    "capital_obligations": "H1第168、217与212页：资本签约未入表21.43亿元，账内工程设备应付款10.03亿元，未签入账外合营投资0.67亿元，关联方拆入资金约12.41亿元（已按借款分类的另计）。Q3无上述细分，按H2至9月购建现金7.44亿元和留有建设余量估未付资本承诺按三年合计15亿元设增量购建下限；原工程设备尚付额估7.5亿元另在前两年付。原关联融资按面值在起点权益计扣。IGCT拟用途另圈定约1.5亿元且估值无专属利润。",
+    "share_register": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000388.pdf 第1–7页，A/H已发行、库存、期权、权证及可换股证券。"
+  },
+  "common": {
+    "operating_tax": 0.145,
+    "reserve_withholding": 0.1,
+    "net_cash_yield": 0.016,
+    "opening_payable_cash_schedule": [
+      0.65,
+      0.35
+    ]
+  },
+  "operations": [
+    {
+      "segment": "轨交新造、工程机械与信号/其他",
+      "estimated_2026_revenue": 132,
+      "working_capital_start": 108,
+      "common_share": 0.995,
+      "parent_operating_share": 0.76,
+      "da_rate": 0.025,
+      "growth_capex_per_incremental_sales": 0.23,
+      "capex_commitment_floor": [
+        0.4,
+        0.4,
+        0.2
       ]
     },
-    "details": {
-      "schema_version": 1,
-      "type": "additional_transcribed_source_facts_only",
-      "source": "unchanged S_H126 pp156-159,183; ordinary source read after review",
-      "h1_land_book_yuan": 608522784,
-      "h1_software_book_yuan": 158848696,
-      "h1_technology_book_yuan": 625546148,
-      "h1_lease_improvement_book_yuan": 23920333,
-      "notes": [
-        "No fresh download. Land/other intangibles separated from ROU.",
-        "The input source field revenue_9m_bn retains 亿元 source-table values; engine explicit /10 converts to bn. No other implicit unit conversion."
-      ],
-      "development_transfer_fraction_first_year": 0.5,
-      "development_transfer_fraction_later": 1.0,
-      "development_transfer_basis": "Explicit timing budget: near-complete projects at H1, half current development balance transfers in first rolling year then prior balance next year; not source-disclosed exact transfer. Development itself is not amortized before transfer."
+    {
+      "segment": "轨交检修",
+      "estimated_2026_revenue": 35,
+      "working_capital_start": 20,
+      "common_share": 0.995,
+      "parent_operating_share": 0.76,
+      "da_rate": 0.018,
+      "growth_capex_per_incremental_sales": 0.16,
+      "capex_commitment_floor": [
+        0,
+        0,
+        0
+      ]
     },
-    "policy": {
-      "schema_version": 3,
-      "supersedes_only": "v2 special-release adoption and explicit/tail financial-income payout mismatch",
-      "ordinary_payout_all_operating_paths": 0.4,
-      "release_fraction_all_operating_paths": 0.0,
-      "same_operating_base_release_diagnostics": [
-        0.15,
-        0.25,
-        0.35
-      ],
-      "core_value_adoption": "No automatic selection before authorized numerical materiality review; show resource and policy values separately; D/Y5 always same ordinary-policy state",
-      "financial_policy_materiality_threshold": 0.25,
-      "boundary_jump_review_threshold": 0.2,
-      "tail_capital_rule": "normal equity earnings plus eligible DA less maintenance cash less g times common attributable operating capital; no perpetual DTA reversal or unpaid-construction release",
-      "no_policy_authority_or_company_commitment_implied": true
+    {
+      "segment": "功率半导体及传感器",
+      "estimated_2026_revenue": 60,
+      "working_capital_start": 34,
+      "common_share": 0.7786,
+      "parent_operating_share": 0.02,
+      "da_rate": 0.157,
+      "growth_capex_per_incremental_sales": 0.57,
+      "capex_commitment_floor": [
+        7,
+        4.4,
+        1.6
+      ]
     },
-    "igct_bridge_spec": {
-      "scope": "Existing saved-state cash reservation and rights diagnostic; no operating producer or new project profit",
-      "trigger_condition": "JV subscription not yet implemented at cutoff; retain the full committed contribution as unavailable for upstream, without assuming payment date",
-      "subscription_cash_yuan": 192070000,
-      "listed_share_of_semiconductor": 0.7786,
-      "JV_controlled_share": 0.67,
-      "external_cash_yuan": 8600000,
-      "external_intangible_contract_value_yuan": 86000000,
-      "reserve_common_formula": "192070000 * 0.7786",
-      "reserve_NCI_formula": "192070000 * (1-0.7786)",
-      "cash_test": "After every original paid dividend and original upstream, common subsidiary financial cash must exceed original subsidiary floor plus common reserve; NCI financial cash must exceed NCI reserve. Parent existing cash floor and RE stay checked. Include original opening state and all10years for base, ke_lower, ke_higher, maintenance_lower, maintenance_higher and base auxiliary.",
-      "parent_and_group_mapping": "Reservation occurs inside common-attributable subsidiaries, not a second parent cash cost. Actual semi-to-JV payment is internal consolidated transfer. No subtraction from group closing cash, no new borrowing, no extra financial income or JV value.",
-      "rights_diagnostic": "Maximum initial subscribed-cash loss exposure to listed shareholders is192070000*0.7786; do not multiply67%again. Per share divide1330703412. This is an extreme total-loss diagnosis of this initial contribution only, not a forecast or bound on all future enterprise risks. Capital exchanged for technical/equity rights is not automatically a permanent loss. No added technical asset value or extra project earnings.",
-      "technical_rights_boundary": "Separate contract86m assets from economic realizability; project consideration paid may be recoverable0..paid capital in a finite diagnostic, never added on top of already preserved cash or existing operating profits.",
-      "unknowns": [
-        "actual establishment",
-        "actual contribution",
-        "actual external spending",
-        "entity-specific cash location",
-        "incremental spending outside aggregate research/capital budgets"
-      ],
-      "no_claim": "Cash sufficiency under aggregate budgets is not legal permission or a statement that the project is explicitly contained in original forecast. If already paid/spent at9/30, disclosed cash/assets already include it; do not deduct subscription again."
+    {
+      "segment": "电驱、海工、光储、工业与其他",
+      "estimated_2026_revenue": 81,
+      "working_capital_start": 34,
+      "common_share": 0.96,
+      "parent_operating_share": 0.14,
+      "da_rate": 0.052,
+      "growth_capex_per_incremental_sales": 0.35,
+      "capex_commitment_floor": [
+        0.6,
+        0.2,
+        0.2
+      ]
     }
+  ],
+  "assumption_evidence": [
+    "2025年报第43、204–205、270–271页与2026H1第32–33、153–154、174–175、193–194、219页，三季报第5与8–10页；12月4日经营记录披露运维历史、应用状态、名义建设和竞争。模型分部EBIT、未来销量、资金用途及资本比率均为估计，分拆只提出经营和资本逻辑，实绩限报表口径。",
+    "轨交检修首三年增长快于整车，H1轨交毛利41.27%与FY25毛利41.35%。模型净营业利润扣研发、质保、减值、销售管理，故用22%–25%的轨交EBIT率。相反路径将抽检周期拉长、集中议价、验收款拖延表现为价格与资本变化。",
+    "子公司H1利润率7.82%（同比18.11%）支持半导体先以8%–9%税前经营利润率起步，销量及价格路线上行要有良率、客户与厂能支持。基准无AIDC/SST专属增量。其他装备低毛利率启动，反映电驱份额扩张、光储订单报价压力和海工体量有限。",
+    "DCF全程同一库存股及稀释股数。国债10年期1.56%（财政部/中债12月4日），基准权益要求回报8.5%–10.0%反映客户集中、收款速度、产线盈利和资金配置风险。基准尾期2.0%名义增速、11.5%边际税后资本回报。"
+  ],
+  "discount_rates": {
+    "structural_bear": 0.1125,
+    "cyclical_bear": 0.1025,
+    "base_low": 0.1,
+    "base_high": 0.085,
+    "base_reference": 0.0925,
+    "bull": 0.085
+  },
+  "cases": {
+    "structural_bear": {
+      "growth_1_3": [
+        -0.025,
+        0.01,
+        0.025,
+        0.015
+      ],
+      "growth_4_5": [
+        0,
+        0.02,
+        0.025,
+        0.02
+      ],
+      "growth_6_10": [
+        0.005,
+        0.02,
+        0.025,
+        0.02
+      ],
+      "ebit_1_3": [
+        0.178,
+        0.205,
+        0.035,
+        0.015
+      ],
+      "ebit_4_5": [
+        0.175,
+        0.205,
+        0.045,
+        0.022
+      ],
+      "ebit_6_10": [
+        0.175,
+        0.204,
+        0.042,
+        0.025
+      ],
+      "wc_1_3": [
+        0.88,
+        0.59,
+        0.62,
+        0.45
+      ],
+      "wc_4_10": [
+        0.88,
+        0.57,
+        0.62,
+        0.45
+      ],
+      "maintenance_to_da": 1.19,
+      "expansion_multiplier": 1.1,
+      "recurring_payout": 0.27,
+      "sub_affiliate_payout": 0.3,
+      "sub_release_delay": 6,
+      "tail_growth": 0.012,
+      "tail_roic": 0.075
+    },
+    "cyclical_bear": {
+      "growth_1_3": [
+        0.01,
+        0.065,
+        0.055,
+        0.032
+      ],
+      "growth_4_5": [
+        0.036,
+        0.073,
+        0.087,
+        0.065
+      ],
+      "growth_6_10": [
+        0.023,
+        0.051,
+        0.052,
+        0.045
+      ],
+      "ebit_1_3": [
+        0.204,
+        0.232,
+        0.068,
+        0.024
+      ],
+      "ebit_4_5": [
+        0.22,
+        0.246,
+        0.108,
+        0.039
+      ],
+      "ebit_6_10": [
+        0.218,
+        0.243,
+        0.117,
+        0.043
+      ],
+      "wc_1_3": [
+        0.83,
+        0.56,
+        0.56,
+        0.415
+      ],
+      "wc_4_10": [
+        0.72,
+        0.48,
+        0.49,
+        0.37
+      ],
+      "maintenance_to_da": 1.1,
+      "expansion_multiplier": 1.05,
+      "recurring_payout": 0.35,
+      "sub_affiliate_payout": 0.45,
+      "sub_release_delay": 3,
+      "tail_growth": 0.02,
+      "tail_roic": 0.115
+    },
+    "base": {
+      "growth_1_3": [
+        0.026,
+        0.105,
+        0.095,
+        0.066
+      ],
+      "growth_4_5": [
+        0.023,
+        0.072,
+        0.074,
+        0.054
+      ],
+      "growth_6_10": [
+        0.022,
+        0.051,
+        0.052,
+        0.043
+      ],
+      "ebit_1_3": [
+        0.22,
+        0.245,
+        0.089,
+        0.035
+      ],
+      "ebit_4_5": [
+        0.221,
+        0.248,
+        0.108,
+        0.041
+      ],
+      "ebit_6_10": [
+        0.218,
+        0.246,
+        0.117,
+        0.046
+      ],
+      "wc_1_3": [
+        0.74,
+        0.51,
+        0.5,
+        0.385
+      ],
+      "wc_4_10": [
+        0.72,
+        0.48,
+        0.48,
+        0.37
+      ],
+      "maintenance_to_da": 1.08,
+      "expansion_multiplier": 1.0,
+      "recurring_payout": 0.37,
+      "sub_affiliate_payout": 0.5,
+      "sub_release_delay": 3,
+      "tail_growth": 0.02,
+      "tail_roic": 0.115
+    },
+    "bull": {
+      "growth_1_3": [
+        0.045,
+        0.131,
+        0.14,
+        0.104
+      ],
+      "growth_4_5": [
+        0.032,
+        0.09,
+        0.112,
+        0.076
+      ],
+      "growth_6_10": [
+        0.026,
+        0.065,
+        0.065,
+        0.052
+      ],
+      "ebit_1_3": [
+        0.234,
+        0.269,
+        0.117,
+        0.057
+      ],
+      "ebit_4_5": [
+        0.238,
+        0.27,
+        0.149,
+        0.069
+      ],
+      "ebit_6_10": [
+        0.23,
+        0.258,
+        0.153,
+        0.062
+      ],
+      "wc_1_3": [
+        0.7,
+        0.47,
+        0.48,
+        0.36
+      ],
+      "wc_4_10": [
+        0.68,
+        0.45,
+        0.45,
+        0.34
+      ],
+      "maintenance_to_da": 1.08,
+      "expansion_multiplier": 1.24,
+      "recurring_payout": 0.42,
+      "sub_affiliate_payout": 0.6,
+      "sub_release_delay": 2,
+      "tail_growth": 0.023,
+      "tail_roic": 0.145
+    }
+  },
+  "auxiliary_y5_earnings_multipliers": [
+    10.5,
+    12.5
+  ],
+  "sensitivity": {
+    "长期轨交新造利润率低3个百分点": {
+      "case": {
+        "ebit_6_10": [
+          0.188,
+          0.246,
+          0.117,
+          0.046
+        ]
+      }
+    },
+    "长期半导体利润率低4个百分点": {
+      "case": {
+        "ebit_6_10": [
+          0.218,
+          0.246,
+          0.077,
+          0.046
+        ]
+      }
+    },
+    "营运资金不释放且持续占用": {
+      "case": {
+        "wc_1_3": [
+          0.82,
+          0.57,
+          0.55,
+          0.42
+        ],
+        "wc_4_10": [
+          0.82,
+          0.57,
+          0.55,
+          0.42
+        ]
+      }
+    },
+    "维护购建增加至折旧的1.25倍": {
+      "case": {
+        "maintenance_to_da": 1.25
+      }
+    },
+    "金融本金归母可识别度降低10亿元": {
+      "opening": {
+        "parent_operating_cash": 24
+      }
+    },
+    "上划尾期延迟由3年增至6年": {
+      "case": {
+        "sub_release_delay": 6,
+        "sub_affiliate_payout": 0.32
+      }
+    },
+    "研发或质量成本率永久提高1个百分点": {
+      "case": {
+        "ebit_1_3": [
+          0.21,
+          0.235,
+          0.079,
+          0.025
+        ],
+        "ebit_4_5": [
+          0.211,
+          0.238,
+          0.098,
+          0.031
+        ],
+        "ebit_6_10": [
+          0.208,
+          0.236,
+          0.107,
+          0.036
+        ]
+      }
+    }
+  },
+  "research_fields": {
+    "horizon_note": "四情景统一 A/H 普通股股数及起点归属。基准两端共用前五年经营、母子现金、普通股分配，按8.5%与10.0%分别折现第六至十年股息及稳态剩余权利。结构性受损路径永久下调轨交议价及器件盈利，周期性偏弱路径前三年弱、四至六年恢复但收款和利润修复有时滞，较乐观路径增加已具量产证据的器件、检修及对应资本。",
+    "return_model_note": "以13.307亿A/H普通股及人民币税前口径计算，2027—2031年年末付款近似。基准均按归属经营利润及金融净收益37%编列经常性股息，上限由母公司留存与实际可用现金决定。11月已决策的每股0.20元前三季分配只进入首年一次，A股实施日待公告。2026年已支付的0.68元和0.46元均在持有期外。第五年权益由第六至十年现金股息和第十年分配后剩余权益计算，低高两端分别用10.0%与8.5%权益折现率。未执行回购授权不预计为经常性回购。"
+  },
+  "market_sources": {
+    "rail_travel": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202611/t20261117_352373.shtml",
+    "treasury": "https://yield.chinabond.com.cn/cbweb-czb-web/czb/moreInfo?locale=cn_ZH&nameType=1",
+    "currency": "https://www.chinamoney.com.cn/english/bmkcpr/?tab=2",
+    "public_forecast": "https://basic.10jqka.com.cn/688187/worth.html"
+  },
+  "market_assumptions": {
+    "2026-12-04_treasury_10y": 0.0156,
+    "2026-12-04_CNY_per_HKD": 0.85596,
+    "2026-12-04_consensus_2027_net_profit_yi": 49.08,
+    "2026-12-04_consensus_2028_net_profit_yi": 54.86
   }
 }

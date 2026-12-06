@@ -1,32 +1,765 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:000921",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-03T01:00:00+00:00",
   "value_range": {
-    "low": 15.148882520994427,
-    "high": 17.461954388132177,
+    "low": 17.9,
+    "high": 22.0,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-11-03T01:00:00+00:00",
+    "model_as_of": "2026-12-06T19:00:00+08:00",
     "base_case_distributions_per_share": [
-      0.65,
-      0.75,
-      0.85,
-      0.95,
-      1.05
+      0.82,
+      0.91,
+      1.02,
+      1.13,
+      1.23
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 20.01542652534829,
-        "high": 22.33193388549348
+        "low": 23.3194,
+        "high": 30.0724
       }
     }
   },
-  "valuation_note": "主法采用原慢恢复、必要流动性及有限批次规则，核心170/190亿元可用金融、博世100/60亿元金融归属、10.5%/9.5%成本。当前辅助14.670779642128092—17.535966184559733元。未选历史诊断和经营情景按2026-10-26资本口径，不冒充本次当前值。",
-  "return_model_note": "2027—2031每股目标0.65、0.75、0.85、0.95、1.05元不变，总分配及母现金利息按1,383,751,729股重算。Y5使用同一新base现金状态仅改变10.5%/9.5%资本成本。工商注册待办保留原母资本预算，并核完成后资本两态现金相同；9月14日前已付回购款不新增扣现，公积不释放。"
+  "return_model_note": "采用10.5%人民币普通股权益折现率。2027—2031年末每股预测普通股现金分配为0.82、0.91、1.02、1.13、1.23元，主要由上一财年利润支持。第五年末每股经济权益23.3194—30.0724元，含持续经营价值与扣除五年派息后分年回收的可归属现金。已实施的2025年度股息、未来未承诺回购及理财本金对应收益不进入五笔分配。",
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 5.48,
+    "cyclical_bear": 11.99,
+    "base_low": 17.9,
+    "base_high": 22.0,
+    "bull": 35.28,
+    "horizon_note": "同一普通股股本和期初权益桥，折现各路径五年普通股派息及第五年末经济权益。结构性和周期性不利路径分别下调净利率、上划及融资空间，并延后有效再投资回报。结构、周期、基准两端和乐观的折现率/永续增速分别为13.0%/0.5%、11.5%/1.4%、10.5%/2.0%、10.5%/2.3%、9.5%/2.8%。"
+  },
+  "model_checks": {
+    "diluted_share_count": 1383751729,
+    "cash_bridge_cny_100m": {
+      "group_cash_and_investment_deposits": 355.22439999999995,
+      "recorded_debt_and_lease": 41.0132,
+      "group_unrestricted_net_liquidity": 302.58099999999996,
+      "common_excess_cash_before_release_constraint": 50.47889999999995
+    },
+    "base_low_sensitivities_per_share": {
+      "central_net_margin_down_1pp": 17.43,
+      "overseas_net_margin_down_1pp": 15.91,
+      "withhold_quarter_of_opening_common_cash": 17.54,
+      "extend_both_cash_release_delays_to_30_years": 15.02
+    }
+  },
+  "scenario_calculations": {
+    "structural_bear": {
+      "discount_rate": 0.13,
+      "terminal_growth": 0.005,
+      "terminal_return_on_incremental_capital": 0.08,
+      "current_value_per_share": 5.48,
+      "auxiliary_value_per_share": 4.89,
+      "terminal_value_per_share": 7.1684,
+      "distributions_per_share": [
+        0.4192,
+        0.4192,
+        0.4697,
+        0.4846,
+        0.4975
+      ],
+      "terminal_share_of_pv": 0.7096291116087454,
+      "opening_common_cash_used": 25.239449999999977,
+      "year_5_retained_common_cash": 44.95661689229925,
+      "year_5_terminal_value_of_retained_cash": 22.169782487100896,
+      "year_5_operating_terminal": 77.02291189468994,
+      "year_6_clean_common_profit": 15.37851435562103,
+      "year_6_reinvestment": 0.9611571472263144,
+      "year_6_sustainable_cash": 13.412357208394717,
+      "year_1_to_5_profit_increase": -0.11172616604872054,
+      "year_2_to_5_growth_capital": 7.699999999999999,
+      "years": [
+        {
+          "year": 2027,
+          "sales_by_business": {
+            "central_air": 142.87,
+            "domestic_appliances": 263.2,
+            "overseas_appliances": 281.4,
+            "sanden": 98.5
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 7.7321244,
+            "domestic_appliances": 6.053599999999999,
+            "overseas_appliances": 3.0953999999999997,
+            "sanden": -1.4673939000000003
+          },
+          "clean_common_profit": 15.413730499999996,
+          "growth_reinvestment": 3.5,
+          "cash_available_to_common": 8.313730499999998,
+          "ordinary_distribution_per_share": 0.4192,
+          "retained_common_cash": 27.752493252031975,
+          "parent_upstream_cash_budget": 5.85417464,
+          "parent_cash_after_distribution": 14.053487392031997,
+          "parent_legal_profit_budget_after_distribution": 60.383292939832
+        },
+        {
+          "year": 2028,
+          "sales_by_business": {
+            "central_air": 135.7265,
+            "domestic_appliances": 256.62,
+            "overseas_appliances": 285.6209999999999,
+            "sanden": 98.99249999999999
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 6.811298675999998,
+            "domestic_appliances": 5.1324000000000005,
+            "overseas_appliances": 3.4274519999999993,
+            "sanden": -1.123604472
+          },
+          "clean_common_profit": 14.247546203999997,
+          "growth_reinvestment": 2.7,
+          "cash_available_to_common": 8.547546203999998,
+          "ordinary_distribution_per_share": 0.4192,
+          "retained_common_cash": 30.499352208063975,
+          "parent_upstream_cash_budget": 5.242764405599998,
+          "parent_cash_after_distribution": 13.495564549663996,
+          "parent_legal_profit_budget_after_distribution": 59.825370097464
+        },
+        {
+          "year": 2029,
+          "sales_by_business": {
+            "central_air": 134.36923499999997,
+            "domestic_appliances": 256.62,
+            "overseas_appliances": 291.33341999999993,
+            "sanden": 100.47738749999998
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 6.478747034759999,
+            "domestic_appliances": 4.87578,
+            "overseas_appliances": 4.078667879999999,
+            "sanden": -0.8553439043099998
+          },
+          "clean_common_profit": 14.577851010449997,
+          "growth_reinvestment": 1.8,
+          "cash_available_to_common": 10.577851010449997,
+          "ordinary_distribution_per_share": 0.4697,
+          "retained_common_cash": 34.577721347400974,
+          "parent_upstream_cash_budget": 5.0826930088559985,
+          "parent_cash_after_distribution": 12.078775687406994,
+          "parent_legal_profit_budget_after_distribution": 58.408581235207
+        },
+        {
+          "year": 2030,
+          "sales_by_business": {
+            "central_air": 135.04108117499996,
+            "domestic_appliances": 259.1862,
+            "overseas_appliances": 297.16008839999995,
+            "sanden": 102.48693524999997
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 6.311820134119499,
+            "domestic_appliances": 4.9245377999999995,
+            "overseas_appliances": 4.457401325999999,
+            "sanden": -0.7270423186634998
+          },
+          "clean_common_profit": 14.966716941455998,
+          "growth_reinvestment": 1.6,
+          "cash_available_to_common": 11.666716941455997,
+          "ordinary_distribution_per_share": 0.4846,
+          "retained_common_cash": 39.538777410122975,
+          "parent_upstream_cash_budget": 5.025285993071699,
+          "parent_cash_after_distribution": 10.398400801744694,
+          "parent_legal_profit_budget_after_distribution": 56.7282063495447
+        },
+        {
+          "year": 2031,
+          "sales_by_business": {
+            "central_air": 136.39149198674997,
+            "domestic_appliances": 261.778062,
+            "overseas_appliances": 303.10329016799994,
+            "sanden": 104.53667395499997
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 6.374938335460694,
+            "domestic_appliances": 4.973783178,
+            "overseas_appliances": 4.546549352519999,
+            "sanden": -0.5932665320294158
+          },
+          "clean_common_profit": 15.302004333951276,
+          "growth_reinvestment": 1.6,
+          "cash_available_to_common": 12.302004333951274,
+          "ordinary_distribution_per_share": 0.4975,
+          "retained_common_cash": 44.95661689229925,
+          "parent_upstream_cash_budget": 5.0769962543284155,
+          "parent_cash_after_distribution": 8.59123220429811,
+          "parent_legal_profit_budget_after_distribution": 54.921037752098115
+        }
+      ]
+    },
+    "cyclical_bear": {
+      "discount_rate": 0.115,
+      "terminal_growth": 0.014,
+      "terminal_return_on_incremental_capital": 0.13,
+      "current_value_per_share": 11.99,
+      "auxiliary_value_per_share": 11.21,
+      "terminal_value_per_share": 15.9088,
+      "distributions_per_share": [
+        0.6504,
+        0.6504,
+        0.7588,
+        0.8672,
+        0.9395
+      ],
+      "terminal_share_of_pv": 0.7698266125935417,
+      "opening_common_cash_used": 37.859174999999965,
+      "year_5_retained_common_cash": 66.14295414153781,
+      "year_5_terminal_value_of_retained_cash": 38.14973955351529,
+      "year_5_operating_terminal": 181.989001851147,
+      "year_6_clean_common_profit": 25.746722950203775,
+      "year_6_reinvestment": 2.7727240100219452,
+      "year_6_sustainable_cash": 22.264198940181828,
+      "year_1_to_5_profit_increase": 6.96239817302148,
+      "year_2_to_5_growth_capital": 13.8,
+      "years": [
+        {
+          "year": 2027,
+          "sales_by_business": {
+            "central_air": 148.36499999999998,
+            "domestic_appliances": 267.4,
+            "overseas_appliances": 289.79999999999995,
+            "sanden": 100.49999999999999
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 8.613478439999998,
+            "domestic_appliances": 6.685,
+            "overseas_appliances": 4.057199999999999,
+            "sanden": -0.9268310999999999
+          },
+          "clean_common_profit": 18.428847339999994,
+          "growth_reinvestment": 3.5,
+          "cash_available_to_common": 12.028847339999997,
+          "ordinary_distribution_per_share": 0.6504,
+          "retained_common_cash": 40.88810109458396,
+          "parent_upstream_cash_budget": 8.263030907999998,
+          "parent_cash_after_distribution": 13.263109662583998,
+          "parent_legal_profit_budget_after_distribution": 59.592915210384
+        },
+        {
+          "year": 2028,
+          "sales_by_business": {
+            "central_air": 147.62317499999997,
+            "domestic_appliances": 267.4,
+            "overseas_appliances": 304.28999999999996,
+            "sanden": 102.50999999999999
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 8.715672251999997,
+            "domestic_appliances": 6.685,
+            "overseas_appliances": 4.564349999999999,
+            "sanden": -0.6544853459999999
+          },
+          "clean_common_profit": 19.310536905999996,
+          "growth_reinvestment": 3.3,
+          "cash_available_to_common": 13.610536905999995,
+          "ordinary_distribution_per_share": 0.6504,
+          "retained_common_cash": 45.498716755167955,
+          "parent_upstream_cash_budget": 8.425853576399998,
+          "parent_cash_after_distribution": 12.689041993567995,
+          "parent_legal_profit_budget_after_distribution": 59.018847541368
+        },
+        {
+          "year": 2029,
+          "sales_by_business": {
+            "central_air": 152.78998612499996,
+            "domestic_appliances": 274.085,
+            "overseas_appliances": 321.02594999999997,
+            "sanden": 105.58529999999999
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 9.546929493034497,
+            "domestic_appliances": 7.1262099999999995,
+            "overseas_appliances": 5.136415199999999,
+            "sanden": -0.3745110591
+          },
+          "clean_common_profit": 21.435043633934495,
+          "growth_reinvestment": 3.5,
+          "cash_available_to_common": 16.135043633934494,
+          "ordinary_distribution_per_share": 0.7588,
+          "retained_common_cash": 51.13385226945045,
+          "parent_upstream_cash_budget": 9.190123181124148,
+          "parent_cash_after_distribution": 11.379257055040144,
+          "parent_legal_profit_budget_after_distribution": 57.70906260284014
+        },
+        {
+          "year": 2030,
+          "sales_by_business": {
+            "central_air": 158.90158556999995,
+            "domestic_appliances": 280.937125,
+            "overseas_appliances": 337.0772475,
+            "sanden": 108.75285899999999
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 10.319704573258077,
+            "domestic_appliances": 7.5853023749999995,
+            "overseas_appliances": 6.067390454999999,
+            "sanden": -0.1542985563492
+          },
+          "clean_common_profit": 23.818098846908875,
+          "growth_reinvestment": 3.5,
+          "cash_available_to_common": 19.118098846908875,
+          "ordinary_distribution_per_share": 0.8672,
+          "retained_common_cash": 58.25205612247133,
+          "parent_upstream_cash_budget": 9.981277910680653,
+          "parent_cash_after_distribution": 9.360639971832796,
+          "parent_legal_profit_budget_after_distribution": 55.690445519632796
+        },
+        {
+          "year": 2031,
+          "sales_by_business": {
+            "central_air": 164.46314106494995,
+            "domestic_appliances": 287.96055312499993,
+            "overseas_appliances": 352.24572363749996,
+            "sanden": 112.01544476999999
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 10.923641829533977,
+            "domestic_appliances": 7.774934934374998,
+            "overseas_appliances": 6.692668749112499,
+            "sanden": 0.0
+          },
+          "clean_common_profit": 25.391245513021474,
+          "growth_reinvestment": 3.5,
+          "cash_available_to_common": 20.891245513021477,
+          "ordinary_distribution_per_share": 0.9395,
+          "retained_common_cash": 66.14295414153781,
+          "parent_upstream_cash_budget": 10.550717943701533,
+          "parent_cash_after_distribution": 6.911010421579332,
+          "parent_legal_profit_budget_after_distribution": 53.240815969379334
+        }
+      ]
+    },
+    "base_low": {
+      "discount_rate": 0.105,
+      "terminal_growth": 0.02,
+      "terminal_return_on_incremental_capital": 0.17,
+      "current_value_per_share": 17.9,
+      "auxiliary_value_per_share": 16.29,
+      "terminal_value_per_share": 23.3194,
+      "distributions_per_share": [
+        0.82,
+        0.91,
+        1.02,
+        1.13,
+        1.23
+      ],
+      "terminal_share_of_pv": 0.7906533186094906,
+      "opening_common_cash_used": 50.47889999999995,
+      "year_5_retained_common_cash": 78.15593302994664,
+      "year_5_terminal_value_of_retained_cash": 51.18420218768808,
+      "year_5_operating_terminal": 271.49779002835083,
+      "year_6_clean_common_profit": 30.053255571949613,
+      "year_6_reinvestment": 3.5356771261117195,
+      "year_6_sustainable_cash": 26.007578445837893,
+      "year_1_to_5_profit_increase": 9.559069430930993,
+      "year_2_to_5_growth_capital": 15.05,
+      "years": [
+        {
+          "year": 2027,
+          "sales_by_business": {
+            "central_air": 154.645,
+            "domestic_appliances": 275.8,
+            "overseas_appliances": 295.4,
+            "sanden": 101.49999999999999
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 9.73892352,
+            "domestic_appliances": 7.0329,
+            "overseas_appliances": 3.78112,
+            "sanden": -0.6480368999999998
+          },
+          "clean_common_profit": 19.90490662,
+          "growth_reinvestment": 3.15,
+          "cash_available_to_common": 14.75490662,
+          "ordinary_distribution_per_share": 0.82,
+          "retained_common_cash": 53.887042442199956,
+          "parent_upstream_cash_budget": 10.4917251456,
+          "parent_cash_after_distribution": 13.144960967800001,
+          "parent_legal_profit_budget_after_distribution": 59.47476651560001
+        },
+        {
+          "year": 2028,
+          "sales_by_business": {
+            "central_air": 158.511125,
+            "domestic_appliances": 281.31600000000003,
+            "overseas_appliances": 313.12399999999997,
+            "sanden": 104.54499999999999
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 10.294346502,
+            "domestic_appliances": 7.595532,
+            "overseas_appliances": 4.696859999999999,
+            "sanden": -0.44498533799999995
+          },
+          "clean_common_profit": 22.141753164000004,
+          "growth_reinvestment": 3.55,
+          "cash_available_to_common": 16.94175316400001,
+          "ordinary_distribution_per_share": 0.91,
+          "retained_common_cash": 58.236654872299965,
+          "parent_upstream_cash_budget": 11.27976435156,
+          "parent_cash_after_distribution": 11.832584585460001,
+          "parent_legal_profit_budget_after_distribution": 58.16239013326002
+        },
+        {
+          "year": 2029,
+          "sales_by_business": {
+            "central_air": 164.05901437499998,
+            "domestic_appliances": 288.3489,
+            "overseas_appliances": 331.91143999999997,
+            "sanden": 107.99498499999999
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 10.896799734787498,
+            "domestic_appliances": 8.21794365,
+            "overseas_appliances": 5.64249448,
+            "sanden": -0.22983492707699998
+          },
+          "clean_common_profit": 24.527402937710498,
+          "growth_reinvestment": 3.7,
+          "cash_available_to_common": 19.5774029377105,
+          "ordinary_distribution_per_share": 1.02,
+          "retained_common_cash": 63.69979017421046,
+          "parent_upstream_cash_budget": 12.126008944334249,
+          "parent_cash_after_distribution": 9.84432589399425,
+          "parent_legal_profit_budget_after_distribution": 56.174131441794266
+        },
+        {
+          "year": 2030,
+          "sales_by_business": {
+            "central_air": 169.80107987812497,
+            "domestic_appliances": 295.5576225,
+            "overseas_appliances": 350.16656919999997,
+            "sanden": 111.77480947499997
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 11.528814119405174,
+            "domestic_appliances": 8.866728675,
+            "overseas_appliances": 6.653164814799999,
+            "sanden": 0.0
+          },
+          "clean_common_profit": 27.048707609205174,
+          "growth_reinvestment": 3.8499999999999996,
+          "cash_available_to_common": 22.298707609205177,
+          "ordinary_distribution_per_share": 1.13,
+          "retained_common_cash": 70.36210324571564,
+          "parent_upstream_cash_budget": 13.017249450688038,
+          "parent_cash_after_distribution": 7.225180806982289,
+          "parent_legal_profit_budget_after_distribution": 53.5549863547823
+        },
+        {
+          "year": 2031,
+          "sales_by_business": {
+            "central_air": 175.74411767385934,
+            "domestic_appliances": 302.94656306249993,
+            "overseas_appliances": 367.67489766,
+            "sanden": 115.68692780662496
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 12.105254825375432,
+            "domestic_appliances": 9.391343454937498,
+            "overseas_appliances": 7.72117285086,
+            "sanden": 0.24620491975805925
+          },
+          "clean_common_profit": 29.46397605093099,
+          "growth_reinvestment": 3.95,
+          "cash_available_to_common": 24.81397605093099,
+          "ordinary_distribution_per_share": 1.23,
+          "retained_common_cash": 78.15593302994664,
+          "parent_upstream_cash_budget": 13.849102677184238,
+          "parent_cash_after_distribution": 4.054137217466529,
+          "parent_legal_profit_budget_after_distribution": 50.38394276526654
+        }
+      ]
+    },
+    "base_high": {
+      "discount_rate": 0.105,
+      "terminal_growth": 0.023,
+      "terminal_return_on_incremental_capital": 0.19,
+      "current_value_per_share": 22.0,
+      "auxiliary_value_per_share": 20.75,
+      "terminal_value_per_share": 30.0724,
+      "distributions_per_share": [
+        0.82,
+        0.91,
+        1.02,
+        1.13,
+        1.23
+      ],
+      "terminal_share_of_pv": 0.8296558430087975,
+      "opening_common_cash_used": 50.47889999999995,
+      "year_5_retained_common_cash": 96.09736134594796,
+      "year_5_terminal_value_of_retained_cash": 68.7445189310875,
+      "year_5_operating_terminal": 347.3831818491748,
+      "year_6_clean_common_profit": 35.58053734817676,
+      "year_6_reinvestment": 4.307117678989818,
+      "year_6_sustainable_cash": 30.915369669186944,
+      "year_1_to_5_profit_increase": 12.247401938061351,
+      "year_2_to_5_growth_capital": 17.7,
+      "years": [
+        {
+          "year": 2027,
+          "sales_by_business": {
+            "central_air": 157.785,
+            "domestic_appliances": 281.4,
+            "overseas_appliances": 301.0,
+            "sanden": 102.49999999999999
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 10.40244948,
+            "domestic_appliances": 7.738499999999999,
+            "overseas_appliances": 4.755800000000001,
+            "sanden": -0.3635675
+          },
+          "clean_common_profit": 22.533181980000002,
+          "growth_reinvestment": 3.6500000000000004,
+          "cash_available_to_common": 17.133181980000003,
+          "ordinary_distribution_per_share": 0.82,
+          "retained_common_cash": 56.26531780219996,
+          "parent_upstream_cash_budget": 12.4533555736,
+          "parent_cash_after_distribution": 15.1065913958,
+          "parent_legal_profit_budget_after_distribution": 61.4363969436
+        },
+        {
+          "year": 2028,
+          "sales_by_business": {
+            "central_air": 163.30747499999998,
+            "domestic_appliances": 289.842,
+            "overseas_appliances": 323.575,
+            "sanden": 106.6
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 11.168271600299999,
+            "domestic_appliances": 8.550339,
+            "overseas_appliances": 5.9861375,
+            "sanden": -0.15124408
+          },
+          "clean_common_profit": 25.553504020299993,
+          "growth_reinvestment": 4.05,
+          "cash_available_to_common": 20.053504020299997,
+          "ordinary_distribution_per_share": 0.91,
+          "retained_common_cash": 63.72668108859996,
+          "parent_upstream_cash_budget": 13.673560897245999,
+          "parent_cash_after_distribution": 16.188011559146002,
+          "parent_legal_profit_budget_after_distribution": 62.517817106946
+        },
+        {
+          "year": 2029,
+          "sales_by_business": {
+            "central_air": 170.65631137499997,
+            "domestic_appliances": 298.53726,
+            "overseas_appliances": 346.22525,
+            "sanden": 110.864
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 11.922732537902997,
+            "domestic_appliances": 9.55319232,
+            "overseas_appliances": 7.097617625000001,
+            "sanden": 0.1572938432
+          },
+          "clean_common_profit": 28.730836326103,
+          "growth_reinvestment": 4.35,
+          "cash_available_to_common": 23.280836326102996,
+          "ordinary_distribution_per_share": 1.02,
+          "retained_common_cash": 72.89324977890296,
+          "parent_upstream_cash_budget": 14.905375565130457,
+          "parent_cash_after_distribution": 16.979119488476464,
+          "parent_legal_profit_budget_after_distribution": 63.308925036276456
+        },
+        {
+          "year": 2030,
+          "sales_by_business": {
+            "central_air": 178.33584538687495,
+            "domestic_appliances": 307.4933778,
+            "overseas_appliances": 368.72989125,
+            "sanden": 115.29856000000001
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 12.722479209899658,
+            "domestic_appliances": 10.454774845200001,
+            "overseas_appliances": 8.112057607499999,
+            "sanden": 0.4907567907840001
+          },
+          "clean_common_profit": 31.78006845338366,
+          "growth_reinvestment": 4.550000000000001,
+          "cash_available_to_common": 26.430068453383658,
+          "ordinary_distribution_per_share": 1.13,
+          "retained_common_cash": 83.68692369458661,
+          "parent_upstream_cash_budget": 16.11681436340072,
+          "parent_cash_after_distribution": 17.459539314177185,
+          "parent_legal_profit_budget_after_distribution": 63.789344861977185
+        },
+        {
+          "year": 2031,
+          "sales_by_business": {
+            "central_air": 185.46927920234995,
+            "domestic_appliances": 316.718179134,
+            "overseas_appliances": 392.69733418124997,
+            "sanden": 119.91050240000001
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 13.505131034398314,
+            "domestic_appliances": 11.085136269690002,
+            "overseas_appliances": 9.42473602035,
+            "sanden": 0.7655805936230401
+          },
+          "clean_common_profit": 34.78058391806135,
+          "growth_reinvestment": 4.75,
+          "cash_available_to_common": 29.43058391806135,
+          "ordinary_distribution_per_share": 1.23,
+          "retained_common_cash": 96.09736134594796,
+          "parent_upstream_cash_budget": 17.322070412318215,
+          "parent_cash_after_distribution": 17.761463459795404,
+          "parent_legal_profit_budget_after_distribution": 64.0912690075954
+        }
+      ]
+    },
+    "bull": {
+      "discount_rate": 0.095,
+      "terminal_growth": 0.028,
+      "terminal_return_on_incremental_capital": 0.22,
+      "current_value_per_share": 35.28,
+      "auxiliary_value_per_share": 31.17,
+      "terminal_value_per_share": 47.013,
+      "distributions_per_share": [
+        1.1563,
+        1.2647,
+        1.4453,
+        1.5899,
+        1.7344
+      ],
+      "terminal_share_of_pv": 0.8464081596864308,
+      "opening_common_cash_used": 50.47889999999995,
+      "year_5_retained_common_cash": 103.2169091324954,
+      "year_5_terminal_value_of_retained_cash": 79.26457458242173,
+      "year_5_operating_terminal": 571.2784897176846,
+      "year_6_clean_common_profit": 46.19163979806535,
+      "year_6_reinvestment": 5.878935974299226,
+      "year_6_sustainable_cash": 40.10710382376613,
+      "year_1_to_5_profit_increase": 17.166082449090812,
+      "year_2_to_5_growth_capital": 22.3,
+      "years": [
+        {
+          "year": 2027,
+          "sales_by_business": {
+            "central_air": 162.49499999999998,
+            "domestic_appliances": 288.40000000000003,
+            "overseas_appliances": 309.4,
+            "sanden": 105.0
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 11.592393299999996,
+            "domestic_appliances": 9.5172,
+            "overseas_appliances": 6.806799999999999,
+            "sanden": -0.148974
+          },
+          "clean_common_profit": 27.767419299999997,
+          "growth_reinvestment": 4.5,
+          "cash_available_to_common": 21.617419299999998,
+          "ordinary_distribution_per_share": 1.1563,
+          "retained_common_cash": 56.095998057572956,
+          "parent_upstream_cash_budget": 16.240730371999994,
+          "parent_cash_after_distribution": 14.240409129572996,
+          "parent_legal_profit_budget_after_distribution": 60.570214677372995
+        },
+        {
+          "year": 2028,
+          "sales_by_business": {
+            "central_air": 173.05717499999997,
+            "domestic_appliances": 301.37800000000004,
+            "overseas_appliances": 341.88699999999994,
+            "sanden": 111.82499999999999
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 12.771619514999998,
+            "domestic_appliances": 10.849608,
+            "overseas_appliances": 8.547175,
+            "sanden": 0.47597193
+          },
+          "clean_common_profit": 32.644374445,
+          "growth_reinvestment": 5.05,
+          "cash_available_to_common": 26.394374445,
+          "ordinary_distribution_per_share": 1.2647,
+          "retained_common_cash": 64.99006438590996,
+          "parent_upstream_cash_budget": 18.3989379326,
+          "parent_cash_after_distribution": 15.139038945509995,
+          "parent_legal_profit_budget_after_distribution": 61.468844493309994
+        },
+        {
+          "year": 2029,
+          "sales_by_business": {
+            "central_air": 183.44060549999998,
+            "domestic_appliances": 314.94001000000003,
+            "overseas_appliances": 372.65682999999996,
+            "sanden": 117.97537499999999
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 13.989180575429998,
+            "domestic_appliances": 11.967720380000001,
+            "overseas_appliances": 10.061734409999998,
+            "sanden": 1.087992503325
+          },
+          "clean_common_profit": 37.106627868755,
+          "growth_reinvestment": 5.45,
+          "cash_available_to_common": 30.806627868754994,
+          "ordinary_distribution_per_share": 1.4453,
+          "retained_common_cash": 75.79732851542795,
+          "parent_upstream_cash_budget": 20.422104503561197,
+          "parent_cash_after_distribution": 15.561779709834198,
+          "parent_legal_profit_budget_after_distribution": 61.89158525763419
+        },
+        {
+          "year": 2030,
+          "sales_by_business": {
+            "central_air": 193.52983880249997,
+            "domestic_appliances": 325.96291035,
+            "overseas_appliances": 402.4693764,
+            "sanden": 123.87414374999999
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 15.044235549151137,
+            "domestic_appliances": 13.038516414,
+            "overseas_appliances": 11.6716119156,
+            "sanden": 1.5817737163724996
+          },
+          "clean_common_profit": 41.33613759512364,
+          "growth_reinvestment": 5.75,
+          "cash_available_to_common": 34.98613759512364,
+          "ordinary_distribution_per_share": 1.5899,
+          "retained_common_cash": 88.78319737118059,
+          "parent_upstream_cash_budget": 22.327006626534956,
+          "parent_cash_after_distribution": 15.888517596998152,
+          "parent_legal_profit_budget_after_distribution": 62.21832314479815
+        },
+        {
+          "year": 2031,
+          "sales_by_business": {
+            "central_air": 203.20633074262497,
+            "domestic_appliances": 337.37161221225,
+            "overseas_appliances": 432.65457962999994,
+            "sanden": 130.0678509375
+          },
+          "clean_common_profit_by_business": {
+            "central_air": 15.996402356059438,
+            "domestic_appliances": 13.49486448849,
+            "overseas_appliances": 13.412291968529997,
+            "sanden": 2.0299429360113748
+          },
+          "clean_common_profit": 44.93350174909081,
+          "growth_reinvestment": 6.050000000000001,
+          "cash_available_to_common": 38.4335017490908,
+          "ordinary_distribution_per_share": 1.7344,
+          "retained_common_cash": 103.2169091324954,
+          "parent_upstream_cash_budget": 23.96169743275753,
+          "parent_cash_after_distribution": 15.850425041979683,
+          "parent_legal_profit_budget_after_distribution": 62.18023058977968
+        }
+      ]
+    }
+  }
 }

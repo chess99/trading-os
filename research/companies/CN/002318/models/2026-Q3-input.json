@@ -1,1212 +1,403 @@
 {
   "symbol": "CN:002318",
-  "information_cutoff": "2026-11-03T00:00:00+00:00",
-  "valuation_note": "主法core低/高端含各自完整经营风险，约6.32—8.33元；辅助约9.66—11.54元不平均。新增33,056,516元前移，余款80,070,611元；税221,500,000、薪酬70,100,000、工程100,000,000元全部保留，分母977,170,720不缩。 信息版本2026-11-03 00UTC；model_as_of为本次信息版本；经营预测/PV计时锚仍为2026-10-26T11:36:00+00:00，不按信息版本日期重新生成现金或改变年度期数。当前接口采用未舍入own源值，不把两位展示送回现金或IRR。数值表示误差：保存配对≤1e-12元/股；若经正确舍入binary64再预留1e-12，每个D及TV5腿合计≤2e-12，IRR应按同向现金端点求根包络并计求解残差，非固定收益率误差。全尾部最低约−1e-5元为扣floor/locked/payable后的数值余量，不是实际负银行现金；不提升strict_feasible，不认证法人法定可分利润。",
-  "return_model_note": "五年D显示约0.25/0.35/0.45/0.55/0.60；TV5约7.99—10.38取与基准前五年全部主体状态相同的holder，再从Y6改变margin+r，不是全240年纯r。core前五年经营亦不同，不能拿core TV5约7.80—10.56替代。 信息版本2026-11-03 00UTC；model_as_of为本次信息版本；经营预测/PV计时锚仍为2026-10-26T11:36:00+00:00，不按信息版本日期重新生成现金或改变年度期数。当前接口采用未舍入own源值，不把两位展示送回现金或IRR。数值表示误差：保存配对≤1e-12元/股；若经正确舍入binary64再预留1e-12，每个D及TV5腿合计≤2e-12，IRR应按同向现金端点求根包络并计求解残差，非固定收益率误差。全尾部最低约−1e-5元为扣floor/locked/payable后的数值余量，不是实际负银行现金；不提升strict_feasible，不认证法人法定可分利润。",
-  "financial_inputs": {
-    "code": "002318",
-    "event": {
-      "actual_new_treasury": 2010000,
-      "advance_CNY": "33056516",
-      "advance_model_units": "0.033056516",
-      "current_cumulative_CNY": "119929389",
-      "fee_policy": "No disclosed fees; retain unknown fee budget condition, do not call price consideration all-in paid bank cash.",
-      "future_new_CNY": "80070611",
-      "future_old_CNY": "113127127",
-      "group_new_budget_CNY": "3399943484",
-      "group_old_budget_CNY": "3433000000",
-      "issued_denominator": 977170720,
-      "name": "久立特材",
-      "parent_new_budget_CNY": "2816943484",
-      "parent_old_budget_CNY": "2850000000",
-      "parent_position_policy": "Original issuer cash-location budget less full advance; not certified current bank or legal availability.",
-      "preserved_total_CNY": "200000000",
-      "prior_paid_CNY": "86872873",
-      "retained_obligations_CNY": {
-        "engineering": "100000000",
-        "remuneration": "70100000",
-        "tax": "221500000"
-      },
-      "settlement_policy": "Disclosed cumulative成交/price consideration is committed; deduct or fully segregate at opening before yield. Bank settlement date not separately known.",
-      "total_treasury_condition": "15955400 only if older 9292100 unchanged; no cancellation assumed.",
-      "unit_CNY": "1000000000"
+  "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-06T20:26:30+08:00",
+  "units": "财务为亿元人民币，股本为亿股，每股为人民币元，比例为小数",
+  "facts": {
+    "issued_shares": 9.7717072,
+    "q3_treasury_shares": 0.139454,
+    "employee_plan_transferred_shares_in_issued": 0.1054,
+    "q3_cash": 15.5404618294,
+    "q3_cash_equivalents": 15.4528938921,
+    "q3_trading_assets": 5.5118416765,
+    "q3_current_portion_deposits": 13.3689489989,
+    "q3_other_noncurrent_assets_excluded": 3.0138299612,
+    "h1_pledged_deposits_proxy": 4.28,
+    "q3_current_and_long_debt_and_lease": 4.355881063,
+    "q3_total_notes_payable": 22.3095628855,
+    "h1_financing_notes": 9.95485,
+    "nine_month_other_financing_in": 20.3550942,
+    "h1_other_financing_in": 11.589684,
+    "nine_month_other_financing_out": 15.4554492304,
+    "h1_other_financing_out": 12.7936929424,
+    "first_program_repurchase_to_q3": 1.998861775,
+    "second_program_repurchase_to_q3": 0.86872873,
+    "h1_first_program_repurchase": 0.7953115,
+    "second_program_repurchase_to_november": 1.36083846,
+    "second_program_cap_low": 2.0,
+    "second_program_cap_high": 4.0,
+    "q3_inventory": 34.5447963652,
+    "q3_trade_receivables_and_receivable_notes": 20.678204065,
+    "q3_supply_prepayment": 1.2897027449,
+    "q3_trade_payables": 8.8235609894,
+    "q3_customer_advances": 12.6862015839,
+    "q3_fixed_cip_intangibles_and_rou": 40.9573845997,
+    "q3_minority_equity_book": 2.6244513475,
+    "h1_parent_undistributed_profit": 40.6127033958,
+    "h1_parent_receipt_investment_income": 0.6836919807,
+    "h1_group_receipt_investment_income": 0.3277304507,
+    "h1_parent_subsidiary_cost_dividend": 0.35,
+    "current_yongxing_shares": 0,
+    "yongxing_h1_disposal_gain": 2.5032960816,
+    "yongxing_h1_equity_method_profit": 0.0244433362
+  },
+  "evidence": {
+    "q3": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225622125.PDF，PDF 2—3、4—10 页；货币资金中受限部分按现金流表期末现金及现金等价物差额扣除；短长借款、一年内到期非流动负债及租赁债合计；应收包括应收账款、应收票据与应收款项融资",
+    "h1": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225499949.PDF，PDF 15、39—41、46—47、87、110—114、130、139 页；质押存单及筹资票据按完整附注口径继承",
+    "fy": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225204285.PDF，PDF 7、12—18、25—27、121—127 页；年度利润、产品、收入确认与资本参照",
+    "yongxing": "https://epaper.cs.com.cn/zgzqb/html/2026-04/28/nw.D110000zgzqb_20260428_2-B312.htm，关联交易公告确认一季度出售全部持股；回款已进入母公司和合并账面资金",
+    "buyback": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12735254&stockid=002318，交易所同标题公告号2026-060，12月2日披露至11月末。保留已发行股数，员工计划已过户，不叠加新发股。后续资金预留在权益桥扣除。",
+    "capital": "设备开支假设以九个月购建5.94亿元、2025年7.34亿元及H1工程进度约束；当期研发费用率4.79%，未资本化；资本开支只含预测期将支付增量。项目收入为重复订单预算和已验证品类增量，不按合同历史高点和设计吨位直推。"
+  },
+  "shared": {
+    "base_distributions_per_share": [
+      0.18,
+      0.28,
+      0.4,
+      0.5,
+      0.58
+    ],
+    "q3_financing_note_adjustment": 0.07,
+    "minority_deduction_rate": 0.025,
+    "opening_nonoperating_equity_credit": 0,
+    "basis_rationale": "扣除母公司短期现金用途和银行票据后，仅把可上收的余额与未来留存计入第五年。合并归母权益用作交叉检查，非经营金融资产的收益不进入持续盈利。期初票据用H1筹资余额加Q3其他筹资收付净额，返加Q3回购现金并对非票据尾项保守修正。"
+  },
+  "scenarios": {
+    "structural_bear": {
+      "legacy_sales": [
+        66,
+        64,
+        63,
+        63,
+        63
+      ],
+      "recurring_project_sales": [
+        6,
+        6,
+        6,
+        7,
+        7
+      ],
+      "validated_expansion_sales": [
+        1,
+        2,
+        2,
+        2,
+        3
+      ],
+      "ebit_margin_before_rd": [
+        0.1,
+        0.096,
+        0.099,
+        0.104,
+        0.108
+      ],
+      "rd_ratio": 0.043,
+      "tax_rate": 0.22,
+      "d_and_a": [
+        4.4,
+        4.5,
+        4.5,
+        4.4,
+        4.3
+      ],
+      "capex": [
+        6.8,
+        5.4,
+        4.7,
+        4.6,
+        4.6
+      ],
+      "working_capital": [
+        33.0,
+        33.5,
+        33.7,
+        33.5,
+        33.3
+      ],
+      "discount_rate": 0.137,
+      "stable_growth": 0.005,
+      "stable_incremental_return": 0.066,
+      "cross_check_multiple": 6.0,
+      "required_liquidity": 7.2,
+      "remaining_repurchase_reserve": 0.7,
+      "additional_claims": 1.0,
+      "shortfall_rate": 0.07,
+      "cash_accessibility": 0.5,
+      "parent_dividend_cap_share_of_nopat": 0.39,
+      "distributions_per_share": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
-    "cases": {
-      "auxiliary": {
-        "arguments": {}
-      },
-      "base": {
-        "arguments": {
-          "c": {
-            "r": 0.1,
-            "margin": 0,
-            "g": 0.02,
-            "growth": 0.03,
-            "kind": "base"
-          },
-          "n": 240
-        },
-        "globals": {
-          "OPEN": {
-            "P": {
-              "cash": 2.85,
-              "locked": 0.428,
-              "debt": 1.85,
-              "capital": 0.97717072,
-              "reserve": 0.48858536,
-              "retained": 4.06127034,
-              "fixed": 2.7,
-              "wc": 2.25,
-              "own": 1,
-              "tax": 0.15,
-              "limit": 2.15
-            },
-            "A": {
-              "cash": 0.25,
-              "locked": 0,
-              "debt": 0.4,
-              "capital": 0.389198642,
-              "reserve": 0.0,
-              "retained": 0.0,
-              "fixed": 0.82,
-              "wc": 0.45,
-              "own": 0.685,
-              "tax": 0.15,
-              "limit": 0.65
-            },
-            "E": {
-              "cash": 0.28,
-              "locked": 0,
-              "debt": 0.4,
-              "capital": null,
-              "reserve": 0,
-              "retained": -0.1,
-              "fixed": 0.5,
-              "wc": 0.5,
-              "own": 1,
-              "tax": 0.3,
-              "limit": 0.7
-            },
-            "D": {
-              "cash": 0.033,
-              "locked": 0,
-              "debt": 0,
-              "capital": 0.030950195,
-              "reserve": 0.0,
-              "retained": 0.0,
-              "fixed": 0.04,
-              "wc": 0.04,
-              "own": 1,
-              "tax": 0.25,
-              "limit": 0.03
-            },
-            "C": {
-              "cash": 0.02,
-              "locked": 0,
-              "debt": 0.016,
-              "capital": 0.0115,
-              "reserve": 0.0,
-              "retained": 0.0,
-              "fixed": 0.035,
-              "wc": 0.015,
-              "own": 1,
-              "tax": 0.25,
-              "limit": 0.05
-            },
-            "H": {
-              "cash": 0,
-              "locked": 0,
-              "debt": 0,
-              "capital": null,
-              "reserve": 0,
-              "retained": 0,
-              "fixed": 0,
-              "wc": 0,
-              "own": 1,
-              "tax": 0,
-              "limit": 0
-            },
-            "U": {
-              "cash": 0,
-              "locked": 0,
-              "debt": 0,
-              "capital": null,
-              "reserve": 0,
-              "retained": 0,
-              "fixed": 0,
-              "wc": 0,
-              "own": 1,
-              "tax": 0,
-              "limit": 0
-            }
-          },
-          "BASE": {
-            "P": {
-              "rev": [
-                6.6,
-                7.2,
-                7.8,
-                8.3,
-                8.7
-              ],
-              "m": [
-                0.08,
-                0.09,
-                0.1,
-                0.105,
-                0.11
-              ],
-              "k": [
-                5.05,
-                5.15,
-                5.35,
-                5.55,
-                5.75
-              ],
-              "mature": 0.095,
-              "fixedshare": 0.56
-            },
-            "A": {
-              "rev": [
-                1.4,
-                1.48,
-                1.56,
-                1.63,
-                1.7
-              ],
-              "m": [
-                0.03,
-                0.035,
-                0.04,
-                0.045,
-                0.05
-              ],
-              "k": [
-                1.31,
-                1.35,
-                1.39,
-                1.43,
-                1.47
-              ],
-              "mature": 0.045,
-              "fixedshare": 0.65
-            },
-            "E": {
-              "rev": [
-                1.3,
-                1.5,
-                1.65,
-                1.8,
-                1.9
-              ],
-              "m": [
-                0,
-                0.03,
-                0.05,
-                0.06,
-                0.07
-              ],
-              "k": [
-                1.08,
-                1.12,
-                1.16,
-                1.2,
-                1.24
-              ],
-              "mature": 0.055,
-              "fixedshare": 0.5
-            },
-            "D": {
-              "rev": [
-                0.2,
-                0.21,
-                0.22,
-                0.23,
-                0.24
-              ],
-              "m": [
-                0.01,
-                0.015,
-                0.02,
-                0.025,
-                0.03
-              ],
-              "k": [
-                0.082,
-                0.084,
-                0.086,
-                0.088,
-                0.09
-              ],
-              "mature": 0.025,
-              "fixedshare": 0.5
-            },
-            "C": {
-              "rev": [
-                1.3,
-                1.36,
-                1.42,
-                1.48,
-                1.54
-              ],
-              "m": [
-                0.003,
-                0.004,
-                0.005,
-                0.006,
-                0.007
-              ],
-              "k": [
-                0.052,
-                0.054,
-                0.056,
-                0.058,
-                0.06
-              ],
-              "mature": 0.006,
-              "fixedshare": 0.7
-            }
-          }
-        }
-      },
-      "core_high": {
-        "arguments": {
-          "c": {
-            "r": 0.095,
-            "margin": 0.005,
-            "g": 0.02,
-            "growth": 0.03,
-            "kind": "base"
-          },
-          "n": 240
-        },
-        "globals": {
-          "OPEN": {
-            "P": {
-              "cash": 2.85,
-              "locked": 0.428,
-              "debt": 1.85,
-              "capital": 0.97717072,
-              "reserve": 0.48858536,
-              "retained": 4.06127034,
-              "fixed": 2.7,
-              "wc": 2.25,
-              "own": 1,
-              "tax": 0.15,
-              "limit": 2.15
-            },
-            "A": {
-              "cash": 0.25,
-              "locked": 0,
-              "debt": 0.4,
-              "capital": 0.389198642,
-              "reserve": 0.0,
-              "retained": 0.0,
-              "fixed": 0.82,
-              "wc": 0.45,
-              "own": 0.685,
-              "tax": 0.15,
-              "limit": 0.65
-            },
-            "E": {
-              "cash": 0.28,
-              "locked": 0,
-              "debt": 0.4,
-              "capital": null,
-              "reserve": 0,
-              "retained": -0.1,
-              "fixed": 0.5,
-              "wc": 0.5,
-              "own": 1,
-              "tax": 0.3,
-              "limit": 0.7
-            },
-            "D": {
-              "cash": 0.033,
-              "locked": 0,
-              "debt": 0,
-              "capital": 0.030950195,
-              "reserve": 0.0,
-              "retained": 0.0,
-              "fixed": 0.04,
-              "wc": 0.04,
-              "own": 1,
-              "tax": 0.25,
-              "limit": 0.03
-            },
-            "C": {
-              "cash": 0.02,
-              "locked": 0,
-              "debt": 0.016,
-              "capital": 0.0115,
-              "reserve": 0.0,
-              "retained": 0.0,
-              "fixed": 0.035,
-              "wc": 0.015,
-              "own": 1,
-              "tax": 0.25,
-              "limit": 0.05
-            },
-            "H": {
-              "cash": 0,
-              "locked": 0,
-              "debt": 0,
-              "capital": null,
-              "reserve": 0,
-              "retained": 0,
-              "fixed": 0,
-              "wc": 0,
-              "own": 1,
-              "tax": 0,
-              "limit": 0
-            },
-            "U": {
-              "cash": 0,
-              "locked": 0,
-              "debt": 0,
-              "capital": null,
-              "reserve": 0,
-              "retained": 0,
-              "fixed": 0,
-              "wc": 0,
-              "own": 1,
-              "tax": 0,
-              "limit": 0
-            }
-          },
-          "BASE": {
-            "P": {
-              "rev": [
-                6.6,
-                7.2,
-                7.8,
-                8.3,
-                8.7
-              ],
-              "m": [
-                0.08,
-                0.09,
-                0.1,
-                0.105,
-                0.11
-              ],
-              "k": [
-                5.05,
-                5.15,
-                5.35,
-                5.55,
-                5.75
-              ],
-              "mature": 0.095,
-              "fixedshare": 0.56
-            },
-            "A": {
-              "rev": [
-                1.4,
-                1.48,
-                1.56,
-                1.63,
-                1.7
-              ],
-              "m": [
-                0.03,
-                0.035,
-                0.04,
-                0.045,
-                0.05
-              ],
-              "k": [
-                1.31,
-                1.35,
-                1.39,
-                1.43,
-                1.47
-              ],
-              "mature": 0.045,
-              "fixedshare": 0.65
-            },
-            "E": {
-              "rev": [
-                1.3,
-                1.5,
-                1.65,
-                1.8,
-                1.9
-              ],
-              "m": [
-                0,
-                0.03,
-                0.05,
-                0.06,
-                0.07
-              ],
-              "k": [
-                1.08,
-                1.12,
-                1.16,
-                1.2,
-                1.24
-              ],
-              "mature": 0.055,
-              "fixedshare": 0.5
-            },
-            "D": {
-              "rev": [
-                0.2,
-                0.21,
-                0.22,
-                0.23,
-                0.24
-              ],
-              "m": [
-                0.01,
-                0.015,
-                0.02,
-                0.025,
-                0.03
-              ],
-              "k": [
-                0.082,
-                0.084,
-                0.086,
-                0.088,
-                0.09
-              ],
-              "mature": 0.025,
-              "fixedshare": 0.5
-            },
-            "C": {
-              "rev": [
-                1.3,
-                1.36,
-                1.42,
-                1.48,
-                1.54
-              ],
-              "m": [
-                0.003,
-                0.004,
-                0.005,
-                0.006,
-                0.007
-              ],
-              "k": [
-                0.052,
-                0.054,
-                0.056,
-                0.058,
-                0.06
-              ],
-              "mature": 0.006,
-              "fixedshare": 0.7
-            }
-          }
-        }
-      },
-      "core_low": {
-        "arguments": {
-          "c": {
-            "r": 0.105,
-            "margin": -0.005,
-            "g": 0.02,
-            "growth": 0.03,
-            "kind": "base"
-          },
-          "n": 240
-        },
-        "globals": {
-          "OPEN": {
-            "P": {
-              "cash": 2.85,
-              "locked": 0.428,
-              "debt": 1.85,
-              "capital": 0.97717072,
-              "reserve": 0.48858536,
-              "retained": 4.06127034,
-              "fixed": 2.7,
-              "wc": 2.25,
-              "own": 1,
-              "tax": 0.15,
-              "limit": 2.15
-            },
-            "A": {
-              "cash": 0.25,
-              "locked": 0,
-              "debt": 0.4,
-              "capital": 0.389198642,
-              "reserve": 0.0,
-              "retained": 0.0,
-              "fixed": 0.82,
-              "wc": 0.45,
-              "own": 0.685,
-              "tax": 0.15,
-              "limit": 0.65
-            },
-            "E": {
-              "cash": 0.28,
-              "locked": 0,
-              "debt": 0.4,
-              "capital": null,
-              "reserve": 0,
-              "retained": -0.1,
-              "fixed": 0.5,
-              "wc": 0.5,
-              "own": 1,
-              "tax": 0.3,
-              "limit": 0.7
-            },
-            "D": {
-              "cash": 0.033,
-              "locked": 0,
-              "debt": 0,
-              "capital": 0.030950195,
-              "reserve": 0.0,
-              "retained": 0.0,
-              "fixed": 0.04,
-              "wc": 0.04,
-              "own": 1,
-              "tax": 0.25,
-              "limit": 0.03
-            },
-            "C": {
-              "cash": 0.02,
-              "locked": 0,
-              "debt": 0.016,
-              "capital": 0.0115,
-              "reserve": 0.0,
-              "retained": 0.0,
-              "fixed": 0.035,
-              "wc": 0.015,
-              "own": 1,
-              "tax": 0.25,
-              "limit": 0.05
-            },
-            "H": {
-              "cash": 0,
-              "locked": 0,
-              "debt": 0,
-              "capital": null,
-              "reserve": 0,
-              "retained": 0,
-              "fixed": 0,
-              "wc": 0,
-              "own": 1,
-              "tax": 0,
-              "limit": 0
-            },
-            "U": {
-              "cash": 0,
-              "locked": 0,
-              "debt": 0,
-              "capital": null,
-              "reserve": 0,
-              "retained": 0,
-              "fixed": 0,
-              "wc": 0,
-              "own": 1,
-              "tax": 0,
-              "limit": 0
-            }
-          },
-          "BASE": {
-            "P": {
-              "rev": [
-                6.6,
-                7.2,
-                7.8,
-                8.3,
-                8.7
-              ],
-              "m": [
-                0.08,
-                0.09,
-                0.1,
-                0.105,
-                0.11
-              ],
-              "k": [
-                5.05,
-                5.15,
-                5.35,
-                5.55,
-                5.75
-              ],
-              "mature": 0.095,
-              "fixedshare": 0.56
-            },
-            "A": {
-              "rev": [
-                1.4,
-                1.48,
-                1.56,
-                1.63,
-                1.7
-              ],
-              "m": [
-                0.03,
-                0.035,
-                0.04,
-                0.045,
-                0.05
-              ],
-              "k": [
-                1.31,
-                1.35,
-                1.39,
-                1.43,
-                1.47
-              ],
-              "mature": 0.045,
-              "fixedshare": 0.65
-            },
-            "E": {
-              "rev": [
-                1.3,
-                1.5,
-                1.65,
-                1.8,
-                1.9
-              ],
-              "m": [
-                0,
-                0.03,
-                0.05,
-                0.06,
-                0.07
-              ],
-              "k": [
-                1.08,
-                1.12,
-                1.16,
-                1.2,
-                1.24
-              ],
-              "mature": 0.055,
-              "fixedshare": 0.5
-            },
-            "D": {
-              "rev": [
-                0.2,
-                0.21,
-                0.22,
-                0.23,
-                0.24
-              ],
-              "m": [
-                0.01,
-                0.015,
-                0.02,
-                0.025,
-                0.03
-              ],
-              "k": [
-                0.082,
-                0.084,
-                0.086,
-                0.088,
-                0.09
-              ],
-              "mature": 0.025,
-              "fixedshare": 0.5
-            },
-            "C": {
-              "rev": [
-                1.3,
-                1.36,
-                1.42,
-                1.48,
-                1.54
-              ],
-              "m": [
-                0.003,
-                0.004,
-                0.005,
-                0.006,
-                0.007
-              ],
-              "k": [
-                0.052,
-                0.054,
-                0.056,
-                0.058,
-                0.06
-              ],
-              "mature": 0.006,
-              "fixedshare": 0.7
-            }
-          }
-        }
-      },
-      "holder_high": {
-        "arguments": {
-          "c": {
-            "r": 0.095,
-            "margin": 0.005,
-            "g": 0.02,
-            "growth": 0.03,
-            "kind": "base",
-            "freeze_first5": true
-          },
-          "n": 240
-        },
-        "globals": {
-          "OPEN": {
-            "P": {
-              "cash": 2.85,
-              "locked": 0.428,
-              "debt": 1.85,
-              "capital": 0.97717072,
-              "reserve": 0.48858536,
-              "retained": 4.06127034,
-              "fixed": 2.7,
-              "wc": 2.25,
-              "own": 1,
-              "tax": 0.15,
-              "limit": 2.15
-            },
-            "A": {
-              "cash": 0.25,
-              "locked": 0,
-              "debt": 0.4,
-              "capital": 0.389198642,
-              "reserve": 0.0,
-              "retained": 0.0,
-              "fixed": 0.82,
-              "wc": 0.45,
-              "own": 0.685,
-              "tax": 0.15,
-              "limit": 0.65
-            },
-            "E": {
-              "cash": 0.28,
-              "locked": 0,
-              "debt": 0.4,
-              "capital": null,
-              "reserve": 0,
-              "retained": -0.1,
-              "fixed": 0.5,
-              "wc": 0.5,
-              "own": 1,
-              "tax": 0.3,
-              "limit": 0.7
-            },
-            "D": {
-              "cash": 0.033,
-              "locked": 0,
-              "debt": 0,
-              "capital": 0.030950195,
-              "reserve": 0.0,
-              "retained": 0.0,
-              "fixed": 0.04,
-              "wc": 0.04,
-              "own": 1,
-              "tax": 0.25,
-              "limit": 0.03
-            },
-            "C": {
-              "cash": 0.02,
-              "locked": 0,
-              "debt": 0.016,
-              "capital": 0.0115,
-              "reserve": 0.0,
-              "retained": 0.0,
-              "fixed": 0.035,
-              "wc": 0.015,
-              "own": 1,
-              "tax": 0.25,
-              "limit": 0.05
-            },
-            "H": {
-              "cash": 0,
-              "locked": 0,
-              "debt": 0,
-              "capital": null,
-              "reserve": 0,
-              "retained": 0,
-              "fixed": 0,
-              "wc": 0,
-              "own": 1,
-              "tax": 0,
-              "limit": 0
-            },
-            "U": {
-              "cash": 0,
-              "locked": 0,
-              "debt": 0,
-              "capital": null,
-              "reserve": 0,
-              "retained": 0,
-              "fixed": 0,
-              "wc": 0,
-              "own": 1,
-              "tax": 0,
-              "limit": 0
-            }
-          },
-          "BASE": {
-            "P": {
-              "rev": [
-                6.6,
-                7.2,
-                7.8,
-                8.3,
-                8.7
-              ],
-              "m": [
-                0.08,
-                0.09,
-                0.1,
-                0.105,
-                0.11
-              ],
-              "k": [
-                5.05,
-                5.15,
-                5.35,
-                5.55,
-                5.75
-              ],
-              "mature": 0.095,
-              "fixedshare": 0.56
-            },
-            "A": {
-              "rev": [
-                1.4,
-                1.48,
-                1.56,
-                1.63,
-                1.7
-              ],
-              "m": [
-                0.03,
-                0.035,
-                0.04,
-                0.045,
-                0.05
-              ],
-              "k": [
-                1.31,
-                1.35,
-                1.39,
-                1.43,
-                1.47
-              ],
-              "mature": 0.045,
-              "fixedshare": 0.65
-            },
-            "E": {
-              "rev": [
-                1.3,
-                1.5,
-                1.65,
-                1.8,
-                1.9
-              ],
-              "m": [
-                0,
-                0.03,
-                0.05,
-                0.06,
-                0.07
-              ],
-              "k": [
-                1.08,
-                1.12,
-                1.16,
-                1.2,
-                1.24
-              ],
-              "mature": 0.055,
-              "fixedshare": 0.5
-            },
-            "D": {
-              "rev": [
-                0.2,
-                0.21,
-                0.22,
-                0.23,
-                0.24
-              ],
-              "m": [
-                0.01,
-                0.015,
-                0.02,
-                0.025,
-                0.03
-              ],
-              "k": [
-                0.082,
-                0.084,
-                0.086,
-                0.088,
-                0.09
-              ],
-              "mature": 0.025,
-              "fixedshare": 0.5
-            },
-            "C": {
-              "rev": [
-                1.3,
-                1.36,
-                1.42,
-                1.48,
-                1.54
-              ],
-              "m": [
-                0.003,
-                0.004,
-                0.005,
-                0.006,
-                0.007
-              ],
-              "k": [
-                0.052,
-                0.054,
-                0.056,
-                0.058,
-                0.06
-              ],
-              "mature": 0.006,
-              "fixedshare": 0.7
-            }
-          }
-        }
-      },
-      "holder_low": {
-        "arguments": {
-          "c": {
-            "r": 0.105,
-            "margin": -0.005,
-            "g": 0.02,
-            "growth": 0.03,
-            "kind": "base",
-            "freeze_first5": true
-          },
-          "n": 240
-        },
-        "globals": {
-          "OPEN": {
-            "P": {
-              "cash": 2.85,
-              "locked": 0.428,
-              "debt": 1.85,
-              "capital": 0.97717072,
-              "reserve": 0.48858536,
-              "retained": 4.06127034,
-              "fixed": 2.7,
-              "wc": 2.25,
-              "own": 1,
-              "tax": 0.15,
-              "limit": 2.15
-            },
-            "A": {
-              "cash": 0.25,
-              "locked": 0,
-              "debt": 0.4,
-              "capital": 0.389198642,
-              "reserve": 0.0,
-              "retained": 0.0,
-              "fixed": 0.82,
-              "wc": 0.45,
-              "own": 0.685,
-              "tax": 0.15,
-              "limit": 0.65
-            },
-            "E": {
-              "cash": 0.28,
-              "locked": 0,
-              "debt": 0.4,
-              "capital": null,
-              "reserve": 0,
-              "retained": -0.1,
-              "fixed": 0.5,
-              "wc": 0.5,
-              "own": 1,
-              "tax": 0.3,
-              "limit": 0.7
-            },
-            "D": {
-              "cash": 0.033,
-              "locked": 0,
-              "debt": 0,
-              "capital": 0.030950195,
-              "reserve": 0.0,
-              "retained": 0.0,
-              "fixed": 0.04,
-              "wc": 0.04,
-              "own": 1,
-              "tax": 0.25,
-              "limit": 0.03
-            },
-            "C": {
-              "cash": 0.02,
-              "locked": 0,
-              "debt": 0.016,
-              "capital": 0.0115,
-              "reserve": 0.0,
-              "retained": 0.0,
-              "fixed": 0.035,
-              "wc": 0.015,
-              "own": 1,
-              "tax": 0.25,
-              "limit": 0.05
-            },
-            "H": {
-              "cash": 0,
-              "locked": 0,
-              "debt": 0,
-              "capital": null,
-              "reserve": 0,
-              "retained": 0,
-              "fixed": 0,
-              "wc": 0,
-              "own": 1,
-              "tax": 0,
-              "limit": 0
-            },
-            "U": {
-              "cash": 0,
-              "locked": 0,
-              "debt": 0,
-              "capital": null,
-              "reserve": 0,
-              "retained": 0,
-              "fixed": 0,
-              "wc": 0,
-              "own": 1,
-              "tax": 0,
-              "limit": 0
-            }
-          },
-          "BASE": {
-            "P": {
-              "rev": [
-                6.6,
-                7.2,
-                7.8,
-                8.3,
-                8.7
-              ],
-              "m": [
-                0.08,
-                0.09,
-                0.1,
-                0.105,
-                0.11
-              ],
-              "k": [
-                5.05,
-                5.15,
-                5.35,
-                5.55,
-                5.75
-              ],
-              "mature": 0.095,
-              "fixedshare": 0.56
-            },
-            "A": {
-              "rev": [
-                1.4,
-                1.48,
-                1.56,
-                1.63,
-                1.7
-              ],
-              "m": [
-                0.03,
-                0.035,
-                0.04,
-                0.045,
-                0.05
-              ],
-              "k": [
-                1.31,
-                1.35,
-                1.39,
-                1.43,
-                1.47
-              ],
-              "mature": 0.045,
-              "fixedshare": 0.65
-            },
-            "E": {
-              "rev": [
-                1.3,
-                1.5,
-                1.65,
-                1.8,
-                1.9
-              ],
-              "m": [
-                0,
-                0.03,
-                0.05,
-                0.06,
-                0.07
-              ],
-              "k": [
-                1.08,
-                1.12,
-                1.16,
-                1.2,
-                1.24
-              ],
-              "mature": 0.055,
-              "fixedshare": 0.5
-            },
-            "D": {
-              "rev": [
-                0.2,
-                0.21,
-                0.22,
-                0.23,
-                0.24
-              ],
-              "m": [
-                0.01,
-                0.015,
-                0.02,
-                0.025,
-                0.03
-              ],
-              "k": [
-                0.082,
-                0.084,
-                0.086,
-                0.088,
-                0.09
-              ],
-              "mature": 0.025,
-              "fixedshare": 0.5
-            },
-            "C": {
-              "rev": [
-                1.3,
-                1.36,
-                1.42,
-                1.48,
-                1.54
-              ],
-              "m": [
-                0.003,
-                0.004,
-                0.005,
-                0.006,
-                0.007
-              ],
-              "k": [
-                0.052,
-                0.054,
-                0.056,
-                0.058,
-                0.06
-              ],
-              "mature": 0.006,
-              "fixedshare": 0.7
-            }
-          }
-        }
-      }
+    "cyclical_bear": {
+      "legacy_sales": [
+        68,
+        69,
+        71,
+        73,
+        75
+      ],
+      "recurring_project_sales": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "validated_expansion_sales": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "ebit_margin_before_rd": [
+        0.111,
+        0.119,
+        0.132,
+        0.141,
+        0.147
+      ],
+      "rd_ratio": 0.043,
+      "tax_rate": 0.21,
+      "d_and_a": [
+        4.4,
+        4.5,
+        4.6,
+        4.7,
+        4.8
+      ],
+      "capex": [
+        7.0,
+        6.3,
+        5.8,
+        5.6,
+        5.7
+      ],
+      "working_capital": [
+        33.0,
+        33.0,
+        31.7,
+        30.7,
+        30.5
+      ],
+      "discount_rate": 0.117,
+      "stable_growth": 0.013,
+      "stable_incremental_return": 0.1,
+      "cross_check_multiple": 8.5,
+      "required_liquidity": 7.4,
+      "remaining_repurchase_reserve": 0.85,
+      "additional_claims": 0.4,
+      "shortfall_rate": 0.055,
+      "cash_accessibility": 0.65,
+      "parent_dividend_cap_share_of_nopat": 0.55,
+      "distributions_per_share": [
+        0,
+        0.03,
+        0.25,
+        0.36,
+        0.41
+      ]
+    },
+    "base_low": {
+      "legacy_sales": [
+        72,
+        74,
+        76,
+        78,
+        80
+      ],
+      "recurring_project_sales": [
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "validated_expansion_sales": [
+        3,
+        5,
+        7,
+        9,
+        10
+      ],
+      "ebit_margin_before_rd": [
+        0.124,
+        0.135,
+        0.148,
+        0.157,
+        0.164
+      ],
+      "rd_ratio": 0.043,
+      "tax_rate": 0.2,
+      "d_and_a": [
+        4.4,
+        4.65,
+        4.9,
+        5.05,
+        5.15
+      ],
+      "capex": [
+        7.6,
+        7.2,
+        6.9,
+        6.6,
+        6.5
+      ],
+      "working_capital": [
+        30.2,
+        29.3,
+        28.6,
+        28.5,
+        28.7
+      ],
+      "discount_rate": 0.11,
+      "stable_growth": 0.018,
+      "stable_incremental_return": 0.112,
+      "cross_check_multiple": 10.0,
+      "required_liquidity": 7.0,
+      "remaining_repurchase_reserve": 1.0,
+      "additional_claims": 0,
+      "shortfall_rate": 0.048,
+      "cash_accessibility": 0.75,
+      "parent_dividend_cap_share_of_nopat": 0.65
+    },
+    "base_high": {
+      "legacy_sales": [
+        75,
+        78,
+        81,
+        84,
+        87
+      ],
+      "recurring_project_sales": [
+        13,
+        16,
+        19,
+        22,
+        24
+      ],
+      "validated_expansion_sales": [
+        4,
+        7,
+        10,
+        12,
+        13
+      ],
+      "ebit_margin_before_rd": [
+        0.136,
+        0.149,
+        0.159,
+        0.171,
+        0.178
+      ],
+      "rd_ratio": 0.043,
+      "tax_rate": 0.19,
+      "d_and_a": [
+        4.4,
+        4.7,
+        5.0,
+        5.3,
+        5.55
+      ],
+      "capex": [
+        8.4,
+        8.1,
+        7.8,
+        7.4,
+        7.1
+      ],
+      "working_capital": [
+        30.4,
+        29.7,
+        29.7,
+        30.4,
+        31.0
+      ],
+      "discount_rate": 0.097,
+      "stable_growth": 0.025,
+      "stable_incremental_return": 0.139,
+      "cross_check_multiple": 12.0,
+      "required_liquidity": 7.0,
+      "remaining_repurchase_reserve": 1.0,
+      "additional_claims": 0,
+      "shortfall_rate": 0.045,
+      "cash_accessibility": 0.82,
+      "parent_dividend_cap_share_of_nopat": 0.7
+    },
+    "bull": {
+      "legacy_sales": [
+        78,
+        82,
+        86,
+        90,
+        94
+      ],
+      "recurring_project_sales": [
+        16,
+        21,
+        25,
+        28,
+        31
+      ],
+      "validated_expansion_sales": [
+        5,
+        8,
+        12,
+        16,
+        19
+      ],
+      "ebit_margin_before_rd": [
+        0.145,
+        0.162,
+        0.176,
+        0.188,
+        0.194
+      ],
+      "rd_ratio": 0.044,
+      "tax_rate": 0.19,
+      "d_and_a": [
+        4.5,
+        5.0,
+        5.4,
+        5.9,
+        6.2
+      ],
+      "capex": [
+        9.5,
+        9.4,
+        9.0,
+        8.4,
+        8.0
+      ],
+      "working_capital": [
+        31.5,
+        32.2,
+        33.0,
+        34.2,
+        35.5
+      ],
+      "discount_rate": 0.093,
+      "stable_growth": 0.028,
+      "stable_incremental_return": 0.155,
+      "cross_check_multiple": 13.0,
+      "required_liquidity": 7.5,
+      "remaining_repurchase_reserve": 1.0,
+      "additional_claims": 0,
+      "shortfall_rate": 0.04,
+      "cash_accessibility": 0.87,
+      "parent_dividend_cap_share_of_nopat": 0.75,
+      "distributions_per_share": [
+        0.07,
+        0.29,
+        0.53,
+        0.74,
+        0.92
+      ]
     }
   }
 }

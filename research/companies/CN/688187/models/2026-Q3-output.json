@@ -1,32 +1,337 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:688187",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-31T23:59:59+08:00",
   "value_range": {
-    "low": 40.05,
-    "high": 52.77,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 32.55,
+    "high": 41.19
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T23:59:59+08:00",
+    "model_as_of": "2026-12-06T19:19:00+08:00",
     "base_case_distributions_per_share": [
-      1.3732493136396795,
-      1.4331539921118548,
-      1.4914756074967297,
-      1.5249765757886895,
-      1.5583824388023082
+      1.3445615856200441,
+      1.2089619099640645,
+      1.272729205157636,
+      1.37859745745578,
+      1.444964598385347
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 55.54540498980764,
-        "high": 68.91630937454508
+        "low": 44.34375933117072,
+        "high": 54.08998390528085
       }
     }
   },
-  "valuation_note": "主采用作者冻结base经营及五年实际普通D加同状态经济Y5，中心45.536497895251834元。核心端点为同经营/同D/同股数下ke10%和8%，原值40.05193971515188及52.7690014914094；PPE维护1.2/0.8倍DA分别41.7067027180252/49.366293072478484仅隔离诊断。终端g2%并扣必要再投资，主法经营尾部占核心现值46.91%。辅助零增长OE与有限资本/周转桥给38.07672901338339元持有口径，差16.38%，不平均；辅助的有限周转释放并非保守保证。保守及改善经营另列，特别本金释放仅条件诊断。当前即刻resource48.64534888298759与实际持有中心的差来自五年低收益留存，不再加任意本金折扣。 IGCT1.9207亿元认缴为受控子公司内部资金迁移，原base/core状态可额外圈定上市归属1.49545702亿元而不变原D；初始出资完全损失0.1123809413元/股仅极端诊断，不再乘67%或重复扣集团现金，未计专属增量利润/技术溢价。",
-  "return_model_note": "五个滚动年截至2027—2031年10月31日，年末付款归集近似，人民币税前；D按归普通股经营利润及税后金融收益40%普通派息并经母子现金/RE约束，非董事会承诺。0.68元末期及0.46元中期均于起点前实施，不重复纳入未来D。Y5为分配后普通股F5加剩余经营C及正常尾值，非第五年清算或特别派息；ke10%/8%端点共用相同base经营及D。普通股数固定1,330,703,412，已注销H股纳入起点，无未来回购/发行/未证稀释预算；NCI与债务已在归属现金桥内不再全额扣一次。母体及税池为聚合预算而非逐法人法律证明。 IGCT资金圈定在既存聚合子现金/RE下支持原D，实际成立/实缴/外付与单户现金位置仍未知；内部注资不记集团外流。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 14.89,
+    "cyclical_bear": 29.3,
+    "base_low": 32.55,
+    "base_high": 41.19,
+    "bull": 53.16,
+    "horizon_note": "四情景统一 A/H 普通股股数及起点归属。基准两端共用前五年经营、母子现金、普通股分配，按8.5%与10.0%分别折现第六至十年股息及稳态剩余权利。结构性受损路径永久下调轨交议价及器件盈利，周期性偏弱路径前三年弱、四至六年恢复但收款和利润修复有时滞，较乐观路径增加已具量产证据的器件、检修及对应资本。"
+  },
+  "return_model_note": "以13.307亿A/H普通股及人民币税前口径计算，2027—2031年年末付款近似。基准均按归属经营利润及金融净收益37%编列经常性股息，上限由母公司留存与实际可用现金决定。11月已决策的每股0.20元前三季分配只进入首年一次，A股实施日待公告。2026年已支付的0.68元和0.46元均在持有期外。第五年权益由第六至十年现金股息和第十年分配后剩余权益计算，低高两端分别用10.0%与8.5%权益折现率。未执行回购授权不预计为经常性回购。",
+  "starting_bridge_yi_yuan": {
+    "group_financial_principal_before_minimum_cash": 132.29408378999997,
+    "parent_surplus": 83.93343971579999,
+    "subsidiaries_attributable_surplus": 2.4835267031999932,
+    "parent_legal_retained_profit": 246.12874706,
+    "subsidiaries_model_retained_profit": 0,
+    "identified_group_working_capital": 195.81886746,
+    "group_2026q3_attributable_book_equity": 428.89924866,
+    "group_2026q3_noncontrolling_book_equity": 35.08909271
+  },
+  "scenario_audit": {
+    "structural_bear": {
+      "value": 14.888318283903057,
+      "rate": 0.1125,
+      "return_distributions": [
+        0.7981850869649366,
+        0.5882063810009314,
+        0.5850191519821542,
+        0.6070656783067674,
+        0.6164420725034379
+      ],
+      "terminal_y5": 21.323069987040988,
+      "tail_operating_pv_fraction": 0.373053510691132,
+      "terminal_y5_pv_fraction": 0.8404347274121956,
+      "operating_value_y10": 214.6338634061848,
+      "financial_assets_y10": 214.81174978449846,
+      "dividend_pv_y5_from_years_6_to_10": 2.385388753748192,
+      "residual_pv_y5_from_year_10": 18.937681233292796
+    },
+    "cyclical_bear": {
+      "value": 29.29713701490984,
+      "rate": 0.1025,
+      "return_distributions": [
+        1.157102350381318,
+        0.982052396683096,
+        1.0113367415531083,
+        1.2148888027954727,
+        1.2914560902013013
+      ],
+      "terminal_y5": 40.836180635801036,
+      "tail_operating_pv_fraction": 0.4798880990630319,
+      "terminal_y5_pv_fraction": 0.8557106622242391,
+      "operating_value_y10": 496.40073264579235,
+      "financial_assets_y10": 271.7693862835785,
+      "dividend_pv_y5_from_years_6_to_10": 5.397042753382947,
+      "residual_pv_y5_from_year_10": 35.43913788241809
+    },
+    "base_low": {
+      "value": 32.55048673442985,
+      "rate": 0.1,
+      "return_distributions": [
+        1.3445615856200441,
+        1.2089619099640645,
+        1.272729205157636,
+        1.37859745745578,
+        1.444964598385347
+      ],
+      "terminal_y5": 44.34375933117072,
+      "tail_operating_pv_fraction": 0.4850810406739036,
+      "terminal_y5_pv_fraction": 0.8458855296994241,
+      "operating_value_y10": 544.9791782114165,
+      "financial_assets_y10": 274.8963460268135,
+      "dividend_pv_y5_from_years_6_to_10": 6.087436347171338,
+      "residual_pv_y5_from_year_10": 38.25632298399938
+    },
+    "base_high": {
+      "value": 41.19064016421485,
+      "rate": 0.085,
+      "return_distributions": [
+        1.3445615856200441,
+        1.2089619099640645,
+        1.272729205157636,
+        1.37859745745578,
+        1.444964598385347
+      ],
+      "terminal_y5": 54.08998390528085,
+      "tail_operating_pv_fraction": 0.5488341405800853,
+      "terminal_y5_pv_fraction": 0.873312385982382,
+      "operating_value_y10": 680.171315921752,
+      "financial_assets_y10": 275.4019973074769,
+      "dividend_pv_y5_from_years_6_to_10": 6.3333122946976586,
+      "residual_pv_y5_from_year_10": 47.7566716105832
+    },
+    "bull": {
+      "value": 53.160474936182844,
+      "rate": 0.085,
+      "return_distributions": [
+        1.6964426468062723,
+        1.620863702105448,
+        1.7452745350697243,
+        1.966448222714868,
+        2.0940583000490527
+      ],
+      "terminal_y5": 69.2315269726014,
+      "tail_operating_pv_fraction": 0.5943441457257815,
+      "terminal_y5_pv_fraction": 0.8660966670382518,
+      "operating_value_y10": 950.6168189057403,
+      "financial_assets_y10": 255.7385884762031,
+      "dividend_pv_y5_from_years_6_to_10": 8.941522806096835,
+      "residual_pv_y5_from_year_10": 60.290004166504566
+    }
+  },
+  "base_reference_per_share": 36.42725962969125,
+  "base_cash_flow_yi_yuan": [
+    {
+      "year": 1,
+      "sales": 326.153,
+      "segment_sales": [
+        135.43200000000002,
+        38.675,
+        65.7,
+        86.346
+      ],
+      "group_working_capital": 186.03714000000002,
+      "capex": 30.64624936000001,
+      "depreciation": 18.886842,
+      "working_cash_use": -9.962859999999985,
+      "current_cash_reserves_added": 1.1198279220779233,
+      "existing_obligations_attributable_paid": 4.627999999999999,
+      "operating_capital": 385.01637528207795,
+      "group_operating_profit": 41.15955037500001,
+      "attributable_operating_cash": 33.83536161020874,
+      "attributable_operating_profit": 39.781436840775,
+      "net_profit_with_financial_interest": 41.164108303479,
+      "parent_distributable_cash": 102.4048754310059,
+      "subsidiaries_distributable_cash": 1.3379971646195905,
+      "group_distributions": 17.89212689628723,
+      "distribution_per_share": 1.3445615856200441,
+      "parent_legal_retained_profit": 259.0981561207247,
+      "sub_upstream": 6.982991372376,
+      "sub_cash_support": 0.0,
+      "parent_operating_profit": 25.815454096023,
+      "sub_operating_profit": 13.965982744752
+    },
+    {
+      "year": 2,
+      "sales": 345.675443,
+      "segment_sales": [
+        138.953232,
+        42.73587499999999,
+        71.9415,
+        92.044836
+      ],
+      "group_working_capital": 196.02869979000002,
+      "capex": 29.80437736376,
+      "depreciation": 20.324223522,
+      "working_cash_use": 9.991559789999993,
+      "current_cash_reserves_added": 1.2043065487012985,
+      "existing_obligations_attributable_paid": 2.492,
+      "operating_capital": 405.69239546253925,
+      "group_operating_profit": 43.318030514625,
+      "attributable_operating_cash": 20.83439187066591,
+      "attributable_operating_profit": 41.82037724298938,
+      "net_profit_with_financial_interest": 43.48026320451939,
+      "parent_distributable_cash": 110.14945304214925,
+      "subsidiaries_distributable_cash": 0.0,
+      "group_distributions": 16.087697385672175,
+      "distribution_per_share": 1.2089619099640645,
+      "parent_legal_retained_profit": 270.98775849713167,
+      "sub_upstream": 2.2754600538085845,
+      "sub_cash_support": 0.0,
+      "parent_operating_profit": 26.989897451950398,
+      "sub_operating_profit": 14.830479791038982
+    },
+    {
+      "year": 3,
+      "sales": 366.684895583,
+      "segment_sales": [
+        142.56601603200002,
+        47.22314187499999,
+        78.7759425,
+        98.11979517600001
+      ],
+      "group_working_capital": 206.74674661269,
+      "capex": 31.205727782258165,
+      "depreciation": 21.884219276202,
+      "working_cash_use": 10.718046822690006,
+      "current_cash_reserves_added": 1.2960376593409095,
+      "existing_obligations_attributable_paid": 0.0,
+      "operating_capital": 427.0279884506263,
+      "group_operating_profit": 45.63942547506413,
+      "attributable_operating_cash": 24.85387453633726,
+      "attributable_operating_profit": 44.01125999065843,
+      "net_profit_with_financial_interest": 45.77365123933282,
+      "parent_distributable_cash": 119.82946786860775,
+      "subsidiaries_distributable_cash": 0.0,
+      "group_distributions": 16.936250958553142,
+      "distribution_per_share": 1.272729205157636,
+      "parent_legal_retained_profit": 283.9510248605857,
+      "sub_upstream": 3.016352186049918,
+      "sub_cash_support": 0.0,
+      "parent_operating_profit": 28.247121228764303,
+      "sub_operating_profit": 15.764138761894127
+    },
+    {
+      "year": 4,
+      "sales": 384.49186885124004,
+      "segment_sales": [
+        145.845034400736,
+        50.62320808999999,
+        84.60536224500001,
+        103.41826411550402
+      ],
+      "group_working_capital": 208.18289625206637,
+      "capex": 31.551004231764068,
+      "depreciation": 23.218135212109612,
+      "working_cash_use": 1.4361496393763886,
+      "current_cash_reserves_added": 1.0984821171966237,
+      "existing_obligations_attributable_paid": 0.0,
+      "operating_capital": 437.8954892268538,
+      "group_operating_profit": 49.73007991686696,
+      "attributable_operating_cash": 38.25066319589656,
+      "attributable_operating_profit": 47.66392690358692,
+      "net_profit_with_financial_interest": 49.58119838948464,
+      "parent_distributable_cash": 140.1458978312709,
+      "subsidiaries_distributable_cash": 1.506461315021797,
+      "group_distributions": 18.345043404109315,
+      "distribution_per_share": 1.37859745745578,
+      "parent_legal_retained_profit": 302.27650942866984,
+      "sub_upstream": 9.049197474369388,
+      "sub_cash_support": 0.0,
+      "parent_operating_profit": 29.565531954848144,
+      "sub_operating_profit": 18.098394948738775
+    },
+    {
+      "year": 5,
+      "sales": 403.3365586933042,
+      "segment_sales": [
+        149.19947019195294,
+        54.26807907247999,
+        90.86615905113001,
+        109.00285037774124
+      ],
+      "group_working_capital": 217.41910747730319,
+      "capex": 33.490182118729116,
+      "depreciation": 24.640947368773418,
+      "working_cash_use": 9.236211225236772,
+      "current_cash_reserves_added": 1.1624971006468148,
+      "existing_obligations_attributable_paid": 0.0,
+      "operating_capital": 457.14343230269304,
+      "group_operating_profit": 51.9106654234222,
+      "attributable_operating_cash": 32.471737264703656,
+      "attributable_operating_profit": 49.70165201826988,
+      "net_profit_with_financial_interest": 51.96808976461057,
+      "parent_distributable_cash": 157.16234094443112,
+      "subsidiaries_distributable_cash": 0.0,
+      "group_distributions": 19.22819321290591,
+      "distribution_per_share": 1.444964598385347,
+      "parent_legal_retained_profit": 320.8956912742092,
+      "sub_upstream": 8.896567272541391,
+      "sub_cash_support": 0.0,
+      "parent_operating_profit": 30.6645890531752,
+      "sub_operating_profit": 19.037062965094684
+    },
+    {
+      "year": 10,
+      "sales": 465.8060833273376,
+      "segment_sales": [
+        165.53714878302176,
+        64.59119492484339,
+        108.41052584073323,
+        127.26721377873923
+      ],
+      "group_working_capital": 249.31644218938595,
+      "capex": 34.28879996051293,
+      "depreciation": 28.939417901712282,
+      "working_cash_use": 4.888557689987952,
+      "current_cash_reserves_added": 0.5634272716589909,
+      "existing_obligations_attributable_paid": 0.0,
+      "operating_capital": 525.6947804809905,
+      "group_operating_profit": 60.290201660605305,
+      "attributable_operating_cash": 47.612214379925696,
+      "attributable_operating_profit": 57.46673608865896,
+      "net_profit_with_financial_interest": 61.45505761025587,
+      "parent_distributable_cash": 262.87153947071783,
+      "subsidiaries_distributable_cash": 15.260720214817141,
+      "group_distributions": 22.738371315794673,
+      "distribution_per_share": 1.7087482537990721,
+      "parent_legal_retained_profit": 426.8233150241492,
+      "sub_upstream": 11.509826378935113,
+      "sub_cash_support": 0.0,
+      "parent_operating_profit": 34.447083330788736,
+      "sub_operating_profit": 23.019652757870226
+    }
+  ],
+  "base_incremental_roic_y1_y5": 0.14905800253779034,
+  "comparison_earnings_per_share": [
+    37.90272560222844,
+    42.702406021380085
+  ],
+  "sensitivity_per_share": {
+    "长期轨交新造利润率低3个百分点": 34.3156,
+    "长期半导体利润率低4个百分点": 35.1985,
+    "营运资金不释放且持续占用": 35.2335,
+    "维护购建增加至折旧的1.25倍": 35.2971,
+    "金融本金归母可识别度降低10亿元": 35.9024,
+    "上划尾期延迟由3年增至6年": 34.5734,
+    "研发或质量成本率永久提高1个百分点": 34.0499
+  }
 }

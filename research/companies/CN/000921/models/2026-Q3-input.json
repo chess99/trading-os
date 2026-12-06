@@ -1,118 +1,653 @@
 {
   "symbol": "CN:000921",
-  "information_cutoff": "2026-11-03T01:00:00+00:00",
-  "valuation_note": "主法采用原慢恢复、必要流动性及有限批次规则，核心170/190亿元可用金融、博世100/60亿元金融归属、10.5%/9.5%成本。当前辅助14.670779642128092—17.535966184559733元。未选历史诊断和经营情景按2026-10-26资本口径，不冒充本次当前值。",
-  "return_model_note": "2027—2031每股目标0.65、0.75、0.85、0.95、1.05元不变，总分配及母现金利息按1,383,751,729股重算。Y5使用同一新base现金状态仅改变10.5%/9.5%资本成本。工商注册待办保留原母资本预算，并核完成后资本两态现金相同；9月14日前已付回购款不新增扣现，公积不释放。",
-  "financial_inputs": {
-    "cases": {
-      "base": {
-        "bfinance": 8.0,
-        "budget_b": 0.0,
-        "budget_r": 4.5,
-        "delay": 5,
-        "extra_wc": 0.0,
-        "finance": 18.0,
-        "friction": 0.015,
-        "g": 0.015,
-        "j_basis": 1.1751216464217922,
-        "j_friction": 0.1,
-        "j_hold": 10,
-        "j_loss": 0.81068195,
-        "j_reorg_year": 15,
-        "j_scale": 1.0,
-        "j_term": 5,
-        "necessary_finance": 3.0,
-        "necessary_release_start": 4,
-        "necessary_release_years": 3,
-        "op_scale": 1.0,
-        "parent_start": 1.5,
-        "path": "base",
-        "r": 0.1,
-        "reserve_buffer": 0.5,
-        "shock_amount": 0.0,
-        "shock_year": null,
-        "tax_b": 0.15,
-        "tax_r": 0.23,
-        "term": 30,
-        "y": 0.015,
-        "years": 240
-      },
-      "core_low": {
-        "bfinance": 10,
-        "budget_b": 0.0,
-        "budget_r": 4.5,
-        "delay": 5,
-        "extra_wc": 0.0,
-        "finance": 17,
-        "friction": 0.015,
-        "g": 0.015,
-        "j_basis": 1.1751216464217922,
-        "j_friction": 0.1,
-        "j_hold": 10,
-        "j_loss": 0.81068195,
-        "j_reorg_year": 15,
-        "j_scale": 1.0,
-        "j_term": 5,
-        "necessary_finance": 3.0,
-        "necessary_release_start": 4,
-        "necessary_release_years": 3,
-        "op_scale": 1.0,
-        "parent_start": 1.5,
-        "path": "base",
-        "r": 0.105,
-        "reserve_buffer": 0.5,
-        "shock_amount": 0.0,
-        "shock_year": null,
-        "tax_b": 0.15,
-        "tax_r": 0.23,
-        "term": 30,
-        "y": 0.015,
-        "years": 240
-      },
-      "core_high": {
-        "bfinance": 6,
-        "budget_b": 0.0,
-        "budget_r": 4.5,
-        "delay": 5,
-        "extra_wc": 0.0,
-        "finance": 19,
-        "friction": 0.015,
-        "g": 0.015,
-        "j_basis": 1.1751216464217922,
-        "j_friction": 0.1,
-        "j_hold": 10,
-        "j_loss": 0.81068195,
-        "j_reorg_year": 15,
-        "j_scale": 1.0,
-        "j_term": 5,
-        "necessary_finance": 3.0,
-        "necessary_release_start": 4,
-        "necessary_release_years": 3,
-        "op_scale": 1.0,
-        "parent_start": 1.5,
-        "path": "base",
-        "r": 0.095,
-        "reserve_buffer": 0.5,
-        "shock_amount": 0.0,
-        "shock_year": null,
-        "tax_b": 0.15,
-        "tax_r": 0.23,
-        "term": 30,
-        "y": 0.015,
-        "years": 240
-      }
+  "report_period": "2026-Q3",
+  "model_as_of": "2026-12-06T19:00:00+08:00",
+  "units": "金额为人民币亿元，股数在股本桥内为股，每股金额为元，每年年末折现。Y1–Y5 对应 2027–2031 经营年度，普通股现金分配主要由上年度利润支持。",
+  "shares": {
+    "a_issued": 924161921,
+    "h_issued": 459589808,
+    "a_treasury": 745907,
+    "treasury_release_allowance": 745907,
+    "new_issue_dilution": 0
+  },
+  "group_cash": {
+    "cash_on_balance_sheet": 52.2245,
+    "trading_financial_assets": 223.0829,
+    "derivatives_excluded": 0.8,
+    "maturing_noncurrent_deposits": 18.717,
+    "estimated_other_current_deposits": 5.0,
+    "estimated_other_noncurrent_deposits": 57.0,
+    "restricted_cash": 11.6302,
+    "short_debt": 34.5541,
+    "current_noncurrent_debt_and_lease": 4.005,
+    "long_debt": 0.8214,
+    "long_lease": 1.6327,
+    "nci_cash_exclusion_proxy": 40.1021,
+    "normal_operating_liquidity": 72.0,
+    "supplier_credit_normalisation_reserve": 48.0,
+    "capital_allocation_cash_uncredited": 92.0
+  },
+  "opening_estimates": {
+    "central_air": {
+      "sales": 157.0,
+      "common_economic_share": 0.492
     },
-    "event": {
-      "shares": 1.383751729,
-      "registered_pending": 1.384861171,
-      "registered_after_completion_budget": 1.383751729,
-      "post_cutoff_cash": 0,
-      "cancellation_date": "2026-10-28",
-      "cash_paid_by": "2026-09-14",
-      "paid_CNY": "2953634.60",
-      "issuer_reported_capital_reduction_CNY": "1109442.00",
-      "issuer_reported_premium_reduction_CNY": "6309842.43",
-      "scope_note": "Shares cancelled;工商registration still to be amended. Statutory cap tested with both dated states; no cash deduction, no retained-earnings debit inferred from cash minus par. Original model lacks capital-premium balance; source fact recorded, not reconstructed with a fictitious balance."
+    "domestic_appliances": {
+      "sales": 280.0,
+      "common_economic_share": 1.0
+    },
+    "overseas_appliances": {
+      "sales": 280.0,
+      "common_economic_share": 1.0
+    },
+    "sanden": {
+      "sales": 100.0,
+      "common_economic_share": 0.7094
     }
-  }
+  },
+  "prior_dividend": {
+    "amount_per_eligible_share": 1.265,
+    "cash_all_classes": 17.5090580896,
+    "cash_a_class": 11.6952470184,
+    "paid_on": "2026-08-14"
+  },
+  "annual_common_distribution_per_share": [
+    0.82,
+    0.91,
+    1.02,
+    1.13,
+    1.23
+  ],
+  "terminal_multiple_by_business": {
+    "central_air": 11,
+    "domestic_appliances": 8.5,
+    "overseas_appliances": 9.5,
+    "sanden": 6
+  },
+  "scenarios": {
+    "structural_bear": {
+      "discount_rate": 0.13,
+      "terminal_growth": 0.005,
+      "terminal_return_on_incremental_capital": 0.08,
+      "sales_growth": {
+        "central_air": [
+          -0.09,
+          -0.05,
+          -0.01,
+          0.005,
+          0.01
+        ],
+        "domestic_appliances": [
+          -0.06,
+          -0.025,
+          0,
+          0.01,
+          0.01
+        ],
+        "overseas_appliances": [
+          0.005,
+          0.015,
+          0.02,
+          0.02,
+          0.02
+        ],
+        "sanden": [
+          -0.015,
+          0.005,
+          0.015,
+          0.02,
+          0.02
+        ]
+      },
+      "net_margin": {
+        "central_air": [
+          0.11,
+          0.102,
+          0.098,
+          0.095,
+          0.095
+        ],
+        "domestic_appliances": [
+          0.023,
+          0.02,
+          0.019,
+          0.019,
+          0.019
+        ],
+        "overseas_appliances": [
+          0.011,
+          0.012,
+          0.014,
+          0.015,
+          0.015
+        ],
+        "sanden": [
+          -0.021,
+          -0.016,
+          -0.012,
+          -0.01,
+          -0.008
+        ]
+      },
+      "depreciation": [
+        12.8,
+        12.6,
+        12.3,
+        12.1,
+        12.0
+      ],
+      "maintenance_capex": [
+        13.2,
+        13.0,
+        12.7,
+        12.5,
+        12.4
+      ],
+      "growth_capex": [
+        1.4,
+        1.2,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "additional_working_capital": [
+        2.1,
+        1.5,
+        0.8,
+        0.6,
+        0.6
+      ],
+      "restructuring_financing_cash": [
+        3.2,
+        2.6,
+        1.8,
+        1.3,
+        1.0
+      ],
+      "parent_payment_capacity": [
+        5.8,
+        5.8,
+        6.5,
+        7.0,
+        7.5
+      ],
+      "dividend_share_of_clean_profit": 0.46,
+      "parent_cash_release_fraction": 0.5,
+      "terminal_multiple_factor": 0.62,
+      "central_air_remittance_fraction": 0.6,
+      "own_appliances_remittance_fraction": 0.1,
+      "long_run_immediate_operating_payment": 0.6,
+      "long_run_operating_payment_delay": 10,
+      "y5_old_cash_release_periods": 12
+    },
+    "cyclical_bear": {
+      "discount_rate": 0.115,
+      "terminal_growth": 0.014,
+      "terminal_return_on_incremental_capital": 0.13,
+      "sales_growth": {
+        "central_air": [
+          -0.055,
+          -0.005,
+          0.035,
+          0.04,
+          0.035
+        ],
+        "domestic_appliances": [
+          -0.045,
+          0,
+          0.025,
+          0.025,
+          0.025
+        ],
+        "overseas_appliances": [
+          0.035,
+          0.05,
+          0.055,
+          0.05,
+          0.045
+        ],
+        "sanden": [
+          0.005,
+          0.02,
+          0.03,
+          0.03,
+          0.03
+        ]
+      },
+      "net_margin": {
+        "central_air": [
+          0.118,
+          0.12,
+          0.127,
+          0.132,
+          0.135
+        ],
+        "domestic_appliances": [
+          0.025,
+          0.025,
+          0.026,
+          0.027,
+          0.027
+        ],
+        "overseas_appliances": [
+          0.014,
+          0.015,
+          0.016,
+          0.018,
+          0.019
+        ],
+        "sanden": [
+          -0.013,
+          -0.009,
+          -0.005,
+          -0.002,
+          0.0
+        ]
+      },
+      "depreciation": [
+        12.9,
+        13.0,
+        13.2,
+        13.4,
+        13.6
+      ],
+      "maintenance_capex": [
+        13.2,
+        13.3,
+        13.5,
+        13.7,
+        13.9
+      ],
+      "growth_capex": [
+        1.7,
+        1.8,
+        2.0,
+        2.1,
+        2.1
+      ],
+      "additional_working_capital": [
+        1.8,
+        1.5,
+        1.5,
+        1.4,
+        1.4
+      ],
+      "restructuring_financing_cash": [
+        2.6,
+        2.1,
+        1.5,
+        0.9,
+        0.7
+      ],
+      "parent_payment_capacity": [
+        9.0,
+        9.0,
+        10.5,
+        12.0,
+        13.0
+      ],
+      "dividend_share_of_clean_profit": 0.58,
+      "parent_cash_release_fraction": 0.75,
+      "terminal_multiple_factor": 0.82,
+      "central_air_remittance_fraction": 0.7,
+      "own_appliances_remittance_fraction": 0.18,
+      "long_run_immediate_operating_payment": 0.7,
+      "long_run_operating_payment_delay": 8,
+      "y5_old_cash_release_periods": 10
+    },
+    "base_low": {
+      "discount_rate": 0.105,
+      "terminal_growth": 0.02,
+      "terminal_return_on_incremental_capital": 0.17,
+      "sales_growth": {
+        "central_air": [
+          -0.015,
+          0.025,
+          0.035,
+          0.035,
+          0.035
+        ],
+        "domestic_appliances": [
+          -0.015,
+          0.02,
+          0.025,
+          0.025,
+          0.025
+        ],
+        "overseas_appliances": [
+          0.055,
+          0.06,
+          0.06,
+          0.055,
+          0.05
+        ],
+        "sanden": [
+          0.015,
+          0.03,
+          0.033,
+          0.035,
+          0.035
+        ]
+      },
+      "net_margin": {
+        "central_air": [
+          0.128,
+          0.132,
+          0.135,
+          0.138,
+          0.14
+        ],
+        "domestic_appliances": [
+          0.0255,
+          0.027,
+          0.0285,
+          0.03,
+          0.031
+        ],
+        "overseas_appliances": [
+          0.0128,
+          0.015,
+          0.017,
+          0.019,
+          0.021
+        ],
+        "sanden": [
+          -0.009,
+          -0.006,
+          -0.003,
+          0.0,
+          0.003
+        ]
+      },
+      "depreciation": [
+        13.0,
+        13.25,
+        13.5,
+        13.8,
+        14.1
+      ],
+      "maintenance_capex": [
+        13.3,
+        13.5,
+        13.7,
+        14.0,
+        14.3
+      ],
+      "growth_capex": [
+        2.0,
+        2.1,
+        2.2,
+        2.3,
+        2.4
+      ],
+      "additional_working_capital": [
+        1.15,
+        1.45,
+        1.5,
+        1.55,
+        1.55
+      ],
+      "restructuring_financing_cash": [
+        1.7,
+        1.4,
+        1.05,
+        0.7,
+        0.5
+      ],
+      "parent_payment_capacity": [
+        12.0,
+        13.0,
+        14.5,
+        16.0,
+        17.5
+      ],
+      "dividend_share_of_clean_profit": null,
+      "parent_cash_release_fraction": 1.0,
+      "terminal_multiple_factor": 0.94,
+      "central_air_remittance_fraction": 0.78,
+      "own_appliances_remittance_fraction": 0.24,
+      "long_run_immediate_operating_payment": 0.75,
+      "long_run_operating_payment_delay": 6,
+      "y5_old_cash_release_periods": 8
+    },
+    "base_high": {
+      "discount_rate": 0.105,
+      "terminal_growth": 0.023,
+      "terminal_return_on_incremental_capital": 0.19,
+      "sales_growth": {
+        "central_air": [
+          0.005,
+          0.035,
+          0.045,
+          0.045,
+          0.04
+        ],
+        "domestic_appliances": [
+          0.005,
+          0.03,
+          0.03,
+          0.03,
+          0.03
+        ],
+        "overseas_appliances": [
+          0.075,
+          0.075,
+          0.07,
+          0.065,
+          0.065
+        ],
+        "sanden": [
+          0.025,
+          0.04,
+          0.04,
+          0.04,
+          0.04
+        ]
+      },
+      "net_margin": {
+        "central_air": [
+          0.134,
+          0.139,
+          0.142,
+          0.145,
+          0.148
+        ],
+        "domestic_appliances": [
+          0.0275,
+          0.0295,
+          0.032,
+          0.034,
+          0.035
+        ],
+        "overseas_appliances": [
+          0.0158,
+          0.0185,
+          0.0205,
+          0.022,
+          0.024
+        ],
+        "sanden": [
+          -0.005,
+          -0.002,
+          0.002,
+          0.006,
+          0.009
+        ]
+      },
+      "depreciation": [
+        13.1,
+        13.45,
+        13.8,
+        14.2,
+        14.6
+      ],
+      "maintenance_capex": [
+        13.35,
+        13.7,
+        14.05,
+        14.45,
+        14.85
+      ],
+      "growth_capex": [
+        2.2,
+        2.4,
+        2.6,
+        2.7,
+        2.8
+      ],
+      "additional_working_capital": [
+        1.45,
+        1.65,
+        1.75,
+        1.85,
+        1.95
+      ],
+      "restructuring_financing_cash": [
+        1.5,
+        1.2,
+        0.85,
+        0.55,
+        0.35
+      ],
+      "parent_payment_capacity": [
+        13.0,
+        14.0,
+        15.0,
+        17.0,
+        18.0
+      ],
+      "dividend_share_of_clean_profit": null,
+      "parent_cash_release_fraction": 1.0,
+      "terminal_multiple_factor": 1.04,
+      "central_air_remittance_fraction": 0.82,
+      "own_appliances_remittance_fraction": 0.29,
+      "long_run_immediate_operating_payment": 0.8,
+      "long_run_operating_payment_delay": 5,
+      "y5_old_cash_release_periods": 6
+    },
+    "bull": {
+      "discount_rate": 0.095,
+      "terminal_growth": 0.028,
+      "terminal_return_on_incremental_capital": 0.22,
+      "sales_growth": {
+        "central_air": [
+          0.035,
+          0.065,
+          0.06,
+          0.055,
+          0.05
+        ],
+        "domestic_appliances": [
+          0.03,
+          0.045,
+          0.045,
+          0.035,
+          0.035
+        ],
+        "overseas_appliances": [
+          0.105,
+          0.105,
+          0.09,
+          0.08,
+          0.075
+        ],
+        "sanden": [
+          0.05,
+          0.065,
+          0.055,
+          0.05,
+          0.05
+        ]
+      },
+      "net_margin": {
+        "central_air": [
+          0.145,
+          0.15,
+          0.155,
+          0.158,
+          0.16
+        ],
+        "domestic_appliances": [
+          0.033,
+          0.036,
+          0.038,
+          0.04,
+          0.04
+        ],
+        "overseas_appliances": [
+          0.022,
+          0.025,
+          0.027,
+          0.029,
+          0.031
+        ],
+        "sanden": [
+          -0.002,
+          0.006,
+          0.013,
+          0.018,
+          0.022
+        ]
+      },
+      "depreciation": [
+        13.2,
+        13.6,
+        14.1,
+        14.6,
+        15.1
+      ],
+      "maintenance_capex": [
+        13.45,
+        13.85,
+        14.35,
+        14.85,
+        15.35
+      ],
+      "growth_capex": [
+        2.6,
+        2.9,
+        3.2,
+        3.4,
+        3.6
+      ],
+      "additional_working_capital": [
+        1.9,
+        2.15,
+        2.25,
+        2.35,
+        2.45
+      ],
+      "restructuring_financing_cash": [
+        1.4,
+        0.95,
+        0.6,
+        0.35,
+        0.2
+      ],
+      "parent_payment_capacity": [
+        16.0,
+        17.5,
+        20.0,
+        22.0,
+        24.0
+      ],
+      "dividend_share_of_clean_profit": 0.64,
+      "parent_cash_release_fraction": 1.0,
+      "terminal_multiple_factor": 1.18,
+      "central_air_remittance_fraction": 0.84,
+      "own_appliances_remittance_fraction": 0.38,
+      "long_run_immediate_operating_payment": 0.85,
+      "long_run_operating_payment_delay": 4,
+      "y5_old_cash_release_periods": 5
+    }
+  },
+  "opening_parent": {
+    "h1_liquid_assets": 35.68014527,
+    "h1_declared_dividend": 17.5184938132,
+    "difference_between_cash_and_equivalents": 0.3080368884,
+    "other_parent_liquidity_reserve": 3.8536145684,
+    "h1_retained_earnings_after_declared_dividend": 60.3298055478,
+    "recurring_parent_own_receipts": 0.3
+  },
+  "actual_sanden_h1_share": 0.7126
 }

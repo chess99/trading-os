@@ -1,32 +1,481 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:002463",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-27T11:33:49+00:00",
   "value_range": {
-    "low": 42.0,
-    "high": 83.8,
+    "low": 63.08,
+    "high": 89.47,
     "currency": "CNY"
   },
-  "valuation_note": "主方法十年经营现金流折现及普通股权益桥；辅助第三年正常化盈利资本化。核心以高阶能力延续、海外复制及竞争衰减为同一路径，资本支出、营运资本和完全稀释股数相容，不包含结构失败或极端上行。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-27T11:33:49+00:00",
+    "model_as_of": "2026-12-06T19:32:58+08:00",
     "base_case_distributions_per_share": [
-      1.12596,
-      1.38186,
-      1.63776,
-      2.047199,
-      2.558999
+      0.75,
+      0.9,
+      1.1,
+      1.25,
+      1.4
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 81.988235,
-        "high": 105.530186
+        "low": 97.9294,
+        "high": 137.6915
       }
     }
   },
-  "return_model_note": "五年现金股利预算22、27、32、40、50亿元，除完全稀释19.5389亿股；不计回购。第五年终值由其后经营现金及稳定期价值、现金债务和金融本金延迟释放桥独立求得；已分配171亿元从现金扣除。母公司与集团支付约束失败会调整分配，未认证上划容量另做界限检验。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 11.36,
+    "cyclical_bear": 44.08,
+    "base_low": 63.08,
+    "base_high": 89.47,
+    "bull": 131.71,
+    "horizon_note": "四档采用同一普通股、币种与资料时点，区分短期订单延后、结构性失份额和技术/产能超预期。基准两端使用相同的五笔股息和各自独立的第五年末普通股价值。"
+  },
+  "return_model_note": "以人民币元计，未来五笔普通股现金分配为0.75、0.90、1.10、1.25、1.40。以同一19.54亿完全稀释股、持续经营现金缓冲及净债务桥估算独立第五年末价值，再按基准下端10.6%、上端10.0%折现。回购占用资金，现有方案无持久净注销假设，未完成的H股发行无确定资金或新股数。",
+  "capital_bridge": {
+    "fully_diluted_shares": 19.53888787,
+    "liquid_funds": 83.50642343725526,
+    "gross_debt": 94.25349697,
+    "operating_nwc": 95.5665369646739,
+    "q3_liquid_before_post_period": 88.89077198,
+    "q3_operating_nwc": 87.02413603000001,
+    "estimated_partial_q4_fcfe": -6.176237964344739,
+    "non_operating_investments": 5.59433623,
+    "minority_equity": 0.15815715
+  },
+  "cases": {
+    "structural_bear": {
+      "value": 11.36,
+      "y5_per_share": 20.4661,
+      "second_value": 11.18,
+      "second_y5_per_share": 20.1329,
+      "distributions": [
+        0.0,
+        0.0,
+        0.2,
+        0.28,
+        0.35
+      ],
+      "cost_of_equity": 0.135,
+      "tail_wacc": 0.118,
+      "y5_equity_pv_share": 0.9567378139353655,
+      "perpetuity_pv_y0_share": 0.6754497316944602,
+      "revenue": [
+        362,
+        376,
+        400,
+        422,
+        440
+      ],
+      "ebit_margins": [
+        0.185,
+        0.157,
+        0.146,
+        0.144,
+        0.145
+      ],
+      "common_profit": [
+        52.76,
+        46.66,
+        45.62,
+        47.78,
+        51.21
+      ],
+      "capex": [
+        97,
+        70,
+        50,
+        37,
+        35
+      ],
+      "depreciation": [
+        13,
+        17,
+        20,
+        22,
+        24
+      ],
+      "fcff": [
+        -43.73,
+        -7.16,
+        12.2,
+        29.83,
+        37.65
+      ],
+      "ending_nwc": [
+        112.22,
+        116.56,
+        124.0,
+        130.82,
+        136.4
+      ],
+      "ending_debt": [
+        79.59,
+        90.9,
+        87.71,
+        68.21,
+        41.23
+      ],
+      "ending_parent_cash": [
+        10.02,
+        9.41,
+        14.29,
+        27.22,
+        43.85
+      ],
+      "terminal_equity_bridge": -35.79,
+      "incremental_roic_y1_to_y5": -0.0202,
+      "y1_y5_net_capital_delta": 133.18,
+      "prior_year_revenue": 327
+    },
+    "cyclical_bear": {
+      "value": 44.08,
+      "y5_per_share": 73.8303,
+      "second_value": 39.87,
+      "second_y5_per_share": 66.4715,
+      "distributions": [
+        0.321035,
+        0.014599,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "cost_of_equity": 0.118,
+      "tail_wacc": 0.107,
+      "y5_equity_pv_share": 0.9588772627268125,
+      "perpetuity_pv_y0_share": 0.6735291838611289,
+      "revenue": [
+        390,
+        447,
+        530,
+        600,
+        660
+      ],
+      "ebit_margins": [
+        0.224,
+        0.211,
+        0.234,
+        0.247,
+        0.248
+      ],
+      "common_profit": [
+        70.81,
+        77.42,
+        102.15,
+        122.54,
+        136.88
+      ],
+      "capex": [
+        101,
+        90,
+        89,
+        77,
+        67
+      ],
+      "depreciation": [
+        14,
+        18,
+        22,
+        26,
+        29
+      ],
+      "fcff": [
+        -31.45,
+        -8.53,
+        14.1,
+        54.46,
+        83.55
+      ],
+      "ending_nwc": [
+        114.27,
+        130.97,
+        155.29,
+        175.8,
+        193.38
+      ],
+      "ending_debt": [
+        75.12,
+        89.25,
+        93.87,
+        61.62,
+        2.57
+      ],
+      "ending_parent_cash": [
+        11.0,
+        11.0,
+        12.59,
+        33.95,
+        69.05
+      ],
+      "terminal_equity_bridge": 2.87,
+      "incremental_roic_y1_to_y5": 0.2112,
+      "y1_y5_net_capital_delta": 307.11,
+      "prior_year_revenue": 327
+    },
+    "base_low": {
+      "value": 63.08,
+      "y5_per_share": 97.9294,
+      "second_value": 60.82,
+      "second_y5_per_share": 94.1916,
+      "distributions": [
+        0.75,
+        0.9,
+        1.1,
+        1.25,
+        1.4
+      ],
+      "cost_of_equity": 0.106,
+      "tail_wacc": 0.106,
+      "y5_equity_pv_share": 0.9380453465337228,
+      "perpetuity_pv_y0_share": 0.6270655799393483,
+      "revenue": [
+        446,
+        565,
+        665,
+        740,
+        810
+      ],
+      "ebit_margins": [
+        0.283,
+        0.28,
+        0.273,
+        0.264,
+        0.254
+      ],
+      "common_profit": [
+        104.32,
+        132.37,
+        151.94,
+        164.32,
+        174.88
+      ],
+      "capex": [
+        104,
+        104,
+        103,
+        89,
+        77
+      ],
+      "depreciation": [
+        14,
+        19,
+        25,
+        30,
+        34
+      ],
+      "fcff": [
+        -11.14,
+        16.39,
+        48.51,
+        86.21,
+        112.42
+      ],
+      "ending_nwc": [
+        123.99,
+        157.07,
+        184.87,
+        205.72,
+        225.18
+      ],
+      "ending_debt": [
+        66.67,
+        75.32,
+        55.17,
+        0.0,
+        0.0
+      ],
+      "ending_parent_cash": [
+        13.85,
+        12.88,
+        27.57,
+        61.7,
+        108.73
+      ],
+      "terminal_equity_bridge": 88.85,
+      "incremental_roic_y1_to_y5": 0.1846,
+      "y1_y5_net_capital_delta": 366.19,
+      "prior_year_revenue": 327
+    },
+    "base_high": {
+      "value": 89.47,
+      "y5_per_share": 137.6915,
+      "second_value": 83.9,
+      "second_y5_per_share": 128.7274,
+      "distributions": [
+        0.75,
+        0.9,
+        1.1,
+        1.25,
+        1.4
+      ],
+      "cost_of_equity": 0.1,
+      "tail_wacc": 0.1,
+      "y5_equity_pv_share": 0.9555706807681611,
+      "perpetuity_pv_y0_share": 0.6611430597555511,
+      "revenue": [
+        470,
+        610,
+        733,
+        835,
+        924
+      ],
+      "ebit_margins": [
+        0.291,
+        0.294,
+        0.289,
+        0.278,
+        0.267
+      ],
+      "common_profit": [
+        113.61,
+        150.64,
+        178.11,
+        196.32,
+        209.7
+      ],
+      "capex": [
+        108,
+        115,
+        111,
+        99,
+        87
+      ],
+      "depreciation": [
+        14,
+        20,
+        27,
+        33,
+        39
+      ],
+      "fcff": [
+        -7.67,
+        20.06,
+        63.22,
+        104.08,
+        137.94
+      ],
+      "ending_nwc": [
+        125.49,
+        162.87,
+        195.71,
+        222.95,
+        246.71
+      ],
+      "ending_debt": [
+        63.96,
+        69.58,
+        35.34,
+        0.0,
+        0.0
+      ],
+      "ending_parent_cash": [
+        16.5,
+        18.8,
+        43.26,
+        89.38,
+        152.72
+      ],
+      "terminal_equity_bridge": 150.74,
+      "incremental_roic_y1_to_y5": 0.2256,
+      "y1_y5_net_capital_delta": 414.22,
+      "prior_year_revenue": 327
+    },
+    "bull": {
+      "value": 131.71,
+      "y5_per_share": 197.8656,
+      "second_value": 123.06,
+      "second_y5_per_share": 184.313,
+      "distributions": [
+        0.86,
+        1.1,
+        1.45,
+        1.8,
+        2.15
+      ],
+      "cost_of_equity": 0.094,
+      "tail_wacc": 0.094,
+      "y5_equity_pv_share": 0.9586866362595959,
+      "perpetuity_pv_y0_share": 0.6923078900628002,
+      "revenue": [
+        511,
+        685,
+        839,
+        966,
+        1070
+      ],
+      "ebit_margins": [
+        0.304,
+        0.309,
+        0.312,
+        0.298,
+        0.285
+      ],
+      "common_profit": [
+        129.64,
+        178.2,
+        220.63,
+        244.05,
+        259.21
+      ],
+      "capex": [
+        118,
+        133,
+        128,
+        115,
+        97
+      ],
+      "depreciation": [
+        15,
+        22,
+        30,
+        39,
+        46
+      ],
+      "fcff": [
+        -4.67,
+        24.89,
+        85.54,
+        136.56,
+        181.9
+      ],
+      "ending_nwc": [
+        129.28,
+        173.31,
+        212.27,
+        244.4,
+        270.71
+      ],
+      "ending_debt": [
+        67.28,
+        73.43,
+        25.02,
+        0.0,
+        0.0
+      ],
+      "ending_parent_cash": [
+        14.53,
+        17.31,
+        50.03,
+        106.73,
+        183.12
+      ],
+      "terminal_equity_bridge": 210.66,
+      "incremental_roic_y1_to_y5": 0.2664,
+      "y1_y5_net_capital_delta": 477.43,
+      "prior_year_revenue": 327
+    }
+  },
+  "sensitivities": {
+    "base_low": {
+      "higher_both_rates": 54.23,
+      "lower_tail_margin": 57.44
+    },
+    "base_high": {
+      "higher_both_rates": 75.78,
+      "lower_tail_margin": 81.82
+    }
+  }
 }

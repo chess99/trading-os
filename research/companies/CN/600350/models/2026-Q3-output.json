@@ -1,30 +1,421 @@
 {
   "symbol": "CN:600350",
   "report_period": "2026-Q3",
-  "valuation_note": "方法一为有限收费权重估普通净资产主法，方法二为正常化普通盈利有限年金辅法，不平均。当前桥从研究估计2026年末普通权益出发，以8.5%—10%普通权益成本按实际61天折回，并在同一成本下计同批未来资本损伤；原整笔权益用道路资产率折回的近似不再直接采用。",
-  "return_model_note": "固定中心五年名义D；未来每年6月18日支付仅为假设，年度接口按10月31日周年末现金桶近似，不是逐日回报。2031年末有限资产终值按61天和普通权益成本回推到2031年10月31日五周年，不额外加期间CFO；晚付边界按周年重分D，五周年后未付D只计入cum-right终值。年度预算不证明6月月内现金，结构资金缺口后的终值未采用。",
   "value_range": {
-    "low": 5.422390763469164,
-    "high": 8.042880989739993,
+    "low": 3.97,
+    "high": 5.76,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T21:58:26+00:00",
+    "model_as_of": "2026-12-06T20:10:00+08:00",
     "base_case_distributions_per_share": [
-      0.260816515366881,
-      0.42,
-      0.42,
-      0.42,
-      0.4306703816833869
+      0.379631,
+      0.394153,
+      0.410749,
+      0.429419,
+      0.450164
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 7.561336453735002,
-        "high": 9.55384431175918
+        "low": 3.267799,
+        "high": 5.517211
       }
     }
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 0.74,
+    "cyclical_bear": 2.68,
+    "base_low": 3.97,
+    "base_high": 5.76,
+    "bull": 8.7,
+    "horizon_note": "同一完全稀释股数。基准两端共享五年普通股分配，按不同路产现金、工程付现和融资路径独立计算第五年权益；既有路权逐项到期退场。"
+  },
+  "return_model_note": "扣除已注销股份后以48.2047亿股复算，五年分配为普通股实际现金预算，已回购款在期初扣除。第五年普通股权益包括余下有期收费及经营现金扣必要维护、债务与永续偿付，以及折价金融资产和超额留存现金。",
+  "fully_diluted_shares": 4820467285,
+  "q3_common_book_equity_100m": 299.67,
+  "finite_earnings_capitalization_per_share": {
+    "base_low": 6.34,
+    "base_high": 7.62
+  },
+  "scenario_calculations": {
+    "structural_bear": {
+      "value_per_share": 0.74,
+      "raw_value_per_share": 0.735085,
+      "discount_rate": 0.091,
+      "distributions_per_share": [
+        0.103724,
+        0.124469,
+        0.186704,
+        0.269683,
+        0.311173
+      ],
+      "terminal_value_per_share": 0,
+      "terminal_pv_share": 0.0,
+      "Y1_Y5_gross_toll": [
+        92.13,
+        91.78,
+        95.83,
+        105.36,
+        106.16
+      ],
+      "Y1_Y5_common_operating_cash": [
+        58.01,
+        57.86,
+        60.1,
+        65.62,
+        66.17
+      ],
+      "Y1_Y5_growth_payments": [
+        34.13,
+        26.09,
+        14.52,
+        5.0,
+        3.0
+      ],
+      "Y1_Y5_maintenance": [
+        11,
+        12,
+        13,
+        13,
+        13
+      ],
+      "Y1_Y5_debt_interest": [
+        17.14,
+        17.58,
+        17.78,
+        17.74,
+        17.55
+      ],
+      "Y1_Y5_preferred_coupons": [
+        7.05,
+        7.05,
+        7.05,
+        7.05,
+        7.05
+      ],
+      "Y1_Y5_parent_distributable_cash_cap": [
+        6,
+        8,
+        10,
+        13,
+        15
+      ],
+      "Y1_Y5_owner_debt": [
+        656.93,
+        669.93,
+        671.93,
+        666.93,
+        657.93
+      ],
+      "Y5_parent_remaining_legal_profit": 149.5,
+      "Y5_surplus_cash": 32.94,
+      "Y5_portfolio": 102.27,
+      "Y5_after_senior_tail_PV": -153.37
+    },
+    "cyclical_bear": {
+      "value_per_share": 2.68,
+      "raw_value_per_share": 2.681616,
+      "discount_rate": 0.08,
+      "distributions_per_share": [
+        0.269683,
+        0.331918,
+        0.373408,
+        0.414898,
+        0.414898
+      ],
+      "terminal_value_per_share": 1.856621,
+      "terminal_pv_share": 0.4712,
+      "Y1_Y5_gross_toll": [
+        98.5,
+        103.08,
+        109.1,
+        110.5,
+        111.93
+      ],
+      "Y1_Y5_common_operating_cash": [
+        63.83,
+        66.36,
+        70.07,
+        71.02,
+        71.91
+      ],
+      "Y1_Y5_growth_payments": [
+        32.13,
+        24.57,
+        9.0,
+        3.0,
+        3.0
+      ],
+      "Y1_Y5_maintenance": [
+        11,
+        11.5,
+        12,
+        12,
+        12
+      ],
+      "Y1_Y5_debt_interest": [
+        15.96,
+        16.2,
+        16.26,
+        16.15,
+        15.92
+      ],
+      "Y1_Y5_preferred_coupons": [
+        6.4,
+        6.4,
+        6.4,
+        6.4,
+        6.4
+      ],
+      "Y1_Y5_parent_distributable_cash_cap": [
+        15,
+        17,
+        19,
+        21,
+        22
+      ],
+      "Y1_Y5_owner_debt": [
+        644.93,
+        650.93,
+        649.93,
+        641.93,
+        631.93
+      ],
+      "Y5_parent_remaining_legal_profit": 132.1,
+      "Y5_surplus_cash": 36.16,
+      "Y5_portfolio": 126.06,
+      "Y5_after_senior_tail_PV": -72.72
+    },
+    "base_low": {
+      "value_per_share": 3.97,
+      "raw_value_per_share": 3.966597,
+      "discount_rate": 0.073,
+      "distributions_per_share": [
+        0.379631,
+        0.394153,
+        0.410749,
+        0.429419,
+        0.450164
+      ],
+      "terminal_value_per_share": 3.267799,
+      "terminal_pv_share": 0.57921,
+      "Y1_Y5_gross_toll": [
+        103.66,
+        109.13,
+        111.15,
+        112.54,
+        114.33
+      ],
+      "Y1_Y5_common_operating_cash": [
+        67.66,
+        71.03,
+        72.28,
+        73.21,
+        74.3
+      ],
+      "Y1_Y5_growth_payments": [
+        31.13,
+        23.04,
+        7.0,
+        3.0,
+        3.0
+      ],
+      "Y1_Y5_maintenance": [
+        11,
+        11.5,
+        12,
+        12,
+        12.5
+      ],
+      "Y1_Y5_debt_interest": [
+        14.9,
+        15.05,
+        15.05,
+        14.92,
+        14.7
+      ],
+      "Y1_Y5_preferred_coupons": [
+        6.07,
+        6.07,
+        6.07,
+        6.07,
+        6.07
+      ],
+      "Y1_Y5_parent_distributable_cash_cap": [
+        19,
+        20,
+        22,
+        23,
+        26
+      ],
+      "Y1_Y5_owner_debt": [
+        638.93,
+        641.93,
+        638.93,
+        630.93,
+        619.93
+      ],
+      "Y5_parent_remaining_legal_profit": 126.8,
+      "Y5_surplus_cash": 42.76,
+      "Y5_portfolio": 145.09,
+      "Y5_after_senior_tail_PV": -30.32
+    },
+    "base_high": {
+      "value_per_share": 5.76,
+      "raw_value_per_share": 5.756989,
+      "discount_rate": 0.064,
+      "distributions_per_share": [
+        0.379631,
+        0.394153,
+        0.410749,
+        0.429419,
+        0.450164
+      ],
+      "terminal_value_per_share": 5.517211,
+      "terminal_pv_share": 0.70277,
+      "Y1_Y5_gross_toll": [
+        105.28,
+        111.7,
+        114.33,
+        115.67,
+        118.07
+      ],
+      "Y1_Y5_common_operating_cash": [
+        70.85,
+        74.89,
+        76.54,
+        77.46,
+        78.95
+      ],
+      "Y1_Y5_growth_payments": [
+        31.13,
+        22.04,
+        6.0,
+        3.0,
+        3.0
+      ],
+      "Y1_Y5_maintenance": [
+        11,
+        11.5,
+        12,
+        12.5,
+        13
+      ],
+      "Y1_Y5_debt_interest": [
+        14.21,
+        14.33,
+        14.3,
+        14.12,
+        13.85
+      ],
+      "Y1_Y5_preferred_coupons": [
+        5.58,
+        5.58,
+        5.58,
+        5.58,
+        5.58
+      ],
+      "Y1_Y5_parent_distributable_cash_cap": [
+        21,
+        21,
+        23,
+        25,
+        27
+      ],
+      "Y1_Y5_owner_debt": [
+        635.93,
+        637.93,
+        632.93,
+        621.93,
+        608.93
+      ],
+      "Y5_parent_remaining_legal_profit": 134.0,
+      "Y5_surplus_cash": 60.74,
+      "Y5_portfolio": 164.11,
+      "Y5_after_senior_tail_PV": 41.1
+    },
+    "bull": {
+      "value_per_share": 8.7,
+      "raw_value_per_share": 8.699758,
+      "discount_rate": 0.06,
+      "distributions_per_share": [
+        0.419047,
+        0.456387,
+        0.497877,
+        0.518622,
+        0.549739
+      ],
+      "terminal_value_per_share": 8.910744,
+      "terminal_pv_share": 0.76538,
+      "Y1_Y5_gross_toll": [
+        107.68,
+        115.81,
+        119.26,
+        120.48,
+        123.8
+      ],
+      "Y1_Y5_common_operating_cash": [
+        76.95,
+        82.28,
+        84.51,
+        85.42,
+        87.54
+      ],
+      "Y1_Y5_growth_payments": [
+        30.61,
+        20.04,
+        5.0,
+        3.0,
+        3.0
+      ],
+      "Y1_Y5_maintenance": [
+        11,
+        12,
+        12.5,
+        13,
+        13.5
+      ],
+      "Y1_Y5_debt_interest": [
+        13.54,
+        13.61,
+        13.53,
+        13.31,
+        12.98
+      ],
+      "Y1_Y5_preferred_coupons": [
+        5.25,
+        5.25,
+        5.25,
+        5.25,
+        5.25
+      ],
+      "Y1_Y5_parent_distributable_cash_cap": [
+        21,
+        24,
+        26,
+        28,
+        32
+      ],
+      "Y1_Y5_owner_debt": [
+        632.93,
+        632.93,
+        625.93,
+        611.93,
+        595.93
+      ],
+      "Y5_parent_remaining_legal_profit": 126.6,
+      "Y5_surplus_cash": 75.86,
+      "Y5_portfolio": 180.76,
+      "Y5_after_senior_tail_PV": 172.91
+    }
+  },
+  "base_low_sensitivity_per_share": {
+    "京台复苏落空": 3.86,
+    "融资利率上升50bp": 3.5,
+    "组合回收折价再增10个百分点": 3.62
   }
 }

@@ -1,0 +1,71 @@
+{
+  "symbol": "CN:600085",
+  "model_as_of": "2026-12-06T20:39:00+08:00",
+  "unit": "人民币亿元，股本为亿股，分配及估值为元/股；Y1至Y5对应2027至2031模型年度，在信息截止日周年折现。",
+  "horizon_note": "结构性情景计入核心药需求、周转和母公司留存持续受损，周期性情景保留品牌修复。两端采用同一五笔普通股分配，各自使用独立的第五年末权益和折现率。",
+  "return_model_note": "未来五年现金分配为A股普通股税前股息。以合并三季报和半年报母公司报表为起点，按直接和间接经济权益计算子公司现金，预留天津收购价款及利息。两端共享五笔分配，分别以9.5%和8.5%折现各自第五年末股权价值。",
+  "facts": {
+    "shares_100m": 13.71470262,
+    "parent_h1": {"cash_funds": 32.1077569, "structured_deposits": 4.5, "restricted_cash": 0.4910895, "entrusted_loan_reserve": 0.433, "retained_earnings": 42.0103342, "statutory_reserve_rate": 0.10},
+    "consolidated_q3": {"assets": 292.98128368, "liabilities": 80.49968574, "minority_equity": 75.06626419, "common_equity": 137.41533375},
+    "ownership": {"tech": 0.4685, "country_direct": 0.3362, "country_via_tech": 0.3805, "retail": 0.5198, "tianjin": 0.6},
+    "source_h1": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534800.PDF，p34–35、38、41、133–141、152、165",
+    "source_q3": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225648970.PDF，p1–10",
+    "source_tech_q3": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000647_c.pdf，p1",
+    "source_country_h1": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801871_c.pdf，p9–16",
+    "qualification": "Q3未披露母公司独立流动性和法定可分配余额，沿用H1，结构性和周期弱档提升最低现金。母公司报表的货币资金与现金等价物差额用作受限资金代理。合并账面现金与少数权益不进入终值。"
+  },
+  "acquisition": {
+    "consideration": 24.438, "first_payment": 14.6628, "second_payment": 9.7752,
+    "reference_rate": 0.03, "interest_years": 0.25,
+    "basis": "股东会已通过，SSE公告目录截至截止日无付款和过户公告，四档均按交割及全额付款预算。首期生效后五工作日，余款2027-03-31前支付；以2026年11月一年期LPR近似计息一季。不同签约和付款时点只影响小额利息。",
+    "source_terms": "https://static.cninfo.com.cn/finalpage/2026-11-14/1225670492.PDF，p4–10",
+    "source_vote": "https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-12-01/600085_20261201_3YOU.pdf",
+    "source_loan": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225649085.PDF，p1–4"
+  },
+  "forecast_basis": {
+    "earnings": "五条正常化权益利润路径均不计闲置现金利息。parent是母公司部门归股东经营利润，剔除投资股利及非经营资金利息。tech_ex_country为科技归股东利润扣所享国药权益后，country为国药归股东利润人民币近似，retail及tianjin为各归股东正常利润。小额其他子公司按净影响零。",
+    "net_capital_need": "现金净占用为更新和新增固定资本对折旧差额、租赁现金与已入账摊余成本差额及新增营运资本的合计。金额为各法律主体全部现金净占用，本期报表缺细项，按路径预留而非现金流历史逐项外推。研发在经营利润中已扣除。",
+    "upstream_payout": "低于可分配经常利润和扣资本现金的较低者而分派，国药经科技的款项再次乘科技分派率。境外利润汇入、运营留存和少数股东权利在该比率及持股中体现。终值用Y6同样的现金归属与再投资，Y5母公司末剩余现金超过必要余额的部分按兑现率另计。",
+    "temporary_financing": "短时资金缺口仅按年度利率计提成本，并从当年可用现金偿付。贷款本金已从母公司初始现金另行预留；标的尾款利息单独计入。",
+    "terminal_pe": "采用同一所有权、现金和五笔分配，按第五年归股东标准化经营利润乘终态倍数。倍数反映产品可经营期限、存货及渠道回报及分派折损，不引用当日标的报价。",
+    "legal_profit": "以最新已披露母公司未分配利润为起点，逐年用母公司经营利润与子公司到款并按正额预留10%盈余公积估计法定可分配能力；实际宣派仍受董事会及股东会决定。年度现金分配同时受最低流动现金和法定利润代理约束。"
+  },
+  "scenarios": {
+    "structural_bear": {
+      "earnings": {"parent": [4.9,4.6,4.4,4.3,4.3],"tech_ex_country":[1.3,1.1,1.1,1.1,1.1],"country":[2.8,2.7,2.65,2.65,2.65],"retail":[0.45,0.4,0.4,0.4,0.4],"tianjin":[1.35,1.30,1.32,1.34,1.35]},
+      "net_capital_need":{"parent":[0.75,0.7,0.65,0.65,0.65],"tech_ex_country":[0.45,0.4,0.35,0.35,0.35],"country":[0.35,0.35,0.35,0.35,0.35],"retail":[0.3,0.28,0.28,0.28,0.28],"tianjin":[0.35,0.35,0.35,0.35,0.35]},
+      "steady_net_capital_need":{"parent":0.65,"tech_ex_country":0.35,"country":0.35,"retail":0.28,"tianjin":0.35},
+      "upstream_payout":{"tech_ex_country":0.45,"country":0.65,"retail":0.30,"tianjin":0.35},
+      "dividends":[0.22,0.23,0.23,0.23,0.23],"liquidity_floor":13.0,"temporary_financing_rate":0.052,"surplus_realization":0.45,"discount":0.115,"growth":0.0,"terminal_pe":8.0
+    },
+    "cyclical_bear": {
+      "earnings": {"parent":[5.65,5.95,6.3,6.65,6.95],"tech_ex_country":[1.65,1.85,2.15,2.35,2.55],"country":[2.95,3.00,3.1,3.2,3.3],"retail":[0.65,0.75,0.85,1,1.1],"tianjin":[1.50,1.55,1.65,1.72,1.8]},
+      "net_capital_need":{"parent":[0.65,0.63,0.63,0.63,0.65],"tech_ex_country":[0.42,0.42,0.45,0.45,0.48],"country":[0.35,0.35,0.35,0.39,0.4],"retail":[0.25,0.26,0.3,0.33,0.35],"tianjin":[0.30,0.31,0.32,0.34,0.36]},
+      "steady_net_capital_need":{"parent":0.70,"tech_ex_country":0.49,"country":0.4,"retail":0.35,"tianjin":0.36},
+      "upstream_payout":{"tech_ex_country":0.52,"country":0.74,"retail":0.40,"tianjin":0.50},
+      "dividends":[0.33,0.36,0.40,0.43,0.46],"liquidity_floor":12.5,"temporary_financing_rate":0.045,"surplus_realization":0.6,"discount":0.105,"growth":0.012,"terminal_pe":10.0
+    },
+    "base_low": {
+      "earnings": {"parent":[6.2,6.65,7.05,7.5,7.9],"tech_ex_country":[1.9,2.10,2.4,2.66,2.85],"country":[3.10,3.22,3.36,3.50,3.65],"retail":[0.75,0.95,1.12,1.26,1.4],"tianjin":[1.65,1.75,1.85,1.95,2.05]},
+      "net_capital_need":{"parent":[0.55,0.61,0.68,0.72,0.75],"tech_ex_country":[0.38,0.42,0.46,0.50,0.54],"country":[0.33,0.38,0.42,0.45,0.49],"retail":[0.24,0.27,0.30,0.34,0.36],"tianjin":[0.29,0.32,0.35,0.38,0.4]},
+      "steady_net_capital_need":{"parent":0.79,"tech_ex_country":0.56,"country":0.50,"retail":0.38,"tianjin":0.42},
+      "upstream_payout":{"tech_ex_country":0.60,"country":0.80,"retail":0.53,"tianjin":0.60},
+      "dividends":[0.39,0.43,0.48,0.52,0.56],"liquidity_floor":11.0,"temporary_financing_rate":0.04,"surplus_realization":0.68,"discount":0.095,"growth":0.020,"terminal_pe":11.5
+    },
+    "base_high": {
+      "earnings": {"parent":[6.7,7.23,7.8,8.25,8.65],"tech_ex_country":[2.2,2.50,2.85,3.16,3.4],"country":[3.25,3.43,3.61,3.82,4.05],"retail":[1.0,1.20,1.38,1.64,1.82],"tianjin":[1.79,1.93,2.02,2.17,2.30]},
+      "net_capital_need":{"parent":[0.6,0.70,0.79,0.86,0.91],"tech_ex_country":[0.45,0.50,0.57,0.64,0.69],"country":[0.36,0.43,0.49,0.55,0.6],"retail":[0.29,0.33,0.38,0.42,0.45],"tianjin":[0.36,0.39,0.4,0.43,0.47]},
+      "steady_net_capital_need":{"parent":0.98,"tech_ex_country":0.73,"country":0.62,"retail":0.48,"tianjin":0.50},
+      "upstream_payout":{"tech_ex_country":0.66,"country":0.84,"retail":0.6,"tianjin":0.64},
+      "dividends":[0.39,0.43,0.48,0.52,0.56],"liquidity_floor":10.5,"temporary_financing_rate":0.035,"surplus_realization":0.75,"discount":0.085,"growth":0.027,"terminal_pe":14.0
+    },
+    "bull": {
+      "earnings": {"parent":[7.25,8.05,8.8,9.55,10.25],"tech_ex_country":[2.45,2.92,3.42,3.86,4.3],"country":[3.45,3.78,4.04,4.42,4.80],"retail":[1.25,1.55,1.95,2.35,2.7],"tianjin":[1.95,2.15,2.34,2.56,2.79]},
+      "net_capital_need":{"parent":[0.85,0.98,1.1,1.2,1.35],"tech_ex_country":[0.55,0.62,0.72,0.83,0.94],"country":[0.45,0.51,0.6,0.69,0.77],"retail":[0.38,0.43,0.54,0.62,0.68],"tianjin":[0.40,0.46,0.51,0.56,0.60]},
+      "steady_net_capital_need":{"parent":1.37,"tech_ex_country":0.96,"country":0.80,"retail":0.70,"tianjin":0.64},
+      "upstream_payout":{"tech_ex_country":0.72,"country":0.87,"retail":0.67,"tianjin":0.72},
+      "dividends":[0.45,0.52,0.61,0.70,0.78],"liquidity_floor":10.0,"temporary_financing_rate":0.033,"surplus_realization":0.86,"discount":0.080,"growth":0.032,"terminal_pe":16.0
+    }
+  }
+}

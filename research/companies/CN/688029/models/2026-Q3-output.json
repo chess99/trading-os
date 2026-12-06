@@ -1,30 +1,346 @@
 {
   "symbol": "CN:688029",
   "report_period": "2026-Q3",
-  "valuation_note": "主法经营现金流DCF，辅助Y3正常化经营收益资本化。核心下端为已运行Base r10%/g1.5%/终端增量ROIC18%，上端为同Base g2.5%；不是弱情景或全部敏感性包络。主导Base主/辅为49.41184853541838/47.18103495917835元。采用普通股最终分享经营与金融本金的条件资产权利口径，依据实际分红及归属记录；同一零金融收益留存政策D1–5+Y5现值8140092647.194962—8469124226.356373元，比对应资产权利值低751423972.0334854元。该差额不能忽略、重复扣除或被解读为已证明Y5全释放。旧H1核心39.3—45.7是政策现值，不能直接称本次Q3上调；18%相对旧11%—13%是预算差异而非财报证明。",
-  "return_model_note": "Y1为截至2027-10-31的完整十二个月，依次至2031-10-31；分配为预算，目标归母经营NOPAT50%，同时受母体现金、集团归属现金及母RE约束，不含2026-10-23已付0.50元。Y5按原Y6–8及终端剩余经营值，加D已付后的归母液态池、非液态本金和Y1实际基金call形成资产；不再扣已清借款/经营现金/股利/已call基金。低高端仅g1.5%/2.5%变化，同一D和金融状态。基准现有可分配186606016股固定，无新增股权融资或库存股再发；已发行187847422股、库存1241406股未注销，全部现有发行股参与的Base当前主值49.0853060436989、Y5为62.10083772169305元作为稀释条件。额外金融留存收益0，D+Y5回折不同于当前资产权利核心；Y5本金是条件经济权利，不是宣派、全部释放或成交价格承诺。",
   "value_range": {
-    "low": 47.65,
-    "high": 49.41,
+    "low": 43.0,
+    "high": 44.49,
     "currency": "CNY"
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 18.47,
+    "cyclical_bear": 34.36,
+    "base_low": 43.0,
+    "base_high": 44.49,
+    "bull": 65.32,
+    "horizon_note": "同一普通股股数与期初账面权利桥。结构受损下渠道和净价持续走弱，周期性弱在第三年修复，基准两端只变永续增长率及其过渡，乐观加入可复验证的海外份额和国内履约量。"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T23:59:59+08:00",
+    "model_as_of": "2026-12-06T19:36:43+08:00",
     "base_case_distributions_per_share": [
-      1.4756360780994329,
-      1.626200968184434,
-      1.7854764367477134,
-      1.9002248023254256,
-      2.0034915562205917
+      1.521498134241,
+      1.729752121554,
+      1.747422665955,
+      1.856094453932,
+      2.07194488805
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 59.67424770220242,
-        "high": 62.51396669901785
+        "low": 59.981511746501,
+        "high": 62.429184598265
       }
     }
+  },
+  "return_model_note": "Y1至Y5为截至2027年至2031年12月6日的五个十二个月，均按期末收付。基准两端用同一组税前普通股现金分配，按同一10.5%年度权益折现率汇同独立第五年末每股权益回折。分配受53%归母经营净利目标、母公司可支付现金和留存收益、集团归属流动性约束，扣除2026年10月已付股利并为激励回购留现。第五年末权益含第6至8年过渡及第9年后经营现金现值、已付分配后的集团归属金融本金折减值及非银行投资回收额。按已发行187847422股完全稀释，库存股与激励回购均不计永久净注销。两端使用永续增长率1.5%和2.5%，第6至8年分别向对应增长和资本占用过渡，同期增长资本按16%增量回报配对。第五年权益以普通股继续享有经营和归属本金为条件。",
+  "opening_bridge": {
+    "bank_liquid_after_paid_dividend": 16.2318576291,
+    "bank_long": 3.3463793357,
+    "nonbank_investments": 1.21,
+    "bank_debt": 2.5813967272,
+    "parent_available_proxy": 4.9877856095,
+    "parent_earned_surplus_proxy": 16.4620992386,
+    "fully_diluted_shares": 187847422,
+    "current_dividend_eligible_shares": 186606016
+  },
+  "base_first_five_years": [
+    {
+      "year": 1,
+      "revenue": 35.415325,
+      "group_gross_capex": 2.328645275,
+      "common_operating_nopat": 5.392632115,
+      "common_operating_cash": 3.915252361,
+      "nci_operating_profit": 0.26254676,
+      "common_operating_capital": 20.886315754,
+      "distribution": 2.85809502095,
+      "retained_liquid": 13.41694291097,
+      "parent_available": 0.816188072478,
+      "parent_surplus": 16.641381958898,
+      "bank_return": 0.293673554472,
+      "debt_principal": 2.5813967272,
+      "debt_interest": 0.090348885452
+    },
+    {
+      "year": 2,
+      "revenue": 38.26051314575,
+      "group_gross_capex": 2.509541154288,
+      "common_operating_nopat": 6.130744844019,
+      "common_operating_cash": 4.538331031615,
+      "nci_operating_profit": 0.2849747142,
+      "common_operating_capital": 22.478729566404,
+      "distribution": 3.24929476733,
+      "retained_liquid": 14.957429008955,
+      "parent_available": 0.199125303485,
+      "parent_surplus": 16.947919201099,
+      "bank_return": 0.2514498337,
+      "debt_principal": 0.0,
+      "debt_interest": 0.0
+    },
+    {
+      "year": 3,
+      "revenue": 41.123107659969,
+      "group_gross_capex": 2.648434688573,
+      "common_operating_nopat": 6.9137440355,
+      "common_operating_cash": 5.316143320613,
+      "nci_operating_profit": 0.310660447096,
+      "common_operating_capital": 24.07633028129,
+      "distribution": 3.28248842944,
+      "retained_liquid": 17.265641025298,
+      "parent_available": 0.0,
+      "parent_surplus": 17.675402312248,
+      "bank_return": 0.27455712517,
+      "debt_principal": 0.0,
+      "debt_interest": 0.0
+    },
+    {
+      "year": 4,
+      "revenue": 43.796336221717,
+      "group_gross_capex": 2.726734942858,
+      "common_operating_nopat": 7.53550516195,
+      "common_operating_cash": 6.011423416545,
+      "nci_operating_profit": 0.335274451395,
+      "common_operating_capital": 25.600412026696,
+      "distribution": 3.486625581596,
+      "retained_liquid": 20.099619165662,
+      "parent_available": 0.0,
+      "parent_surplus": 18.559369724583,
+      "bank_return": 0.309180305415,
+      "debt_principal": 0.0,
+      "debt_interest": 0.0
+    },
+    {
+      "year": 5,
+      "revenue": 46.096397477911,
+      "group_gross_capex": 2.74154599551,
+      "common_operating_nopat": 8.075662954703,
+      "common_operating_cash": 6.710508719763,
+      "nci_operating_profit": 0.358916669108,
+      "common_operating_capital": 26.965566261636,
+      "distribution": 3.892095057463,
+      "retained_liquid": 23.269722805483,
+      "parent_available": 0.0,
+      "parent_surplus": 19.351159180849,
+      "bank_return": 0.35168997752,
+      "debt_principal": 0.0,
+      "debt_interest": 0.0
+    }
+  ],
+  "scenario_audit": {
+    "base_low": {
+      "discount_rate": 0.105,
+      "terminal_growth": 0.015,
+      "terminal_roiic": 0.16,
+      "current_per_share": 43.000072545788,
+      "distributions_per_share": [
+        1.521498134241,
+        1.729752121554,
+        1.747422665955,
+        1.856094453932,
+        2.07194488805
+      ],
+      "year5_equity_per_share": 59.981511746501,
+      "year5_operating_equity": 85.988326458306,
+      "year5_nonoperating_equity": 26.685397034124,
+      "pv_post_year8_share": 0.504813856689,
+      "pv_year5_equity_share": 0.846714172066,
+      "steady_reinvestment": 0.843858608866,
+      "y6_y8_common_operating_cash": [
+        7.249715472019,
+        7.685696997932,
+        8.036811013001
+      ],
+      "y9_common_operating_cash": 8.157299885708,
+      "y5_bank_assets_before_realization": 26.616102141183,
+      "y5_nonbank_assets_before_realization": 2.154,
+      "method_two_current_per_share": 48.011142733092,
+      "y1_to_y5_implied_roiic": 0.441342372112,
+      "y1_y5_common_operating_nopat": [
+        5.392632115,
+        8.075662954703
+      ],
+      "y1_y5_revenue": [
+        35.415325,
+        46.096397477911
+      ],
+      "y1_y5_group_gross_capex": [
+        2.328645275,
+        2.74154599551
+      ]
+    },
+    "base_high": {
+      "discount_rate": 0.105,
+      "terminal_growth": 0.025,
+      "terminal_roiic": 0.16,
+      "current_per_share": 44.485809689085,
+      "distributions_per_share": [
+        1.521498134241,
+        1.729752121554,
+        1.747422665955,
+        1.856094453932,
+        2.07194488805
+      ],
+      "year5_equity_per_share": 62.429184598265,
+      "year5_operating_equity": 90.586216809338,
+      "year5_nonoperating_equity": 26.685397034124,
+      "pv_post_year8_share": 0.524948640246,
+      "pv_year5_equity_share": 0.851833612393,
+      "steady_reinvestment": 1.444568050301,
+      "y6_y8_common_operating_cash": [
+        7.176280409037,
+        7.481810238927,
+        7.683717598682
+      ],
+      "y9_common_operating_cash": 7.800667471627,
+      "y5_bank_assets_before_realization": 26.616102141183,
+      "y5_nonbank_assets_before_realization": 2.154,
+      "method_two_current_per_share": 47.678931067942,
+      "y1_to_y5_implied_roiic": 0.441342372112,
+      "y1_y5_common_operating_nopat": [
+        5.392632115,
+        8.075662954703
+      ],
+      "y1_y5_revenue": [
+        35.415325,
+        46.096397477911
+      ],
+      "y1_y5_group_gross_capex": [
+        2.328645275,
+        2.74154599551
+      ]
+    },
+    "structural_bear": {
+      "discount_rate": 0.12,
+      "terminal_growth": 0.005,
+      "terminal_roiic": 0.1,
+      "current_per_share": 18.46573347618,
+      "distributions_per_share": [
+        0.787859791549,
+        0.757398197956,
+        0.736255558741,
+        0.738399317082,
+        0.750871276014
+      ],
+      "year5_equity_per_share": 27.737691761475,
+      "year5_operating_equity": 30.948739302958,
+      "year5_nonoperating_equity": 21.155799593279,
+      "pv_post_year8_share": 0.369660519034,
+      "pv_year5_equity_share": 0.852341513615,
+      "steady_reinvestment": 0.192160133537,
+      "y6_y8_common_operating_cash": [
+        3.412545987234,
+        3.487099441594,
+        3.546305374707
+      ],
+      "y9_common_operating_cash": 3.651042537211,
+      "y5_bank_assets_before_realization": 24.694624491599,
+      "y5_nonbank_assets_before_realization": 2.154,
+      "method_two_current_per_share": 23.548602019518,
+      "y1_to_y5_implied_roiic": -0.106959218087,
+      "y1_y5_common_operating_nopat": [
+        3.89466923,
+        3.711821932975
+      ],
+      "y1_y5_revenue": [
+        32.280135,
+        34.06085741113
+      ],
+      "y1_y5_group_gross_capex": [
+        1.697286075,
+        1.646214372443
+      ]
+    },
+    "cyclical_bear": {
+      "discount_rate": 0.112,
+      "terminal_growth": 0.012,
+      "terminal_roiic": 0.14,
+      "current_per_share": 34.360781370126,
+      "distributions_per_share": [
+        1.137051062218,
+        1.290476218134,
+        1.326115753769,
+        1.405001053746,
+        1.593916809329
+      ],
+      "year5_equity_per_share": 50.114290142393,
+      "year5_operating_equity": 68.667785316034,
+      "year5_nonoperating_equity": 25.470616770052,
+      "pv_post_year8_share": 0.476881602506,
+      "pv_year5_equity_share": 0.857777431589,
+      "steady_reinvestment": 0.674665361076,
+      "y6_y8_common_operating_cash": [
+        6.365227972324,
+        6.75888424759,
+        7.069671650941
+      ],
+      "y9_common_operating_cash": 7.196430518145,
+      "y5_bank_assets_before_realization": 26.451117329727,
+      "y5_nonbank_assets_before_realization": 2.154,
+      "method_two_current_per_share": 40.762057622467,
+      "y1_to_y5_implied_roiic": 0.52648805499,
+      "y1_y5_common_operating_nopat": [
+        4.44983564,
+        7.117619251569
+      ],
+      "y1_y5_revenue": [
+        33.7184,
+        42.493103622942
+      ],
+      "y1_y5_group_gross_capex": [
+        1.9654198,
+        2.463581441734
+      ]
+    },
+    "bull": {
+      "discount_rate": 0.0975,
+      "terminal_growth": 0.03,
+      "terminal_roiic": 0.2,
+      "current_per_share": 65.322042563877,
+      "distributions_per_share": [
+        1.945636401867,
+        2.131935812265,
+        2.214168359358,
+        2.566288258892,
+        2.931413992751
+      ],
+      "year5_equity_per_share": 89.955753223765,
+      "year5_operating_equity": 142.040027598404,
+      "year5_nonoperating_equity": 26.939535773121,
+      "pv_post_year8_share": 0.602813815419,
+      "pv_year5_equity_share": 0.86486145806,
+      "steady_reinvestment": 1.854643876764,
+      "y6_y8_common_operating_cash": [
+        9.152078268774,
+        9.83690083455,
+        10.250958401863
+      ],
+      "y9_common_operating_cash": 10.509648634994,
+      "y5_bank_assets_before_realization": 26.060648748083,
+      "y5_nonbank_assets_before_realization": 2.154,
+      "method_two_current_per_share": 60.6712353358,
+      "y1_to_y5_implied_roiic": 0.449940294751,
+      "y1_y5_common_operating_nopat": [
+        6.30142728,
+        10.434476157573
+      ],
+      "y1_y5_revenue": [
+        37.22498,
+        53.125192123269
+      ],
+      "y1_y5_group_gross_capex": [
+        2.91076862,
+        3.534244386559
+      ]
+    }
+  },
+  "base_center_per_share": 43.722489521429,
+  "sensitivities": {
+    "discount_rate_1pt_down": 49.617422264708,
+    "discount_rate_1pt_up": 39.038622959353,
+    "foreign_margin_1pt_down": 42.218274601808,
+    "foreign_nwc_ratio_4pt_up": 43.26250212472,
+    "y5_bank_principal_recovery_15pt_down": 42.432402268084,
+    "domestic_y1_net_price_another_8pt_down": 43.070357493832
   }
 }

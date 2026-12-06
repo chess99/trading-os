@@ -1,29 +1,710 @@
 {
   "symbol": "CN:002475",
   "report_period": "2026-Q3",
-  "valuation_note": "主方法为100%合并经营FCFF折现，加金融和联营价值、减全部债务及完整NCI与未发行员工权利。下端取结构性客户/资本压力路径与WACC10.5%，上端取有证据工程上侧与8.5%；是明确采用的相容经营范围，非12诊断极值、概率置信区间或所有风险包络。base成本范围29.73—40.73另列，中点34.42；14年预测、成熟g2.5%，base经营终值现值占46.57%。辅法为截止正常能力资本化锚，基准23.47元，未逐前瞻情景重新正常化，不平均两法。正常滚债、可回收本金、周转恢复及税率/维护预算仍是条件。",
-  "return_model_note": "唯一base未来五个11月1日至次年10月31日窗口实际普通股D。首窗口含截止已宣告Q3权利，10月H1旧权不再计D，回购不作现金分配。Y5以同一base余期经营及联营批次/等待尾，加当时金融资产，减实际债务、完整NCI及仍未发行员工权利，除当时在外8.006022714十亿股；行权实缴与股份同时记入，库存未注销、第三年重授属预算。五D已从现金移除，不与19.24—44.34多经营当前范围拼链；Y5范围45.65934483571306—58.39794643458823元仅改变base经营WACC8.5—10.5%。母体RE、法定提取、上划实收及最低现金约束分配，年度融资可行不代表全部现实限制已证实。",
   "value_range": {
-    "low": 19.24,
-    "high": 44.34,
+    "low": 40.98,
+    "high": 48.9,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T23:59:59+08:00",
+    "model_as_of": "2026-12-06T19:49:12+08:00",
     "base_case_distributions_per_share": [
-      0.43095082040843935,
-      0.41829735022932796,
-      0.4483696490408631,
-      0.5070975033055336,
-      0.5474551423673037
+      0.3134,
+      0.3886,
+      0.4889,
+      0.5892,
+      0.702
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 45.65934483571306,
-        "high": 58.39794643458823
+        "low": 65.1691,
+        "high": 74.7868
+      }
+    }
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 3.82,
+    "cyclical_bear": 22.43,
+    "base_low": 40.98,
+    "base_high": 48.9,
+    "bull": 80.15,
+    "horizon_note": "结构不利同时削弱客户份额、利润、周转和融资，可逆偏弱延后修复，较乐观路径为已量产业务扩大并负担新增资本，核心双端共同采用一条经营与分配路径。"
+  },
+  "return_model_note": "2027—2031年A/H共同普通股每股人民币税前现金股利。两端采用同五笔分配，再加各自第5年末经营权益及净金融头寸，折现率分别为10.7%和9.7%；扣除库存股后全额计入已授未发期权，不计激励用途回购为净注销。",
+  "bridge": {
+    "common_shares": 77.17943650000001,
+    "diluted_shares": 79.77455440000001,
+    "unissued_awards_after_december_exercise": 2.5951179,
+    "estimated_eligible_financial_assets": 1294.65927918301,
+    "estimated_gross_financial_debt_including_leases": 1518.1240585135,
+    "net_financial_after_operating_reserve_and_post_q3": -410.2033596133898,
+    "q3_book_common_equity_before_post_quarter_events": 1199.4867098814
+  },
+  "paths": {
+    "structural_bear": {
+      "discount_rate": 0.128,
+      "terminal_earnings_multiple": 8.5,
+      "distributions_per_share": [
+        0.0,
+        0.0,
+        0.0627,
+        0.0815,
+        0.1003
+      ],
+      "terminal_main_per_share": 6.6968,
+      "terminal_cross_check_per_share": 4.9429,
+      "present_value_main": 3.82,
+      "present_value_cross_check": 2.86,
+      "main_terminal_pv_share": 0.9609674452038042,
+      "y5_owned_earnings_before_financing": 115.09587279499104,
+      "y5_net_financial_after_unreleased_buffer": -444.084303319491
+    },
+    "cyclical_bear": {
+      "discount_rate": 0.112,
+      "terminal_earnings_multiple": 11.5,
+      "distributions_per_share": [
+        0.0,
+        0.188,
+        0.2507,
+        0.3008,
+        0.351
+      ],
+      "terminal_main_per_share": 36.8834,
+      "terminal_cross_check_per_share": 29.2834,
+      "present_value_main": 22.43,
+      "present_value_cross_check": 17.96,
+      "main_terminal_pv_share": 0.9671189387589854,
+      "y5_owned_earnings_before_financing": 262.9671497407942,
+      "y5_net_financial_after_unreleased_buffer": -81.76642224116546
+    },
+    "base_low": {
+      "discount_rate": 0.107,
+      "terminal_earnings_multiple": 13.25,
+      "distributions_per_share": [
+        0.3134,
+        0.3886,
+        0.4889,
+        0.5892,
+        0.702
+      ],
+      "terminal_main_per_share": 65.1691,
+      "terminal_cross_check_per_share": 55.6545,
+      "present_value_main": 40.98,
+      "present_value_cross_check": 35.25,
+      "main_terminal_pv_share": 0.9566770513052184,
+      "y5_owned_earnings_before_financing": 383.6256610124631,
+      "y5_net_financial_after_unreleased_buffer": 115.7919901744082
+    },
+    "base_high": {
+      "discount_rate": 0.097,
+      "terminal_earnings_multiple": 15.25,
+      "distributions_per_share": [
+        0.3134,
+        0.3886,
+        0.4889,
+        0.5892,
+        0.702
+      ],
+      "terminal_main_per_share": 74.7868,
+      "terminal_cross_check_per_share": 64.8714,
+      "present_value_main": 48.9,
+      "present_value_cross_check": 42.66,
+      "main_terminal_pv_share": 0.9626263959549823,
+      "y5_owned_earnings_before_financing": 383.6256610124631,
+      "y5_net_financial_after_unreleased_buffer": 115.7919901744082
+    },
+    "bull": {
+      "discount_rate": 0.09,
+      "terminal_earnings_multiple": 17.0,
+      "distributions_per_share": [
+        0.3761,
+        0.4889,
+        0.6142,
+        0.8023,
+        1.0028
+      ],
+      "terminal_main_per_share": 119.5438,
+      "terminal_cross_check_per_share": 119.2447,
+      "present_value_main": 80.15,
+      "present_value_cross_check": 79.95,
+      "main_terminal_pv_share": 0.969419150883302,
+      "y5_owned_earnings_before_financing": 542.3178906623325,
+      "y5_net_financial_after_unreleased_buffer": 317.1509729196523
+    }
+  },
+  "base_annual": [
+    {
+      "year": 2027,
+      "segments": {
+        "consumer": {
+          "revenue": 3231.06,
+          "net_operating_margin_before_minority": 0.044,
+          "owned_operating_profit": 133.6366416,
+          "owned_depreciation": 112.37626679999998,
+          "owned_capex": 164.00860559999998,
+          "owned_working_capital_change": 34.03649759999999,
+          "owned_operating_cash_after_capex": 47.96780519999999
+        },
+        "original_auto": {
+          "revenue": 336.4,
+          "net_operating_margin_before_minority": 0.066,
+          "owned_operating_profit": 21.09228,
+          "owned_depreciation": 13.741939999999998,
+          "owned_capex": 18.855219999999996,
+          "owned_working_capital_change": 6.347519999999992,
+          "owned_operating_cash_after_capex": 9.631480000000007
+        },
+        "leoni": {
+          "revenue": 418.0,
+          "net_operating_margin_before_minority": 0.023,
+          "owned_operating_profit": 7.0182199999999995,
+          "owned_depreciation": 14.036439999999999,
+          "owned_capex": 16.47756,
+          "owned_working_capital_change": 3.125860000000003,
+          "owned_operating_cash_after_capex": 1.451239999999995
+        },
+        "communications": {
+          "revenue": 522.6,
+          "net_operating_margin_before_minority": 0.087,
+          "owned_operating_profit": 40.91958,
+          "owned_depreciation": 19.28394,
+          "owned_capex": 25.39836,
+          "owned_working_capital_change": 15.963480000000004,
+          "owned_operating_cash_after_capex": 18.841679999999997
+        },
+        "other": {
+          "revenue": 64.2,
+          "net_operating_margin_before_minority": 0.04,
+          "owned_operating_profit": 2.41392,
+          "owned_depreciation": 1.8104399999999998,
+          "owned_capex": 2.474268,
+          "owned_working_capital_change": 0.6361920000000012,
+          "owned_operating_cash_after_capex": 1.1138999999999988
+        }
+      },
+      "group_revenue": 4572.26,
+      "owned_operating_profit": 205.08064159999995,
+      "ordinary_profit_cash_adjusted": 201.49291393469113,
+      "owned_operating_cash_after_capex": 79.0061052,
+      "associate_cash": 12.0,
+      "after_tax_finance_cost": 15.587727665308812,
+      "acquisition_and_integration_cash": 22.8429808,
+      "legacy_working_capital_cash": 10,
+      "owned_cash_after_reinvestment_and_finance": 42.57539673469119,
+      "cash_received_by_parent_for_distribution": 27.0,
+      "parent_legal_profit_remaining": 104.43817890593999,
+      "parent_cash_remaining": 51.697882050139995,
+      "cash_dividend": 25.001345348960005,
+      "cash_dividend_per_share": 0.3134,
+      "closing_net_financial": -392.6293082276586
+    },
+    {
+      "year": 2028,
+      "segments": {
+        "consumer": {
+          "revenue": 3505.7001,
+          "net_operating_margin_before_minority": 0.0455,
+          "owned_operating_profit": 149.93879327699997,
+          "owned_depreciation": 121.92824947799998,
+          "owned_capex": 184.540053264,
+          "owned_working_capital_change": 11.799508014000025,
+          "owned_operating_cash_after_capex": 75.52748147699992
+        },
+        "original_auto": {
+          "revenue": 383.49600000000004,
+          "net_operating_margin_before_minority": 0.06925,
+          "owned_operating_profit": 25.2292431,
+          "owned_depreciation": 15.665811600000001,
+          "owned_capex": 22.2235932,
+          "owned_working_capital_change": 4.2312392000000045,
+          "owned_operating_cash_after_capex": 14.440222299999999
+        },
+        "leoni": {
+          "revenue": 438.90000000000003,
+          "net_operating_margin_before_minority": 0.02625,
+          "owned_operating_profit": 8.410421249999999,
+          "owned_depreciation": 14.738262000000002,
+          "owned_capex": 18.583026,
+          "owned_working_capital_change": 1.312102000000003,
+          "owned_operating_cash_after_capex": 3.253555249999998
+        },
+        "communications": {
+          "revenue": 674.154,
+          "net_operating_margin_before_minority": 0.0915,
+          "owned_operating_profit": 55.5165819,
+          "owned_depreciation": 24.8762826,
+          "owned_capex": 37.0110546,
+          "owned_working_capital_change": 14.820413399999985,
+          "owned_operating_cash_after_capex": 28.561396500000015
+        },
+        "other": {
+          "revenue": 68.694,
+          "net_operating_margin_before_minority": 0.04125,
+          "owned_operating_profit": 2.6636098500000003,
+          "owned_depreciation": 1.9371708,
+          "owned_capex": 2.5828944,
+          "owned_working_capital_change": 0.24561635999999876,
+          "owned_operating_cash_after_capex": 1.7722698900000022
+        }
+      },
+      "group_revenue": 5070.9441,
+      "owned_operating_profit": 241.75864937699998,
+      "ordinary_profit_cash_adjusted": 240.83873566434895,
+      "owned_operating_cash_after_capex": 123.55492541699994,
+      "associate_cash": 14.0,
+      "after_tax_finance_cost": 14.919913712651027,
+      "acquisition_and_integration_cash": 14.0,
+      "legacy_working_capital_cash": 0.0,
+      "owned_cash_after_reinvestment_and_finance": 108.63501170434891,
+      "cash_received_by_parent_for_distribution": 35.0,
+      "parent_legal_profit_remaining": 104.93778706609999,
+      "parent_cash_remaining": 55.69749021029999,
+      "cash_dividend": 31.000391839840006,
+      "cash_dividend_per_share": 0.3886,
+      "closing_net_financial": -314.9946883631497
+    },
+    {
+      "year": 2029,
+      "segments": {
+        "consumer": {
+          "revenue": 3758.1105072,
+          "net_operating_margin_before_minority": 0.047,
+          "owned_operating_profit": 166.033322208096,
+          "owned_depreciation": 130.707083440416,
+          "owned_capex": 197.82693709900798,
+          "owned_working_capital_change": 12.153280650671945,
+          "owned_operating_cash_after_capex": 86.7601878988321
+        },
+        "original_auto": {
+          "revenue": 429.5155200000001,
+          "net_operating_margin_before_minority": 0.07250000000000001,
+          "owned_operating_profit": 29.58288144000001,
+          "owned_depreciation": 17.545708992,
+          "owned_capex": 24.482384640000003,
+          "owned_working_capital_change": 4.255271616000009,
+          "owned_operating_cash_after_capex": 18.390934176
+        },
+        "leoni": {
+          "revenue": 460.845,
+          "net_operating_margin_before_minority": 0.0295,
+          "owned_operating_profit": 9.924297075,
+          "owned_depreciation": 15.4751751,
+          "owned_capex": 19.175760450000002,
+          "owned_working_capital_change": 1.6660643999999891,
+          "owned_operating_cash_after_capex": 4.5576473250000085
+        },
+        "communications": {
+          "revenue": 839.3217300000001,
+          "net_operating_margin_before_minority": 0.096,
+          "owned_operating_profit": 72.51739747200001,
+          "owned_depreciation": 30.970971837000008,
+          "owned_capex": 43.81259430600001,
+          "owned_working_capital_change": 16.17868476900003,
+          "owned_operating_cash_after_capex": 43.497090233999984
+        },
+        "other": {
+          "revenue": 73.50258000000001,
+          "net_operating_margin_before_minority": 0.042499999999999996,
+          "owned_operating_profit": 2.936428071,
+          "owned_depreciation": 2.072772756,
+          "owned_capex": 2.6946045828000003,
+          "owned_working_capital_change": 0.3183417348000015,
+          "owned_operating_cash_after_capex": 1.9962545093999982
+        }
+      },
+      "group_revenue": 5561.295337200001,
+      "owned_operating_profit": 280.99432626609604,
+      "ordinary_profit_cash_adjusted": 285.02452810829635,
+      "owned_operating_cash_after_capex": 155.20211414323208,
+      "associate_cash": 16.0,
+      "after_tax_finance_cost": 11.969798157799689,
+      "acquisition_and_integration_cash": 9.0,
+      "legacy_working_capital_cash": 0.0,
+      "owned_cash_after_reinvestment_and_finance": 150.2323159854324,
+      "cash_received_by_parent_for_distribution": 43.0,
+      "parent_legal_profit_remaining": 104.63600741993997,
+      "parent_cash_remaining": 59.69571056413998,
+      "cash_dividend": 39.00177964616001,
+      "cash_dividend_per_share": 0.4889,
+      "closing_net_financial": -203.7641520238773
+    },
+    {
+      "year": 2030,
+      "segments": {
+        "consumer": {
+          "revenue": 3991.1133586464002,
+          "net_operating_margin_before_minority": 0.0485,
+          "owned_operating_profit": 181.9548580206894,
+          "owned_depreciation": 138.8109226137218,
+          "owned_capex": 206.3405606420189,
+          "owned_working_capital_change": 9.799498634154475,
+          "owned_operating_cash_after_capex": 104.6257213582378
+        },
+        "original_auto": {
+          "revenue": 474.6146496000001,
+          "net_operating_margin_before_minority": 0.07575,
+          "owned_operating_profit": 34.154456721840006,
+          "owned_depreciation": 19.388008436160003,
+          "owned_capex": 26.602151110080005,
+          "owned_working_capital_change": 3.9824679014400033,
+          "owned_operating_cash_after_capex": 22.957846146480005
+        },
+        "leoni": {
+          "revenue": 481.583025,
+          "net_operating_margin_before_minority": 0.03275,
+          "owned_operating_profit": 11.5134461701875,
+          "owned_depreciation": 16.171557979499998,
+          "owned_capex": 19.687114062,
+          "owned_working_capital_change": 1.476869971500001,
+          "owned_operating_cash_after_capex": 6.521020116187497
+        },
+        "communications": {
+          "revenue": 998.7928587000001,
+          "net_operating_margin_before_minority": 0.10049999999999999,
+          "owned_operating_profit": 90.340814069415,
+          "owned_depreciation": 36.85545648603001,
+          "owned_capex": 52.13698722414001,
+          "owned_working_capital_change": 14.994482706449986,
+          "owned_operating_cash_after_capex": 60.064800624855025
+        },
+        "other": {
+          "revenue": 78.2802477,
+          "net_operating_margin_before_minority": 0.04375,
+          "owned_operating_profit": 3.2192751866625,
+          "owned_depreciation": 2.20750298514,
+          "owned_capex": 2.796170447844,
+          "owned_working_capital_change": 0.2974428904859989,
+          "owned_operating_cash_after_capex": 2.333164833472501
+        }
+      },
+      "group_revenue": 6024.3841396464,
+      "owned_operating_profit": 321.1828501687944,
+      "ordinary_profit_cash_adjusted": 331.4398123918871,
+      "owned_operating_cash_after_capex": 196.50255307923283,
+      "associate_cash": 18.0,
+      "after_tax_finance_cost": 7.743037776907337,
+      "acquisition_and_integration_cash": 7.0,
+      "legacy_working_capital_cash": 0.0,
+      "owned_cash_after_reinvestment_and_finance": 199.7595153023255,
+      "cash_received_by_parent_for_distribution": 52.0,
+      "parent_legal_profit_remaining": 104.43283996745998,
+      "parent_cash_remaining": 64.69254311165997,
+      "cash_dividend": 47.00316745248001,
+      "cash_dividend_per_share": 0.5892,
+      "closing_net_financial": -51.007804174031804
+    },
+    {
+      "year": 2031,
+      "segments": {
+        "consumer": {
+          "revenue": 4222.597933447892,
+          "net_operating_margin_before_minority": 0.05,
+          "owned_operating_profit": 198.4621028720509,
+          "owned_depreciation": 146.86195612531765,
+          "owned_capex": 214.33907110181497,
+          "owned_working_capital_change": 12.78561146669091,
+          "owned_operating_cash_after_capex": 118.19937642886265
+        },
+        "original_auto": {
+          "revenue": 519.7030413120001,
+          "net_operating_margin_before_minority": 0.079,
+          "owned_operating_profit": 39.00371325046561,
+          "owned_depreciation": 21.2298692375952,
+          "owned_capex": 28.635637576291206,
+          "owned_working_capital_change": 4.3036869889104,
+          "owned_operating_cash_after_capex": 27.2942579228592
+        },
+        "leoni": {
+          "revenue": 500.84634600000004,
+          "net_operating_margin_before_minority": 0.036,
+          "owned_operating_profit": 13.16224197288,
+          "owned_depreciation": 16.818420298680003,
+          "owned_capex": 20.1089807919,
+          "owned_working_capital_change": 1.6312180222800023,
+          "owned_operating_cash_after_capex": 8.240463457380002
+        },
+        "communications": {
+          "revenue": 1158.599716092,
+          "net_operating_margin_before_minority": 0.105,
+          "owned_operating_profit": 109.48767317069401,
+          "owned_depreciation": 42.752329523794806,
+          "owned_capex": 57.35068594655401,
+          "owned_working_capital_change": 15.497269995589193,
+          "owned_operating_cash_after_capex": 79.39204675234562
+        },
+        "other": {
+          "revenue": 82.97706256200001,
+          "net_operating_margin_before_minority": 0.045,
+          "owned_operating_profit": 3.5099297463726002,
+          "owned_depreciation": 2.3399531642484,
+          "owned_capex": 2.8859422359063602,
+          "owned_working_capital_change": 0.350257140308881,
+          "owned_operating_cash_after_capex": 2.6136835344057587
+        }
+      },
+      "group_revenue": 6484.724099413892,
+      "owned_operating_profit": 363.6256610124631,
+      "ordinary_profit_cash_adjusted": 381.6873644538499,
+      "owned_operating_cash_after_capex": 235.73982809585323,
+      "associate_cash": 20.0,
+      "after_tax_finance_cost": 1.9382965586132086,
+      "acquisition_and_integration_cash": 6.0,
+      "legacy_working_capital_cash": 0.0,
+      "owned_cash_after_reinvestment_and_finance": 247.80153153724,
+      "cash_received_by_parent_for_distribution": 62.0,
+      "parent_legal_profit_remaining": 104.23110277865999,
+      "parent_cash_remaining": 70.69080592285997,
+      "cash_dividend": 56.00173718880001,
+      "cash_dividend_per_share": 0.702,
+      "closing_net_financial": 140.7919901744082
+    }
+  ],
+  "base_y1_to_y5_incremental_organic_capital": 496.56206608903545,
+  "base_y1_to_y5_incremental_operating_profit": 158.54501941246318,
+  "base_y1_to_y5_incremental_organic_roic": 0.3192854030537956,
+  "sensitivities": {
+    "consumer_margin_minus_1pct": {
+      "low": 35.55,
+      "high": 42.61
+    },
+    "all_working_capital_plus_5_days": {
+      "low": 40.22,
+      "high": 48.12
+    },
+    "eligible_financial_assets_minus_100": {
+      "low": 40.07,
+      "high": 47.95
+    },
+    "base_multiple_minus_two": {
+      "low": 35.19,
+      "high": 42.85
+    }
+  },
+  "other_scenario_cash_and_y5": {
+    "structural_bear": {
+      "owner_cash_by_year": [
+        -83.2178,
+        -0.1177,
+        31.659,
+        44.776,
+        52.5244
+      ],
+      "year_5": {
+        "year": 2031,
+        "segments": {
+          "consumer": {
+            "revenue": 2462.7431555999997,
+            "net_operating_margin_before_minority": 0.025,
+            "owned_operating_profit": 57.87446415659999,
+            "owned_depreciation": 85.65420695176797,
+            "owned_capex": 111.11897118067199,
+            "owned_working_capital_change": -0.16044405904801806,
+            "owned_operating_cash_after_capex": 32.570143986744
+          },
+          "original_auto": {
+            "revenue": 339.4534570960001,
+            "net_operating_margin_before_minority": 0.048,
+            "owned_operating_profit": 15.479077643577604,
+            "owned_depreciation": 13.866673722371601,
+            "owned_capex": 15.156596859336403,
+            "owned_working_capital_change": 0.8891703177136066,
+            "owned_operating_cash_after_capex": 13.299984188899195
+          },
+          "leoni": {
+            "revenue": 399.8792,
+            "net_operating_margin_before_minority": 0.015,
+            "owned_operating_profit": 4.37867724,
+            "owned_depreciation": 13.427943536,
+            "owned_capex": 14.303678984,
+            "owned_working_capital_change": 0.16763252799999862,
+            "owned_operating_cash_after_capex": 3.3353092640000046
+          },
+          "communications": {
+            "revenue": 492.9646176000001,
+            "net_operating_margin_before_minority": 0.06,
+            "owned_operating_profit": 26.620089350400004,
+            "owned_depreciation": 18.190394389440005,
+            "owned_capex": 15.972053610240003,
+            "owned_working_capital_change": 2.3451031094400037,
+            "owned_operating_cash_after_capex": 26.493327020160002
+          },
+          "other": {
+            "revenue": 66.24484819200002,
+            "net_operating_margin_before_minority": 0.028,
+            "owned_operating_profit": 1.7435644044134404,
+            "owned_depreciation": 1.8681047190144004,
+            "owned_capex": 1.9926450336153605,
+            "owned_working_capital_change": 0.0769219590182404,
+            "owned_operating_cash_after_capex": 1.54210213079424
+          }
+        },
+        "group_revenue": 3761.2852784879997,
+        "owned_operating_profit": 106.09587279499104,
+        "ordinary_profit_cash_adjusted": 89.37943229855131,
+        "owned_operating_cash_after_capex": 77.24086659059743,
+        "associate_cash": 9.0,
+        "after_tax_finance_cost": 25.716440496439724,
+        "acquisition_and_integration_cash": 8.0,
+        "legacy_working_capital_cash": 0.0,
+        "owned_cash_after_reinvestment_and_finance": 52.52442609415771,
+        "cash_received_by_parent_for_distribution": 15.0,
+        "parent_legal_profit_remaining": 118.93464570409999,
+        "parent_cash_remaining": 67.1943488483,
+        "cash_dividend": 8.001387806320002,
+        "cash_dividend_per_share": 0.1003,
+        "closing_net_financial": -384.084303319491
+      }
+    },
+    "cyclical_bear": {
+      "owner_cash_by_year": [
+        -26.2067,
+        62.753,
+        100.5202,
+        141.9307,
+        176.4339
+      ],
+      "year_5": {
+        "year": 2031,
+        "segments": {
+          "consumer": {
+            "revenue": 3712.7130330149994,
+            "net_operating_margin_before_minority": 0.041,
+            "owned_operating_profit": 143.0879602923981,
+            "owned_depreciation": 129.12815928826166,
+            "owned_capex": 181.47741305377315,
+            "owned_working_capital_change": 4.8131541376820905,
+            "owned_operating_cash_after_capex": 85.92555238920454
+          },
+          "original_auto": {
+            "revenue": 446.1633910800001,
+            "net_operating_margin_before_minority": 0.07,
+            "owned_operating_profit": 29.669865506820006,
+            "owned_depreciation": 18.225774525618004,
+            "owned_capex": 20.768905854774005,
+            "owned_working_capital_change": 2.464639621466006,
+            "owned_operating_cash_after_capex": 24.662094556198
+          },
+          "leoni": {
+            "revenue": 469.517757696,
+            "net_operating_margin_before_minority": 0.026,
+            "owned_operating_profit": 8.91144704107008,
+            "owned_depreciation": 15.76640630343168,
+            "owned_capex": 17.137398155904002,
+            "owned_working_capital_change": 0.6987422243276669,
+            "owned_operating_cash_after_capex": 6.841712964270091
+          },
+          "communications": {
+            "revenue": 825.1490083199997,
+            "net_operating_margin_before_minority": 0.087,
+            "owned_operating_profit": 64.60916735145597,
+            "owned_depreciation": 30.447998407007994,
+            "owned_capex": 28.96273019203199,
+            "owned_working_capital_change": 7.479386368271989,
+            "owned_operating_cash_after_capex": 58.61504919815998
+          },
+          "other": {
+            "revenue": 77.30619750000001,
+            "net_operating_margin_before_minority": 0.037,
+            "owned_operating_profit": 2.68870954905,
+            "owned_depreciation": 2.1800347695,
+            "owned_capex": 2.3980382464500005,
+            "owned_working_capital_change": 0.14187527864999883,
+            "owned_operating_cash_after_capex": 2.3288307934500008
+          }
+        },
+        "group_revenue": 5530.849387611,
+        "owned_operating_profit": 248.96714974079416,
+        "ordinary_profit_cash_adjusted": 254.02777696452077,
+        "owned_operating_cash_after_capex": 178.37323990128263,
+        "associate_cash": 14.0,
+        "after_tax_finance_cost": 8.939372776273409,
+        "acquisition_and_integration_cash": 7.0,
+        "legacy_working_capital_cash": 0.0,
+        "owned_cash_after_reinvestment_and_finance": 176.43386712500921,
+        "cash_received_by_parent_for_distribution": 33.0,
+        "parent_legal_profit_remaining": 112.64537268169997,
+        "parent_cash_remaining": 67.70507582589998,
+        "cash_dividend": 28.000868594400004,
+        "cash_dividend_per_share": 0.351,
+        "closing_net_financial": -41.76642224116546
+      }
+    },
+    "bull": {
+      "owner_cash_by_year": [
+        71.3932,
+        134.4504,
+        185.6647,
+        269.5031,
+        358.3465
+      ],
+      "year_5": {
+        "year": 2031,
+        "segments": {
+          "consumer": {
+            "revenue": 4796.330588280001,
+            "net_operating_margin_before_minority": 0.057,
+            "owned_operating_profit": 256.9873929200425,
+            "owned_depreciation": 166.81637786037842,
+            "owned_capex": 252.47884216705924,
+            "owned_working_capital_change": 15.028502509943962,
+            "owned_operating_cash_after_capex": 156.2964261034177
+          },
+          "original_auto": {
+            "revenue": 608.19397632,
+            "net_operating_margin_before_minority": 0.088,
+            "owned_operating_profit": 50.845016420351996,
+            "owned_depreciation": 24.844723932671997,
+            "owned_capex": 35.244840927744,
+            "owned_working_capital_change": 5.468315483520001,
+            "owned_operating_cash_after_capex": 34.97658394175999
+          },
+          "leoni": {
+            "revenue": 566.2515114,
+            "net_operating_margin_before_minority": 0.047,
+            "owned_operating_profit": 19.428089356134,
+            "owned_depreciation": 19.014725752811998,
+            "owned_capex": 23.148361786032,
+            "owned_working_capital_change": 2.629613532869989,
+            "owned_operating_cash_after_capex": 12.664839790044002
+          },
+          "communications": {
+            "revenue": 1587.1874850000004,
+            "net_operating_margin_before_minority": 0.127,
+            "owned_operating_profit": 181.41552953550004,
+            "owned_depreciation": 58.56721819650002,
+            "owned_capex": 82.85118671700002,
+            "owned_working_capital_change": 23.33165602950001,
+            "owned_operating_cash_after_capex": 133.79990498550004
+          },
+          "other": {
+            "revenue": 91.44725040000003,
+            "net_operating_margin_before_minority": 0.054,
+            "owned_operating_profit": 4.641862430304001,
+            "owned_depreciation": 2.5788124612800005,
+            "owned_capex": 3.2664957842880007,
+            "owned_working_capital_change": 0.3454483982400003,
+            "owned_operating_cash_after_capex": 3.608730709056001
+          }
+        },
+        "group_revenue": 7649.410811400001,
+        "owned_operating_profit": 513.3178906623325,
+        "ordinary_profit_cash_adjusted": 542.3178906623325,
+        "owned_operating_cash_after_capex": 341.34648552977774,
+        "associate_cash": 29.0,
+        "after_tax_finance_cost": 0.0,
+        "acquisition_and_integration_cash": 12.0,
+        "legacy_working_capital_cash": 0.0,
+        "owned_cash_after_reinvestment_and_finance": 358.34648552977774,
+        "cash_received_by_parent_for_distribution": 91.0,
+        "parent_legal_profit_remaining": 114.03595523897998,
+        "parent_cash_remaining": 88.69565838317995,
+        "cash_dividend": 79.99792315232001,
+        "cash_dividend_per_share": 1.0028,
+        "closing_net_financial": 347.1509729196523
       }
     }
   }
