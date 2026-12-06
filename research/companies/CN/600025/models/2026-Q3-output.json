@@ -1,32 +1,491 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:600025",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-26T14:00:00+08:00",
+  "information_cutoff": "2026-12-06T17:10:00+08:00",
+  "valuation_note": "普通股现金流折现为主，当前分资产调整现值为辅。核心两端沿用同一经营、融资和前五年分配路径，分别采用6.9%和5.9%的普通股折现率。分资产现值采用5.0%无杠杆资本成本，并核对债务、永续和少数权益。",
+  "return_model_note": "2027—2031年每股税前分配预算0.1202、0.2041、0.2012、0.2050、0.2041元。2031年除息末值7.8983—9.6726元，两端分别按6.9%、5.9%连同相同现金分配折现。186.31亿完全稀释普通股；母公司可分配利润和现金到账分别受限。",
+  "units": "CNY billion, billion shares, billion kWh; tariff CNY per kWh",
   "value_range": {
-    "low": 4.23,
-    "high": 11.45,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 6.42,
+    "high": 8.04
   },
-  "valuation_note": "Ku5%中心、4.5–5.5%核心，经营FCFF不扣融资利息，加真实有限税盾，真实法人当期税基合算，少数索取含留存本金与持续/有限期限。利润资本化辅助3.00元与主法7.47元差异主要来自更新和增长；维护接近折旧需更高融资额度。目标估值与交易价仍不一致，建设VAT、期后付款及项目税惠有预算边界。",
+  "scenarios": {
+    "structural_bear": 1.63,
+    "cyclical_bear": 5.4,
+    "base_low": 6.42,
+    "base_high": 8.04,
+    "bull": 10.72,
+    "currency": "CNY",
+    "horizon_note": "结构性不利同时改变长周期发电、结算、建设、融资及派息；周期性偏弱允许来水三年恢复。基准统一五年分配路径，运行资产和余债共同决定第五年终值。"
+  },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-26T14:00:00+08:00",
+    "model_as_of": "2026-12-06T17:10:00+08:00",
     "base_case_distributions_per_share": [
-      0.11316318559806274,
-      0.19415609995793362,
-      0.1902655480436974,
-      0.19359878772247854,
-      0.19261428848853818
+      0.12019118349468617,
+      0.2040750534688509,
+      0.20120643946331845,
+      0.20499382409968786,
+      0.20408611962025067
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 7.630416797900519,
-        "high": 12.55094278314802
+        "low": 7.898263421068567,
+        "high": 9.67258766670678
       }
     }
   },
-  "return_model_note": "2027–2031分配预算0.1132、0.1942、0.1903、0.1936、0.1926元；付款母法律利润和实际资金分开，工程、目标、少数与资本返还贯通。第五年固定基准2031状态，以Ku5.5%/4.5%得7.63–12.55元；既有支付和信用不重复。股数186.31094257亿，未预设普通股增发；后期审批、境外回款与各法人税基仍是条件预算。"
+  "scenario_cash_valuation": {
+    "structural_bear": {
+      "per_share": 1.6301430189924304,
+      "discount_rate": 0.084,
+      "year_5_ex_distribution_per_share": 2.1756440425390147,
+      "years_1_to_5_distributions_per_share": [
+        0.082,
+        0.03886600039558805,
+        0.031701246287558216,
+        0.03134681336281426,
+        0.030297766117681674
+      ],
+      "year_5_terminal_share_of_current_value": 0.8916937494650767,
+      "transition_end_year": 2061,
+      "transition_end_equity_per_share": 16.824787619846123,
+      "transition_end_value_share_of_current": 0.6133367749482522,
+      "peak_financial_debt": 274.9404472569981
+    },
+    "cyclical_bear": {
+      "per_share": 5.395305061642131,
+      "discount_rate": 0.072,
+      "year_5_ex_distribution_per_share": 6.953515883727901,
+      "years_1_to_5_distributions_per_share": [
+        0.05886593890691125,
+        0.1043813564914848,
+        0.12297121031699067,
+        0.15410518306940615,
+        0.17181778956865099
+      ],
+      "year_5_terminal_share_of_current_value": 0.910362832963277,
+      "transition_end_year": 2061,
+      "transition_end_equity_per_share": 23.86324287926109,
+      "transition_end_value_share_of_current": 0.3880573989593716,
+      "peak_financial_debt": 252.84276928953886
+    },
+    "base_low": {
+      "per_share": 6.416628321110153,
+      "discount_rate": 0.069,
+      "year_5_ex_distribution_per_share": 7.898263421068567,
+      "years_1_to_5_distributions_per_share": [
+        0.12019118349468617,
+        0.2040750534688509,
+        0.20120643946331845,
+        0.20499382409968786,
+        0.20408611962025067
+      ],
+      "year_5_terminal_share_of_current_value": 0.881731191349389,
+      "transition_end_year": 2061,
+      "transition_end_equity_per_share": 24.153867459353663,
+      "transition_end_value_share_of_current": 0.36430078975603236,
+      "peak_financial_debt": 248.73402988497003
+    },
+    "base_center": {
+      "per_share": 7.1710193524315,
+      "discount_rate": 0.064,
+      "year_5_ex_distribution_per_share": 8.729032963528436,
+      "years_1_to_5_distributions_per_share": [
+        0.12019118349468617,
+        0.2040750534688509,
+        0.20120643946331845,
+        0.20499382409968786,
+        0.20408611962025067
+      ],
+      "year_5_terminal_share_of_current_value": 0.8926415520818346,
+      "transition_end_year": 2061,
+      "transition_end_equity_per_share": 24.153867459353663,
+      "transition_end_value_share_of_current": 0.38410397866922275,
+      "peak_financial_debt": 248.73402988497003
+    },
+    "base_high": {
+      "per_share": 8.043205829811374,
+      "discount_rate": 0.059,
+      "year_5_ex_distribution_per_share": 9.67258766670678,
+      "years_1_to_5_distributions_per_share": [
+        0.12019118349468617,
+        0.2040750534688509,
+        0.20120643946331845,
+        0.20499382409968786,
+        0.20408611962025067
+      ],
+      "year_5_terminal_share_of_current_value": 0.902887605846554,
+      "transition_end_year": 2061,
+      "transition_end_equity_per_share": 24.153867459353663,
+      "transition_end_value_share_of_current": 0.40383029145904964,
+      "peak_financial_debt": 248.73402988497003
+    },
+    "bull": {
+      "per_share": 10.72107932729932,
+      "discount_rate": 0.056,
+      "year_5_ex_distribution_per_share": 12.70580958543754,
+      "years_1_to_5_distributions_per_share": [
+        0.205,
+        0.25454708030685386,
+        0.254388013848225,
+        0.25935071412114946,
+        0.26052065959473125
+      ],
+      "year_5_terminal_share_of_current_value": 0.9024938312558959,
+      "transition_end_year": 2061,
+      "transition_end_equity_per_share": 27.89105391989235,
+      "transition_end_value_share_of_current": 0.38635743921969057,
+      "peak_financial_debt": 232.17853773126788
+    }
+  },
+  "opening_equity_bridge": {
+    "diluted_shares": 18.631094257,
+    "reported_parent_equity": 89.26155561263,
+    "perpetual_principal": 16.217,
+    "ordinary_book_equity": 73.04455561263,
+    "gross_financial_debt": 126.50412978373001,
+    "group_cash_equivalents": 3.72253673088,
+    "parent_cash_equivalents": 0.38992885011,
+    "minority_book_equity_diagnostic": 6.56759097069,
+    "parent_unappropriated_profit": 23.90057410048
+  },
+  "base_cash_bridge": [
+    {
+      "year": 2027,
+      "ordinary_paid": 2.239293268549881,
+      "listed_parent_statutory_profit": 6.989944532433296,
+      "listed_parent_retained_profit": 27.546805911120085,
+      "listed_parent_subsidiary_cash_received": 0.9366742374047755,
+      "listed_parent_cash": 0.5999999999999996,
+      "listed_parent_general_net_new_borrowing": 7.0,
+      "listed_parent_deal_borrowing": 6.96096352,
+      "cash_acquisition_payment": 8.7012044,
+      "group_ordinary_financial_debt": 173.1476846841798,
+      "cash_interest": 4.04444743292824,
+      "capitalized_part_of_cash_interest": 0.31247578157437234,
+      "perpetual_coupon": 0.405425,
+      "minority_distributions": 0.48665227311975,
+      "group_gross_cash_engineering_ex_interest": 37.67144615902526
+    },
+    {
+      "year": 2028,
+      "ordinary_paid": 3.802141556680476,
+      "listed_parent_statutory_profit": 6.761177209517907,
+      "listed_parent_retained_profit": 29.424298843005726,
+      "listed_parent_subsidiary_cash_received": 0.6588302493944578,
+      "listed_parent_cash": 0.6000000000000001,
+      "listed_parent_general_net_new_borrowing": 3.326633477374977,
+      "listed_parent_deal_borrowing": 0.0,
+      "cash_acquisition_payment": 0.0,
+      "group_ordinary_financial_debt": 190.16179855989662,
+      "cash_interest": 4.980559142630954,
+      "capitalized_part_of_cash_interest": 0.6797311563616923,
+      "perpetual_coupon": 0.405425,
+      "minority_distributions": 0.48865227311974996,
+      "group_gross_cash_engineering_ex_interest": 22.743469042315787
+    },
+    {
+      "year": 2029,
+      "ordinary_paid": 3.748696138756451,
+      "listed_parent_statutory_profit": 6.800311133340497,
+      "listed_parent_retained_profit": 31.39045772425572,
+      "listed_parent_subsidiary_cash_received": 0.7353475116338745,
+      "listed_parent_cash": 0.6000000000000001,
+      "listed_parent_general_net_new_borrowing": 3.3585466241317143,
+      "listed_parent_deal_borrowing": 0.0,
+      "cash_acquisition_payment": 0.0,
+      "group_ordinary_financial_debt": 207.06175335109472,
+      "cash_interest": 5.466745534276328,
+      "capitalized_part_of_cash_interest": 1.1433695363799499,
+      "perpetual_coupon": 0.405425,
+      "minority_distributions": 0.49066227311974986,
+      "group_gross_cash_engineering_ex_interest": 22.743469042315787
+    },
+    {
+      "year": 2030,
+      "ordinary_paid": 3.8192592589041627,
+      "listed_parent_statutory_profit": 6.87551973214651,
+      "listed_parent_retained_profit": 33.35374122428342,
+      "listed_parent_subsidiary_cash_received": 0.8631982752570933,
+      "listed_parent_cash": 0.6000000000000001,
+      "listed_parent_general_net_new_borrowing": 1.8129588753553905,
+      "listed_parent_deal_borrowing": 0.0,
+      "cash_acquisition_payment": 0.0,
+      "group_ordinary_financial_debt": 221.19998644888085,
+      "cash_interest": 6.036453705069105,
+      "capitalized_part_of_cash_interest": 1.6161851656896211,
+      "perpetual_coupon": 0.405425,
+      "minority_distributions": 0.49268232311974985,
+      "group_gross_cash_engineering_ex_interest": 22.743469042315787
+    },
+    {
+      "year": 2031,
+      "ordinary_paid": 3.8023477311902676,
+      "listed_parent_statutory_profit": 6.278360714657076,
+      "listed_parent_retained_profit": 34.79649313628452,
+      "listed_parent_subsidiary_cash_received": 0.9628500354737922,
+      "listed_parent_cash": 0.6000000000000001,
+      "listed_parent_general_net_new_borrowing": 2.268359581172245,
+      "listed_parent_deal_borrowing": 0.0,
+      "cash_acquisition_payment": 0.0,
+      "group_ordinary_financial_debt": 236.5913280381927,
+      "cash_interest": 6.4281795985185735,
+      "capitalized_part_of_cash_interest": 2.021907291930331,
+      "perpetual_coupon": 0.405425,
+      "minority_distributions": 0.40806020024999984,
+      "group_gross_cash_engineering_ex_interest": 21.91482515193804
+    }
+  ],
+  "projects": {
+    "RM": {
+      "first_operation_year": 2033,
+      "estimated_remaining_physical_spend": 40.47971419701706,
+      "full_physical_cost": 49.06
+    },
+    "GS": {
+      "first_operation_year": 2033,
+      "estimated_remaining_physical_spend": 38.12279696542942,
+      "full_physical_cost": 42.841134416961495
+    },
+    "BDa": {
+      "first_operation_year": 2032,
+      "estimated_remaining_physical_spend": 16.352544621467057,
+      "full_physical_cost": 19.968426015
+    },
+    "GX": {
+      "first_operation_year": 2033,
+      "estimated_remaining_physical_spend": 24.60333696528217,
+      "full_physical_cost": 26.945
+    },
+    "BDuo": {
+      "first_operation_year": 2036,
+      "estimated_remaining_physical_spend": 12.990073857208671,
+      "full_physical_cost": 13.4725
+    },
+    "GLB": {
+      "first_operation_year": 2031,
+      "estimated_remaining_physical_spend": 3.3145755615109977,
+      "full_physical_cost": 4.2075000000000005
+    },
+    "PV_completion": {
+      "first_operation_year": 2028,
+      "estimated_remaining_physical_spend": 1.973820568889467,
+      "full_physical_cost": 8.75
+    },
+    "X": {
+      "first_operation_year": 2027,
+      "estimated_remaining_physical_spend": 12.0194980416,
+      "full_physical_cost": 15.82445
+    },
+    "W2": {
+      "first_operation_year": 2028,
+      "estimated_remaining_physical_spend": 0.75688033486,
+      "full_physical_cost": 0.7695
+    },
+    "N": {
+      "first_operation_year": 2027,
+      "estimated_remaining_physical_spend": 0.17777817135999996,
+      "full_physical_cost": 0.50646571
+    }
+  },
+  "asset_apv_cross_check": {
+    "per_share": 7.200400426551099,
+    "equity": 134.15133903521652,
+    "fiscal_asset_recovery_pv": 2.9426795692102465,
+    "tax_shield": 15.194560060617883,
+    "tax_shield_mature": 8.817691017716198,
+    "tax_shield_projects": {
+      "RM": 1.4577781480081466,
+      "GS": 1.9649757876517842,
+      "BDa": 0.6176470072715605,
+      "GX": 0.9213384937930964,
+      "BDuo": 0.6004133629426996,
+      "GLB": 0.15012628946034212,
+      "PV_completion": 0.02590796046194543
+    },
+    "tax_shield_target": 0.8079703984292228,
+    "tax_shield_minority": 0.16928840511711227,
+    "mature_ev": 286.65675837429643,
+    "projects": {
+      "RM": 2.428004835250739,
+      "GS": -12.909647626490933,
+      "BDa": 0.4908377142095806,
+      "GX": 0.05552442217751019,
+      "BDuo": -4.030500147097923,
+      "GLB": -0.5071737549057017,
+      "PV_completion": 5.290890356503883
+    },
+    "project_sum": -9.182064200352846,
+    "project_minority_claim": 0.06009983500257998,
+    "upper_claim": -0.0,
+    "raise_value": 0,
+    "compensation": 0.0,
+    "legacy_completion": 1.8154986862469853,
+    "debt": 126.50412978373001,
+    "perpetual": 16.217,
+    "nci": 11.071250264414353,
+    "nci_tail_pv": 0.20283881016914557,
+    "capital_payables": 7.4,
+    "cash": 3.72253673088,
+    "necessary_cash": 2.0296755,
+    "financial_assets": 5.414735115619999,
+    "acquisition_increment": -5.500212545661238,
+    "terminal_mature_pv": 8.660922027830617
+  },
+  "sensitivities_at_base_center_rate": {
+    "sustaining_capex_75": {
+      "per_share": 5.395813391240372,
+      "discount_rate": 0.064,
+      "year_5_ex_distribution_per_share": 6.284250261224324,
+      "years_1_to_5_distributions_per_share": [
+        0.1497117254667905,
+        0.2040750534688509,
+        0.19887831533911665,
+        0.20058827170605098,
+        0.19756852027916008
+      ],
+      "year_5_terminal_share_of_current_value": 0.8540600557253347,
+      "transition_end_year": 2061,
+      "transition_end_equity_per_share": 17.306313876022962,
+      "transition_end_value_share_of_current": 0.36575534028184303,
+      "peak_financial_debt": 271.4199225401008
+    },
+    "mature_power_price_minus_5pct": {
+      "per_share": 6.3937692907032675,
+      "discount_rate": 0.064,
+      "year_5_ex_distribution_per_share": 7.860703310943267,
+      "years_1_to_5_distributions_per_share": [
+        0.06969667140062327,
+        0.17573656958794065,
+        0.17268041412321614,
+        0.17596989191588408,
+        0.17453262144389517
+      ],
+      "year_5_terminal_share_of_current_value": 0.9015634643281112,
+      "transition_end_year": 2061,
+      "transition_end_equity_per_share": 22.495733903493033,
+      "transition_end_value_share_of_current": 0.4012233745228753,
+      "peak_financial_debt": 252.11231905844446
+    },
+    "engineering_cost_plus_10pct": {
+      "per_share": 6.910244474607853,
+      "discount_rate": 0.064,
+      "year_5_ex_distribution_per_share": 8.289798162888932,
+      "years_1_to_5_distributions_per_share": [
+        0.19783009672687848,
+        0.20347778262406122,
+        0.19720231033468177,
+        0.2000800841864704,
+        0.1986864601566538
+      ],
+      "year_5_terminal_share_of_current_value": 0.8797158250109389,
+      "transition_end_year": 2061,
+      "transition_end_equity_per_share": 23.683211846054128,
+      "transition_end_value_share_of_current": 0.39083208437923117,
+      "peak_financial_debt": 268.75967901288203
+    },
+    "no_acquisition_or_associated_financing": {
+      "per_share": 7.115878603881843,
+      "discount_rate": 0.064,
+      "year_5_ex_distribution_per_share": 8.573635048488171,
+      "years_1_to_5_distributions_per_share": [
+        0.205,
+        0.19324412567251883,
+        0.1959017055856944,
+        0.1995957365655847,
+        0.2003913910287391
+      ],
+      "year_5_terminal_share_of_current_value": 0.8835442864861547,
+      "transition_end_year": 2061,
+      "transition_end_equity_per_share": 22.957109282739736,
+      "transition_end_value_share_of_current": 0.3679016135534997,
+      "peak_financial_debt": 224.22141466226077
+    },
+    "upper_lancang_35pct_at_par": {
+      "per_share": 6.959909609905266,
+      "discount_rate": 0.064,
+      "year_5_ex_distribution_per_share": 8.327668742173296,
+      "years_1_to_5_distributions_per_share": [
+        0.205,
+        0.2040750534688509,
+        0.20180084060474984,
+        0.2065192849002587,
+        0.20657658262039486
+      ],
+      "year_5_terminal_share_of_current_value": 0.8774284305008038,
+      "transition_end_year": 2061,
+      "transition_end_equity_per_share": 22.054521538062442,
+      "transition_end_value_share_of_current": 0.3613574912894237,
+      "peak_financial_debt": 239.41900338140874
+    },
+    "lower_parent_borrowing_capacity": {
+      "per_share": 7.1120062043620225,
+      "discount_rate": 0.064,
+      "year_5_ex_distribution_per_share": 8.782392916101443,
+      "years_1_to_5_distributions_per_share": [
+        0.012843758141579615,
+        0.2040750534688509,
+        0.20235613038885025,
+        0.20617087766924724,
+        0.20527887387495317
+      ],
+      "year_5_terminal_share_of_current_value": 0.9055503369508987,
+      "transition_end_year": 2061,
+      "transition_end_equity_per_share": 24.160756853343873,
+      "transition_end_value_share_of_current": 0.3874016172143638,
+      "peak_financial_debt": 246.58499370297278
+    },
+    "slow_remittance": {
+      "per_share": 7.137073226569442,
+      "discount_rate": 0.064,
+      "year_5_ex_distribution_per_share": 8.577047773914321,
+      "years_1_to_5_distributions_per_share": [
+        0.205,
+        0.2040750534688509,
+        0.20029653395977529,
+        0.20405256098901772,
+        0.20311723597232978
+      ],
+      "year_5_terminal_share_of_current_value": 0.8812711169282489,
+      "transition_end_year": 2061,
+      "transition_end_equity_per_share": 25.1946296246909,
+      "transition_end_value_share_of_current": 0.40256021107627993,
+      "peak_financial_debt": 250.51061730629715
+    },
+    "exclude_group_and_target_prior_vat_recoveries": {
+      "per_share": 7.108695604335111,
+      "discount_rate": 0.064,
+      "year_5_ex_distribution_per_share": 8.657277895943437,
+      "years_1_to_5_distributions_per_share": [
+        0.11224461393077695,
+        0.2040750534688509,
+        0.20075813446894733,
+        0.2040352559841847,
+        0.2025644789503611
+      ],
+      "year_5_terminal_share_of_current_value": 0.8930654756148727,
+      "transition_end_year": 2061,
+      "transition_end_equity_per_share": 23.957731389492793,
+      "transition_end_value_share_of_current": 0.38432514060355544,
+      "peak_financial_debt": 252.48282564732781
+    }
+  },
+  "validation": {
+    "negative_ebit_no_instant_tax_refund": true,
+    "principal_not_profit_cost_fee_minority": true,
+    "registered_vs_paid": true,
+    "loss_first": true,
+    "full_reserve": true,
+    "capital_conversion": true,
+    "old_receivable": true,
+    "zero_dividend_failure": true,
+    "capital_cash_share_link": true,
+    "ordinary_pv_hand_calculation": true,
+    "opening_equity_and_acquisition_payment_bridge": true,
+    "all_years_cash_conservation": true
+  }
 }

@@ -1,32 +1,486 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:603979",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-26T23:00:00+00:00",
   "value_range": {
-    "low": 23.77,
-    "high": 31.45,
+    "low": 18.34,
+    "high": 29.16,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-26T23:00:00+00:00",
+    "model_as_of": "2026-12-06T01:00:00+08:00",
     "base_case_distributions_per_share": [
-      0.6,
-      0.13379304098966513,
-      0.8,
-      1.0,
-      1.2
+      0.598462,
+      0.628385,
+      0.673269,
+      0.822885,
+      0.9725
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 39.27983842362821,
-        "high": 47.0213262029129
+        "low": 27.215281,
+        "high": 44.232725
       }
     }
   },
-  "valuation_note": "主方法为30年实际普通股分配折现、有限矿山零资源终值、矿服尾期2%增长。核心低/高铜价10500/11500美元、矿服EBIT率15%/17%、股权门槛12%/11%。资产现金清偿法仅为上限性交叉检查，不与主方法平均。未使用证券报价。",
-  "return_model_note": "基准五次实际分配为0.6、0.13379304、0.8、1、1.2元；第二年受建设融资及流动性约束大幅降低。Y5终值从相同基准Y5资产负债、储量与母公司状态续算，不能拼接核心端点的不同五D。老债转股增股减债，新债留债并支付赎回溢价。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 0.0,
+    "cyclical_bear": 6.35,
+    "base_low": 18.34,
+    "base_high": 29.16,
+    "bull": 46.29,
+    "horizon_note": "矿服外包订单、回款、海外矿山权益、铜成本、建设进度和融资成本共同驱动四情景。基准估计截至2026年12月初的每股当前价值，五年终点含其后有限寿命的矿山现金和无增长矿服经营价值。"
+  },
+  "valuation_note": "人民币普通股。主法按项目权益归属折现，前五年分配与第五年独立终值分开，以正常化铜价、维持资本、在建资金和有限可服务年限约束。辅法用正常化账面ROE的有限超额收益校验。",
+  "return_model_note": "2027—2031年持有人现金分配采用两端共同可支付的保守预算，支付受现有现金、正常融资及母公司预算约束。第五年终值按2032年后权益经营现金、收尾成本及届时净金融现金独立估计。旧债按剩余转股、基准新债按112%到期现金偿付，库存股按拟再授予保留。",
+  "opening_equity_bridge": {
+    "cash": 4.772396,
+    "debt": 4.003392,
+    "old_maturity_payment": 0.0,
+    "outstanding_at_cutoff": 637.441542,
+    "share_count": 668.380298,
+    "net_financial_cash": 0.769004,
+    "maximum_diluted_shares": 700.223754
+  },
+  "paths": {
+    "structural_bear": {
+      "equity_rate": 0.1525,
+      "tail_discount_rate": 0.145,
+      "pv_terminal_share": 0,
+      "endpoint_distributions_per_share": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "year_5_terminal_per_share": 0,
+      "terminal_before_limited_liability_per_share": -8.760746,
+      "terminal_operating_billion": 0.7888,
+      "terminal_net_financial_cash_billion": -6.64431,
+      "settlement_shares_m": 668.380298,
+      "new_note_cash_paid_billion": 2.06776,
+      "cash_before_year_one_billion": 4.412396,
+      "bank_debt_before_year_one_billion": 4.003392,
+      "service_revenue_billion": [
+        6.435,
+        5.8559,
+        5.6509,
+        5.6509,
+        5.6509
+      ],
+      "service_nwc_delta_billion": [
+        1.0436,
+        -0.1326,
+        -0.0697,
+        0.0,
+        0.0
+      ],
+      "copper_equity_kt": [
+        61.8,
+        55.5,
+        51.1,
+        46.7,
+        44.1
+      ],
+      "copper_gross_kt": [
+        73.0,
+        66.0,
+        61.0,
+        56.0,
+        53.0
+      ],
+      "owner_expansion_billion": [
+        1.3265,
+        1.198,
+        0.6022,
+        0.532,
+        0.5985
+      ],
+      "ordinary_fcf_before_financing_billion": [
+        -1.7534,
+        -0.8269,
+        -0.3677,
+        -0.349,
+        -0.2723
+      ],
+      "parent_cash_budget_billion": [
+        0.77,
+        0.66,
+        0.54,
+        0.36,
+        0.28
+      ],
+      "annual_incremental_loan_billion": [
+        0,
+        0,
+        0,
+        2.1395,
+        0.7003
+      ],
+      "secondary_book": {
+        "book": 11.018117,
+        "normalized_profit": -0.224376,
+        "roe": -0.020364,
+        "price_to_book": 0.076346,
+        "terminal_per_share": 1.258542,
+        "value_today": 0.61896
+      }
+    },
+    "cyclical_bear": {
+      "equity_rate": 0.1325,
+      "tail_discount_rate": 0.1225,
+      "pv_terminal_share": 0.866784,
+      "endpoint_distributions_per_share": [
+        0.299231,
+        0.224423,
+        0.329154,
+        0.297053,
+        0.0
+      ],
+      "year_5_terminal_per_share": 10.259381,
+      "terminal_before_limited_liability_per_share": 10.259381,
+      "terminal_operating_billion": 12.32826,
+      "terminal_net_financial_cash_billion": -5.47109,
+      "settlement_shares_m": 668.380298,
+      "new_note_cash_paid_billion": 2.30773,
+      "cash_before_year_one_billion": 4.632396,
+      "bank_debt_before_year_one_billion": 4.003392,
+      "service_revenue_billion": [
+        7.2215,
+        6.8965,
+        7.0345,
+        7.3158,
+        7.6085
+      ],
+      "service_nwc_delta_billion": [
+        0.6981,
+        0.0108,
+        -0.029,
+        0.0084,
+        0.0059
+      ],
+      "copper_equity_kt": [
+        67.65,
+        64.85,
+        60.75,
+        59.65,
+        57.3
+      ],
+      "copper_gross_kt": [
+        80.0,
+        77.0,
+        72.0,
+        71.0,
+        69.0
+      ],
+      "owner_expansion_billion": [
+        1.409,
+        1.6302,
+        1.6342,
+        1.559,
+        1.1178
+      ],
+      "ordinary_fcf_before_financing_billion": [
+        -0.8726,
+        -0.7078,
+        -0.4925,
+        -0.3557,
+        0.2709
+      ],
+      "parent_cash_budget_billion": [
+        0.73,
+        0.71,
+        0.62,
+        0.7015,
+        1.0815
+      ],
+      "annual_incremental_loan_billion": [
+        0,
+        0,
+        0,
+        0,
+        2.1577
+      ],
+      "secondary_book": {
+        "book": 16.600406,
+        "normalized_profit": 1.64624,
+        "roe": 0.099169,
+        "price_to_book": 0.768751,
+        "terminal_per_share": 19.093298,
+        "value_today": 11.095599
+      }
+    },
+    "base_low": {
+      "equity_rate": 0.116,
+      "tail_discount_rate": 0.11,
+      "pv_terminal_share": 0.857272,
+      "endpoint_distributions_per_share": [
+        0.598462,
+        0.628385,
+        0.673269,
+        0.822885,
+        0.9725
+      ],
+      "year_5_terminal_per_share": 27.215281,
+      "terminal_before_limited_liability_per_share": 27.215281,
+      "terminal_operating_billion": 20.44865,
+      "terminal_net_financial_cash_billion": -2.25849,
+      "settlement_shares_m": 668.380298,
+      "new_note_cash_paid_billion": 2.30773,
+      "cash_before_year_one_billion": 4.772396,
+      "bank_debt_before_year_one_billion": 4.003392,
+      "service_revenue_billion": [
+        7.436,
+        7.6963,
+        8.0426,
+        8.3643,
+        8.657
+      ],
+      "service_nwc_delta_billion": [
+        0.3467,
+        0.0874,
+        0.0705,
+        0.0296,
+        0.0535
+      ],
+      "copper_equity_kt": [
+        74.0,
+        70.55,
+        67.8,
+        79.075,
+        98.35
+      ],
+      "copper_gross_kt": [
+        87.5,
+        83.5,
+        80.5,
+        92.0,
+        112.0
+      ],
+      "owner_expansion_billion": [
+        1.4872,
+        2.1307,
+        2.0527,
+        1.2902,
+        0.4787
+      ],
+      "ordinary_fcf_before_financing_billion": [
+        0.2619,
+        -0.1985,
+        -0.1715,
+        0.6266,
+        1.775
+      ],
+      "parent_cash_budget_billion": [
+        0.69,
+        0.64,
+        0.62,
+        0.61,
+        0.62
+      ],
+      "annual_incremental_loan_billion": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "secondary_book": {
+        "book": 20.928528,
+        "normalized_profit": 3.014952,
+        "roe": 0.144059,
+        "price_to_book": 1.138415,
+        "terminal_per_share": 35.64641,
+        "value_today": 23.209293
+      }
+    },
+    "base_high": {
+      "equity_rate": 0.108,
+      "tail_discount_rate": 0.105,
+      "pv_terminal_share": 0.908264,
+      "endpoint_distributions_per_share": [
+        0.598462,
+        0.628385,
+        0.673269,
+        0.822885,
+        0.9725
+      ],
+      "year_5_terminal_per_share": 44.232725,
+      "terminal_before_limited_liability_per_share": 44.232725,
+      "terminal_operating_billion": 27.40579,
+      "terminal_net_financial_cash_billion": 2.1585,
+      "settlement_shares_m": 668.380298,
+      "new_note_cash_paid_billion": 2.30773,
+      "cash_before_year_one_billion": 4.892396,
+      "bank_debt_before_year_one_billion": 4.003392,
+      "service_revenue_billion": [
+        7.6147,
+        8.0336,
+        8.4754,
+        8.8992,
+        9.2996
+      ],
+      "service_nwc_delta_billion": [
+        0.2014,
+        0.0803,
+        0.0753,
+        0.0687,
+        0.0703
+      ],
+      "copper_equity_kt": [
+        82.05,
+        78.55,
+        80.45,
+        95.05,
+        114.775
+      ],
+      "copper_gross_kt": [
+        95.0,
+        91.0,
+        92.5,
+        107.5,
+        128.0
+      ],
+      "owner_expansion_billion": [
+        1.7567,
+        2.4147,
+        1.8973,
+        0.903,
+        0.22
+      ],
+      "ordinary_fcf_before_financing_billion": [
+        0.6046,
+        0.1997,
+        0.7459,
+        1.8387,
+        2.9706
+      ],
+      "parent_cash_budget_billion": [
+        0.75,
+        0.87,
+        1.04,
+        1.24,
+        1.49
+      ],
+      "annual_incremental_loan_billion": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "secondary_book": {
+        "book": 25.214753,
+        "normalized_profit": 4.10717,
+        "roe": 0.162888,
+        "price_to_book": 1.330635,
+        "terminal_per_share": 50.198401,
+        "value_today": 32.73543
+      }
+    },
+    "bull": {
+      "equity_rate": 0.1,
+      "tail_discount_rate": 0.0975,
+      "pv_terminal_share": 0.897776,
+      "endpoint_distributions_per_share": [
+        0.778,
+        0.9725,
+        1.226846,
+        1.570962,
+        1.974924
+      ],
+      "year_5_terminal_per_share": 66.930247,
+      "terminal_before_limited_liability_per_share": 66.930247,
+      "terminal_operating_billion": 39.00911,
+      "terminal_net_financial_cash_billion": 5.72575,
+      "settlement_shares_m": 668.380298,
+      "new_note_cash_paid_billion": 2.30773,
+      "cash_before_year_one_billion": 4.972396,
+      "bank_debt_before_year_one_billion": 4.003392,
+      "service_revenue_billion": [
+        7.7577,
+        8.4172,
+        9.0484,
+        9.6818,
+        10.2143
+      ],
+      "service_nwc_delta_billion": [
+        0.1112,
+        0.1185,
+        0.0452,
+        0.0814,
+        0.1065
+      ],
+      "copper_equity_kt": [
+        88.75,
+        85.55,
+        91.3,
+        110.65,
+        132.3
+      ],
+      "copper_gross_kt": [
+        100.5,
+        97.0,
+        102.5,
+        122.5,
+        145.0
+      ],
+      "owner_expansion_billion": [
+        2.0707,
+        2.533,
+        1.7043,
+        0.7875,
+        0.115
+      ],
+      "ordinary_fcf_before_financing_billion": [
+        0.974,
+        0.8562,
+        1.9585,
+        3.2119,
+        4.5521
+      ],
+      "parent_cash_budget_billion": [
+        0.73,
+        0.67,
+        0.68,
+        0.69,
+        0.73
+      ],
+      "annual_incremental_loan_billion": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "secondary_book": {
+        "book": 29.145956,
+        "normalized_profit": 5.773477,
+        "roe": 0.198088,
+        "price_to_book": 1.682095,
+        "terminal_per_share": 73.350841,
+        "value_today": 50.277101
+      }
+    }
+  },
+  "sensitivities_cny_per_share": {
+    "base_low": {
+      "copper_minus_1000": -3.96,
+      "alacran_production_two_year_delay": -0.49,
+      "service_higher_nwc_ratio": -0.79,
+      "lubambe_no_renewal_after_2033": -0.77,
+      "mine_remaining_build_cost_plus_20pct": -1.36
+    },
+    "base_high": {
+      "copper_minus_1000": -4.59,
+      "alacran_production_two_year_delay": -0.71,
+      "service_higher_nwc_ratio": -0.88,
+      "lubambe_no_renewal_after_2033": -1.37,
+      "mine_remaining_build_cost_plus_20pct": -1.34
+    }
+  }
 }

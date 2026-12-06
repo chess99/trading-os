@@ -1,21 +1,30 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:603444",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-26T09:00:00+00:00",
+  "information_cutoff": "2026-12-06T17:44:00+08:00",
+  "return_model_note": "十一月每股6元已支付。经营现金模型在底稿期后桥内保留该付款，持有人未来首年分配及其当前现值均扣除这一已实现权益。核心两端用同一五年分配，各自构建第五年余下权益。",
+  "valuation_note": "母公司实际五年股息及第五年末普通股经济权益折现，辅以经营现金实现检查。以三季报为底稿，更新已派普通股股息及十一月房产协议事项。",
   "value_range": {
-    "low": 211.0,
-    "high": 245.0,
+    "low": 205.09,
+    "high": 239.32,
     "currency": "CNY"
   },
-  "valuation_note": "主法为前五年母公司受现金及法定利润约束分配加第五年普通股经济价值；相同经营路径下10.5%/9.5%股权成本、第6—10年0%/2%增长、投资回收75%/85%，精算210.515313—244.800423。远期90%正常现金当期实现扣1%摩擦，全部其余新增多余现金三年实现并扣5%，保留1%待实现收益及必要营运资本，不是逐户法律股利认证。辅助即时FCFE约256—288元，不叠加、不平均。",
+  "scenarios": {
+    "structural_bear": 78.22,
+    "cyclical_bear": 199.14,
+    "base_low": 205.09,
+    "base_high": 239.32,
+    "bull": 330.52,
+    "currency": "CNY",
+    "horizon_note": "已实付每股6元进入期后债权与现金调整。周期偏弱按基准低端折现率估值，结构性和乐观各自重算留存、分配和经济权益。"
+  },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-26T09:00:00+00:00",
+    "model_as_of": "2026-12-06T17:44:00+08:00",
     "base_case_distributions_per_share": [
-      19.063223451275736,
+      13.063223451275736,
       16.81229107670977,
       14.740477216070548,
       14.392150732518948,
@@ -28,5 +37,258 @@
       }
     }
   },
-  "return_model_note": "五个未来12个月年末支付预算，第1年包含已通过6元；按71,756,301股外部分配权，72,041,101股法定股本未注销。前五年新股利90%上划能力为经济预算，真实母当期损失先与新股利净额进入法定账，旧应收只加现金。第五年终值为普通股经济权益而非立即可派金额：同一账桥继续税、研发、维护、周转、少数、债务及每批多余资金有限实现；分走本金停止收益、不再另加净现金。无计划新增发行或回购减股。"
+  "details": {
+    "base": {
+      "current": 221.12898873317977,
+      "distributions": [
+        13.063223451275736,
+        16.81229107670977,
+        14.740477216070548,
+        14.392150732518948,
+        14.865816452829698
+      ],
+      "terminal": 266.09426307651404,
+      "rate": 0.1,
+      "current_before_paid_cash_adjustment": 226.5835341877252,
+      "economic_FCFE_after_paid_cash": 265.19353993185064
+    },
+    "core_low": {
+      "current": 205.085448273393,
+      "distributions": [
+        13.063223451275736,
+        16.81229107670977,
+        14.740477216070548,
+        14.392150732518948,
+        14.865816452829698
+      ],
+      "terminal": 246.94004604149617,
+      "rate": 0.105,
+      "current_before_paid_cash_adjustment": 210.51531252678672,
+      "economic_FCFE_after_paid_cash": 250.0683614600759
+    },
+    "core_high": {
+      "current": 239.32097068880856,
+      "distributions": [
+        13.063223451275736,
+        16.81229107670977,
+        14.740477216070548,
+        14.392150732518948,
+        14.865816452829698
+      ],
+      "terminal": 287.59503387968175,
+      "rate": 0.095,
+      "current_before_paid_cash_adjustment": 244.8004227436031,
+      "economic_FCFE_after_paid_cash": 282.4290864840486
+    },
+    "cyclical": {
+      "current": 199.1367843239568,
+      "distributions": [
+        7.215600285889876,
+        11.618629055586354,
+        12.1698090875671,
+        11.780707592494212,
+        12.16640473148135
+      ],
+      "terminal": 261.58953690969065,
+      "rate": 0.105,
+      "current_before_paid_cash_adjustment": 204.56664857735043,
+      "economic_FCFE_after_paid_cash": 246.89444822482398
+    },
+    "structural": {
+      "current": 78.22497517824355,
+      "distributions": [
+        2.3850977769882533,
+        5.820015722382348,
+        4.740300785571432,
+        4.303070889899969,
+        3.728599388087188
+      ],
+      "terminal": 108.6353815115112,
+      "rate": 0.115,
+      "current_before_paid_cash_adjustment": 83.60614109752606,
+      "economic_FCFE_after_paid_cash": 137.64073731307965
+    },
+    "optimistic": {
+      "current": 330.5202447321402,
+      "distributions": [
+        14.812143033961586,
+        20.648910539577564,
+        20.043347134072597,
+        21.220224269921605,
+        22.553775451719567
+      ],
+      "terminal": 402.0899158048419,
+      "rate": 0.095,
+      "current_before_paid_cash_adjustment": 335.9996967869347,
+      "economic_FCFE_after_paid_cash": 376.1352583083839
+    },
+    "cash_delay": null,
+    "sales_plus_3pp": {
+      "current": 204.204062052007,
+      "distributions": [
+        11.598503300776336,
+        15.46343684856331,
+        13.498744312363591,
+        13.135114782463496,
+        13.554126765815315
+      ],
+      "terminal": 246.9732472027884,
+      "rate": 0.1,
+      "current_before_paid_cash_adjustment": 209.65860750655244,
+      "economic_FCFE_after_paid_cash": 247.13665373409748
+    },
+    "new_projects_zero": {
+      "current": 177.03938341139383,
+      "distributions": [
+        13.063223451275736,
+        16.81229107670977,
+        14.740477216070548,
+        12.363404016603361,
+        10.466190627635616
+      ],
+      "terminal": 201.71876002242576,
+      "rate": 0.1,
+      "current_before_paid_cash_adjustment": 182.49392886593924,
+      "economic_FCFE_after_paid_cash": 219.9587803807122
+    },
+    "lower_cash_attribution": {
+      "current": 219.3987914456488,
+      "distributions": [
+        13.063223451275736,
+        16.81229107670977,
+        14.740477216070548,
+        14.392150732518948,
+        14.865816452829698
+      ],
+      "terminal": 263.30776304297257,
+      "rate": 0.1,
+      "current_before_paid_cash_adjustment": 224.85333690019425,
+      "economic_FCFE_after_paid_cash": 261.2914435849389
+    },
+    "higher_operating_buffer": {
+      "current": 219.89844701365516,
+      "distributions": [
+        13.063223451275736,
+        16.81229107670977,
+        14.740477216070548,
+        14.392150732518948,
+        14.865816452829698
+      ],
+      "terminal": 264.1124633318025,
+      "rate": 0.1,
+      "current_before_paid_cash_adjustment": 225.35299246820065,
+      "economic_FCFE_after_paid_cash": 261.7819228989862
+    },
+    "upstream_60pct": {
+      "current": 216.80271592968882,
+      "distributions": [
+        10.786574659276265,
+        13.770443250690974,
+        12.07302734292282,
+        11.780707592494212,
+        12.16640473148135
+      ],
+      "terminal": 275.30831193844557,
+      "rate": 0.1,
+      "current_before_paid_cash_adjustment": 222.25726138423425,
+      "economic_FCFE_after_paid_cash": 265.19353993185064
+    },
+    "slower_realization": {
+      "current": 206.62712047862337,
+      "distributions": [
+        13.063223451275736,
+        16.81229107670977,
+        14.740477216070548,
+        14.392150732518948,
+        14.865816452829698
+      ],
+      "terminal": 242.73885923386842,
+      "rate": 0.1,
+      "current_before_paid_cash_adjustment": 212.0816659331688,
+      "economic_FCFE_after_paid_cash": 265.19353993185064
+    },
+    "faster_realization": {
+      "current": 227.3509017522793,
+      "distributions": [
+        13.063223451275736,
+        16.81229107670977,
+        14.740477216070548,
+        14.392150732518948,
+        14.865816452829698
+      ],
+      "terminal": 276.11471621290406,
+      "rate": 0.1,
+      "current_before_paid_cash_adjustment": 232.8054472068248,
+      "economic_FCFE_after_paid_cash": 265.19353993185064
+    },
+    "same_year_parent_loss": {
+      "current": 210.09760697653624,
+      "distributions": [
+        2.611179664904972,
+        16.81229107670977,
+        14.740477216070548,
+        14.392150732518948,
+        14.865816452829698
+      ],
+      "terminal": 263.6309497512475,
+      "rate": 0.1,
+      "current_before_paid_cash_adjustment": 215.55215243108168,
+      "economic_FCFE_after_paid_cash": 252.52439594837097
+    },
+    "late_surplus_40": {
+      "current": 221.2425700261982,
+      "distributions": [
+        13.063223451275736,
+        16.81229107670977,
+        14.740477216070548,
+        14.392150732518948,
+        14.865816452829698
+      ],
+      "terminal": 266.27718688473317,
+      "rate": 0.1,
+      "current_before_paid_cash_adjustment": 226.69711548074363,
+      "economic_FCFE_after_paid_cash": 265.19353993185064
+    },
+    "late_surplus_60": {
+      "current": 221.1458718686497,
+      "distributions": [
+        13.063223451275736,
+        16.81229107670977,
+        14.740477216070548,
+        14.392150732518948,
+        14.865816452829698
+      ],
+      "terminal": 266.1214535350197,
+      "rate": 0.1,
+      "current_before_paid_cash_adjustment": 226.60041732319513,
+      "economic_FCFE_after_paid_cash": 265.19353993185064
+    },
+    "tail_loss": {
+      "current": 220.52616244462013,
+      "distributions": [
+        13.063223451275736,
+        16.81229107670977,
+        14.740477216070548,
+        14.392150732518948,
+        14.865816452829698
+      ],
+      "terminal": 265.12340531052587,
+      "rate": 0.1,
+      "current_before_paid_cash_adjustment": 225.98070789916554,
+      "economic_FCFE_after_paid_cash": 265.19353993185064
+    },
+    "zero_revenue_failure": null,
+    "disposal_fee_failure": null
+  },
+  "checks": {
+    "registered_not_paid": true,
+    "loss_before_reserve": true,
+    "capped_reserve_and_registered_change": true,
+    "old_receivable_no_new_profit": true,
+    "same_year_loss_caps_dividend": true,
+    "capital_basis_vs_gain": true,
+    "disposal_cost_shortfall_fails": true,
+    "creditor_claim_retained_on_failure": true,
+    "cohort_cost_shortfall_fails": true
+  }
 }

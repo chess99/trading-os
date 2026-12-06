@@ -4,7 +4,7 @@ Uses raw input JSON, different loop structure, then compares the official concis
 from pathlib import Path
 import json,math
 P=Path(__file__).resolve().parent
-j=json.loads((P/'2026-Q3-inputs.json').read_text(encoding='utf8'))
+j=json.loads((P/'2026-Q3-input.json').read_text(encoding='utf8'))
 f=j['facts'];a=j['assumptions'];official=json.loads((P/'2026-Q3-output.json').read_text(encoding='utf8'))
 w=f['wc_components'];working=sum(w.values())-2*sum(w[k] for k in ['accounts_payable','bills_payable','contract_liability'])
 revenue=a['revenue0'][:];fixed=f['fixed_operating_q3'];floor=sum(revenue)*a['cash_floor_ratio']
@@ -82,9 +82,9 @@ for r in [.11,.10]:
     pv_loss=sum(late_margin_delta[y]/(1+r)**y for y in range(6,16))
     pv_loss+=late_margin_delta[16]/(r-a['long_growth'])/(1+r)**15
     variation.append(total-pv_loss/fifth_n)
-assert math.isclose(results[0],official['value_range']['low'],abs_tol=1e-8)
-assert math.isclose(results[1],official['value_range']['high'],abs_tol=1e-8)
-changed=official['scenarios']['mature_margin_minus_2pt_from_year6']['value_range']
+assert math.isclose(round(results[0],2),official['value_range']['low'],abs_tol=1e-8)
+assert math.isclose(round(results[1],2),official['value_range']['high'],abs_tol=1e-8)
+changed=official['scenario_diagnostics']['mature_margin_minus_2pt_from_year6']['value_range']
 assert math.isclose(variation[0],changed['low'],abs_tol=1e-8)
 assert math.isclose(variation[1],changed['high'],abs_tol=1e-8)
 print(json.dumps({'independent_value_range':results,'independent_margin_variation':variation,'independent_y5_extra_cash':extra,'independent_y5_parent_extra':parent_extra,'checks':'Every annual base operating FCF, five payments, share count, group/parent cash and legal profit, both DCF endpoints and a dominant margin parameter change passed.'},indent=2))

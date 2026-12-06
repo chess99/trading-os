@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "topic": "power-gas-utilities",
+  "title": "电力需求、装机与交易",
+  "scopeNote": "用电、装机和现货交易来自能源部门统计，利润使用规上工业可比口径。利用小时同比差为小时数变化。",
+  "checkedOn": "2026-12-06",
+  "reviewAfter": "2026-12-24",
+  "releaseLinks": [
+    "power-oct",
+    "use-oct",
+    "profit-oct",
+    "market-oct"
+  ],
+  "headlines": [
+    "power-demand-growth",
+    "power-capacity-growth",
+    "power-utilization-change",
+    "power-heating-profit"
+  ],
+  "series": [
+    {
+      "id": "power-demand-growth",
+      "label": "全社会用电量累计同比",
+      "unit": "%",
+      "frequency": "ytd",
+      "valueType": "change",
+      "definition": "全国各类终端用电量年初至期末累计同比。",
+      "interpretation": "与发电装机、利用小时和不同用电部门的量级合看。",
+      "points": [
+        {
+          "period": "2026-09",
+          "value": 3.9,
+          "sourceId": "use-sept"
+        },
+        {
+          "period": "2026-10",
+          "value": 3.7,
+          "sourceId": "use-oct"
+        }
+      ]
+    },
+    {
+      "id": "power-capacity-growth",
+      "label": "发电装机容量同比",
+      "unit": "%",
+      "frequency": "monthly",
+      "valueType": "change",
+      "definition": "全国发电装机容量期末值较上年同月增幅。",
+      "interpretation": "装机受设备利用率及出力时间约束，不能直接当作发电量同比。",
+      "points": [
+        {
+          "period": "2026-09",
+          "value": 11.2,
+          "sourceId": "power-sept"
+        },
+        {
+          "period": "2026-10",
+          "value": 10.9,
+          "sourceId": "power-oct"
+        }
+      ]
+    },
+    {
+      "id": "power-utilization-change",
+      "label": "发电设备累计利用小时同比差",
+      "unit": "小时",
+      "frequency": "ytd",
+      "valueType": "change",
+      "definition": "年初至期末平均利用小时与上年同期的小时数差值。",
+      "interpretation": "用同上年观察期对照，核实每单位装机生产的实际电量是否减少。",
+      "points": [
+        {
+          "period": "2026-09",
+          "value": -194,
+          "sourceId": "power-sept"
+        },
+        {
+          "period": "2026-10",
+          "value": -214,
+          "sourceId": "power-oct"
+        }
+      ]
+    },
+    {
+      "id": "power-heating-profit",
+      "label": "电力热力累计利润同比",
+      "unit": "%",
+      "frequency": "ytd",
+      "valueType": "change",
+      "definition": "规上电力、热力生产和供应企业利润总额累计同比。",
+      "interpretation": "只反映行业整体，可结合不同电源的回款、煤价和电价验证修复顺序。",
+      "points": [
+        {
+          "period": "2026-09",
+          "value": -17.9,
+          "sourceId": "profit-sept"
+        },
+        {
+          "period": "2026-10",
+          "value": -18.4,
+          "sourceId": "profit-oct"
+        }
+      ]
+    },
+    {
+      "id": "power-spot-share",
+      "label": "现货交易电量累计占比",
+      "unit": "%",
+      "frequency": "ytd",
+      "valueType": "share",
+      "definition": "各电力交易机构组织的现货交易电量÷全部交易量。",
+      "interpretation": "观察按时段结算的范围，现货份额本身不决定实现电价方向。",
+      "points": [
+        {
+          "period": "2026-09",
+          "value": 10.84,
+          "sourceId": "market-sept",
+          "numerator": 6347,
+          "denominator": 58536
+        },
+        {
+          "period": "2026-10",
+          "value": 11.01,
+          "sourceId": "market-oct",
+          "numerator": 7151,
+          "denominator": 64971
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "power-sept",
+      "title": "2026年1—9月全国电力统计数据",
+      "publisher": "国家能源局",
+      "publishedOn": "2026-10-26",
+      "url": "https://www.nea.gov.cn/20261026/7e48f52542c94c0f99c166262453627d/c.html"
+    },
+    {
+      "id": "power-oct",
+      "title": "2026年1—10月全国电力统计数据",
+      "publisher": "国家能源局",
+      "publishedOn": "2026-11-25",
+      "url": "https://www.nea.gov.cn/20261125/155af4f250be4ce99ae523fff16801f0/c.html"
+    },
+    {
+      "id": "use-oct",
+      "title": "2026年1—10月全社会用电量",
+      "publisher": "国家能源局",
+      "publishedOn": "2026-11-23",
+      "url": "https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html"
+    },
+    {
+      "id": "use-sept",
+      "title": "2026年前三季度全国电力供需形势分析预测报告",
+      "publisher": "中国电力企业联合会",
+      "publishedOn": "2026-10-29",
+      "url": "https://www.chinapower.org.cn/detail/463605.html"
+    },
+    {
+      "id": "profit-sept",
+      "title": "2026年1—9月规上工业企业财务数据",
+      "publisher": "国家统计局",
+      "publishedOn": "2026-10-27",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261027_1965697.html"
+    },
+    {
+      "id": "profit-oct",
+      "title": "2026年1—10月规上工业企业财务数据",
+      "publisher": "国家统计局",
+      "publishedOn": "2026-11-27",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261127_1965949.html"
+    },
+    {
+      "id": "market-sept",
+      "title": "2026年1—9月全国电力市场交易",
+      "publisher": "国家能源局",
+      "publishedOn": "2026-10-27",
+      "url": "https://www.nea.gov.cn/20261027/2dd59df92bb2438aaee1e3896444e6cc/c.html"
+    },
+    {
+      "id": "market-oct",
+      "title": "2026年1—10月全国电力市场交易",
+      "publisher": "国家能源局电力可靠性管理和工程质量监督中心",
+      "publishedOn": "2026-11-30",
+      "url": "https://prpq.nea.gov.cn/jnyw/14966.html"
+    },
+    {
+      "id": "gf-fund-q3",
+      "title": "广发中证全指电力ETF三季报",
+      "publisher": "广发基金",
+      "publishedOn": "2026-10-27",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225624040.PDF#page=12"
+    }
+  ],
+  "rankings": [
+    {
+      "id": "power-fund-holdings",
+      "label": "电力ETF广发前十重仓",
+      "definition": "季末实际持股市值占基金净资产的比例。",
+      "frequency": "monthly",
+      "period": "2026-09",
+      "sourceId": "gf-fund-q3",
+      "items": [
+        {
+          "name": "长江电力",
+          "share": 11.74
+        },
+        {
+          "name": "中国核电",
+          "share": 8.28
+        },
+        {
+          "name": "三峡能源",
+          "share": 5.58
+        },
+        {
+          "name": "国电电力",
+          "share": 5.28
+        },
+        {
+          "name": "国投电力",
+          "share": 4.06
+        },
+        {
+          "name": "中国广核",
+          "share": 3.69
+        },
+        {
+          "name": "川投能源",
+          "share": 3.6
+        },
+        {
+          "name": "永泰能源",
+          "share": 3.51
+        },
+        {
+          "name": "华能国际",
+          "share": 3.44
+        },
+        {
+          "name": "浙能电力",
+          "share": 2.33
+        }
+      ]
+    }
+  ]
+}

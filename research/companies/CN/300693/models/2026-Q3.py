@@ -7,7 +7,7 @@ from copy import deepcopy
 import json, math, sys
 
 HERE=Path(__file__).resolve().parent
-INPUT=json.loads((HERE/'2026-Q3-inputs.json').read_text(encoding='utf8'))
+INPUT=json.loads((HERE/'2026-Q3-input.json').read_text(encoding='utf8'))
 
 def interpolate(a,b,t):return a+(b-a)*t
 
@@ -260,17 +260,29 @@ def run():
       'child_extra_no_recovery':{'child_extra_recovery':0.},
       'investment_total_loss':{'investment_recovery':0.},
     }
-    out['scenarios']={}
+    out['scenario_diagnostics']={}
     for name,changes in scenarios.items():
         s=simulate(changes)
         if s['feasible']:
-            v=value(s);out['scenarios'][name]={'value_range':v['value_range'],
+            v=value(s);out['scenario_diagnostics'][name]={'value_range':v['value_range'],
               'distributions_per_share':v['return_model']['base_case_distributions_per_share'],
               'year5_terminal':v['return_model']['base_case_terminal_equity_value_range_per_share']['year_5'],
               'min_parent_cash':min(b['parent_cash'] for b in s['rows'][:5]),
               'max_intercompany_support':max(b['cumulative_support'] for b in s['rows'][:5]),
               'changed_inputs':changes}
-        else:out['scenarios'][name]=s|{'changed_inputs':changes}
+        else:out['scenario_diagnostics'][name]=s|{'changed_inputs':changes}
+    paths = out['scenario_diagnostics']
+    out['scenarios'] = {
+        'currency': 'CNY',
+        'structural_bear': round(paths['structural_competition']['value_range']['low'], 2),
+        'cyclical_bear': round(paths['temporary_delay']['value_range']['low'], 2),
+        'base_low': round(out['value_range']['low'], 2),
+        'base_high': round(out['value_range']['high'], 2),
+        'bull': round(paths['stronger_execution']['value_range']['high'], 2),
+        'horizon_note': '五年实际普通股分配加第五年末经济权益。结构和周期取压力区间低端，较乐观取经营兑现区间高端。',
+    }
+    assert list(out['scenarios'].values())[1:6] == sorted(list(out['scenarios'].values())[1:6])
+    out['value_range'] = {key: round(val, 2) if key != 'currency' else val for key, val in out['value_range'].items()}
     out={'symbol':INPUT['symbol'],'report_period':INPUT['report_period'],**out}
     return out
 
@@ -299,7 +311,12 @@ def check():
     print('Checks passed: official operating function hand case, payment gate, perpetuity, cash conservation, maturity, treasury reissue and five-year contract.')
 
 
-METADATA = {'information_cutoff': '2026-11-06T23:59:59+08:00', 'valuation_note': '主法为前五年实际分配加第五年剩余普通股经济价值折现，经营继续推至第十五年、增速向2%和分部毛利52/29/25/29/30%衰减；股权成本11%/10%。第五年额外金融本金约15.649亿元，单独按两年实现、1%摩擦和1%净息估值，子额外资金采用75%回收。辅助第五年经营盈利11—12倍资本化为23.72—26.47元，未取平均。暂时延迟19.20—22.04元、结构性竞争12.27—13.91元，情景端点不混入核心。', 'return_model_note': '五次每股现金分配按归母利润45%预算并经母法定利润、母现金和集团资金门槛，首年受约束降额；无特别分派存单承诺。第五年经营价值独立由第6—15年经营现金及2%成熟尾值形成，金融本金已扣五次分配、回购、投入与还债；终值34.166286—38.215444元，当前价值独立折现。基准第五年完全稀释有权股数3.14493103亿股，含预计60%公司比例归属的限制股和全部库存重新流通；未来认款与股份同步，回购不列持有人现金。不提供三年终值。'}
+METADATA = {
+    "information_cutoff": INPUT["information_cutoff"],
+    "valuation_note": '两端使用相同前五年股利，以11%和10%折现独立计算终值。终值包括第6—15年经营现金及其后稳态价值，并单列扣除五次股利后剩余金融权益。结构压力需要有条件支取存单。盈利倍数为辅助核验。',
+    "return_model_note": '五次分红按普通股利润45%预算，经母公司法定利润和合并及母公司现金门槛约束，首年不足时降额。终值按第6—15年经营现金和2%长期增长估计。已付股息和回购仅在各自现金和股数时点入账。',
+}
+
 
 if __name__=='__main__':
     import argparse
@@ -312,4 +329,4 @@ if __name__=='__main__':
     result=run();result.update(METADATA,schema='trading_os_research_result_v1')
     text=json.dumps(result,ensure_ascii=False,indent=2)+'\n'
     if args.output:args.output.write_text(text,encoding='utf-8')
-    else:print(text,end='')
+    else: (HERE / '2026-Q3-output.json').write_text(text, encoding='utf-8')

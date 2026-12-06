@@ -1,19 +1,28 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:600674",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-21T19:21:00+08:00",
+  "information_cutoff": "2026-12-06T17:34:00+08:00",
   "value_range": {
     "low": 12.0,
-    "high": 14.4,
+    "high": 14.41,
     "currency": "CNY"
   },
-  "valuation_note": "核心采用前十年已识别建设、其后成熟发电和维护、雅砻江25%归属利润偿债及母现金20%偿债的完整分配折现，资本成本6.5%—7.5%；非无条件2%永续增长。母额外现金第15年普通/特别分红，金融资产第12年净实现且停止收入资本化。辅助正常化盈利法15.02—17.08元，高于核心因更早成熟与现金转换，不机械平均。",
+  "scenarios": {
+    "structural_bear": 4.98,
+    "cyclical_bear": 11.71,
+    "base_low": 12.0,
+    "base_high": 14.41,
+    "bull": 15.84,
+    "currency": "CNY",
+    "horizon_note": "基准两端共享五年股息。偏弱假设前两年偏枯，按基准低端折现率评估恢复路径；结构性永久降低电量和电价，较乐观的电量增长伴随追加资本。"
+  },
+  "return_model_note": "两端共享五次普通股现金，依次每股0.52、0.54、0.57、0.60和0.63元。第五年除息末值由第六年起可分配现金按7.5%和6.5%分别估得。资金经雅砻江48%股权和母公司派息门槛，理财赎回不重复计入。",
+  "valuation_note": "采用母公司分配折现，先模拟雅砻江维持投入、融资、少数权益、分配及川投资金。后续逐年清偿债务，零增长终态按更新后可分配现金计算。盈利资本化用于交叉检查。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-21T19:21:00+08:00",
+    "model_as_of": "2026-12-06T17:34:00+08:00",
     "base_case_distributions_per_share": [
       0.52,
       0.54,
@@ -28,5 +37,269 @@
       }
     }
   },
-  "return_model_note": "五个年度每股0.52/0.54/0.57/0.60/0.63元，股数48.74606828亿；股利后现金、单体利润容量和上游48%权益逐年约束。第五年价值为第6年起全部受约束现金折至第五年，低13.925957046780091/高16.504140331249527元；金融净本金、特别分红已入年度现金，无额外终值现金双计。资本返还不作利润，基准无须假设减资。"
+  "scenario_details": {
+    "structural_bear": {
+      "value": 4.978116753646177,
+      "terminal_year5": 5.766539655472701,
+      "terminal_pv_share": 0.6203836743522702,
+      "distributions_per_share": [
+        0.31776042452646036,
+        0.2883818762644782,
+        0.24975275615369635,
+        0.22374383186029953,
+        0.21940444745525967
+      ],
+      "params": {
+        "scenario": "structural",
+        "rate": 0.08,
+        "horizon": 160,
+        "price_shift": 0.0,
+        "profit_conversion": 1.0,
+        "policy_years": 10,
+        "release_year": 15,
+        "recap_year": 40,
+        "legacy": false,
+        "yl_open_retained": 15.0,
+        "yl_open_stat": 8.87038517457
+      }
+    },
+    "cyclical_bear": {
+      "value": 11.705022123068169,
+      "terminal_year5": 13.778139360867241,
+      "terminal_pv_share": 0.6143730479848324,
+      "distributions_per_share": [
+        0.416,
+        0.432,
+        0.57,
+        0.6,
+        0.63
+      ],
+      "params": {
+        "scenario": "cycle",
+        "rate": 0.075,
+        "horizon": 160,
+        "price_shift": 0.0,
+        "profit_conversion": 1.0,
+        "policy_years": 10,
+        "release_year": 15,
+        "recap_year": 40,
+        "legacy": false,
+        "yl_open_retained": 15.0,
+        "yl_open_stat": 8.87038517457
+      }
+    },
+    "base_low": {
+      "value": 11.998185916371359,
+      "terminal_year5": 13.925957046780091,
+      "terminal_pv_share": 0.6079430552632997,
+      "distributions_per_share": [
+        0.52,
+        0.54,
+        0.57,
+        0.6,
+        0.63
+      ],
+      "params": {
+        "scenario": "base",
+        "rate": 0.075,
+        "horizon": 160,
+        "price_shift": 0.0,
+        "profit_conversion": 1.0,
+        "policy_years": 10,
+        "release_year": 15,
+        "recap_year": 40,
+        "legacy": false,
+        "yl_open_retained": 15.0,
+        "yl_open_stat": 8.87038517457
+      }
+    },
+    "base_high": {
+      "value": 14.408507438398441,
+      "terminal_year5": 16.504140331249527,
+      "terminal_pv_share": 0.6559824184401188,
+      "distributions_per_share": [
+        0.52,
+        0.54,
+        0.57,
+        0.6,
+        0.63
+      ],
+      "params": {
+        "scenario": "base",
+        "rate": 0.065,
+        "horizon": 160,
+        "price_shift": 0.0,
+        "profit_conversion": 1.0,
+        "policy_years": 10,
+        "release_year": 15,
+        "recap_year": 40,
+        "legacy": false,
+        "yl_open_retained": 15.0,
+        "yl_open_stat": 8.87038517457
+      }
+    },
+    "bull": {
+      "value": 15.838806607368076,
+      "terminal_year5": 18.301935969858025,
+      "terminal_pv_share": 0.6714008191395862,
+      "distributions_per_share": [
+        0.546,
+        0.5670000000000001,
+        0.5985,
+        0.63,
+        0.6615
+      ],
+      "params": {
+        "scenario": "optimistic",
+        "rate": 0.065,
+        "horizon": 160,
+        "price_shift": 0.0,
+        "profit_conversion": 1.0,
+        "policy_years": 10,
+        "release_year": 15,
+        "recap_year": 40,
+        "legacy": false,
+        "yl_open_retained": 15.0,
+        "yl_open_stat": 8.87038517457
+      }
+    }
+  },
+  "base_payments": [
+    {
+      "year": 1,
+      "yl_distribution": 5.6155274479166675,
+      "yl_debt": 93.93256534626785,
+      "parent_upstream": 4.1,
+      "parent_cash": 1.7652044494399997,
+      "parent_debt": 15.185261,
+      "parent_profit": 4.844368633791429,
+      "common_profit": 5.014368633791429,
+      "dps": 0.52
+    },
+    {
+      "year": 2,
+      "yl_distribution": 8.333333333333334,
+      "yl_debt": 99.26872543708134,
+      "parent_upstream": 4.3,
+      "parent_cash": 1.8229167623199998,
+      "parent_debt": 15.785261,
+      "parent_profit": 4.951643156409522,
+      "common_profit": 5.126643156409522,
+      "dps": 0.54
+    },
+    {
+      "year": 3,
+      "yl_distribution": 8.75,
+      "yl_debt": 104.93403413664812,
+      "parent_upstream": 4.5,
+      "parent_cash": 1.9243908703599995,
+      "parent_debt": 16.185261,
+      "parent_profit": 5.194651824207942,
+      "common_profit": 5.384651824207943,
+      "dps": 0.57
+    },
+    {
+      "year": 4,
+      "yl_distribution": 9.375,
+      "yl_debt": 109.98546357956339,
+      "parent_upstream": 4.8,
+      "parent_cash": 1.9696267735599995,
+      "parent_debt": 16.285261000000002,
+      "parent_profit": 5.496313867400674,
+      "common_profit": 5.711313867400674,
+      "dps": 0.6
+    },
+    {
+      "year": 5,
+      "yl_distribution": 10.0,
+      "yl_debt": 115.48715494349655,
+      "parent_upstream": 5.1,
+      "parent_cash": 2.058624471919998,
+      "parent_debt": 16.285261000000002,
+      "parent_profit": 5.297188145312079,
+      "common_profit": 5.527188145312079,
+      "dps": 0.63
+    },
+    {
+      "year": 6,
+      "yl_distribution": 10.833333333333334,
+      "yl_debt": 120.81316641002674,
+      "parent_upstream": 5.5,
+      "parent_cash": 2.3863996923199986,
+      "parent_debt": 16.285261000000002,
+      "parent_profit": 5.440514496065512,
+      "common_profit": 5.6955144960655115,
+      "dps": 0.7
+    },
+    {
+      "year": 7,
+      "yl_distribution": 12.083333333333334,
+      "yl_debt": 125.67559853490651,
+      "parent_upstream": 6.1,
+      "parent_cash": 3.0042063664799974,
+      "parent_debt": 16.285261000000002,
+      "parent_profit": 5.774032580057712,
+      "common_profit": 6.0540325800577115,
+      "dps": 0.78
+    },
+    {
+      "year": 8,
+      "yl_distribution": 13.541666666666668,
+      "yl_debt": 130.48398783534984,
+      "parent_upstream": 6.8,
+      "parent_cash": 4.012044494399998,
+      "parent_debt": 16.285261000000002,
+      "parent_profit": 6.010973135787201,
+      "common_profit": 6.305973135787201,
+      "dps": 0.86
+    },
+    {
+      "year": 9,
+      "yl_distribution": 14.583333333333334,
+      "yl_debt": 134.93010860901575,
+      "parent_upstream": 7.3,
+      "parent_cash": 5.161168007799997,
+      "parent_debt": 16.285261000000002,
+      "parent_profit": 6.195862028640368,
+      "common_profit": 6.505862028640369,
+      "dps": 0.95
+    },
+    {
+      "year": 10,
+      "yl_distribution": 15.625,
+      "yl_debt": 138.64075789072152,
+      "parent_upstream": 7.8,
+      "parent_cash": 6.451576906679996,
+      "parent_debt": 16.285261000000002,
+      "parent_profit": 6.511888344781231,
+      "common_profit": 6.836888344781231,
+      "dps": 1.04
+    }
+  ],
+  "sensitivity": {
+    "core_low": 11.998185916371359,
+    "core_mid": 13.103639834491705,
+    "core_high": 14.408507438398441,
+    "cyclical_weak": 12.796203987612014,
+    "structural_weak": 4.978116753646177,
+    "optimistic": 15.838806607368076,
+    "price_minus_001": 12.43957310788645,
+    "parent_policy_20years": 13.103639834491705,
+    "parent_policy_30years": 13.103639834491705,
+    "yl_profit_95pct": 13.103639834491705,
+    "yl_profit_85pct": 12.897350195542078,
+    "yl_profit_105pct": 13.103639834491705,
+    "yl_open_retained_10": 13.10326939551426,
+    "yl_open_stat_11": 13.103639834491705,
+    "receivable_attribution_zero": 13.103639834491705,
+    "cash_release_year25": 12.807842962370623,
+    "capital_return_delay60": 13.103639834491705,
+    "faster_debt_repayment": 12.386127516109067,
+    "capital_cost_8pct": 11.051162735563285,
+    "capital_cost_9pct": 9.516786230678726,
+    "upstream_delay_08": 13.099555874896286,
+    "extra_equity_05": 12.795172343784117,
+    "old_mechanics_same_economics": 13.103639834491705
+  },
+  "checks": "passed: registered/paid, prior loss, cap optional, capital change, old receivable, capital return fees/ownership/units, no fabricated financing, D/TV"
 }

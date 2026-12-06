@@ -1,20 +1,30 @@
 {
   "symbol": "CN:300274",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-06T23:59:59+08:00",
-  "valuation_note": "核心采用五年实际股利加第五年普通股持续经营价值折现，较谨慎/较顺利端末年收入948.75/1150亿元、NOPAT93.66/155.55亿元；经营资本成本10%/9%、权益成本10.5%/9.5%。第6—10年利润增速逐步降至2%/3%，此后名义增长1.5%/2%、新增资本回报10%/12%，再投资不低于物理资本要求。现有平台正常收益资本化为42.66—57.67元，主法上端要求扩张兑现，两法不机械平均。核心不含结构性不利与额外乐观路径。",
-  "return_model_note": "2026年11月7日起五个完整年度每股现金分配预算1.00/1.10/1.20/1.30/1.40元，已付9月0.64元不重复计入。第五年EV来自第6—10年现金及随后成熟经营，另加实际分红后额外现金和金融资产净回收，扣子公司现金回收成本、同一金融债务和少数权利，按20.73211424亿股得56.41—114.83元；不提供三年终值。股份薪酬以现金等价报酬预算替代，现有回购后续付款纳入首年激励预算；已有或有授予采用全部已发行股份，不享受永久注销利益。母分配经现金、正常内部结算及法定留存检验，零未来子公司股利预算；Q3母现金未披露，起点189.46亿元是明确扣减后的估计。压力路径会削减股利并为有限新增融资支付利息、在终值扣债；分配并非公司承诺。",
-  "schema": "trading_os_research_result_v1",
+  "information_cutoff": "2026-12-06T17:15:00+08:00",
+  "forecast_period": "自2026-12-07起五个完整年度",
+  "units": "CNY billion; billion issued shares; CNY per share",
+  "financial_statement_basis": "2026-09-30",
+  "issued_shares_bn": 2.073211424,
   "value_range": {
-    "low": 38.66,
-    "high": 77.48,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 38.47,
+    "high": 77.16
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 12.15,
+    "cyclical_bear": 36.78,
+    "base_low": 38.47,
+    "base_high": 77.16,
+    "bull": 88.17,
+    "horizon_note": "以同一20.732亿普通股测算人民币税前现值。短周期路径在第五年恢复基准低端经营能力，结构性路径持续承受份额、质保与账期恶化。各情景均独立推算第五年末剩余权益，基准两端共享五年现金分配。"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-11-06T23:59:59+08:00",
+    "model_as_of": "2026-12-06T17:15:00+08:00",
     "base_case_distributions_per_share": [
       1.0,
       1.1,
@@ -24,154 +34,339 @@
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 56.41,
-        "high": 114.83
+        "low": 56.103,
+        "high": 114.3268
       }
     }
   },
-  "operating_summary": {
-    "low": [
-      {
-        "year": 1,
-        "revenue": 70.5,
-        "nopat": 6.137699999999997,
-        "capex": 4.0,
-        "trade": 12.646799999999997,
-        "fcff": 2.5290174713700075,
-        "cash": 26.867729816077563,
-        "parent_cash": 16.97651621401
-      },
-      {
-        "year": 2,
-        "revenue": 78.15,
-        "nopat": 7.62518,
-        "capex": 4.2,
-        "trade": 13.17400499999999,
-        "fcff": 4.797975000000007,
-        "cash": 29.293565137058042,
-        "parent_cash": 14.798788975734999
-      },
-      {
-        "year": 3,
-        "revenue": 84.22999999999999,
-        "nopat": 8.384335999999998,
-        "capex": 4.3,
-        "trade": 13.294898000000003,
-        "fcff": 5.628942999999987,
-        "cash": 32.35443484545321,
-        "parent_cash": 12.125817966934997
-      },
-      {
-        "year": 4,
-        "revenue": 89.85,
-        "nopat": 8.947020000000004,
-        "capex": 4.4,
-        "trade": 13.338330000000012,
-        "fcff": 6.160587999999993,
-        "cash": 35.75102395707432,
-        "parent_cash": 9.22017838057875
-      },
-      {
-        "year": 5,
-        "revenue": 94.875,
-        "nopat": 9.366449999999997,
-        "capex": 4.5,
-        "trade": 13.185500000000001,
-        "fcff": 7.065530000000007,
-        "cash": 39.85853776296975,
-        "parent_cash": 6.206685043228745
-      }
-    ],
-    "high": [
-      {
-        "year": 1,
-        "revenue": 78.94999999999999,
-        "nopat": 8.972030000000002,
-        "capex": 4.5,
-        "trade": 12.237249999999998,
-        "fcff": 5.472897471370011,
-        "cash": 29.811609816077564,
-        "parent_cash": 18.03431621401
-      },
-      {
-        "year": 2,
-        "revenue": 90.25,
-        "nopat": 11.739325000000001,
-        "capex": 4.8,
-        "trade": 12.976453124999995,
-        "fcff": 7.162621875000003,
-        "cash": 34.64625021205804,
-        "parent_cash": 17.38989736636
-      },
-      {
-        "year": 3,
-        "revenue": 99.89,
-        "nopat": 13.422395500000004,
-        "capex": 5.1,
-        "trade": 13.251327499999991,
-        "fcff": 9.40152112500001,
-        "cash": 41.53692582157824,
-        "parent_cash": 16.62338330756
-      },
-      {
-        "year": 4,
-        "revenue": 109.1,
-        "nopat": 14.689172500000002,
-        "capex": 5.3,
-        "trade": 13.796150000000008,
-        "fcff": 10.562849999999987,
-        "cash": 49.438279297841206,
-        "parent_cash": 15.910544382922502
-      },
-      {
-        "year": 5,
-        "revenue": 115.0,
-        "nopat": 15.5554,
-        "capex": 5.5,
-        "trade": 13.828500000000012,
-        "fcff": 12.538049999999995,
-        "cash": 59.18030943384814,
-        "parent_cash": 15.2574018268225
-      }
-    ]
-  },
-  "scenarios": {
-    "cyclical": {
-      "value": 55.20328692543489,
-      "distributions": [
-        1.0,
-        1.1,
-        1.2,
-        1.3,
-        1.3023139784717797
-      ],
-      "feasible": true
-    },
-    "structural": {
-      "value": 13.68759979240684,
-      "distributions": [
+  "return_model_note": "五个完整年度每股税前分配为1.00／1.10／1.20／1.30／1.40元，基准两端分配相同。第五年末价值56.10—114.33元，按继续经营价值加分配后额外现金和金融投资净回收，扣跨境回收成本、金融债务和少数权利。分配受集团与母公司现金、法定留存和正常内部结算约束，承接半年末单体结构，起点母现金187.71亿元为估计。中期已付股利未重复计入，员工激励用途回购不构成净注销。",
+  "valuation_note": "主方法将五年股东现金和第五年普通股权益折现，第6—10年继续投入相应固定资本与营运资本，再收敛至1.5%—2%的名义增长。基准低高端普通股折现率10.5%与9.5%，第五年税后经营利润约94与156亿元。辅助方法按现有平台80—100亿元正常税后经营利润资本化，约42.58—57.58元。高端要求储能扩量和毛利修复同时兑现。",
+  "paths": {
+    "structural_bear": {
+      "value": 12.151345721169859,
+      "year5_terminal_per_share": 19.395454157850743,
+      "distributions_per_share": [
         1.0,
         0.0,
         0.0,
         0.0,
         0.0
       ],
-      "feasible": true
+      "cost_equity": 0.115,
+      "wacc": 0.105,
+      "distribution_pv_per_share": 0.8968609865470852,
+      "terminal_pv_per_share": 11.254484734622773,
+      "terminal_pv_share": 0.9261924557882844,
+      "steady_share_of_terminal_ev": 0.6379629811588576,
+      "equity_bridge_year5_bn": {
+        "operating_value": 46.9865917000853,
+        "post_distribution_excess_cash": 3.856149894136122,
+        "cash_recovery_cost": -0.09640374735340305,
+        "other_financial_assets_net": 3.329332254755,
+        "financial_debt": -10.95272286742855,
+        "minority_rights": -2.91207010047
+      },
+      "normalized_common_profit_proxy_year1_year2_bn": [
+        7.4211556404775525,
+        3.243614097105475
+      ],
+      "revenue_year5_bn": 90.325,
+      "nopat_year5_bn": 5.122335000000003,
+      "operating_capital_year1_year5_bn": [
+        40.02152009918999,
+        70.98321384919
+      ],
+      "nopat_year1_year5_bn": [
+        7.5210399999999975,
+        5.122335000000003
+      ],
+      "storage_gwh_year5": 110.0,
+      "storage_margin_year5": 0.19,
+      "trade_capital_year5_bn": 32.591223750000005,
+      "capex_sum_bn": 25.699999999999996,
+      "parent_cash_year5_bn": 6.0,
+      "retained_year5_bn": 30.127510893239453,
+      "new_debt_sum_bn": 4.34564761095855,
+      "fcff_bn": [
+        3.8815897863699966,
+        -13.870499687499994,
+        -0.3295747125000199,
+        -0.40869488749999494,
+        0.9064109375000013
+      ]
     },
-    "optimistic": {
-      "value": 88.5521694107792,
-      "distributions": [
+    "cyclical_bear": {
+      "value": 36.77791313066648,
+      "year5_terminal_per_share": 55.01452867388975,
+      "distributions_per_share": [
+        0.6,
+        0.85,
+        1.1,
+        1.25,
+        0.8093589096469727
+      ],
+      "cost_equity": 0.105,
+      "wacc": 0.1,
+      "distribution_pv_per_share": 3.384100467785861,
+      "terminal_pv_per_share": 33.39381266288061,
+      "terminal_pv_share": 0.9079855222953337,
+      "steady_share_of_terminal_ev": 0.7072851859751655,
+      "equity_bridge_year5_bn": {
+        "operating_value": 98.14472757830566,
+        "post_distribution_excess_cash": 22.668548570834,
+        "cash_recovery_cost": -0.56671371427085,
+        "other_financial_assets_net": 3.329332254755,
+        "financial_debt": -6.60707525647,
+        "minority_rights": -2.91207010047
+      },
+      "normalized_common_profit_proxy_year1_year2_bn": [
+        4.015080640477554,
+        6.041256721899474
+      ],
+      "revenue_year5_bn": 94.875,
+      "nopat_year5_bn": 9.366449999999999,
+      "operating_capital_year1_year5_bn": [
+        43.93862134919,
+        52.10749009918999
+      ],
+      "nopat_year1_year5_bn": [
+        4.114964999999999,
+        9.366449999999999
+      ],
+      "storage_gwh_year5": 125,
+      "storage_margin_year5": 0.26,
+      "trade_capital_year5_bn": 15.082999999999995,
+      "capex_sum_bn": 22.400000000000002,
+      "parent_cash_year5_bn": 6.0,
+      "retained_year5_bn": 26.009763674604965,
+      "new_debt_sum_bn": 0.0,
+      "fcff_bn": [
+        -3.441586463630018,
+        2.8857492500000186,
+        5.95595521999999,
+        7.851408990000001,
+        7.610420000000005
+      ]
+    },
+    "base_low": {
+      "value": 38.4714937761387,
+      "year5_terminal_per_share": 56.10295006427959,
+      "distributions_per_share": [
         1.0,
         1.1,
         1.2,
         1.3,
         1.4
       ],
-      "feasible": true
+      "cost_equity": 0.105,
+      "wacc": 0.1,
+      "distribution_pv_per_share": 4.417009452788146,
+      "terminal_pv_per_share": 34.05448432335056,
+      "terminal_pv_share": 0.8851874720932277,
+      "steady_share_of_terminal_ev": 0.7072851859751655,
+      "equity_bridge_year5_bn": {
+        "operating_value": 98.14472757830566,
+        "post_distribution_excess_cash": 24.982123478117547,
+        "cash_recovery_cost": -0.6237609608722199,
+        "other_financial_assets_net": 3.329332254755,
+        "financial_debt": -6.60707525647,
+        "minority_rights": -2.91207010047
+      },
+      "normalized_common_profit_proxy_year1_year2_bn": [
+        6.037815640477552,
+        7.531519197105474
+      ],
+      "revenue_year5_bn": 94.875,
+      "nopat_year5_bn": 9.366449999999999,
+      "operating_capital_year1_year5_bn": [
+        39.95004009918999,
+        51.10749009918999
+      ],
+      "nopat_year1_year5_bn": [
+        6.137699999999997,
+        9.366449999999999
+      ],
+      "storage_gwh_year5": 125.0,
+      "storage_margin_year5": 0.26,
+      "trade_capital_year5_bn": 15.082999999999995,
+      "capex_sum_bn": 21.4,
+      "parent_cash_year5_bn": 6.03168504322875,
+      "retained_year5_bn": 24.172466752701247,
+      "new_debt_sum_bn": 0.0,
+      "fcff_bn": [
+        2.5697297863699937,
+        4.644975,
+        5.507342999999988,
+        6.048187999999999,
+        6.965030000000012
+      ]
+    },
+    "base_high": {
+      "value": 77.1617624949992,
+      "year5_terminal_per_share": 114.32681927527977,
+      "distributions_per_share": [
+        1.0,
+        1.1,
+        1.2,
+        1.3,
+        1.4
+      ],
+      "cost_equity": 0.095,
+      "wacc": 0.09,
+      "distribution_pv_per_share": 4.538204007661898,
+      "terminal_pv_per_share": 72.62355848733729,
+      "terminal_pv_share": 0.941185843079258,
+      "steady_share_of_terminal_ev": 0.7709365000534284,
+      "equity_bridge_year5_bn": {
+        "operating_value": 203.1423524592317,
+        "post_distribution_excess_cash": 40.8657111675653,
+        "cash_recovery_cost": -0.7945827335185701,
+        "other_financial_assets_net": 3.329332254755,
+        "financial_debt": -6.60707525647,
+        "minority_rights": -2.91207010047
+      },
+      "normalized_common_profit_proxy_year1_year2_bn": [
+        8.872145640477553,
+        11.687287397105475
+      ],
+      "revenue_year5_bn": 115.0,
+      "nopat_year5_bn": 15.555399999999999,
+      "operating_capital_year1_year5_bn": [
+        40.00949009919,
+        56.47174009919
+      ],
+      "nopat_year1_year5_bn": [
+        8.97203,
+        15.555399999999999
+      ],
+      "storage_gwh_year5": 150.0,
+      "storage_margin_year5": 0.29,
+      "trade_capital_year5_bn": 16.12850000000001,
+      "capex_sum_bn": 25.2,
+      "parent_cash_year5_bn": 15.082401826822496,
+      "retained_year5_bn": 30.63022874270125,
+      "new_debt_sum_bn": 0.0,
+      "fcff_bn": [
+        5.344609786369984,
+        6.936621875000004,
+        9.208721125,
+        10.378650000000007,
+        12.420049999999982
+      ]
+    },
+    "bull": {
+      "value": 88.16500314626407,
+      "year5_terminal_per_share": 131.64854698432492,
+      "distributions_per_share": [
+        1.0,
+        1.1,
+        1.2,
+        1.3,
+        1.4
+      ],
+      "cost_equity": 0.095,
+      "wacc": 0.09,
+      "distribution_pv_per_share": 4.538204007661898,
+      "terminal_pv_per_share": 83.62679913860217,
+      "terminal_pv_share": 0.9485260154742681,
+      "steady_share_of_terminal_ev": 0.7709365000534286,
+      "equity_bridge_year5_bn": {
+        "operating_value": 235.6536957415843,
+        "post_distribution_excess_cash": 44.25933875294442,
+        "cash_recovery_cost": -0.7879498314405482,
+        "other_financial_assets_net": 3.329332254755,
+        "financial_debt": -6.60707525647,
+        "minority_rights": -2.91207010047
+      },
+      "normalized_common_profit_proxy_year1_year2_bn": [
+        11.854292940477555,
+        13.823359106605471
+      ],
+      "revenue_year5_bn": 125.8,
+      "nopat_year5_bn": 18.04492,
+      "operating_capital_year1_year5_bn": [
+        42.98906509918999,
+        63.66914009919002
+      ],
+      "nopat_year1_year5_bn": [
+        11.954177300000001,
+        18.04492
+      ],
+      "storage_gwh_year5": 177.0,
+      "storage_margin_year5": 0.31,
+      "trade_capital_year5_bn": 17.705900000000014,
+      "capex_sum_bn": 29.2,
+      "parent_cash_year5_bn": 18.7413454953225,
+      "retained_year5_bn": 33.92327804435125,
+      "new_debt_sum_bn": 0.0,
+      "fcff_bn": [
+        5.347182086369994,
+        7.781774750000004,
+        10.359303545000001,
+        11.741622049999988,
+        14.057849249999997
+      ]
     }
   },
-  "auxiliary": {
-    "low": 42.660593609600426,
-    "high": 57.66683501410038
-  }
+  "opening_bridge_bn": {
+    "cash_and_liquid_assets": 29.01737922934,
+    "parent_cash": 18.77123063801,
+    "parent_retained": 28.73750152717,
+    "financial_debt": 8.89007135758,
+    "minority": 3.01207010047,
+    "other_financial_assets_net": 3.1541922547550003,
+    "trade_capital": 12.83510826613999,
+    "fixed_assets": 17.093240099189998
+  },
+  "crosscheck_value_per_share": [
+    42.576183501700115,
+    57.58242490620007
+  ],
+  "issuance_sensitivity": {
+    "base_new_shares_bn": 0.10911639073684212,
+    "max_new_shares_bn": 0.12548384934736842,
+    "max_post_shares_bn": 2.1986952733473686,
+    "max_new_fraction_of_post_issue_shares": 0.05707196029776675,
+    "standalone_equity_value_per_share": 57.81662813556895,
+    "value_by_net_proceeds_ratio": [
+      {
+        "net_proceeds_vs_standalone": 1.0,
+        "net_proceeds_bn": 7.255053054736556,
+        "post_value_per_share": 57.81662813556894
+      },
+      {
+        "net_proceeds_vs_standalone": 0.8,
+        "net_proceeds_bn": 5.804042443789245,
+        "post_value_per_share": 57.15668647446816
+      },
+      {
+        "net_proceeds_vs_standalone": 0.5,
+        "net_proceeds_bn": 3.627526527368278,
+        "post_value_per_share": 56.16677398281698
+      }
+    ]
+  },
+  "extra_warranty_cost_1pct_of_storage_sales_base_cases": [
+    36.793735870707735,
+    74.54756806897355
+  ],
+  "extra_parent_settlement_8bn_mid_distributions": [
+    1.0,
+    1.1,
+    1.2,
+    0.895052437647575,
+    0.6752808632024981
+  ],
+  "own_fy2026_profit_nowcast_bn": [
+    9.18654124,
+    10.17654124
+  ],
+  "liquidity": {
+    "source": "https://www.zhunshangshi.com/hq/detail.php?ts_code=300274.SZ",
+    "first_date": "2026-11-09",
+    "last_date": "2026-12-04",
+    "sessions": 20,
+    "average_cny_100m": 42.585
+  },
+  "check": "cash, debt, legal reserves, scenario order and hand-calculated cases passed"
 }
