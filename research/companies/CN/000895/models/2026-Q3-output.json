@@ -1,32 +1,83 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:000895",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-27T21:05:30+00:00",
+  "information_cutoff": "2026-12-06T18:24:00+08:00",
   "value_range": {
-    "low": 13.43,
-    "high": 19.27,
+    "currency": "CNY",
+    "low": 14.83,
+    "high": 17.94
+  },
+  "scenarios": {
+    "structural_bear": 5.49,
+    "cyclical_bear": 14.11,
+    "base_low": 14.83,
+    "base_high": 17.94,
+    "bull": 26.33,
+    "horizon_note": "统一普通股分母。基准用相同前五年经营、偿债与付款，两个相应的第五年末权益价值；偏弱检验库存和压价的恢复力，结构性永久调整量价和维护后现金。",
     "currency": "CNY"
   },
-  "valuation_note": "主法为实际股利折现加独立第五年经营与金融权益桥，核心采用温和修复路径合理量价/投入范围，不混入结构与乐观情景。资本成本8.5%—9.5%、长期增长0.5%—1.5%、增量回报13%—18%；辅助零增长法12.50—15.92元。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-27T21:05:30+00:00",
+    "model_as_of": "2026-12-06T18:24:00+08:00",
     "base_case_distributions_per_share": [
-      1.024,
-      1.0686,
-      1.1135,
-      1.1587,
-      1.2042
+      1.0240262414944523,
+      1.0686088723792342,
+      1.1134984282620537,
+      1.1586958299179044,
+      1.2042020008841057
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 16.67,
-        "high": 20.42
+        "low": 16.665412629868047,
+        "high": 20.4194352471729
       }
     }
   },
-  "return_model_note": "五个完整周年的实际分红为经济预算，非决议承诺。同一基准经营与已分配后金融资产下第五年终值16.67—20.42元；终值经营现金剥离金融收益和债息，再加归普通股本金净桥。34.64661213亿完全稀释股数不变，无回购增发假设。母体H1余额仅为预算锚；保留负损益、先弥亏、法定公积及偿债主体限制，不把合并现金当即刻可分。"
+  "return_model_note": "前五年分配共用同一温和业务和付款能力路径，按8.5%—9.5%分别折现独立第五年终值；已派股息仅反映于开账。母公司受实际到账、偿债与法定利润限制。",
+  "valuation_note": "主方法为普通股可支付现金折现；成熟后经营权益与法定缓冲后可归普通股的金融本金分开核算。无增长盈利资本化用于交叉检查。",
+  "base_diagnostics": {
+    "current_value": 16.131718485527067,
+    "terminal_value": 18.20114446738294,
+    "terminal_pv_share": 0.7333065641156427
+  },
+  "scenarios_details": {
+    "structural_bear": {
+      "current_value": 5.485294737061886,
+      "terminal_value": 6.503803963413479,
+      "terminal_pv_share": 0.7197075922229691
+    },
+    "cyclical_bear": {
+      "current_value": 14.106642518013642,
+      "terminal_value": 16.843713681103708,
+      "terminal_pv_share": 0.7584790571293407
+    },
+    "base_low": {
+      "current_value": 14.831748282456545,
+      "terminal_value": 16.665412629868047,
+      "terminal_pv_share": 0.7137615171336051
+    },
+    "base_high": {
+      "current_value": 17.94009148161677,
+      "terminal_value": 20.4194352471729,
+      "terminal_pv_share": 0.756955557957004
+    },
+    "bull": {
+      "current_value": 26.334942463820337,
+      "terminal_value": 30.619140243037005,
+      "terminal_pv_share": 0.7913012297505484
+    }
+  },
+  "prior_operating_crosschecks": [
+    13.428705810197222,
+    19.27287527357472
+  ],
+  "checks": {
+    "cash_hand_case": "passed .75-.04+.65*.015-.04=.67975; cash2.65->3.32975",
+    "legal_loss_to_profit": "capital2 retained-.1->-.5->-.3; then profit.4 reserve.01 dividend.09 passed",
+    "legal_reserve_cap": "capital2 reserve.99->1; transfer.01 dividend.39 passed",
+    "parent_repayment": "group repayment1 -> parent repayment.4; debt4.704 and next interest4.704*.022*.75 passed",
+    "minority_net_debt": "principal and interest removed, operating minority reconciles total net profit passed"
+  }
 }

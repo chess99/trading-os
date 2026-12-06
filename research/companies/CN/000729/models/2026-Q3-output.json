@@ -1,19 +1,26 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:000729",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-27T13:00:00+00:00",
+  "information_cutoff": "2026-12-06T18:30:00+08:00",
   "value_range": {
-    "low": 8.46,
-    "high": 10.62,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 8.52,
+    "high": 10.54
   },
-  "valuation_note": "主方法为普通股实际现金分配折现，经营前五年收入165至188.41亿元、经营利润率17%至18%，之后增速逐步降至2%，增量回报10%—14%、资本成本9.5%—8.5%。本金返还经过母子现金及利润预算；核心低高端分别8.46和10.62元。辅助当前稳态经营现金资本化加第6—15年金融本金及对应收益的付款现值约8.04—9.97元；覆盖自首年的全部经营现金及增长缓冲，不按面值即刻加现金。未使用市场价格，未判断现价吸引力或可靠错价。",
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 4.42,
+    "cyclical_bear": 8.22,
+    "base_low": 8.52,
+    "base_high": 10.54,
+    "bull": 11.03,
+    "horizon_note": "两端共用五年实际分配；前两年需求弱与占款提高延后返还，结构性路径永久下调量价，较乐观承担增量产能投入。"
+  },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-27T13:00:00+00:00",
+    "model_as_of": "2026-12-06T18:30:00+08:00",
     "base_case_distributions_per_share": [
       0.3,
       0.33,
@@ -23,10 +30,285 @@
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 11.18,
-        "high": 13.87
+        "low": 11.274874316267407,
+        "high": 13.741874909936854
       }
     }
   },
-  "return_model_note": "五个十二个月窗口自截止日开始；普通股实际分配预算0.30/0.33/0.36/0.39/0.42元，10月19日已付0.10元不重收。股数固定2,818,539,341，未设回购或发行。第五年终值11.18—13.87元独立来自以后经营、再投资、母子付款和金融本金返还；金融余额先扣已分配现金，少数经营与金融位置分别处理。子公司可派利润及上划为来源约束的经济预算，不是未披露法人法定容量的事实；母子延迟压力实际降低股息并测算有条件融资，零额度路径明确不可行。"
+  "valuation_note": "第一方法为普通股可得现金逐年折现，经营最低资金、母子实际付款与股息分开。第二方法为稳态经营现金资本化和金融回收。",
+  "return_model_note": "基准两端共用第1—5年实际普通股现金，已派中期股息不再计入未来。按9.5%与8.5%分别计算第五年以后受资金约束分配的终值。",
+  "path_values": {
+    "core_low": {
+      "value_per_share": 8.523573290567539,
+      "terminal_year5_per_share": 11.274874316267407,
+      "distributions_ps": [
+        0.3,
+        0.33,
+        0.36,
+        0.39,
+        0.42
+      ],
+      "auxiliary_value": 8.10533168237315,
+      "year5_terminal_pv_share": 0.8402710745967062,
+      "independent_check": {
+        "years_checked": 120,
+        "all_cash_decisions_recomputed": true,
+        "independent_of_production_helpers": true,
+        "pv_independent": 8.523573290567539,
+        "terminal5_independent": 11.274874316267407
+      }
+    },
+    "base": {
+      "value_per_share": 9.503690851803388,
+      "terminal_year5_per_share": 12.498956351548685,
+      "distributions_ps": [
+        0.3,
+        0.33,
+        0.36,
+        0.39,
+        0.42
+      ],
+      "auxiliary_value": 8.97883309295105,
+      "year5_terminal_pv_share": 0.8547693896527645,
+      "independent_check": {
+        "years_checked": 120,
+        "all_cash_decisions_recomputed": true,
+        "independent_of_production_helpers": true,
+        "pv_independent": 9.503690851803388,
+        "terminal5_independent": 12.498956351548681
+      }
+    },
+    "core_high": {
+      "value_per_share": 10.538368920832061,
+      "terminal_year5_per_share": 13.741874909936854,
+      "distributions_ps": [
+        0.3,
+        0.33,
+        0.36,
+        0.39,
+        0.42
+      ],
+      "auxiliary_value": 9.88251885829424,
+      "year5_terminal_pv_share": 0.8672092507778829,
+      "independent_check": {
+        "years_checked": 120,
+        "all_cash_decisions_recomputed": true,
+        "independent_of_production_helpers": true,
+        "pv_independent": 10.538368920832061,
+        "terminal5_independent": 13.741874909936854
+      }
+    },
+    "cyclical": {
+      "value_per_share": 8.223553656566235,
+      "terminal_year5_per_share": 10.802571785381604,
+      "distributions_ps": [
+        0.3,
+        0.33,
+        0.36,
+        0.39,
+        0.42
+      ],
+      "auxiliary_value": 6.714596616931199,
+      "year5_terminal_pv_share": 0.8344436895342091,
+      "independent_check": {
+        "years_checked": 120,
+        "all_cash_decisions_recomputed": true,
+        "independent_of_production_helpers": true,
+        "pv_independent": 8.223553656566235,
+        "terminal5_independent": 10.802571785381604
+      }
+    },
+    "structural": {
+      "value_per_share": 4.424776816800669,
+      "terminal_year5_per_share": 6.056352321722317,
+      "distributions_ps": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "auxiliary_value": 5.396253338886586,
+      "year5_terminal_pv_share": 0.8308227339622847,
+      "independent_check": {
+        "years_checked": 120,
+        "all_cash_decisions_recomputed": true,
+        "independent_of_production_helpers": true,
+        "pv_independent": 4.424776816800669,
+        "terminal5_independent": 6.056352321722317
+      }
+    },
+    "upside": {
+      "value_per_share": 11.033542901858,
+      "terminal_year5_per_share": 14.852823363215586,
+      "distributions_ps": [
+        0.3,
+        0.33,
+        0.36,
+        0.39,
+        0.42
+      ],
+      "auxiliary_value": 10.062778529759786,
+      "year5_terminal_pv_share": 0.8749062893727074,
+      "independent_check": {
+        "years_checked": 120,
+        "all_cash_decisions_recomputed": true,
+        "independent_of_production_helpers": true,
+        "pv_independent": 11.033542901858002,
+        "terminal5_independent": 14.852823363215586
+      }
+    },
+    "liquidity_delay": {
+      "value_per_share": 8.739444102672397,
+      "terminal_year5_per_share": 12.173902048881292,
+      "distributions_ps": [
+        0.0,
+        0.0,
+        0.36,
+        0.39,
+        0.42
+      ],
+      "auxiliary_value": 8.97883309295105,
+      "year5_terminal_pv_share": 0.9053437429584619,
+      "independent_check": {
+        "years_checked": 120,
+        "all_cash_decisions_recomputed": true,
+        "independent_of_production_helpers": true,
+        "pv_independent": 8.739444102672397,
+        "terminal5_independent": 12.173902048881292
+      }
+    },
+    "tax25": {
+      "value_per_share": 8.977854956733383,
+      "terminal_year5_per_share": 11.689892647047692,
+      "distributions_ps": [
+        0.3,
+        0.33,
+        0.36,
+        0.39,
+        0.42
+      ],
+      "auxiliary_value": 8.475311141730772,
+      "year5_terminal_pv_share": 0.8462631854033603,
+      "independent_check": {
+        "years_checked": 120,
+        "all_cash_decisions_recomputed": true,
+        "independent_of_production_helpers": true,
+        "pv_independent": 8.977854956733381,
+        "terminal5_independent": 11.68989264704769
+      }
+    },
+    "margin_minus_1pp": {
+      "value_per_share": 9.033766069977405,
+      "terminal_year5_per_share": 11.775918825230072,
+      "distributions_ps": [
+        0.3,
+        0.33,
+        0.36,
+        0.39,
+        0.42
+      ],
+      "auxiliary_value": 8.504930080037848,
+      "year5_terminal_pv_share": 0.8472146818649806,
+      "independent_check": {
+        "years_checked": 120,
+        "all_cash_decisions_recomputed": true,
+        "independent_of_production_helpers": true,
+        "pv_independent": 9.033766069977405,
+        "terminal5_independent": 11.775918825230072
+      }
+    },
+    "slower_principal_return": {
+      "value_per_share": 9.095746847751606,
+      "terminal_year5_per_share": 11.87128393465679,
+      "distributions_ps": [
+        0.3,
+        0.33,
+        0.36,
+        0.39,
+        0.42
+      ],
+      "auxiliary_value": 8.6323291812868,
+      "year5_terminal_pv_share": 0.8482558006437892,
+      "independent_check": {
+        "years_checked": 120,
+        "all_cash_decisions_recomputed": true,
+        "independent_of_production_helpers": true,
+        "pv_independent": 9.095746847751606,
+        "terminal5_independent": 11.87128393465679
+      }
+    },
+    "source_loss_recovery": {
+      "value_per_share": 9.503690851803388,
+      "terminal_year5_per_share": 12.498956351548685,
+      "distributions_ps": [
+        0.3,
+        0.33,
+        0.36,
+        0.39,
+        0.42
+      ],
+      "auxiliary_value": 8.97883309295105,
+      "year5_terminal_pv_share": 0.8547693896527645,
+      "independent_check": {
+        "years_checked": 120,
+        "all_cash_decisions_recomputed": true,
+        "independent_of_production_helpers": true,
+        "pv_independent": 9.503690851803388,
+        "terminal5_independent": 12.498956351548681
+      }
+    },
+    "minority_finance_zero_bound": {
+      "value_per_share": 9.659671305807619,
+      "terminal_year5_per_share": 12.738951614575772,
+      "distributions_ps": [
+        0.3,
+        0.33,
+        0.36,
+        0.39,
+        0.42
+      ],
+      "auxiliary_value": 9.133073958520798,
+      "year5_terminal_pv_share": 0.8571145146389174,
+      "independent_check": {
+        "years_checked": 120,
+        "all_cash_decisions_recomputed": true,
+        "independent_of_production_helpers": true,
+        "pv_independent": 9.659671305807619,
+        "terminal5_independent": 12.738951614575772
+      }
+    },
+    "minority_finance_high_bound": {
+      "value_per_share": 9.349999275232097,
+      "terminal_year5_per_share": 12.262482810169749,
+      "distributions_ps": [
+        0.3,
+        0.33,
+        0.36,
+        0.39,
+        0.42
+      ],
+      "auxiliary_value": 8.824592227381299,
+      "year5_terminal_pv_share": 0.8523821465296764,
+      "independent_check": {
+        "years_checked": 120,
+        "all_cash_decisions_recomputed": true,
+        "independent_of_production_helpers": true,
+        "pv_independent": 9.349999275232097,
+        "terminal5_independent": 12.262482810169749
+      }
+    }
+  },
+  "hand_test": {
+    "fcf": 1.2,
+    "dividend": 0.5,
+    "end_finance": 20.7,
+    "source_declaration": 0.54,
+    "passed": true
+  },
+  "no_credit_liquidity_stress": {
+    "feasible": false,
+    "reason": "Unfunded parent liquidity: year=1 gap=1.126177257983",
+    "note": "无授信证明；该压力需融资或重新协商往来付款，不沿用未付股息/终值。"
+  }
 }

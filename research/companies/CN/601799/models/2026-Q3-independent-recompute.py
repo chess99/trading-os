@@ -11,7 +11,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 decimal.getcontext().prec=40
 D=decimal.Decimal
 P=Path(__file__).parent
-raw=json.loads((P/'2026-Q3-inputs.json').read_text(encoding='utf-8'),parse_float=D,parse_int=D)
+raw=json.loads((P/'2026-Q3-input.json').read_text(encoding='utf-8'),parse_float=D,parse_int=D)
 facts=raw['facts']
 
 def dd(v):
@@ -20,7 +20,7 @@ def dd(v):
 def independent(a, rate, growth):
     rate,growth=dd(rate),dd(growth)
     start=(facts['cash_equivalents_q3']+facts['liquid_investments_q3']-facts['paid_october_dividend']
-        -facts['new_buyback_paid_october']-facts['debt_and_leases_q3']-facts['minority_equity_q3']+a['opening_common_cash_adjustment'])
+        -facts['new_buyback_paid_period_end']-facts['debt_and_leases_q3']-facts['minority_equity_q3']+a['opening_common_cash_adjustment'])
     cash=[a['parent_opening_liquid_cash'],a['domestic_subs_opening_liquid_cash'],D(0)]
     cash[2]=start-cash[0]-cash[1]
     retained=[facts['parent_h1_retained_earnings']-facts['paid_october_dividend']+a['parent_retained_adjustment'],
@@ -94,7 +94,7 @@ def run():
     lo.update(cash_operating_margin=[x-D('.003') for x in a['cash_operating_margin']],capex=[x*D('1.05') for x in a['capex']],nwc_ratio=D('.185'))
     hi.update(cash_operating_margin=[x+D('.003') for x in a['cash_operating_margin']],capex=[x*D('.97') for x in a['capex']],nwc_ratio=D('.175'))
     minus.update(cash_operating_margin=[x-D('.01') for x in a['cash_operating_margin']])
-    results={'core_low':independent(lo,'.1025','.015'),'core_high':independent(hi,'.0925','.02'),
+    results={'core_low':independent(a,'.1025','.015'),'core_high':independent(a,'.0925','.02'),
         'base':independent(a,'.0975','.02'),'margin_minus_1pp':independent(minus,'.0975','.02'),
         'same_base_y5_low':independent(a,'.1025','.015'),'same_base_y5_high':independent(a,'.0925','.02')}
     formal=json.loads(subprocess.run([sys.executable,'-B','-X','utf8',str(P/'2026-Q3.py')],cwd=P,capture_output=True,text=True,encoding='utf-8',check=True).stdout)

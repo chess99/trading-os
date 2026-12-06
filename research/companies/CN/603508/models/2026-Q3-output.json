@@ -1,18 +1,28 @@
 {
   "symbol": "CN:603508",
   "report_period": "2026-Q3",
-  "valuation_note": "核心采用归母经营FCFF折现加互斥净金融资产，基准20.83元；低/高端资本成本10%/9%、主要产品毛利较基准低/高0.5个百分点、NWC72%/68%、少数超额金融资产80/20百万元。核心经营路径保留列控缓增、安防/高铁有限扩展，研发10.2%，维护资本约等于正常化折旧、增长生产资本为新增收入20%；Y6—10渐降至1.5%长期增长并缓降毛利。零增长盈利资本化辅助为15.96—17.94元，不与DCF平均。金融收益不再进入经营价值，物业收益与资产不双计。少数金融资产0—115百万元诊断使基准价值20.96—20.66元；周期18.98、结构12.14、乐观22.27均不拼进核心区间。资本成本是企业风险判断而非个人目标回报。",
-  "return_model_note": "五年实际现金分配预算0.8673/0.9138/0.9563/0.9936/1.0268元，按目标、母体现金及可分配利润取低。60%正常化归母净利仅为研究预算，正式政策分母是有条件的可供分配利润且非2026以后无条件承诺；法定公积按FY25/H1实际不续提。母体资金减少及两年上划延迟压力使Y2实际D降至0.4086元。Y5基准经营价值7670.56百万元加已扣实付分红的归母金融资产1979.70百万元，以381274377股计算并对相同经营状态采用10%/9%资本成本，终值24.12—26.66元。无新增稀释、无回购现金分配、无重复计入截止前股利。留存金融现金只按税后1.5%收益滚动，故D及Y5终值折现不必等于当前经营FCFF加金融资产，不能称法律最大派息上界；现金仍属于股东但低收益滞留有兑现代价。 按同一基准9.5%资本成本折现，五年实际分配加同状态第五年权益的现值，比当前经营资产法低约429.18百万元，即约1.13元/股、5.4%。这衡量所设低收益留存与兑现时点的经济影响，不是将留存金融资产视为不存在。",
+  "information_cutoff": "2026-12-06T18:02:00+08:00",
   "value_range": {
-    "low": 19.34,
-    "high": 22.5,
+    "low": 17.49,
+    "high": 19.99,
     "currency": "CNY"
+  },
+  "valuation_note": "核心为五年预计实付股利与第五年末普通股终值折现，基准端点采用10%及9%资本成本。利润包含有证据的安防与高铁监测扩展，普速以旧型在役设备更新为主。第五年末终值由第6—10年及稳态归母经营现金流和预计延后五年兑现的低收益金融资金组成。零增长正常化盈利资本化复核为14.57—16.17元。同为9.5%资本成本，按当前经营现金流加金融资产面值计值为20.83元，纳入分派约束及低收益留存后为18.66元。",
+  "return_model_note": "第1—5年每股税前实付股利预算0.8673、0.9138、0.9563、0.9936、1.0268元，第一年内含董事会已通过、截至资料截止尚未见实施公告的0.3163元。常规预算取约60%正常化归母净利润、母公司付款能力和可分配利润约束。第五年末每股终值22.40—25.10元，已扣除五年已付股息，低收益留存另按预计分派时间折现。股本381,274,377股，回购及净注销预算为零。",
+  "scenarios": {
+    "structural_bear": 8.57,
+    "cyclical_bear": 16.56,
+    "base_low": 17.49,
+    "base_high": 19.99,
+    "bull": 22.93,
+    "currency": "CNY",
+    "horizon_note": "四情景均从2026年12月起按五年实际分配及独立第五年末普通股终值定价，股本和期初金融权益桥一致。核心两端经营与分配路径相同，采用10%及9%权益资本成本。终值分列后续经营现金与低收益留存资金，结构性不利、周期性偏弱与乐观路径同步改变经营、周转和分红约束。"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T20:09:17+00:00",
+    "model_as_of": "2026-12-06T18:02:00+08:00",
     "base_case_distributions_per_share": [
       0.8673,
       0.9138,
@@ -22,9 +32,316 @@
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 24.12,
-        "high": 26.66
+        "low": 22.4,
+        "high": 25.1
       }
+    }
+  },
+  "scenarios_computation": {
+    "structural_bear": {
+      "share_value": 8.574644744,
+      "rate": 0.1075,
+      "year_5_terminal": 11.697830963,
+      "distribution_present_value": 1.553843688,
+      "terminal_present_value": 7.020801056,
+      "year_5_operating_value_per_share": 8.882678356,
+      "year_5_financial_value_per_share": 2.815152607,
+      "year_5_financial_assets_per_share": 5.656869171,
+      "year_5_financial_release_lag": 8,
+      "zero_growth_earnings_value": 10.825354176,
+      "operating_plus_finance_at_par_check": 11.616156834,
+      "year_5_value_share_of_today": 0.818786231,
+      "year_10_continuing_operations_pv_share_of_today": 0.382962034,
+      "year_11_fcff_growth": 0.005,
+      "five_year_distributions": [
+        0.428251741,
+        0.412021811,
+        0.410157748,
+        0.414841472,
+        0.422471336
+      ]
+    },
+    "cyclical_bear": {
+      "share_value": 16.563442961,
+      "rate": 0.0975,
+      "year_5_terminal": 21.767962867,
+      "distribution_present_value": 2.892604758,
+      "terminal_present_value": 13.670838202,
+      "year_5_operating_value_per_share": 18.044063838,
+      "year_5_financial_value_per_share": 3.723899029,
+      "year_5_financial_assets_per_share": 5.504589001,
+      "year_5_financial_release_lag": 5,
+      "zero_growth_earnings_value": 14.271030306,
+      "operating_plus_finance_at_par_check": 18.856355155,
+      "year_5_value_share_of_today": 0.825362108,
+      "year_10_continuing_operations_pv_share_of_today": 0.467450224,
+      "year_11_fcff_growth": 0.015,
+      "five_year_distributions": [
+        0.673961629,
+        0.693790009,
+        0.771256251,
+        0.833504272,
+        0.867156791
+      ]
+    },
+    "base_low": {
+      "share_value": 17.488122034,
+      "rate": 0.1,
+      "year_5_terminal": 22.401677135,
+      "distribution_present_value": 3.578443029,
+      "terminal_present_value": 13.909679005,
+      "year_5_operating_value_per_share": 18.928777985,
+      "year_5_financial_value_per_share": 3.47289915,
+      "year_5_financial_assets_per_share": 5.192326974,
+      "year_5_financial_release_lag": 5,
+      "zero_growth_earnings_value": 14.573673102,
+      "operating_plus_finance_at_par_check": 19.735254759,
+      "year_5_value_share_of_today": 0.795378656,
+      "year_10_continuing_operations_pv_share_of_today": 0.452338688,
+      "year_11_fcff_growth": 0.015,
+      "five_year_distributions": [
+        0.867345627,
+        0.913845659,
+        0.956307152,
+        0.993634743,
+        1.026779107
+      ]
+    },
+    "base": {
+      "share_value": 18.662564066,
+      "rate": 0.095,
+      "year_5_terminal": 23.671119534,
+      "distribution_present_value": 3.62601407,
+      "terminal_present_value": 15.036549996,
+      "year_5_operating_value_per_share": 20.118203026,
+      "year_5_financial_value_per_share": 3.552916508,
+      "year_5_financial_assets_per_share": 5.192326974,
+      "year_5_financial_release_lag": 5,
+      "zero_growth_earnings_value": 15.332768077,
+      "operating_plus_finance_at_par_check": 20.829595704,
+      "year_5_value_share_of_today": 0.805706544,
+      "year_10_continuing_operations_pv_share_of_today": 0.471357255,
+      "year_11_fcff_growth": 0.015,
+      "five_year_distributions": [
+        0.867345627,
+        0.913845659,
+        0.956307152,
+        0.993634743,
+        1.026779107
+      ]
+    },
+    "base_high": {
+      "share_value": 19.988836227,
+      "rate": 0.09,
+      "year_5_terminal": 25.101486979,
+      "distribution_present_value": 3.674591997,
+      "terminal_present_value": 16.31424423,
+      "year_5_operating_value_per_share": 21.466330518,
+      "year_5_financial_value_per_share": 3.635156461,
+      "year_5_financial_assets_per_share": 5.192326974,
+      "year_5_financial_release_lag": 5,
+      "zero_growth_earnings_value": 16.172542525,
+      "operating_plus_finance_at_par_check": 22.071031824,
+      "year_5_value_share_of_today": 0.816167787,
+      "year_10_continuing_operations_pv_share_of_today": 0.491404279,
+      "year_11_fcff_growth": 0.015,
+      "five_year_distributions": [
+        0.867345627,
+        0.913845659,
+        0.956307152,
+        0.993634743,
+        1.026779107
+      ]
+    },
+    "bull": {
+      "share_value": 22.928572259,
+      "rate": 0.09,
+      "year_5_terminal": 28.71201621,
+      "distribution_present_value": 4.267731761,
+      "terminal_present_value": 18.660840499,
+      "year_5_operating_value_per_share": 25.31057535,
+      "year_5_financial_value_per_share": 3.40144086,
+      "year_5_financial_assets_per_share": 4.212809239,
+      "year_5_financial_release_lag": 3,
+      "zero_growth_earnings_value": 16.096773726,
+      "operating_plus_finance_at_par_check": 24.377518498,
+      "year_5_value_share_of_today": 0.813868403,
+      "year_10_continuing_operations_pv_share_of_today": 0.514060534,
+      "year_11_fcff_growth": 0.0175,
+      "five_year_distributions": [
+        0.94987594,
+        1.036590362,
+        1.121869415,
+        1.195122536,
+        1.247615715
+      ]
+    }
+  },
+  "base_cash_and_equity_bridge": {
+    "initial_owner_financial_assets_cny_m": 1124.3431,
+    "initial_parent_cash_and_trading_cny_m": 416.371,
+    "initial_parent_retained_earnings_cny_m": 439.7323,
+    "operating_roic_ex_goodwill": 0.2933,
+    "operating_roic_including_goodwill": 0.1646,
+    "incremental_roic_year_1_to_5": 0.3511,
+    "base_annual_budget_cny_m_unless_per_share": [
+      {
+        "revenue": 1632.85,
+        "nopat": 551.9947,
+        "owner_profit": 551.1611,
+        "owner_fcff": 441.2327,
+        "capex": 66.981,
+        "rd": 166.5507,
+        "nwc": 1142.995,
+        "owner_financial_cash": 1249.3809,
+        "parent_cash": 470.117,
+        "parent_retained_earnings": 493.4275,
+        "upstream": 193.1982,
+        "distribution": 0.8673,
+        "approved_distribution": 0.3163
+      },
+      {
+        "revenue": 1712.074,
+        "nopat": 580.5467,
+        "owner_profit": 580.7099,
+        "owner_fcff": 482.9797,
+        "capex": 67.9128,
+        "rd": 174.6315,
+        "nwc": 1198.4518,
+        "owner_financial_cash": 1402.6754,
+        "parent_cash": 535.4777,
+        "parent_retained_earnings": 550.186,
+        "upstream": 203.1913,
+        "distribution": 0.9138,
+        "approved_distribution": 0.0
+      },
+      {
+        "revenue": 1782.5574,
+        "nopat": 606.0457,
+        "owner_profit": 607.6924,
+        "owner_fcff": 516.3775,
+        "capex": 67.7492,
+        "rd": 181.8209,
+        "nwc": 1247.7901,
+        "owner_financial_cash": 1575.4776,
+        "parent_cash": 609.3898,
+        "parent_retained_earnings": 609.5847,
+        "upstream": 212.116,
+        "distribution": 0.9563,
+        "approved_distribution": 0.0
+      },
+      {
+        "revenue": 1842.6142,
+        "nopat": 627.8722,
+        "owner_profit": 631.4124,
+        "owner_fcff": 547.9012,
+        "capex": 67.0735,
+        "rd": 187.9466,
+        "nwc": 1289.8299,
+        "owner_financial_cash": 1768.1635,
+        "parent_cash": 691.8212,
+        "parent_retained_earnings": 671.1386,
+        "upstream": 219.7553,
+        "distribution": 0.9936,
+        "approved_distribution": 0.0
+      },
+      {
+        "revenue": 1894.5484,
+        "nopat": 646.6444,
+        "owner_profit": 652.4743,
+        "owner_fcff": 574.1714,
+        "capex": 66.6501,
+        "rd": 193.2439,
+        "nwc": 1326.1839,
+        "owner_financial_cash": 1977.3727,
+        "parent_cash": 781.0918,
+        "parent_retained_earnings": 734.4325,
+        "upstream": 226.3256,
+        "distribution": 1.0268,
+        "approved_distribution": 0.0
+      }
+    ]
+  },
+  "diagnostics": {
+    "tax_25": {
+      "share_value": 16.5052,
+      "distribution_per_share": [
+        0.7684,
+        0.8092,
+        0.8465,
+        0.8792,
+        0.9083
+      ]
+    },
+    "nwc_80": {
+      "share_value": 18.3716,
+      "distribution_per_share": [
+        0.8673,
+        0.9101,
+        0.9524,
+        0.9895,
+        1.0225
+      ]
+    },
+    "lower_margin": {
+      "share_value": 17.5311,
+      "distribution_per_share": [
+        0.8155,
+        0.8591,
+        0.8989,
+        0.934,
+        0.9651
+      ]
+    },
+    "parent_delay": {
+      "share_value": 18.4457,
+      "distribution_per_share": [
+        0.8029,
+        0.4086,
+        0.9614,
+        0.9988,
+        1.032
+      ]
+    },
+    "minority_financial_0": {
+      "share_value": 18.7259,
+      "distribution_per_share": [
+        0.8685,
+        0.915,
+        0.9575,
+        0.9948,
+        1.028
+      ]
+    },
+    "minority_financial_115": {
+      "share_value": 18.5803,
+      "distribution_per_share": [
+        0.8658,
+        0.9123,
+        0.9548,
+        0.9921,
+        1.0252
+      ]
+    },
+    "cash_released_at_y5": {
+      "share_value": 19.704,
+      "distribution_per_share": [
+        0.8673,
+        0.9138,
+        0.9563,
+        0.9936,
+        1.0268
+      ]
+    },
+    "cash_released_at_y13": {
+      "share_value": 18.2031,
+      "distribution_per_share": [
+        0.8673,
+        0.9138,
+        0.9563,
+        0.9936,
+        1.0268
+      ]
     }
   }
 }

@@ -1,30 +1,271 @@
 {
   "symbol": "CN:002352",
   "report_period": "2026-Q3",
-  "valuation_note": "主法为租后经营FCFF减NCI后折现，加普通股归属超额现金和非经营投资、减非租赁债。基准9%经营折现、2%成熟增长、12%增量ROIC，当前26.97431754580144元；核心低/高分别为国内毛利−/+20bp、维护105%/95%折旧、经营折现9.25%/8.75%。辅法正常普通股收益资本化29.87380598988566元，10%权益成本、14%正常权益ROIC，比主法高10.75%，不机械平均。主法终端现值占经营价值56.29%；结构不利16.770555462487994元并非下界。物业交易未交割不纳入基准，量价、正常毛利、资本回报及现金桥均为有条件研究估计。正文两位小数展示，结构化字段保留保存结果原精度。",
-  "return_model_note": "同一无额外期权行权base、估值日2026-10-31，未来五个持有年截至相应10月31日并在期末支付。D按正常普通股NOPAT扣非租赁税后息、加现金税后息的45%/50%/50%/50%/50%预算，55%上划；先子公司宣派收现、再母体法定储备及现金/RE约束，实际分配逐年从集团和母体现金扣除。历史已除权0.49元与回购不计未来D。第五年终值仍沿同一base经营与资本路径，仅剩余经营折现率9.25%/8.75%形成两端；加D后归属超额现金33597.16770434619百万元及投资18953.0747587394百万元，减非租赁债46988.015022976百万元，租赁现金与两层NCI均已归属处理。净在外5090.758878百万股；17.466709百万期权另测全行权并同步加现金后价值稍高，基准按无新增行权，属于小额内在价值近似而非完整期权时间价值。未来股数固定、无额外回购或净融资；正常续贷是假设。终值保留后续增长再投资、维护及续租，不重复保留已派D，不输出动态IRR或三年终值。",
   "value_range": {
-    "low": 23.851072044732867,
-    "high": 30.338287380323276,
+    "low": 23.39,
+    "high": 27.64,
     "currency": "CNY"
   },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 12.84,
+    "cyclical_bear": 20.08,
+    "base_low": 23.39,
+    "base_high": 27.64,
+    "bull": 35.8,
+    "horizon_note": "结构不利、周期偏弱、基准与较乐观情景分别采用经营、资本、融资与上划假设。基准两端共用五年可支付现金、股数和第五年末的超额现金、非经营投资与债务，以各自折现率计算第五年末剩余经营价值和当期普通股价值。"
+  },
+  "valuation_note": "主法用五年可支付现金和独立第五年末权益折现。基准两端分别采用9.50%和8.50%的剩余经营折现率，前五年股权折现率分别为10.75%和9.50%。辅法资本化正常普通股收益，另加归属超额资金与非经营投资。房托物业交易待独立持有人表决和交割，以更新的外部净债及物业现金作条件估算。",
+  "return_model_note": "自2026年12月6日起，五次分配归集至2027—2031年各持有年末。预测含上一财年末期及本财年中期，已支付的2026中期股息从首年预算中扣除。实际可支付额受子公司资金上划、母体现金、法定储备与可分配利润共同约束。第五年末终值含扣除已分配股息后的普通股归属超额现金、非经营投资及非租赁债务，经营部分保留第6—10年及稳态所需的再投资和持续租赁。统一净在外50.9076亿股，另联合测试11月末仍存期权的行权款和新增股份。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T23:59:59+08:00",
+    "model_as_of": "2026-12-06T17:39:00+08:00",
     "base_case_distributions_per_share": [
-      0.9133024054668473,
-      1.0892631756469526,
-      1.1599508745193643,
-      1.2272927635820097,
-      1.2831121657321898
+      0.8268847614877288,
+      1.0489491868039038,
+      1.11686039095736,
+      1.1830458074251335,
+      1.241236968985947
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 33.15307572028938,
-        "high": 35.51908767149739
+        "low": 32.375476764428434,
+        "high": 37.07025095183674
       }
     }
+  },
+  "opening_balance_cny_m_or_m_shares": {
+    "cash": 19472.52132182666,
+    "parent_cash": 968.2529187308936,
+    "parent_re": 8216.123460589999,
+    "parent_reserve": 2552.574039,
+    "parent_dividend_receivable": 0.0,
+    "parent_intercompany_principal": 20523.125,
+    "debt": 39780.015022976004,
+    "investments": 17166.38375,
+    "issued_shares": 5105.148078,
+    "net_shares": 5090.758878000001
+  },
+  "opening_nci_and_liquidity_bridge": {
+    "group_liquid_financial_cash_q3": 52484.48312,
+    "required_group_operating_cash": 24075.0,
+    "nci_excess_cash": 1796.591148288,
+    "group_nonlease_debt": 51725.932,
+    "nci_nonlease_debt": 4737.916977024,
+    "common_excess_cash_q3": 26612.891971711997
+  },
+  "normal_group_revenue_2027_cny_m": 333600.0,
+  "first_holding_year_normal_common_profit_cny_m": 10369.630223456523,
+  "incremental_capital_2026_to_2031": {
+    "physical_growth_capex_and_delta_operating_capital_cny_m": 23422.666184216643,
+    "group_nopat_increase_cny_m": 3339.7025250737533,
+    "implied_incremental_return": 0.1425842173050398
+  },
+  "a_share_observed_turnover_100m_cny": {
+    "first_date": "2026-11-09",
+    "last_date": "2026-12-04",
+    "mean": 7.619,
+    "median": 7.66,
+    "minimum": 4.24,
+    "maximum": 11.3
+  },
+  "scenario_estimates": {
+    "structural_bear": {
+      "current": 12.839193349955925,
+      "year5_equity_per_share": 18.255249089770203,
+      "discount_rate_equity": 0.115,
+      "discount_rate_operating": 0.1025,
+      "year5_remaining_operating_value_cny_m": 81166.46465456348,
+      "year10_perpetuity_fraction_of_current_value": 0.4543230562745953,
+      "distributions_per_share": [
+        0.5018481346382133,
+        0.6418067427996619,
+        0.6608535511467021,
+        0.6485736076545439,
+        0.66113821473841
+      ],
+      "dividend_shortfall_first_five_years_cny_m": [
+        0.0,
+        0.0,
+        18.0697842357863,
+        178.54103715518295,
+        198.89766702905172
+      ],
+      "year5_excess_common_cash_cny_m": 32593.546983522185,
+      "year5_investments_cny_m": 18953.07475873943,
+      "year5_common_nonlease_debt_cny_m": 39780.015022976004,
+      "year5_normalized_group_revenue_cny_m": 346630.80015120003,
+      "year5_common_nopat_cny_m": 9409.964299950292,
+      "year5_physical_maintenance_cny_m": 11491.62278756082,
+      "year5_physical_growth_capex_cny_m": 1634.4778868972503,
+      "year5_lease_cash_cny_m": 8941.130919787964,
+      "year11_common_unlevered_fcf_cny_m": 7710.705284394539
+    },
+    "cyclical_bear": {
+      "current": 20.07574402582476,
+      "year5_equity_per_share": 27.808144388968362,
+      "discount_rate_equity": 0.1075,
+      "discount_rate_operating": 0.0975,
+      "year5_remaining_operating_value_cny_m": 134369.52191467956,
+      "year10_perpetuity_fraction_of_current_value": 0.5507112908675684,
+      "distributions_per_share": [
+        0.695693944634752,
+        0.789868387947608,
+        0.9415669181394476,
+        1.0879334896294777,
+        1.1620420090529069
+      ],
+      "dividend_shortfall_first_five_years_cny_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "year5_excess_common_cash_cny_m": 28021.9762784036,
+      "year5_investments_cny_m": 18953.07475873943,
+      "year5_common_nonlease_debt_cny_m": 39780.015022976004,
+      "year5_normalized_group_revenue_cny_m": 379314.1501156125,
+      "year5_common_nopat_cny_m": 12792.064717942567,
+      "year5_physical_maintenance_cny_m": 11460.8869192627,
+      "year5_physical_growth_capex_cny_m": 3688.553378460242,
+      "year5_lease_cash_cny_m": 9453.312152414017,
+      "year11_common_unlevered_fcf_cny_m": 11572.339845292376
+    },
+    "base": {
+      "current": 25.491880898816255,
+      "year5_equity_per_share": 34.5541473292104,
+      "discount_rate_equity": 0.1,
+      "discount_rate_operating": 0.09,
+      "year5_remaining_operating_value_cny_m": 167201.03278992113,
+      "year10_perpetuity_fraction_of_current_value": 0.5758950652808135,
+      "distributions_per_share": [
+        0.8268847614877288,
+        1.0489491868039038,
+        1.11686039095736,
+        1.1830458074251335,
+        1.241236968985947
+      ],
+      "dividend_shortfall_first_five_years_cny_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "year5_excess_common_cash_cny_m": 29532.739762213314,
+      "year5_investments_cny_m": 18953.07475873943,
+      "year5_common_nonlease_debt_cny_m": 39780.015022976004,
+      "year5_normalized_group_revenue_cny_m": 393149.5975373624,
+      "year5_common_nopat_cny_m": 13488.802333712263,
+      "year5_physical_maintenance_cny_m": 11409.645649700855,
+      "year5_physical_growth_capex_cny_m": 3223.240915759713,
+      "year5_lease_cash_cny_m": 9798.120810899998,
+      "year11_common_unlevered_fcf_cny_m": 12963.483544429728
+    },
+    "bull": {
+      "current": 35.80245176432349,
+      "year5_equity_per_share": 48.69299289638517,
+      "discount_rate_equity": 0.095,
+      "discount_rate_operating": 0.0825,
+      "year5_remaining_operating_value_cny_m": 242197.83981374797,
+      "year10_perpetuity_fraction_of_current_value": 0.6319225808354425,
+      "distributions_per_share": [
+        0.8681960557423505,
+        1.1591431121892404,
+        1.3640273808109489,
+        1.5009779962567176,
+        1.6194917691902406
+      ],
+      "dividend_shortfall_first_five_years_cny_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "year5_excess_common_cash_cny_m": 26513.386334152376,
+      "year5_investments_cny_m": 18953.07475873943,
+      "year5_common_nonlease_debt_cny_m": 39780.015022976004,
+      "year5_normalized_group_revenue_cny_m": 430212.96208155,
+      "year5_common_nopat_cny_m": 16566.167314692597,
+      "year5_physical_maintenance_cny_m": 12152.345709570025,
+      "year5_physical_growth_capex_cny_m": 4126.709909787701,
+      "year5_lease_cash_cny_m": 10560.991094089139,
+      "year11_common_unlevered_fcf_cny_m": 16844.158077494296
+    }
+  },
+  "base_endpoint_values": {
+    "base_low": {
+      "current": 23.3864425583055,
+      "year5_equity_per_share": 32.375476764428434,
+      "discount_rate_equity": 0.1075,
+      "discount_rate_operating": 0.095,
+      "year5_remaining_operating_value_cny_m": 156109.94627002007,
+      "year10_perpetuity_fraction_of_current_value": 0.5535087564736342
+    },
+    "base_high": {
+      "current": 27.640055322064576,
+      "year5_equity_per_share": 37.07025095183674,
+      "discount_rate_equity": 0.095,
+      "discount_rate_operating": 0.085,
+      "year5_remaining_operating_value_cny_m": 180009.90964477413,
+      "year10_perpetuity_fraction_of_current_value": 0.5987804909464861
+    }
+  },
+  "auxiliary_normal_earnings": {
+    "current_per_share": 28.563828885666354,
+    "normalized_common_profit_cny_m": 10152.11497230487,
+    "multiple": 10.714285714285715
+  },
+  "full_option_exercise_current_per_share": 25.49179121838997,
+  "sensitivities_current_per_share": {
+    "maintenance_110pct_of_nonrou_da": 23.01694861290038,
+    "incremental_roic_10pct": 23.93815281865331,
+    "collection_and_capex_above_normal": 24.14308011928111,
+    "debt_interest_350bps": 25.30240365606265,
+    "domestic_gross_margin_50bps_lower": 23.614062978995676,
+    "bridge_repaid_by_september": 25.44991881303924
+  },
+  "conditional_hk_reit": {
+    "weak": {
+      "annual_fcff_hkd": 223.1664,
+      "enterprise_value_hkd": 3467.662523076923,
+      "external_debt_hkd_assumption": 2577.222,
+      "net_cash_price_hkd": 1659.02,
+      "old_investment_removed_cny": 859.3355499999999,
+      "conditional_equity_delta_cny": -1551.0570792307692,
+      "conditional_delta_per_share": -0.304680916225231,
+      "base_assumes_not_closed": true
+    },
+    "central": {
+      "annual_fcff_hkd": 238.1664,
+      "enterprise_value_hkd": 4834.7779199999995,
+      "external_debt_hkd_assumption": 2537.222,
+      "net_cash_price_hkd": 1659.02,
+      "old_investment_removed_cny": 859.3355499999999,
+      "conditional_equity_delta_cny": -284.6532220000005,
+      "conditional_delta_per_share": -0.05591567560391542,
+      "base_assumes_not_closed": true
+    },
+    "strong": {
+      "annual_fcff_hkd": 253.1664,
+      "enterprise_value_hkd": 7377.992228571428,
+      "external_debt_hkd_assumption": 2497.222,
+      "net_cash_price_hkd": 1659.02,
+      "old_investment_removed_cny": 859.3355499999999,
+      "conditional_equity_delta_cny": 2040.2396557142852,
+      "conditional_delta_per_share": 0.40077318620044944,
+      "base_assumes_not_closed": true
+    }
+  },
+  "checks": {
+    "cash_waterfall": "pass",
+    "closed_form_fixture_count": 21,
+    "scenario_order": "pass",
+    "common_share_count": "pass",
+    "year10_to_stable_cash": "pass"
   }
 }

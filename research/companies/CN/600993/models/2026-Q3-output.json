@@ -2,31 +2,177 @@
   "schema": "trading_os_research_result_v1",
   "symbol": "CN:600993",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-30T10:30:00+00:00",
+  "information_cutoff": "2026-12-06T17:54:00+08:00",
   "value_range": {
-    "low": 16.7,
-    "high": 22.2,
+    "low": 10.13,
+    "high": 15.46,
     "currency": "CNY"
   },
-  "valuation_note": "主法为同普通股逐年可实现现金模型，辅法从必要资本/回报出发共用资金桥；核心不是压力包络，不使用证券行情或市场倍数；核心依赖余现每年12%释放，3%条件基准15.28，50%盈利派息且无特别回款为10.17，不把该政策当公司承诺。 COMM24百万元为Q3总净额归属预算而非物流已回款事实；保留H1完整52.343百万元同现金/母RE诊断仅降低约0.004144元。",
+  "valuation_note": "普通股实际现金折现为主，必要经营资本及回报为辅。五年仅按正常利润派息，第六年起低速释放部分留存。以同一期末资本与现金状态分别估计两端后续付款。长期约50%派息且无特别本金释放的条件值为9.82元。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-30T10:30:00+00:00",
+    "model_as_of": "2026-12-06T17:54:00+08:00",
     "base_case_distributions_per_share": [
-      1.1033353925892322,
-      1.387991883229377,
-      1.6458501123507203,
-      1.6309742116277752,
-      1.6564263688081688
+      0.729627747518415,
+      0.7490217794123591,
+      0.7773875397770263,
+      0.8075549404043131,
+      0.8426582472097733
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 18.66562336295998,
-        "high": 23.33198138762779
+        "low": 11.251694868573166,
+        "high": 18.644907706016056
       }
     }
   },
-  "return_model_note": "五年基准分配与同基准第五年后续权益模型，历史已付/应付股息不重复计；股数431.053891百万。"
+  "return_model_note": "按431,053,891股，五年为自信息截止起的完整年度，均采用同一正常分配。第五年末只折算后续普通股可得现金，已付与历史应付股息独立处理。含税前现金股息，无假定注销回购。",
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 3.99,
+    "cyclical_bear": 9.86,
+    "base_low": 10.13,
+    "base_high": 15.46,
+    "bull": 21.74,
+    "horizon_note": "同一普通股开账，四路径联动品牌净贡献、必要资本、融资及母公司付款限制。基准两端共用五年实际分配预算，第六年起按净贡献和留存释放条件推演。"
+  },
+  "decision_profile": {
+    "track": "compounder",
+    "valuation_framework": "dividend_dcf_v1",
+    "industry_topic": "medicines-rd-manufacturing",
+    "business_quality": "B",
+    "capital_allocation": "medium",
+    "predictability": "medium",
+    "downside_risk": "medium",
+    "exposure_tags": [
+      "国内OTC",
+      "连锁药店",
+      "大健康消费",
+      "资本配置"
+    ],
+    "thesis_breakers": [
+      "连续两个完整报告期治痔类收入下降且分部毛利率累计下降超过3个百分点。",
+      "大健康收入连续两年双位数增长而净利率持续低于10%。",
+      "母公司年度实际现金分红连续两年低于当年归母净利润的40%，同期理财余额或非主业资本投入持续增加。",
+      "母公司批准特别分红、注销式回购或可识别的非核心资本返还方案并完成现金支付。"
+    ],
+    "variant_view": "长江和招商证券均看重大健康放量，基准对湿巾的铺货费用、少数权益及母公司留存作扣减，仅将经验证的利润和现金计入普通股分配。",
+    "execution_notes": {
+      "liquidity_tier": "medium",
+      "unlock_or_overhang_note": "11月9日至12月4日20个交易日均额1.87亿元，中位数1.77亿元。中国宝安与华一合计持股30.14%，三季报列示无质押。7月22日10,950股已解禁，期后公告未见新增大额解禁、股东减持计划或可转债。",
+      "southbound_inclusion_risk": "none"
+    }
+  },
+  "capital_return_profile": {
+    "annual_net_buyback_per_share": 0.0,
+    "southbound_dividend_tax_rate": null,
+    "note": "A股普通股现金分红按税前列示。股数与三季报一致，模型采用零净注销回购。"
+  },
+  "diagnostics": {
+    "shares_million": 431.053891,
+    "center_current_value": 12.574945089877408,
+    "center_year_5_terminal": 14.701670442064644,
+    "explicit_years": 120,
+    "center_current_value_180_years": 12.576666335501391,
+    "core_required_return": {
+      "low": 0.095,
+      "high": 0.085
+    },
+    "core_terminal_share_of_present_value": {
+      "low": 0.7057404924011121,
+      "high": 0.802041852931328
+    },
+    "path_values": {
+      "base": 12.574945089877408,
+      "core_low": 10.127501452425335,
+      "core_high": 15.460178907375488,
+      "structural_bear": 3.993786209988526,
+      "cyclical_bear": 9.863801321969614,
+      "bull": 21.737778122785116,
+      "aux_low": 10.168281883676222,
+      "aux_high": 15.50207577079066,
+      "ordinary_only": 9.823809097232438,
+      "old_extra_policy_only": 18.644882308672344,
+      "permanent_tax25": 11.14792900287263,
+      "pool550": 12.488567964999348,
+      "pool850": 12.65054051624097,
+      "pool_high_nci": 12.411765194291343,
+      "loss_10pct": 12.30374105974272,
+      "cd_delay5": 12.582606819813286,
+      "no_capital_return": 12.510717602759309,
+      "logistics_h1_face": 12.569085879738857,
+      "reserve_50pct_higher": 12.540485805069633,
+      "opening_cash_minus100": 12.532622415772853,
+      "capital_requirements_double": 12.293769696246862
+    },
+    "first_five_years": [
+      {
+        "year": 1,
+        "parent_external_revenue": 2050,
+        "parent_ebit": 625.25,
+        "parent_necessary_new_capital": 25.0,
+        "parent_cash": 1523.5783106245085,
+        "parent_reserve": 305.0,
+        "parent_remaining_intragroup_debt": 600.0,
+        "parent_upstream_dividends": 46.858749352644956,
+        "ordinary_recurring_profit_proxy": 634.9373892026811,
+        "external_nci_cash": 27.81412808720271,
+        "common_distribution_per_share": 0.729627747518415
+      },
+      {
+        "year": 2,
+        "parent_external_revenue": 2111.5,
+        "parent_ebit": 644.0074999999999,
+        "parent_necessary_new_capital": 37.3,
+        "parent_cash": 2620.376004477283,
+        "parent_reserve": 311.15,
+        "parent_remaining_intragroup_debt": 500.0,
+        "parent_upstream_dividends": 52.619817601980124,
+        "ordinary_recurring_profit_proxy": 650.1108014495096,
+        "external_nci_cash": 24.518117131741203,
+        "common_distribution_per_share": 0.7490217794123591
+      },
+      {
+        "year": 3,
+        "parent_external_revenue": 2174.8450000000003,
+        "parent_ebit": 663.3277250000001,
+        "parent_necessary_new_capital": 37.669000000000054,
+        "parent_cash": 3729.031869706421,
+        "parent_reserve": 317.4845,
+        "parent_remaining_intragroup_debt": 400.0,
+        "parent_upstream_dividends": 64.52442817581179,
+        "ordinary_recurring_profit_proxy": 667.2926841199352,
+        "external_nci_cash": 27.690351005951502,
+        "common_distribution_per_share": 0.7773875397770263
+      },
+      {
+        "year": 4,
+        "parent_external_revenue": 2240.0903500000004,
+        "parent_ebit": 683.2275567500001,
+        "parent_necessary_new_capital": 38.04907000000003,
+        "parent_cash": 3949.0824989639727,
+        "parent_reserve": 324.00903500000004,
+        "parent_remaining_intragroup_debt": 300.0,
+        "parent_upstream_dividends": 75.69964240242369,
+        "ordinary_recurring_profit_proxy": 688.5482162150556,
+        "external_nci_cash": 31.297974312000257,
+        "common_distribution_per_share": 0.8075549404043131
+      },
+      {
+        "year": 5,
+        "parent_external_revenue": 2307.2930605000006,
+        "parent_ebit": 703.7243834525002,
+        "parent_necessary_new_capital": 38.44054210000004,
+        "parent_cash": 4196.560934963985,
+        "parent_reserve": 330.7293060500001,
+        "parent_remaining_intragroup_debt": 200.0,
+        "parent_upstream_dividends": 86.52688404651737,
+        "ordinary_recurring_profit_proxy": 713.7575106546069,
+        "external_nci_cash": 35.656355105937806,
+        "common_distribution_per_share": 0.8426582472097733
+      }
+    ]
+  }
 }

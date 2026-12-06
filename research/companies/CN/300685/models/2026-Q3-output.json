@@ -1,18 +1,26 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:300685",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-26T08:22:50+00:00",
+  "information_cutoff": "2026-12-06T18:11:00+08:00",
   "value_range": {
-    "low": 15.0,
-    "high": 19.1,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 14.99,
+    "high": 19.07
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 7.49,
+    "cyclical_bear": 13.4,
+    "base_low": 14.99,
+    "base_high": 19.07,
+    "bull": 23.68,
+    "horizon_note": "按注销完成后的普通股数。偏弱先降低订单、毛利并加周转，再恢复；结构性下调长期国内销量和资本效率。基准使用共同前五年分配。"
   },
   "return_model": {
+    "currency": "CNY",
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
-    "currency": "CNY",
-    "model_as_of": "2026-10-26T08:22:50+00:00",
+    "model_as_of": "2026-12-06T18:11:00+08:00",
     "base_case_distributions_per_share": [
       0.4877734768984029,
       0.5216572436832129,
@@ -27,6 +35,44 @@
       }
     }
   },
-  "valuation_note": "当前主方法14.9882668303–19.0747740714元，显示15.0–19.1；同原第五年盈利倍数辅助中点20.4644046668元，商业依据共享，不当独立经营证据。16条其他历史诊断及原50/100/500截点未按新资本重算。",
-  "return_model_note": "资本补证截至2026-11-02，保留原2026-10-26估值时点。五年现金及三档200年条件尾期来自当前同基准。新增回购28,768,252.20元全额影响母集团现金，外部享权379,434,869股；法定登记390,105,169股不视为已注销。必要经营资金持续收益不重复加本金，子公司第八年有成本实现为条件预算。原full_operating_path/actual_first_changed_year是原输出诊断标签，非本次完整经营重新预测。"
+  "return_model_note": "五年共用同一组普通股分配，低高端以9.5%和8.5%分别折现。11月19日完成注销，开账只扣9月底后相同回购计划实际支出一次，法定股数和外部享权股数均为379,434,869。",
+  "valuation_note": "普通股现金以母公司可支付额为主法，分配受法定留存、收款和现金底线约束；第五年尾部保留实业再投入和条件性资金上划。辅助用正常经营盈利倍数核验经济价值。",
+  "base_center": 17.106856538985916,
+  "endpoints": {
+    "low": 18.47655246923153,
+    "high": 22.537490930577707
+  },
+  "scenario_diagnostics": {
+    "structural_bear": {
+      "current": 7.491904335136652,
+      "terminal_y5": 10.166139752608142,
+      "discount_rate": 0.105
+    },
+    "cyclical_bear": {
+      "current": 13.403090489546265,
+      "terminal_y5": 18.680310394014665,
+      "discount_rate": 0.1
+    },
+    "bull": {
+      "current": 23.682958093700357,
+      "terminal_y5": 31.8538822554813,
+      "discount_rate": 0.085
+    }
+  },
+  "checks": {
+    "registered_not_paid": true,
+    "loss_before_reserve": true,
+    "cap_and_conversion": true,
+    "voluntary_distinct": true,
+    "old_receivable_no_profit": true,
+    "no_immediate_loss_tax_refund": true,
+    "zero_dividend_failure": true,
+    "capital_return_shares_and_basis": true,
+    "minority_and_exit_cost": true,
+    "unfunded_exit_failure": true,
+    "external_debt_exit_failure_preserves_shares": true,
+    "redemption_external_debt_failure": true,
+    "actual_cash_function_hand_case": true,
+    "actual_tail_hand_case": true
+  }
 }

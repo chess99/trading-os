@@ -4,14 +4,14 @@ python 2026-Q3.py                 只输出轻量正式字段
 python 2026-Q3.py --details       十年表、情景和灵敏度
 python 2026-Q3.py --check         正式函数手算例及现金守恒
 
-输入：相邻2026-Q3-inputs.json；无下载缓存或历史Git依赖。
+输入：相邻2026-Q3-input.json；无下载缓存或历史Git依赖。
 """
 from __future__ import annotations
 import argparse, copy, json, math
 from pathlib import Path
 
 P = Path(__file__).parent
-DATA = json.loads((P / '2026-Q3-inputs.json').read_text(encoding='utf-8'))
+DATA = json.loads((P / '2026-Q3-input.json').read_text(encoding='utf-8'))
 F = DATA['facts']
 
 
@@ -41,7 +41,7 @@ def simulate(overrides=None):
     if overrides:
         a.update(overrides)
     group_cash = (F['cash_equivalents_q3'] + F['liquid_investments_q3']
-                  - F['paid_october_dividend'] - F['new_buyback_paid_october']
+                  - F['paid_october_dividend'] - F['new_buyback_paid_period_end']
                   - F['debt_and_leases_q3'] - F['minority_equity_q3'] + a['opening_common_cash_adjustment'])
     cash = [a['parent_opening_liquid_cash'], a['domestic_subs_opening_liquid_cash'], 0]
     cash[2] = group_cash - sum(cash)
@@ -209,8 +209,8 @@ def run_all():
         'capex':[x*1.05 for x in DATA['base']['capex']], 'nwc_ratio':.185})
     hi = simulate({'cash_operating_margin':[x+.003 for x in DATA['base']['cash_operating_margin']],
         'capex':[x*.97 for x in DATA['base']['capex']], 'nwc_ratio':.175})
-    low = value(lo,.1025,.015)
-    high = value(hi,.0925,.02)
+    low = value(base,.1025,.015)
+    high = value(base,.0925,.02)
     y5lo = continuation_at_five(base,.1025,.015)
     y5hi = continuation_at_five(base,.0925,.02)
     vr = {'low':round(low['value_per_share'],2),'high':round(high['value_per_share'],2),'currency':'CNY'}
@@ -219,19 +219,20 @@ def run_all():
         base_case_terminal_equity_value_range_per_share={'year_5':{'low':round(y5lo,6),'high':round(y5hi,6)}})
     valuation_note = ('主方法为十年经营、必要资本与母子现金联动的普通股现金折现；国内有限恢复、海外缓慢贡献，'
         '研发持续费用化，收入152至234亿元、正常正常化税前经营利润率9.2%至10%，资本成本9.25%-10.25%，'
-        '十年后增长1.5%-2%且按经营资本配套再投资。核心端点同时改变利润空间、资本支出和占款。'
+        '十年后增长1.5%—2%且按经营资本配套再投资。基准同一前五年现金，两端对剩余权益采用相应的折现和成熟增长。'
         '辅助为第三年成熟现金收益资本化，检验较短成长持续期，未机械平均。已付股息和回购扣除，'
         '专项应付款按政府补助而非借款处理。子公司法定储备与现金地点用注明的预算和敏感性约束。')
     return_note = ('五项为同一基准下未来五个十二个月持续持有人实际现金分红预算，首五年不依赖子公司上划；'
         '先投入、补资并保留营运现金，再按正常利润38%且受母现金/法定利润约束分配。'
         'Y5终值从同一Y5现金、资本和股本状态继续研究Y6-Y10，随后按相容增长与资本回报资本化。'
-        '已付2026中期0.20元及公开市场回购不计D；剩余回购及费用扣现金、按148.31元上限预算股份注销，'
-        '未来完全稀释股数约284.790106百万股，旧员工库存假设全部转授且不收款；未发生H股发行未计入。'
+        '已付2026中期0.20元留在开账调整；截至11月底已执行用于注销的回购168.38万股，'
+        '约1.10亿元现金扣自集团和母公司的开账。旧员工库存假设全部转授且不收款；未发生H股发行未计入。'
         '已分红现金不再留在终值，必要现金不在权益桥重复相加。')
     formal = dict(schema='trading_os_research_result_v1',symbol=DATA['symbol'],report_period=DATA['report_period'],
         information_cutoff=DATA['information_cutoff'],value_range=vr,return_model=rm,
         valuation_note=valuation_note,return_model_note=return_note)
-    details = dict(formal=formal,base=base,core_low=dict(simulation=lo,valuation=low),core_high=dict(simulation=hi,valuation=high),
+    details = dict(formal=formal,base=base,core_low=dict(simulation=base,valuation=low),core_high=dict(simulation=base,valuation=high),
+        operating_low=value(lo,.1025,.015),operating_high=value(hi,.0925,.02),
         base_valuation=value(base),auxiliary_low=auxiliary(base,.1025,.015),auxiliary_high=auxiliary(base,.0925,.02))
     cases = {}
     # Complete alternative business paths: timing, profits, capex and collections
@@ -252,14 +253,20 @@ def run_all():
         'cash_operating_margin':[.098,.105,.11,.112,.115,.115,.115,.115,.115,.115],
         'capex':[1650,1700,1600,1550,1500,1500,1500,1500,1550,1600],
         'nwc_ratio':.175,'overseas_common_profit':[-10,20,60,100,140,160,180,200,220,240]})
-    details['scenarios']={k:dict(valuation=value(v,.105 if k=='structural_adverse' else .0975,
+    details['scenarios']={k:dict(valuation=value(v,{'structural_adverse':.105,'cyclical_weak':.11,'optimistic':.0925}[k],
         .01 if k=='structural_adverse' else .02),simulation=v) for k,v in cases.items()}
+    anchors = {key: round(details['scenarios'][name]['valuation']['value_per_share'], 2) for key,name in (
+        ('structural_bear','structural_adverse'),('cyclical_bear','cyclical_weak'),('bull','optimistic'))}
+    anchors.update(base_low=vr['low'],base_high=vr['high'])
+    order = ('structural_bear','cyclical_bear','base_low','base_high','bull')
+    assert [anchors[key] for key in order] == sorted(anchors.values())
+    formal['scenarios'] = {**anchors,'currency':'CNY','horizon_note':'同一五年基准股息和逐年资金桥，两端分别折算第五年剩余权益；偏弱提高资本成本并保留复苏。'}
     sensitivities={
         'margin_minus_1pp': {'cash_operating_margin':[x-.01 for x in DATA['base']['cash_operating_margin']]},
         'capex_plus_30pct':{'capex':[x*1.30 for x in DATA['base']['capex']]},
         'nwc_plus_3pp':{'nwc_ratio':.21},
-        'parent_cash_minus_300':{'parent_opening_liquid_cash':2550},
-        'group_opening_cash_minus_300':{'opening_common_cash_adjustment':-300,'parent_opening_liquid_cash':2550},
+        'parent_cash_minus_300':{'parent_opening_liquid_cash':DATA['base']['parent_opening_liquid_cash']-300},
+        'group_opening_cash_minus_300':{'opening_common_cash_adjustment':-300,'parent_opening_liquid_cash':DATA['base']['parent_opening_liquid_cash']-300},
         'parent_legal_profit_minus_1000':{'parent_retained_adjustment':-1000},
         'financial_assets_zero_recovery':{'strategic_asset_recovery_ratio':0},
         'overseas_opening_loss_600':{'overseas_opening_retained_loss':-600},

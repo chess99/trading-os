@@ -1,32 +1,300 @@
 {
   "symbol": "CN:300059",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-26T11:15:00+00:00",
-  "valuation_note": "核心持续经营普通股现金折现，10%—11.5%得到6.048813720716—7.821900898803元；非证上划是有条件经济预算，无虚构法人储备。辅助存量客户有序退出6.651952256—7.509394999元，先偿外债、成本及税，非清算底。",
-  "return_model_note": "股本15,824,105,875含条件归属1,906,000股与0.045039认款；五年现金为1.8/2.2/2.7/3.2/3.8十亿元。第五年终值来自此后持续经营实际现金，不复制现值；第六年旧借款及资产本金1.898491收现仅改现金；非证0.2新宣派股利进入母利润，分配后减少权益及收益。非证法律明细不全采用经济能力预算及50%/零上划敏感；客户款、次级债、受控产品第三方请求权不归普通股。 母注册15.824105875为登记生效条件预算；沿已证15.804037675门槛重算各有效路径分红及价值不变。清算费用、税或债权不足时退出不执行，保留现金、待收、未偿债及股份，估值返回不可行。",
+  "information_cutoff": "2026-12-06T17:54:00+08:00",
+  "valuation_note": "主法以正常化经纪、两融、自营和基金渠道现金为基础，在子公司必要资本与法定留存、母公司付款能力约束下折现普通股现金，核心两端采用10.0%—11.5%资本成本。辅助方法按存量客户流失、偿债和有序释放经营资本估值。",
+  "return_model_note": "基准两端共用2027—2031年五笔普通股现金；第五年末终值折现第六年起的普通股现金，不含此前已分配现金。完全摊薄股本158.241亿股，包含未交付的190.6万股限制性股票及对应认款预算。母公司旧借款和资产本金回收只改变现金位置，非证子公司历史留存上划以有利润、现金和审批能力为条件。客户款、次级债和结构化产品第三方请求权不归普通股。",
   "schema": "trading_os_research_result_v1",
   "value_range": {
-    "low": 6.05,
-    "high": 7.82,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 5.97,
+    "high": 7.73
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 2.22,
+    "cyclical_bear": 5.78,
+    "base_low": 5.97,
+    "base_high": 7.73,
+    "bull": 9.6,
+    "horizon_note": "同一人民币普通股和权益起点。当前四情景来自2027—2031年显性分配及其后过渡与稳态现金。结构路径同时压低成交、净佣和代销收入、提高资本与融资成本，周期路径对前三年规模、融资和分配承压后修复，上行路径以更高交易份额、费收入、必要资本及现金上划为条件；基准两端共用五笔现金，仅资本成本不同。"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-26T11:15:00+00:00",
+    "model_as_of": "2026-12-06T17:54:00+08:00",
     "base_case_distributions_per_share": [
-      0.11375050282264368,
-      0.13902839233878672,
-      0.17062575423396553,
-      0.20222311612914431,
-      0.24013995040335886
+      0.11291671726063454,
+      0.1381393561313047,
+      0.16937343819607312,
+      0.20105183311377586,
+      0.2381464100778708
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 9.377964245217948,
-        "high": 11.5766181743766
+        "low": 9.256238339767522,
+        "high": 11.437634392666109
       }
     }
+  },
+  "method_comparison": {
+    "low": 6.45,
+    "high": 7.46
+  },
+  "sensitivities": {
+    "base_mid": 6.76,
+    "funding_plus_100bp": 5.94,
+    "capital_plus_10pct": 6.58,
+    "maturity_payout_delayed_5y": 5.85,
+    "nonsecurities_upstream_50pct": 6.74,
+    "principal_recovery_delayed_5y": 6.74,
+    "brokerage_commission_minus_02bp": 6.3
+  },
+  "liquidity_stress": {
+    "value": null,
+    "reason": "第1年未覆盖必要资本或母公司现金缓冲 1.579 十亿元"
+  },
+  "major_paths": {
+    "structural_bear": {
+      "current_value": 2.216450059181315,
+      "year_5_value": 3.5498517231848328,
+      "year_5_tail_pv_share": 0.8887705397105922,
+      "first_5_years": [
+        {
+          "year": 2027,
+          "group_profit": 8.95745854191777,
+          "securities_required_capital": 87.696,
+          "securities_upstream": 0.8388362796,
+          "parent_cash_after_dividend": 5.148623968414349,
+          "parent_legal_retained": 16.88569159643757,
+          "ordinary_dividend": 0.7165966833534216,
+          "ordinary_dividend_per_share": 0.04528512947360583
+        },
+        {
+          "year": 2028,
+          "group_profit": 9.602836589817894,
+          "securities_required_capital": 89.01143999999998,
+          "securities_upstream": 0.8490216500732973,
+          "parent_cash_after_dividend": 7.274373731892081,
+          "parent_legal_retained": 18.855055654952597,
+          "ordinary_dividend": 0.9602836589817895,
+          "ordinary_dividend_per_share": 0.06068486058974813
+        },
+        {
+          "year": 2029,
+          "group_profit": 9.834163437531053,
+          "securities_required_capital": 90.34661159999997,
+          "securities_upstream": 0.8690385616684103,
+          "parent_cash_after_dividend": 9.259934014703552,
+          "parent_legal_retained": 20.678550850075045,
+          "ordinary_dividend": 1.1800996125037264,
+          "ordinary_dividend_per_share": 0.07457606905728102
+        },
+        {
+          "year": 2030,
+          "group_profit": 10.067489501832753,
+          "securities_required_capital": 91.70181077399997,
+          "securities_upstream": 0.8894355040029127,
+          "parent_cash_after_dividend": 11.094907107871819,
+          "parent_legal_retained": 22.34590019627096,
+          "ordinary_dividend": 1.4094485302565856,
+          "ordinary_dividend_per_share": 0.0890697105662904
+        },
+        {
+          "year": 2031,
+          "group_profit": 9.571649186334575,
+          "securities_required_capital": 93.07733793560995,
+          "securities_upstream": 0.8224870947970712,
+          "parent_cash_after_dividend": 12.893631033020629,
+          "parent_legal_retained": 23.98034768271056,
+          "ordinary_dividend": 1.4357473779501861,
+          "ordinary_dividend_per_share": 0.09073165898229217
+        }
+      ]
+    },
+    "cyclical_bear": {
+      "current_value": 5.7846159706016325,
+      "year_5_value": 9.11062406310686,
+      "year_5_tail_pv_share": 0.9139012203857866,
+      "first_5_years": [
+        {
+          "year": 2027,
+          "group_profit": 9.92211608071777,
+          "securities_required_capital": 83.06688,
+          "securities_upstream": 0,
+          "parent_cash_after_dividend": 4.7058533838459935,
+          "parent_legal_retained": 16.709583437104214,
+          "ordinary_dividend": 0.992211608071777,
+          "ordinary_dividend_per_share": 0.0627025385136825
+        },
+        {
+          "year": 2028,
+          "group_profit": 12.340802497973213,
+          "securities_required_capital": 87.73939200000001,
+          "securities_upstream": 1.8108328422853122,
+          "parent_cash_after_dividend": 7.781628212921172,
+          "parent_legal_retained": 19.745602727088198,
+          "ordinary_dividend": 1.4808962997567856,
+          "ordinary_dividend_per_share": 0.09358483262529267
+        },
+        {
+          "year": 2029,
+          "group_profit": 14.57049821197653,
+          "securities_required_capital": 90.87101337600002,
+          "securities_upstream": 2.1865416641615782,
+          "parent_cash_after_dividend": 10.857953036454909,
+          "parent_legal_retained": 22.728285631832595,
+          "ordinary_dividend": 2.1855747317964793,
+          "ordinary_dividend_per_share": 0.1381167914990634
+        },
+        {
+          "year": 2030,
+          "group_profit": 16.30911378197805,
+          "securities_required_capital": 93.58868480000001,
+          "securities_upstream": 2.467713772551283,
+          "parent_cash_after_dividend": 13.547314374524085,
+          "parent_legal_retained": 25.282163986937906,
+          "ordinary_dividend": 3.1639680737037414,
+          "ordinary_dividend_per_share": 0.19994608849921774
+        },
+        {
+          "year": 2031,
+          "group_profit": 15.825623445139513,
+          "securities_required_capital": 97.33223219200002,
+          "securities_upstream": 2.333695897915784,
+          "parent_cash_after_dividend": 15.679155020302401,
+          "parent_legal_retained": 27.293597249030544,
+          "ordinary_dividend": 3.7506727564980644,
+          "ordinary_dividend_per_share": 0.23702272887491435
+        }
+      ]
+    },
+    "base_low": {
+      "current_value": 5.9738996469508265,
+      "year_5_value": 9.256238339767522,
+      "year_5_tail_pv_share": 0.8990881404076634,
+      "first_5_years": [
+        {
+          "year": 2027,
+          "group_profit": 14.294448711917768,
+          "securities_required_capital": 83.2,
+          "securities_upstream": 2.16796,
+          "parent_cash_after_dividend": 6.66084140292805,
+          "parent_legal_retained": 18.389613206186272,
+          "ordinary_dividend": 1.786806088989721,
+          "ordinary_dividend_per_share": 0.11291671726063454
+        },
+        {
+          "year": 2028,
+          "group_profit": 14.972135595384223,
+          "securities_required_capital": 86.528,
+          "securities_upstream": 2.2679048816,
+          "parent_cash_after_dividend": 9.834625674986176,
+          "parent_legal_retained": 21.443337445137978,
+          "ordinary_dividend": 2.1859317969260963,
+          "ordinary_dividend_per_share": 0.1381393561313047
+        },
+        {
+          "year": 2029,
+          "group_profit": 15.67358607267503,
+          "securities_required_capital": 89.98912000000001,
+          "securities_upstream": 2.3719792942207363,
+          "parent_cash_after_dividend": 12.77767935235083,
+          "parent_legal_retained": 24.256615469667103,
+          "ordinary_dividend": 2.6801832184274303,
+          "ordinary_dividend_per_share": 0.16937343819607312
+        },
+        {
+          "year": 2030,
+          "group_profit": 16.399306667810414,
+          "securities_required_capital": 93.58868480000001,
+          "securities_upstream": 2.480349731191175,
+          "parent_cash_after_dividend": 15.489192321841324,
+          "parent_legal_retained": 26.828680551066455,
+          "ordinary_dividend": 3.1814654935552205,
+          "ordinary_dividend_per_share": 0.20105183311377586
+        },
+        {
+          "year": 2031,
+          "group_profit": 15.90064981782023,
+          "securities_required_capital": 97.33223219200002,
+          "securities_upstream": 2.3432433963631074,
+          "parent_cash_after_dividend": 17.640088096185732,
+          "parent_legal_retained": 28.855485303836044,
+          "ordinary_dividend": 3.7684540068233945,
+          "ordinary_dividend_per_share": 0.2381464100778708
+        }
+      ]
+    },
+    "bull": {
+      "current_value": 9.604014397843137,
+      "year_5_value": 14.065433477798674,
+      "year_5_tail_pv_share": 0.9093621898772511,
+      "first_5_years": [
+        {
+          "year": 2027,
+          "group_profit": 15.88761047191777,
+          "securities_required_capital": 88.19200000000002,
+          "securities_upstream": 2.411892352,
+          "parent_cash_after_dividend": 6.580814377849283,
+          "parent_legal_retained": 18.473800433307506,
+          "ordinary_dividend": 2.2242654660684877,
+          "ordinary_dividend_per_share": 0.1405618417646291
+        },
+        {
+          "year": 2028,
+          "group_profit": 16.893748155651593,
+          "securities_required_capital": 93.48352000000003,
+          "securities_upstream": 2.5596326609459203,
+          "parent_cash_after_dividend": 9.537294703256427,
+          "parent_legal_retained": 21.483303817459856,
+          "ordinary_dividend": 2.8719371864607712,
+          "ordinary_dividend_per_share": 0.18149127724164515
+        },
+        {
+          "year": 2029,
+          "group_profit": 17.99614650615402,
+          "securities_required_capital": 99.09253120000002,
+          "securities_upstream": 2.7247136150361415,
+          "parent_cash_after_dividend": 12.158949448035077,
+          "parent_legal_retained": 24.15688685616548,
+          "ordinary_dividend": 3.599229301230804,
+          "ordinary_dividend_per_share": 0.22745230154944246
+        },
+        {
+          "year": 2030,
+          "group_profit": 19.158884537527477,
+          "securities_required_capital": 105.03808307200003,
+          "securities_upstream": 2.899813996196334,
+          "parent_cash_after_dividend": 14.191453231770625,
+          "parent_legal_retained": 26.240784733066413,
+          "ordinary_dividend": 4.598132289006594,
+          "ordinary_dividend_per_share": 0.2905776999552965
+        },
+        {
+          "year": 2031,
+          "group_profit": 18.895666745145185,
+          "securities_required_capital": 111.34036805632005,
+          "securities_upstream": 3.529314086959085,
+          "parent_cash_after_dividend": 15.998882124234871,
+          "parent_legal_retained": 28.05558142777139,
+          "ordinary_dividend": 5.692144709788155,
+          "ordinary_dividend_per_share": 0.35971351270980767
+        }
+      ]
+    }
+  },
+  "base_high_year_5_tail_pv_share": 0.9186069485719816,
+  "base_year_6": {
+    "year": 2032,
+    "group_profit": 16.452374004077562,
+    "securities_required_capital": 100.25219915776003,
+    "securities_upstream": 3.500410371163726,
+    "parent_cash_after_dividend": 20.555017943173826,
+    "parent_legal_retained": 29.48118671103553,
+    "ordinary_dividend": 6.5401191581153135,
+    "ordinary_dividend_per_share": 0.41330102375312333,
+    "historical_capital_realization": 2.09849091709
   }
 }

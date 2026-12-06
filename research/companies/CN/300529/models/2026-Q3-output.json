@@ -1,32 +1,81 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:300529",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-27T21:33:00+00:00",
+  "information_cutoff": "2026-12-06T18:34:00+08:00",
   "value_range": {
-    "low": 9.36,
-    "high": 15.21,
+    "low": 11.49,
+    "high": 13.54,
     "currency": "CNY"
   },
-  "valuation_note": "以五年实际分配加第五年普通股经营/净现金/投资权益现值为主，展开6—10年及11年稳态；股权成本9.5%—10.5%、远期新增资本回报16%—20%。辅法第三年前瞻NOPAT14—18倍在t2同日权益桥并加前两年分配现值，14.42—17.72元，中枢高28.95%，主法同桥隐含11.62倍；高持久性证据不足，不平均。周期11.64、结构4.52、乐观18.14元不并入核心。",
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 4.52,
+    "cyclical_bear": 10.7,
+    "base_low": 11.49,
+    "base_high": 13.54,
+    "bull": 18.14,
+    "horizon_note": "初始股本、转债付款与母子资金口径相同；偏弱按基准低端资本成本折现，首五年少分随疗程恢复改善。基准同一组五年现金，各自独立第五年末余值。"
+  },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-27T21:33:00+00:00",
+    "model_as_of": "2026-12-06T18:34:00+08:00",
     "base_case_distributions_per_share": [
-      0.5595,
-      0.5825,
-      0.619,
-      0.6562,
-      0.6935
+      0.5594748653850463,
+      0.5824596812339735,
+      0.6189947754995017,
+      0.656155866515453,
+      0.6934818117653813
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 15.13,
-        "high": 17.59
+        "low": 15.127295637657596,
+        "high": 17.59245707976762
       }
     }
   },
-  "return_model_note": "五年分配是母法定利润与真实现金双约束下60%经济净利润预算，先弥亏再提法定公积，不依赖未知子股利。转债剩余面值999829200元按110%首年兑付含末息，外部股份774362581股，未来未假定转股/新增激励。爱多多少数收购是首年预算，未成交路径持续扣少数现金和永久归属。年度分配从余额扣除，第五年经营含6—10年及11年稳态，金融本金另列且不重复资本化利息；终值范围在同一基准第五年状态下改变远期参数。"
+  "return_model_note": "基准两端共用五次可支付普通股现金，按9.5%和10.5%分别折现后续经营净值与分配后现金。转债尚余面值9.998亿元，基准按合同到期现金清偿，未提前计转股。",
+  "valuation_note": "普通股实际现金及第五年普通股剩余权益折现为主，另以第三年前瞻经营利润和母公司金融权益核验。出资、可转债、少数权益和现金分配分别约束。",
+  "scenario_details": {
+    "structural_bear": {
+      "current_value": 4.516293215583082,
+      "terminal_year5_per_share": 6.445298787641775,
+      "terminal_total_pv_fraction": 0.8469271020894954
+    },
+    "cyclical_bear": {
+      "current_value": 10.70043786862603,
+      "terminal_year5_per_share": 14.833438456875179,
+      "terminal_total_pv_fraction": 0.8414511229172312
+    },
+    "base_low": {
+      "current_value": 11.485429452172337,
+      "terminal_year5_per_share": 15.127295637657596,
+      "terminal_total_pv_fraction": 0.7994709099812913
+    },
+    "base_high": {
+      "current_value": 13.540312889805715,
+      "terminal_year5_per_share": 17.59245707976762,
+      "terminal_total_pv_fraction": 0.8253291876117411
+    },
+    "bull": {
+      "current_value": 18.13553690251696,
+      "terminal_year5_per_share": 23.91263368330308,
+      "terminal_total_pv_fraction": 0.8375801911481793
+    }
+  },
+  "checks": {
+    "loss_before_reserve": [
+      0.0,
+      0.30000000000000004,
+      2.7,
+      0.30000000000000004
+    ],
+    "production_full_chain": 110.5398289982676,
+    "auxiliary_hand": [
+      151.2396694214876,
+      184.29752066115702
+    ],
+    "permanent_minority_difference": 0.1931381984588732
+  }
 }

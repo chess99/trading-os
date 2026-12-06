@@ -2,31 +2,470 @@
   "schema": "trading_os_research_result_v1",
   "symbol": "CN:603899",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-03T10:15:00+00:00",
+  "information_cutoff": "2026-12-06T18:22:00+08:00",
   "value_range": {
-    "low": 17.14199985206154,
-    "high": 20.147722981934653,
+    "low": 15.837985179075922,
+    "high": 18.011192420877713,
     "currency": "CNY"
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 9.151992781902852,
+    "cyclical_bear": 15.465728120180215,
+    "base_low": 15.837985179075922,
+    "base_high": 18.011192420877713,
+    "bull": 19.93544999225636,
+    "horizon_note": "四种情景均按各自2027—2031年可付现金与第五年末普通股权益折现。基准两端共享同一组五年现金，按各端普通股成本折现，2032—2036年经营随风险成本及稳态增长过渡。结构受损与周期偏弱分别体现长期账期恶化和两年结算压力。乐观路径承担开店资本，要求毛利和周转改善。分拆发行完成前采用现有持股。"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-11-03T10:15:00+00:00",
+    "model_as_of": "2026-12-06T18:22:00+08:00",
     "base_case_distributions_per_share": [
-      0.9357286550098474,
-      0.9597877041785678,
-      0.9894462185406925,
-      1.0186595266550054,
-      1.0486208060959779
+      0.9354959936475483,
+      0.9597866572024376,
+      0.9894451668531694,
+      1.0186584702348889,
+      1.0486197449219703
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 20.02025597565797,
-        "high": 22.3985371024667
+        "low": 20.020154456677943,
+        "high": 22.39843558348667
       }
     }
   },
-  "valuation_note": "原经营与折现率/价格预算锚为2026-10-31T13:54:27+00:00，无新行情或经营预测。当前完整接口：{\"main_low\":17.14199985206154,\"main_high\":20.147722981934653,\"main_base\":18.4844593188685,\"aux_low\":15.927424387214481,\"aux_high\":17.96693262562145,\"D\":[0.9357286550098474,0.9597877041785678,0.9894462185406925,1.0186595266550054,1.0486208060959779],\"Y5_low\":20.02025597565797,\"Y5_high\":22.3985371024667,\"holder_PV_low\":15.838260343992264,\"holder_PV_high\":18.011472467789524,\"method_midpoint_difference_fraction\":-0.09105366205792187}。不平均主辅或跨海天条件拼值；未选旧诊断保留历史。",
-  "return_model_note": "当前现金/权利事件截止2026-11-03T10:15:00+00:00；原经营与周年预算起点2026-10-31T13:54:27+00:00不变。五笔D及Y5直接绑定同组完整base前五年状态，既有已付D不重复计入。累计成交披露万元两位，新增显示差9,998,000元约±100元；费用0条件，未来500m余款148,606,300；库存不自动注销，员工交付沿旧预算。 全精度取完整作者结果，独立账式用于逐项核对；原经营预算与未选历史诊断保持其原时点。"
+  "valuation_note": "主方法将五年可付普通股现金与付款后第五年末权益折现，基准两端使用10.5%及9.5%普通股成本，第五年末权益的现值占比为76.7%—79.0%。经营资产法把可归属净金融资产计入期初，交叉参考为17.14—20.15元，维持性收益参考为15.93—17.97元。",
+  "return_model_note": "2027—2031年每股现金分配由约70%正常化普通股利润预算，逐年受母体可用现金、法定可分配利润及集团资金约束。第五年同一基准付款后，以第六年起经营现金、剩余普通股金融资产和其他投资计算终值。两端共享五年付款与留存资产。终值随第五年后的业务风险成本及稳态增速变化，再以各端普通股成本折现。采用9.158亿股，员工库存股按交付预算计入完整分母。",
+  "case_bridge": {
+    "base": {
+      "operating_asset_value_per_share": 18.482444934779327,
+      "distributions_per_share": [
+        0.9354959936475483,
+        0.9597866572024376,
+        0.9894451668531694,
+        1.0186584702348889,
+        1.0486197449219703
+      ],
+      "case_terminal_per_share": 21.08723315645882,
+      "holder_cash_value": {
+        "ordinary_equity_discount_rate": 0.1,
+        "dividend_present_value_per_share": 3.733915616238646,
+        "terminal_present_value_per_share": 13.09351271116529,
+        "holder_present_value_per_share": 16.827428327403936,
+        "holder_terminal_pv_fraction": 0.7781053917693496
+      },
+      "near_year_common_profit_budget_100m": [
+        12.238898659777803,
+        12.556688336746804
+      ],
+      "opening_excess_net_financial_assets_100m": 44.869391318520236,
+      "opening_minority_financial_rights_100m": 5.001238208279763,
+      "opening_parent_free_liquidity_proxy_100m": 22.697096,
+      "operating_pv_100m": 124.63485172660955,
+      "other_investments_100m": 0.92362322415,
+      "remaining_employee_buyback_pv_100m": 1.1664899999999998,
+      "group_year5_free_cash_100m": 58.30806414795919,
+      "parent_year5_free_cash_100m": 17.28817369597153,
+      "terminal_pv_fraction_of_operating_asset_valuation": 0.3133436036517972
+    },
+    "core_low": {
+      "operating_asset_value_per_share": 17.13989431937105,
+      "distributions_per_share": [
+        0.9253410893717283,
+        0.9406179995287847,
+        0.9606471894896658,
+        0.979741411804309,
+        0.9992180809144776
+      ],
+      "case_terminal_per_share": 19.474109739278493,
+      "holder_cash_value": {
+        "ordinary_equity_discount_rate": 0.105,
+        "dividend_present_value_per_share": 3.5834311116162505,
+        "terminal_present_value_per_share": 11.820782402130956,
+        "holder_present_value_per_share": 15.404213513747205,
+        "holder_terminal_pv_fraction": 0.7673733158516478
+      },
+      "near_year_common_profit_budget_100m": [
+        12.106044168496753,
+        12.30590879273499
+      ],
+      "opening_excess_net_financial_assets_100m": 44.028113766450296,
+      "opening_minority_financial_rights_100m": 4.842515760349703,
+      "opening_parent_free_liquidity_proxy_100m": 22.697096,
+      "operating_pv_100m": 113.4837089816413,
+      "other_investments_100m": 0.6157488161,
+      "remaining_employee_buyback_pv_100m": 1.1612117647058822,
+      "group_year5_free_cash_100m": 60.473156384532516,
+      "parent_year5_free_cash_100m": 18.81433033406311,
+      "terminal_pv_fraction_of_operating_asset_valuation": 0.2741811228626164
+    },
+    "core_high": {
+      "operating_asset_value_per_share": 20.14580057885412,
+      "distributions_per_share": [
+        0.9456508979233684,
+        0.9791448651441523,
+        1.018820001171526,
+        1.0587568486038064,
+        1.1000387798919775
+      ],
+      "case_terminal_per_share": 23.118025077592584,
+      "holder_cash_value": {
+        "ordinary_equity_discount_rate": 0.095,
+        "dividend_present_value_per_share": 3.891432972556906,
+        "terminal_present_value_per_share": 14.68520909596666,
+        "holder_present_value_per_share": 18.57664206852357,
+        "holder_terminal_pv_fraction": 0.7905201080904397
+      },
+      "near_year_common_profit_budget_100m": [
+        12.371753151058854,
+        12.809947727318619
+      ],
+      "opening_excess_net_financial_assets_100m": 45.71066887059018,
+      "opening_minority_financial_rights_100m": 5.1599606562098215,
+      "opening_parent_free_liquidity_proxy_100m": 22.697096,
+      "operating_pv_100m": 138.7239602963513,
+      "other_investments_100m": 1.2314976322,
+      "remaining_employee_buyback_pv_100m": 1.1718164383561642,
+      "group_year5_free_cash_100m": 55.97085376503956,
+      "parent_year5_free_cash_100m": 15.70331924082553,
+      "terminal_pv_fraction_of_operating_asset_valuation": 0.35782688162460186
+    },
+    "cyclical_weak": {
+      "operating_asset_value_per_share": 17.01287641137957,
+      "distributions_per_share": [
+        0.7667867917616011,
+        0.8020998635392934,
+        0.8820178497693194,
+        0.94311523759667,
+        0.9940195408383486
+      ],
+      "case_terminal_per_share": 19.93056809659501,
+      "holder_cash_value": {
+        "ordinary_equity_discount_rate": 0.103,
+        "dividend_present_value_per_share": 3.257795721605493,
+        "terminal_present_value_per_share": 12.207932398574721,
+        "holder_present_value_per_share": 15.465728120180215,
+        "holder_terminal_pv_fraction": 0.7893538735266781
+      },
+      "near_year_common_profit_budget_100m": [
+        10.031711414856229,
+        10.493704956023084
+      ],
+      "opening_excess_net_financial_assets_100m": 42.94087499041533,
+      "opening_minority_financial_rights_100m": 5.4297545363846735,
+      "opening_parent_free_liquidity_proxy_100m": 22.697096,
+      "operating_pv_100m": 113.1019547719821,
+      "other_investments_100m": 0.92362322415,
+      "remaining_employee_buyback_pv_100m": 1.1633173164097914,
+      "group_year5_free_cash_100m": 56.97966092445176,
+      "parent_year5_free_cash_100m": 15.580267903924286,
+      "terminal_pv_fraction_of_operating_asset_valuation": 0.307492336460406
+    },
+    "structural_adverse": {
+      "operating_asset_value_per_share": 10.713598642393244,
+      "distributions_per_share": [
+        0.7577946950032478,
+        0.6301842739041424,
+        0.5889726332484835,
+        0.5583685321529102,
+        0.5318180646640681
+      ],
+      "case_terminal_per_share": 11.532114503739287,
+      "holder_cash_value": {
+        "ordinary_equity_discount_rate": 0.11,
+        "dividend_present_value_per_share": 2.308244114335408,
+        "terminal_present_value_per_share": 6.843748667567445,
+        "holder_present_value_per_share": 9.151992781902852,
+        "holder_terminal_pv_fraction": 0.7477878130651798
+      },
+      "near_year_common_profit_budget_100m": [
+        9.914069691415706,
+        8.24456920999308
+      ],
+      "opening_excess_net_financial_assets_100m": 42.29803621438036,
+      "opening_minority_financial_rights_100m": 5.572593312419643,
+      "opening_parent_free_liquidity_proxy_100m": 22.697096,
+      "operating_pv_100m": 56.048962719922805,
+      "other_investments_100m": 0.92362322415,
+      "remaining_employee_buyback_pv_100m": 1.1559810810810809,
+      "group_year5_free_cash_100m": 45.736263773419886,
+      "parent_year5_free_cash_100m": 14.363083589762631,
+      "terminal_pv_fraction_of_operating_asset_valuation": 0.20184270162519458
+    },
+    "optimistic": {
+      "operating_asset_value_per_share": 21.487662673537933,
+      "distributions_per_share": [
+        0.9938430189119448,
+        1.087910850236393,
+        1.1804328216371958,
+        1.269517197418958,
+        1.3459924090039923
+      ],
+      "case_terminal_per_share": 25.032361621029327,
+      "holder_cash_value": {
+        "ordinary_equity_discount_rate": 0.1,
+        "dividend_present_value_per_share": 4.392322895231615,
+        "terminal_present_value_per_share": 15.543127097024742,
+        "holder_present_value_per_share": 19.93544999225636,
+        "holder_terminal_pv_fraction": 0.7796727489503497
+      },
+      "near_year_common_profit_budget_100m": [
+        13.002240602618324,
+        14.232910389066115
+      ],
+      "opening_excess_net_financial_assets_100m": 45.51223009455521,
+      "opening_minority_financial_rights_100m": 4.858399432244792,
+      "opening_parent_free_liquidity_proxy_100m": 22.697096,
+      "operating_pv_100m": 151.51365807090983,
+      "other_investments_100m": 0.92362322415,
+      "remaining_employee_buyback_pv_100m": 1.1664899999999998,
+      "group_year5_free_cash_100m": 52.5636403906928,
+      "parent_year5_free_cash_100m": 11.077511062488183,
+      "terminal_pv_fraction_of_operating_asset_valuation": 0.3608261559122741
+    },
+    "funding_stress": {
+      "operating_asset_value_per_share": 17.603707572835905,
+      "distributions_per_share": [
+        0.8590597047580926,
+        0.867312475909426,
+        0.8972135121581711,
+        0.9304217079890771,
+        0.964686668097635
+      ],
+      "case_terminal_per_share": 20.71059299035595,
+      "holder_cash_value": {
+        "ordinary_equity_discount_rate": 0.1,
+        "dividend_present_value_per_share": 3.4063253974013046,
+        "terminal_present_value_per_share": 12.859648800911476,
+        "holder_present_value_per_share": 16.26597419831278,
+        "holder_terminal_pv_fraction": 0.7905858354457103
+      },
+      "near_year_common_profit_budget_100m": [
+        11.238898659777803,
+        11.346867940746804
+      ],
+      "opening_excess_net_financial_assets_100m": 44.869391318520236,
+      "opening_minority_financial_rights_100m": 5.001238208279763,
+      "opening_parent_free_liquidity_proxy_100m": 22.697096,
+      "operating_pv_100m": 121.13287013541445,
+      "other_investments_100m": 0.92362322415,
+      "remaining_employee_buyback_pv_100m": 5.711944545454545,
+      "group_year5_free_cash_100m": 54.858810918863966,
+      "parent_year5_free_cash_100m": 5.1777744801195364,
+      "terminal_pv_fraction_of_operating_asset_valuation": 0.32898500933384284
+    },
+    "tax_renewal_failure": {
+      "operating_asset_value_per_share": 17.50568479710011,
+      "distributions_per_share": [
+        0.9354959936475483,
+        0.8867161809796691,
+        0.9153776153845842,
+        0.9435769390682109,
+        0.9724744974739555
+      ],
+      "case_terminal_per_share": 19.876976674230875,
+      "holder_cash_value": {
+        "ordinary_equity_discount_rate": 0.1,
+        "dividend_present_value_per_share": 3.519316841402815,
+        "terminal_present_value_per_share": 12.342038654979396,
+        "holder_present_value_per_share": 15.86135549638221,
+        "holder_terminal_pv_fraction": 0.7781200451496387
+      },
+      "near_year_common_profit_budget_100m": [
+        12.238898659777803,
+        11.600722560746805
+      ],
+      "opening_excess_net_financial_assets_100m": 44.869391318520236,
+      "opening_minority_financial_rights_100m": 5.001238208279763,
+      "opening_parent_free_liquidity_proxy_100m": 22.697096,
+      "operating_pv_100m": 115.68972754136442,
+      "other_investments_100m": 0.92362322415,
+      "remaining_employee_buyback_pv_100m": 1.1664899999999998,
+      "group_year5_free_cash_100m": 57.13703081821098,
+      "parent_year5_free_cash_100m": 16.117140366223342,
+      "terminal_pv_fraction_of_operating_asset_valuation": 0.30653059075211275
+    },
+    "colipu_margin_minus_50bp": {
+      "operating_asset_value_per_share": 17.843422866105055,
+      "distributions_per_share": [
+        0.8989775132752673,
+        0.9212779196498674,
+        0.9488459197620682,
+        0.9758634453013554,
+        1.003518407084188
+      ],
+      "case_terminal_per_share": 20.278645929144176,
+      "holder_cash_value": {
+        "ordinary_equity_discount_rate": 0.1,
+        "dividend_present_value_per_share": 3.5811548193231166,
+        "terminal_present_value_per_share": 12.591443660172349,
+        "holder_present_value_per_share": 16.172598479495466,
+        "holder_terminal_pv_fraction": 0.778566516452906
+      },
+      "near_year_common_profit_budget_100m": [
+        11.761135009777801,
+        12.052886567821803
+      ],
+      "opening_excess_net_financial_assets_100m": 44.869391318520236,
+      "opening_minority_financial_rights_100m": 5.001238208279763,
+      "opening_parent_free_liquidity_proxy_100m": 22.697096,
+      "operating_pv_100m": 118.78271716368079,
+      "other_investments_100m": 0.92362322415,
+      "remaining_employee_buyback_pv_100m": 1.1664899999999998,
+      "group_year5_free_cash_100m": 57.509270155952564,
+      "parent_year5_free_cash_100m": 19.20577398811605,
+      "terminal_pv_fraction_of_operating_asset_valuation": 0.30914180830108956
+    },
+    "discount_plus_1pp": {
+      "operating_asset_value_per_share": 17.145822649133542,
+      "distributions_per_share": [
+        0.9354959936475483,
+        0.9597866572024376,
+        0.9894451668531694,
+        1.0186584702348889,
+        1.0486197449219703
+      ],
+      "case_terminal_per_share": 19.68237836750817,
+      "holder_cash_value": {
+        "ordinary_equity_discount_rate": 0.11,
+        "dividend_present_value_per_share": 3.638574010524251,
+        "terminal_present_value_per_share": 11.680533581548769,
+        "holder_present_value_per_share": 15.31910759207302,
+        "holder_terminal_pv_fraction": 0.7624813332855592
+      },
+      "near_year_common_profit_budget_100m": [
+        12.238898659777803,
+        12.556688336746804
+      ],
+      "opening_excess_net_financial_assets_100m": 44.869391318520236,
+      "opening_minority_financial_rights_100m": 5.001238208279763,
+      "opening_parent_free_liquidity_proxy_100m": 22.697096,
+      "operating_pv_100m": 112.38361770779477,
+      "other_investments_100m": 0.92362322415,
+      "remaining_employee_buyback_pv_100m": 1.1559810810810809,
+      "group_year5_free_cash_100m": 58.30806414795919,
+      "parent_year5_free_cash_100m": 17.28817369597153,
+      "terminal_pv_fraction_of_operating_asset_valuation": 0.27932382910438425
+    }
+  },
+  "holder_endpoints": {
+    "low": {
+      "terminal_per_share": 20.020154456677943,
+      "year5_operating_equity_100m": 124.11196161040692,
+      "year5_excess_cash_after_paid_dividend_100m": 58.30806414795919,
+      "other_investments_100m": 0.92362322415,
+      "ordinary_equity_discount_rate": 0.105,
+      "dividend_present_value_per_share": 3.6857536954399395,
+      "terminal_present_value_per_share": 12.152231483635983,
+      "holder_present_value_per_share": 15.837985179075922,
+      "holder_terminal_pv_fraction": 0.7672839282417496
+    },
+    "high": {
+      "terminal_per_share": 22.39843558348667,
+      "year5_operating_equity_100m": 145.89215022178473,
+      "year5_excess_cash_after_paid_dividend_100m": 58.30806414795919,
+      "other_investments_100m": 0.92362322415,
+      "ordinary_equity_discount_rate": 0.095,
+      "dividend_present_value_per_share": 3.783086479213308,
+      "terminal_present_value_per_share": 14.228105941664404,
+      "holder_present_value_per_share": 18.011192420877713,
+      "holder_terminal_pv_fraction": 0.7899591325875718
+    }
+  },
+  "operating_asset_reference_range": {
+    "low": 17.13989431937105,
+    "high": 20.14580057885412
+  },
+  "auxiliary_range": {
+    "low": 15.925318854523994,
+    "high": 17.96501022254092
+  },
+  "base_opening_cash_bridge": {
+    "group_financial_assets_q3": 65.6188500323,
+    "cash_ownership_classification": {
+      "colipu_operating_cash_total": 6.24,
+      "colipu_seasonal_cash_total": 5.142710208279763,
+      "colipu_excess_cash_total": 10.0,
+      "colipu_gross_financial_assets_total": 21.382710208279764,
+      "colipu_common_financial_assets": 16.631472000000002,
+      "colipu_nci_financial_assets": 4.751238208279763,
+      "other_nci_financial_assets": 0.25,
+      "group_nci_financial_assets": 5.001238208279763,
+      "remaining_group_assets_after_colipu_and_parent_proxy": 16.539043824020244,
+      "classification": "Same gross cash, required operating/seasonal cash and excess cash in both methods; all seasonal buffer allocated to Colipu; other NCI rights nonnegative."
+    },
+    "known_post_q3_treasury_purchase": 0.34741900000000037,
+    "noncommon_financial_assets_estimate": 5.001238208279763,
+    "common_bank_debt_deducted": 2.9408295055,
+    "operating_cash_already_capitalised": 8.159972000000002,
+    "seasonal_buffer_common": 4.0,
+    "restricted_cash_in_operating_capital": 0.3,
+    "total_required_common_cash": 12.459972000000002,
+    "group_buffer_mobilisation_upper_bound": 12.159972000000002,
+    "opening_excess_net_financial_assets": 44.869391318520236,
+    "other_nonoperating_investments_value": 0.92362322415,
+    "lease_debt_deducted": 0.0,
+    "lease_reason": "Full cash rent expensed in operating earnings every year, so no second lease principal deduction.",
+    "remaining_employee_buyback": 1.2831389999999998,
+    "parent_free_liquidity_proxy": 22.697096
+  },
+  "base_capital_checks": {
+    "core": {
+      "year1_revenue": 85.85,
+      "year5_revenue": 89.3358542585,
+      "year1_nopat": 9.829104849999998,
+      "year5_nopat": 10.199763462437284,
+      "year1_capital": 29.372999999999998,
+      "year5_capital": 30.69762461823,
+      "year1_to_year5_incremental_return": 0.27982162443316855,
+      "five_year_maintenance": 11.385953282821,
+      "five_year_growth_and_upgrade": 1.0839635646250017,
+      "five_year_cash_rent": 1.751685120434,
+      "five_year_research": 8.320504322061499,
+      "capital_caveat": "Forecast not observed ROIC. Colipu needs additional common seasonal reserve outside segment table; fixed capital is not assumed liquid on decline."
+    },
+    "colipu": {
+      "year1_revenue": 163.8,
+      "year5_revenue": 199.09992375000004,
+      "year1_nopat": 3.4398,
+      "year5_nopat": 4.315490847281252,
+      "year1_capital": 14.260000000000002,
+      "year5_capital": 17.789992375000004,
+      "year1_to_year5_incremental_return": 0.24807159740146784,
+      "five_year_maintenance": 0.9050983987500001,
+      "five_year_growth_and_upgrade": 0.8619984750000009,
+      "five_year_cash_rent": 1.176627918375,
+      "five_year_research": 1.6291771177500003,
+      "capital_caveat": "Forecast not observed ROIC. Colipu needs additional common seasonal reserve outside segment table; fixed capital is not assumed liquid on decline."
+    },
+    "retail": {
+      "year1_revenue": 19.224000000000004,
+      "year5_revenue": 26.154039767040015,
+      "year1_nopat": 0.07209000000000007,
+      "year5_nopat": 0.3923105965056002,
+      "year1_capital": 6.756640000000003,
+      "year5_capital": 11.283964257894407,
+      "year1_to_year5_incremental_return": 0.07073065198438652,
+      "five_year_maintenance": 3.9472837899264017,
+      "five_year_growth_and_upgrade": 3.7916159068160056,
+      "five_year_cash_rent": 18.04472589680641,
+      "five_year_research": 0.0,
+      "capital_caveat": "Forecast not observed ROIC. Colipu needs additional common seasonal reserve outside segment table; fixed capital is not assumed liquid on decline."
+    }
+  },
+  "base_segment_operating_values_100m": {
+    "core": 99.19938003601587,
+    "colipu": 27.593532751599348,
+    "retail": -2.1580610610056716
+  },
+  "ipo_sensitivity": {
+    "current_economic_stake": 0.7777777777777778,
+    "stake_at_maximum_initial_issue": 0.5833333333333334,
+    "stake_with_maximum_initial_issue_and_overallotment": 0.5622489959839357,
+    "illustrative_pre_money_equity_100m": 45.0,
+    "value_change_per_share_at_half_fair_issue_price": -0.47772680555909774,
+    "value_change_per_share_at_fair_issue_price": 0.0
+  }
 }
