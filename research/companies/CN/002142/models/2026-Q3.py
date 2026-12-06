@@ -1,404 +1,411 @@
-"""宁波银行普通股股利/权益模型。金额百万元，python 2026-Q3.py 可复算。"""
-
+"""宁波银行普通股现金流估值。python 2026-Q3.py [输入路径] [输出路径]。"""
 import json
+import math
+import sys
 from copy import deepcopy
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-INPUT = json.loads((ROOT / "2026-Q3-input.json").read_text())
+
+PATHS = ("structural_bear", "cyclical_bear", "base_low", "base_high", "bull")
 
 
-def equity_cashflows(book, roes, payouts, discount, terminal_roe, growth):
-    """清洁盈余、期末支付及稳态银行权益公式，共用正式估值计算链。"""
-    start = book
-    rows = []
-    for year, (roe, payout) in enumerate(zip(roes, payouts, strict=True), 1):
-        opening = book
-        earnings = opening * roe
-        dividend = earnings * payout
-        book = opening + earnings - dividend
-        rows.append(
-            {
-                "year": year,
-                "opening_book": opening,
-                "roe": roe,
-                "earnings": earnings,
-                "payout": payout,
-                "dividend": dividend,
-                "book": book,
-            }
-        )
-        assert abs(book - opening - earnings + dividend) < 1e-7
-    terminal = book * (terminal_roe - growth) / (discount - growth)
-    pv_dividends = sum(row["dividend"] / (1 + discount) ** row["year"] for row in rows)
-    value = pv_dividends + terminal / (1 + discount) ** len(rows)
-    residual = start + sum(
-        (row["earnings"] - discount * row["opening_book"]) / (1 + discount) ** row["year"]
-        for row in rows
+def interpolate(start, end, fraction):
+    return start + fraction * (end - start)
+
+
+def opening_state(facts):
+    post_period_payments = (
+        facts["interim_common_dps"] * facts["shares_bn"]
+        + facts["preferred_payment_bn"]
     )
-    residual += (terminal - book) / (1 + discount) ** len(rows)
-    assert abs(value - residual) < 1e-7
+    book = facts["total_equity_bn"] - facts["minority_equity_bn"] - facts["at1_book_bn"]
+    assert math.isclose(book, facts["common_book_bn"], abs_tol=0.00001)
+    assert math.isclose(sum(facts["assets_by_type"].values()), facts["assets_bn"], abs_tol=0.001)
+    assert math.isclose(sum(facts["rwa_by_type"].values()), facts["rwa_bn"], abs_tol=0.001)
+    assets = dict(facts["assets_by_type"])
+    assets["other"] -= post_period_payments
     return {
-        "rows": rows,
-        "terminal_10": terminal,
-        "value": value,
-        "residual_value": residual,
-        "terminal_pv_share": terminal / (1 + discount) ** len(rows) / value,
+        "assets": assets,
+        "deposits": dict(facts["deposits_by_type"]),
+        "wholesale": sum(facts["wholesale_by_type"].values()),
+        "rwa": dict(facts["rwa_by_type"]),
+        "solo_rwa": facts["solo_rwa_bn"],
+        "cet1": facts["cet1_bn"] - post_period_payments,
+        "solo_cet1": facts["solo_cet1_bn"] - post_period_payments,
+        "solo_unallocated": facts["solo_unallocated_bn"] - post_period_payments,
+        "book": book - post_period_payments,
+        "shares": facts["shares_bn"],
     }
 
 
-def run(discount=0.105, terminal_roe=0.115, scenario="base"):
-    p = deepcopy(INPUT)
-    paid = p["paid_interim_dps"] * p["shares_million"] + p["declared_preference_dividend"]
-    book = p["reported_common_equity"] - paid
-    group_cet = p["group_cet1"] - paid
-    bank_cet = p["bank_cet1"] - paid
-    legal_profit = p["bank_retained_profit"] - paid
-    group_rwa = p["group_rwa"]
-    bank_rwa = p["bank_rwa"]
-    roes = p["base_roe"] + [
-        p["base_roe"][-1] + (terminal_roe - p["base_roe"][-1]) * i / 5 for i in range(1, 6)
-    ]
-    payouts = p["base_payout"] + [0.40, 0.47, 0.54, 0.62, 1 - p["steady_growth"] / terminal_roe]
-    growth = p["steady_growth"]
-    if scenario == "cycle":
-        roes[:3] = [0.10, 0.105, 0.122]
-        payouts[:2] = [0.20, 0.25]
-        p["rwa_growth"][:3] = [0.04, 0.04, 0.06]
-    elif scenario == "structural":
-        # 第一年前扣已识别新增信用损失，随后定价、融资和新增贷款经济性永久受损。
-        loss = book * 0.05
-        book -= loss
-        group_cet -= loss
-        bank_cet -= loss * 0.85
-        legal_profit -= loss * 0.85
-        roes = [0.075, 0.08, 0.085, 0.085, 0.085, 0.085, 0.085, 0.085, 0.085, 0.085]
-        terminal_roe = 0.085
-        growth = 0.025
-        discount = 0.115
-        payouts = [0.10, 0.20, 0.30, 0.35, 0.40, 0.45, 0.50, 0.57, 0.63, 1 - growth / terminal_roe]
-        p["rwa_growth"] = [0, 0.02, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025]
-    elif scenario == "strong":
-        roes[:5] = [0.14, 0.14, 0.138, 0.135, 0.132]
-        roes[5:] = [0.13, 0.128, 0.127, 0.126, 0.125]
-        terminal_roe = 0.125
-        discount = 0.10
-        payouts[-1] = 1 - growth / terminal_roe
-        p["rwa_growth"][:5] = [0.085, 0.085, 0.08, 0.07, 0.06]
-    answer = equity_cashflows(book, roes, payouts, discount, terminal_roe, growth)
-    for row, desired_growth, upstream_fraction in zip(
-        answer["rows"], p["rwa_growth"], p["subsidiary_upstream_fraction"], strict=True
-    ):
-        earnings = row["earnings"]
-        cash = row["dividend"]
-        # 子公司实际归母利润的上划预算，仅进入母行，集团不重复计利润。
-        bank_operating = earnings * p["bank_profit_share"]
-        upstream = earnings * (1 - p["bank_profit_share"]) * upstream_fraction
-        bank_profit = bank_operating + upstream
-        group_cet += earnings - cash
-        bank_cet += bank_profit - cash
-        # 资本缓冲是模型经营选择；资本不足时降扩表，无外源普通股增发。
-        allowed_group = group_cet / 0.0925
-        allowed_bank = bank_cet / 0.0875
-        actual_growth = min(
-            desired_growth, allowed_group / group_rwa - 1, allowed_bank / bank_rwa - 1
-        )
-        assert actual_growth >= -1e-10, "初始资本无法在不缩表下支持该情景"
-        reserve = p["bank_general_reserve"] * actual_growth
-        legal_profit += bank_profit - bank_operating * 0.10 - reserve - cash
-        p["bank_general_reserve"] += reserve
-        group_rwa *= 1 + actual_growth
-        bank_rwa *= 1 + actual_growth
-        assert (
-            abs(
-                p["bank_general_reserve"] / bank_rwa
-                - INPUT["bank_general_reserve"] / INPUT["bank_rwa"]
-            )
-            < 1e-12
-        )
-        assert legal_profit >= 0
-        assert bank_cet / bank_rwa >= 0.0875 - 1e-10
-        assert group_cet / group_rwa >= 0.0925 - 1e-10
-        assert (bank_cet + p["other_tier1"]) / bank_rwa >= 0.0875
-        assert (group_cet + p["other_tier1"]) / group_rwa >= 0.0875
-        assert (bank_cet + p["other_tier1"] + p["bank_tier2"]) / bank_rwa >= 0.1075
-        assert (group_cet + p["other_tier1"] + p["group_tier2"]) / group_rwa >= 0.1075
-        row.update(
-            {
-                "dps": cash / p["shares_million"],
-                "bvps": row["book"] / p["shares_million"],
-                "rwa_growth": actual_growth,
-                "group_rwa": group_rwa,
-                "bank_rwa": bank_rwa,
-                "group_cet_ratio": group_cet / group_rwa,
-                "bank_cet_ratio": bank_cet / bank_rwa,
-                "bank_common_profit": bank_profit,
-                "subsidiary_cash_received": upstream,
-                "bank_distributable_profit": legal_profit,
-                "bank_general_reserve": p["bank_general_reserve"],
-                "bank_general_reserve_addition": reserve,
-            }
-        )
-    answer["value_per_share"] = answer["value"] / p["shares_million"]
-    answer["terminal_year5_per_share"] = (
-        sum(r["dividend"] / (1 + discount) ** (r["year"] - 5) for r in answer["rows"][5:])
-        + answer["terminal_10"] / (1 + discount) ** 5
-    ) / p["shares_million"]
-    answer["discount"] = discount
-    answer["terminal_roe"] = terminal_roe
-    answer["steady_growth"] = growth
-    answer["terminal_payout"] = 1 - growth / terminal_roe
-    answer["opening_bvps"] = book / p["shares_million"]
-    return answer
+def per_share_present_value(distributions, terminal, rate):
+    dividend_pv = sum(cash / (1 + rate) ** year for year, cash in enumerate(distributions, 1))
+    terminal_pv = terminal / (1 + rate) ** len(distributions)
+    return dividend_pv + terminal_pv, terminal_pv
 
 
-def policy_value(productive, surplus, roe, payout, growth, cash_yield, discount):
-    """双资本稳态解析解，含所有未来分红、利息及仍留存本金的经济后果。"""
-    surplus_factor = payout * cash_yield / (discount - (1 - payout) * cash_yield)
-    productive_factor = (payout * roe + surplus_factor * ((1 - payout) * roe - growth)) / (
-        discount - growth
+def operating_year(state, facts, assumptions, year):
+    growth = {
+        name: path[year - 1] for name, path in assumptions["asset_growth"].items()
+    }
+    end_assets = {name: val * (1 + growth[name]) for name, val in state["assets"].items()}
+    end_deposits = {
+        name: val * (1 + assumptions["deposit_growth"][name][year - 1])
+        for name, val in state["deposits"].items()
+    }
+    avg_assets = {
+        name: (val + end_assets[name]) / 2 for name, val in state["assets"].items()
+    }
+    avg_deposits = {
+        name: (val + end_deposits[name]) / 2 for name, val in state["deposits"].items()
+    }
+    assets_delta = sum(end_assets.values()) - sum(state["assets"].values())
+    deposits_delta = sum(end_deposits.values()) - sum(state["deposits"].values())
+    # 当年风险资产业务先按年初权益筹资。期末留存及发行抵减批发融资。
+    funding_before_retention = state["wholesale"] + assets_delta - deposits_delta
+    avg_wholesale = (state["wholesale"] + funding_before_retention) / 2
+    share_in_funding = {
+        name: val / sum(facts["wholesale_by_type"].values())
+        for name, val in facts["wholesale_by_type"].items()
+    }
+    trend = (year - 1) / 4
+    rates = {
+        name: interpolate(pair[0], pair[1], trend)
+        for name, pair in assumptions["rates"].items()
+    }
+    asset_interest = sum(
+        avg_assets[name] * rates[name] for name in ("corporate", "retail", "bills", "securities", "other")
     )
-    return productive * productive_factor + surplus * surplus_factor
+    deposit_interest = sum(
+        avg_deposits[name] * (
+            rates[f"{name}_demand_share"] * rates[f"{name}_demand"]
+            + (1 - rates[f"{name}_demand_share"]) * rates[f"{name}_term"]
+        )
+        for name in avg_deposits
+    )
+    wholesale_interest = avg_wholesale * sum(
+        fraction * rates[name] for name, fraction in share_in_funding.items()
+    )
+    net_interest = asset_interest - deposit_interest - wholesale_interest
+    fee = assumptions["fee_year_1_bn"] * (1 + assumptions["fee_growth"]) ** (year - 1)
+    trading_and_other_income = avg_assets["trading"] * rates["trading"] + assumptions["other_income_bn"]
+    revenue = net_interest + fee + trading_and_other_income
+    expenses = revenue * rates["operating_cost_ratio"]
+    loan_impairment = sum(
+        avg_assets[name] * rates[f"{name}_credit_cost"]
+        for name in ("corporate", "retail", "bills")
+    )
+    other_impairment = (
+        avg_assets["securities"] + avg_assets["trading"] + avg_assets["other"]
+    ) * rates["nonloan_credit_cost"]
+    pretax = revenue - expenses - loan_impairment - other_impairment
+    net_income = pretax - max(pretax, 0) * rates["effective_tax"] - assumptions["minority_profit_bn"]
+    at1_coupon = assumptions["at1_coupon_bn"]
+    common_profit = net_income - at1_coupon
+
+    credit_rwa = state["rwa"]["credit"] + sum(
+        (end_assets[name] - state["assets"][name]) * weight
+        for name, weight in assumptions["marginal_credit_weights"].items()
+    )
+    credit_rwa += sum(state["assets"][name] for name in ("corporate", "retail")) * assumptions["credit_rwa_migration"][year - 1]
+    end_rwa = {
+        "credit": credit_rwa,
+        "market": facts["rwa_by_type"]["market"]
+        * end_assets["trading"] / facts["assets_by_type"]["trading"]
+        * rates["market_rwa_scale"],
+        "operational": state["rwa"]["operational"]
+        * (1 + assumptions["op_rwa_scale"] * assets_delta / sum(state["assets"].values())),
+    }
+    solo_rwa = sum(end_rwa.values()) * rates["solo_rwa_share"]
+    average_loans = sum(avg_assets[k] for k in ("corporate", "retail", "bills"))
+    avg_earning_assets = sum(avg_assets[k] for k in ("corporate", "retail", "bills", "securities", "other"))
+    metrics = {
+        "assets_bn": sum(end_assets.values()),
+        "deposits_bn": sum(end_deposits.values()),
+        "average_loans_bn": average_loans,
+        "net_interest_bn": net_interest,
+        "net_interest_margin": net_interest / avg_earning_assets,
+        "deposit_cost": deposit_interest / sum(avg_deposits.values()),
+        "net_fee_bn": fee,
+        "trading_and_other_income_bn": trading_and_other_income,
+        "revenue_bn": revenue,
+        "cost_and_tax_surcharge_bn": expenses,
+        "loan_impairment_bn": loan_impairment,
+        "loan_credit_cost": loan_impairment / average_loans,
+        "other_impairment_bn": other_impairment,
+        "parent_attributable_profit_bn": net_income,
+        "at1_coupon_bn": at1_coupon,
+    }
+    return end_assets, end_deposits, funding_before_retention, end_rwa, solo_rwa, common_profit, metrics
 
 
-def run_policy(discount=0.105, terminal_roe=0.115, terminal_payout=0.50, scenario="base"):
-    initial = run(discount, terminal_roe, scenario)
-    rows = deepcopy(initial["rows"][:5])
-    discount = initial["discount"]
-    if scenario == "structural":
-        terminal_roe = 0.085
-    if scenario == "strong":
-        terminal_roe = 0.125
-    growth = initial["steady_growth"]
-    cash_yield = 0.02
-    productive = rows[-1]["book"]
+def capital_year(state, end_rwa, solo_rwa, common_profit, payout, model, assumptions, dps_ceiling=None):
+    group_rwa = sum(end_rwa.values())
+    # 少数股东及监管扣减项在非并表以外。母行当期留存按其利润分配能力近似。
+    solo_profit = common_profit * assumptions["solo_profit_share"]
+    group_before_dividend = state["cet1"] + common_profit
+    solo_before_dividend = state["solo_cet1"] + solo_profit
+    distributable = state["solo_unallocated"] + solo_profit - max(0.0, solo_rwa - state["solo_rwa"]) * model["general_reserve_proxy"]
+    raised = 0.0
+    issued = 0.0
+    minimum_amounts = {}
+    for scope, rwa in (("group", group_rwa), ("solo", solo_rwa)):
+        at1, tier2 = model["retained_noncommon_capital_bn"][scope]
+        minimum_amounts[scope] = max(
+            rwa * assumptions[f"{scope}_buffer"],
+            rwa * model["regulatory_tier1_floor"] - at1,
+            rwa * model["regulatory_total_floor"] - at1 - tier2,
+        )
+    if min(
+        group_before_dividend / group_rwa - model["group_issue_trigger"],
+        solo_before_dividend / solo_rwa - model["solo_issue_trigger"],
+    ) < 0:
+        raised = max(
+            minimum_amounts["group"] - group_before_dividend,
+            minimum_amounts["solo"] - solo_before_dividend,
+        )
+        issue_price = (state["book"] + common_profit) / state["shares"] * assumptions["issue_pb"]
+        assert raised > 0 and issue_price > 0
+        issued = raised / issue_price
+        group_before_dividend += raised
+        solo_before_dividend += raised
+    group_headroom = group_before_dividend - minimum_amounts["group"]
+    solo_headroom = solo_before_dividend - minimum_amounts["solo"]
+    distribution_budget = common_profit * payout
+    if dps_ceiling is not None:
+        distribution_budget = min(distribution_budget, dps_ceiling * state["shares"])
+    dividend = 0.0 if raised else max(0.0, min(distribution_budget, distributable, group_headroom, solo_headroom))
+    new_state = {
+        "book": state["book"] + common_profit + raised - dividend,
+        "cet1": group_before_dividend - dividend,
+        "solo_cet1": solo_before_dividend - dividend,
+        "solo_unallocated": distributable - dividend,
+        "rwa": end_rwa,
+        "solo_rwa": solo_rwa,
+        "shares": state["shares"] + issued,
+    }
+    assert min(new_state["cet1"] / group_rwa, new_state["solo_cet1"] / solo_rwa) >= model["regulatory_cet1_floor"]
+    for scope, capital, rwa in (("group", new_state["cet1"], group_rwa), ("solo", new_state["solo_cet1"], solo_rwa)):
+        at1, tier2 = model["retained_noncommon_capital_bn"][scope]
+        assert (capital + at1) / rwa >= model["regulatory_tier1_floor"]
+        assert (capital + at1 + tier2) / rwa >= model["regulatory_total_floor"]
+    assert math.isclose(new_state["book"] + dividend, state["book"] + common_profit + raised)
+    assert math.isclose(new_state["cet1"] + dividend, state["cet1"] + common_profit + raised)
+    assert math.isclose(new_state["solo_cet1"] + dividend, state["solo_cet1"] + solo_profit + raised)
+    metrics = {
+        "common_profit_bn": common_profit,
+        "book_bn": new_state["book"],
+        "roe_on_opening_common_book": common_profit / state["book"],
+        "rwa_bn": group_rwa,
+        "solo_rwa_bn": solo_rwa,
+        "cet1_ratio": new_state["cet1"] / group_rwa,
+        "solo_cet1_ratio": new_state["solo_cet1"] / solo_rwa,
+        "cash_payout_ratio": dividend / common_profit if common_profit > 0 else 0.0,
+        "common_dividend_bn": dividend,
+        "dps": dividend / new_state["shares"],
+        "issue_bn": raised,
+        "new_shares_bn": issued,
+        "shares_bn": new_state["shares"],
+        "solo_distributable_before_dividend_bn": distributable,
+    }
+    return new_state, metrics
+
+
+def calculate_path(facts, model, assumptions, dps_budget=None):
+    state = opening_state(facts)
+    yearly = []
+    for year in range(1, 6):
+        assets, deposits, funding, rwa, solo_rwa, profit, operations = operating_year(
+            state, facts, assumptions, year
+        )
+        new_state, capital = capital_year(
+            state, rwa, solo_rwa, profit, assumptions["payout"][year - 1], model, assumptions,
+            dps_ceiling=dps_budget[year - 1] if dps_budget is not None else None,
+        )
+        new_state.update({
+            "assets": assets,
+            "deposits": deposits,
+            "wholesale": funding - (new_state["book"] - state["book"]),
+        })
+        balance_delta = (
+            new_state["wholesale"] - state["wholesale"]
+            + sum(deposits.values()) - sum(state["deposits"].values())
+            + new_state["book"] - state["book"]
+        )
+        assert math.isclose(balance_delta, sum(assets.values()) - sum(state["assets"].values()))
+        assert new_state["wholesale"] > 0
+        yearly.append({"year": year, **operations, **capital})
+        state = new_state
+
+    discount = assumptions["discount_rate"]
+    growth = assumptions["steady_growth"]
+    steady_roe = assumptions["steady_roe"]
+    matched_payout = 1 - growth / steady_roe
+    steady_payout = min(matched_payout, assumptions.get("mature_payout_cap", 1))
+    surplus_yield = assumptions.get("surplus_yield", 0)
+    productive_book = state["book"]
     surplus = 0.0
-    group_rwa = rows[-1]["group_rwa"]
-    bank_rwa = rows[-1]["bank_rwa"]
-    group_cet = rows[-1]["group_cet_ratio"] * group_rwa
-    bank_cet = rows[-1]["bank_cet_ratio"] * bank_rwa
-    legal_profit = rows[-1]["bank_distributable_profit"]
-    general_reserve = rows[-1]["bank_general_reserve"]
-    for offset in range(1, 6):
-        year = offset + 5
-        roe = rows[4]["roe"] + (terminal_roe - rows[4]["roe"]) * offset / 5
-        payout = rows[4]["payout"] + (terminal_payout - rows[4]["payout"]) * offset / 5
-        productive_growth = [0.065, 0.055, 0.045, 0.04, 0.035][offset - 1]
-        if scenario == "structural":
-            productive_growth = 0.025
-        opening = productive + surplus
-        operating_earnings = productive * roe
-        cash_income = surplus * cash_yield
-        earnings = operating_earnings + cash_income
-        dividend = earnings * payout
-        required_retention = productive * productive_growth
-        next_surplus = surplus + earnings - dividend - required_retention
-        assert next_surplus >= -1e-8
-        productive += required_retention
-        surplus = max(0, next_surplus)
-        group_cet += earnings - dividend
-        upstream_fraction = INPUT["subsidiary_upstream_fraction"][year - 1]
-        upstream = earnings * 0.18 * upstream_fraction
-        bank_profit = earnings * 0.82 + upstream
-        bank_cet += bank_profit - dividend
-        reserve = general_reserve * productive_growth
-        general_reserve += reserve
-        legal_profit += bank_profit - earnings * 0.82 * 0.10 - reserve - dividend
-        group_rwa *= 1 + productive_growth
-        bank_rwa *= 1 + productive_growth
-        assert (
-            abs(general_reserve / bank_rwa - INPUT["bank_general_reserve"] / INPUT["bank_rwa"])
-            < 1e-12
+    transition = []
+    mature_solo_share = assumptions["mature_solo_profit_share"]
+    year_5_payout = yearly[-1]["cash_payout_ratio"]
+    for year in range(6, 11):
+        fraction = (year - 5) / 5
+        roe = interpolate(yearly[-1]["roe_on_opening_common_book"], steady_roe, fraction)
+        rwa_growth = interpolate(
+            yearly[-1]["rwa_bn"] / yearly[-2]["rwa_bn"] - 1, growth, fraction
         )
-        assert bank_cet / bank_rwa >= 0.0875 and group_cet / group_rwa >= 0.0925
-        assert legal_profit > 0
-        for capital, rwa, tier2 in [
-            (group_cet, group_rwa, INPUT["group_tier2"]),
-            (bank_cet, bank_rwa, INPUT["bank_tier2"]),
-        ]:
-            assert (capital + INPUT["other_tier1"]) / rwa >= 0.0875
-            assert (capital + INPUT["other_tier1"] + tier2) / rwa >= 0.1075
-        row = {
-            "year": year,
-            "opening_book": opening,
-            "book": productive + surplus,
-            "roe": earnings / opening,
-            "operating_roe": roe,
-            "earnings": earnings,
-            "payout": payout,
-            "dividend": dividend,
-            "productive_book": productive,
-            "surplus": surplus,
-            "cash_income": cash_income,
-            "dps": dividend / INPUT["shares_million"],
-            "bvps": (productive + surplus) / INPUT["shares_million"],
-            "rwa_growth": productive_growth,
-            "group_rwa": group_rwa,
-            "bank_rwa": bank_rwa,
-            "group_cet_ratio": group_cet / group_rwa,
-            "bank_cet_ratio": bank_cet / bank_rwa,
-            "bank_distributable_profit": legal_profit,
-            "bank_common_profit": bank_profit,
-            "bank_general_reserve": general_reserve,
-            "bank_general_reserve_addition": reserve,
-            "subsidiary_cash_received": upstream,
-        }
-        assert abs(row["book"] - opening - earnings + dividend) < 1e-7
-        rows.append(row)
-    # 稳态只需量级不等式。忽略额外资金利息可得到资本和法定利润留存下界。
-    # P、RWA、一般准备此后均按g增长，故同一不等式适用于之后各年。
-    bank_income_share = (
-        INPUT["bank_profit_share"]
-        + (1 - INPUT["bank_profit_share"]) * INPUT["subsidiary_upstream_fraction"][-1]
-    )
-    operating_profit_floor = productive * terminal_roe
-    bank_capital_retention_floor = (bank_income_share - terminal_payout) * operating_profit_floor
-    bank_total_capital_growth_requirement = bank_rwa * growth * 0.1075
-    legal_profit_increase_floor = (
-        bank_income_share - terminal_payout - INPUT["bank_profit_share"] * 0.10
-    ) * operating_profit_floor - general_reserve * growth
-    assert bank_capital_retention_floor >= bank_total_capital_growth_requirement
-    assert legal_profit_increase_floor > 0
-    steady_bank_check = {
-        "income_share_after_subsidiary_remittance": bank_income_share,
-        "annual_retention_floor": bank_capital_retention_floor,
-        "annual_total_capital_growth_requirement": bank_total_capital_growth_requirement,
-        "annual_legal_profit_increase_floor": legal_profit_increase_floor,
-        "basis": (
-            "成熟期忽略额外资金利息的下界；P/RWA/一般准备同比例增长，"
-            "保留现有一级及二级资本正常续作。"
-        ),
-    }
-    terminal = policy_value(
-        productive, surplus, terminal_roe, terminal_payout, growth, cash_yield, discount
-    )
-    value = (
-        sum(r["dividend"] / (1 + discount) ** r["year"] for r in rows)
-        + terminal / (1 + discount) ** 10
-    )
-    residual = (
-        rows[0]["opening_book"]
-        + sum(
-            (r["earnings"] - discount * r["opening_book"]) / (1 + discount) ** r["year"]
-            for r in rows
+        rwa = {key: value * (1 + rwa_growth) for key, value in state["rwa"].items()}
+        payout = interpolate(year_5_payout, steady_payout, fraction)
+        transition_capital = {**assumptions, "solo_profit_share": interpolate(
+            assumptions["solo_profit_share"], mature_solo_share, fraction
+        )}
+        profit = productive_book * roe + surplus * surplus_yield
+        state, capital = capital_year(
+            state, rwa, state["solo_rwa"] * (1 + rwa_growth), profit,
+            payout, model, transition_capital
         )
-        + (terminal - rows[-1]["book"]) / (1 + discount) ** 10
-    )
-    assert abs(value - residual) < 1e-7
-    tv5 = (
-        sum(r["dividend"] / (1 + discount) ** (r["year"] - 5) for r in rows[5:])
-        + terminal / (1 + discount) ** 5
-    )
+        if steady_payout < matched_payout:
+            matched_transition_payout = interpolate(year_5_payout, matched_payout, fraction)
+            productive_book *= 1 + (1 - matched_transition_payout) * roe
+            surplus = state["book"] - productive_book
+            assert surplus >= -1e-8
+        else:
+            productive_book = state["book"]
+        assert capital["issue_bn"] == 0
+        transition.append({"year": year, "rwa_growth": rwa_growth, **capital})
+    steady_profit = productive_book * steady_roe + surplus * surplus_yield
+    stable_cet1 = state["cet1"] + growth * state["book"]
+    stable_solo = state["solo_cet1"] + steady_profit * mature_solo_share - steady_profit * steady_payout
+    assert steady_roe > growth and discount > growth
+    assert transition[-1]["cash_payout_ratio"] >= steady_payout - 1e-9
+    assert stable_cet1 / (sum(state["rwa"].values()) * (1 + growth)) >= assumptions["group_buffer"]
+    assert state["book"] / sum(state["rwa"].values()) >= assumptions["group_buffer"]
+    # 母行利润份额在第五年后提高至可长期承载的水平，检验无限期递推的下界。
+    solo_cet1_increment = stable_solo - state["solo_cet1"]
+    solo_rwa_next = state["solo_rwa"] * (1 + growth)
+    assert stable_solo / solo_rwa_next >= assumptions["solo_buffer"]
+    assert solo_cet1_increment / (state["solo_rwa"] * growth) >= assumptions["solo_buffer"]
+    if steady_payout < matched_payout:
+        # 常态分配低于经济增长匹配比例。额外金融资产的部分收益转为未来普通股股息。
+        surplus_multiple = steady_payout * surplus_yield / (discount - (1 - steady_payout) * surplus_yield)
+        productive_multiple = (
+            steady_payout * steady_roe + surplus_multiple * ((1 - steady_payout) * steady_roe - growth)
+        ) / (discount - growth)
+        terminal_10 = (productive_multiple * productive_book + surplus_multiple * surplus) / state["shares"]
+    else:
+        terminal_10 = steady_profit * steady_payout / (state["shares"] * (discount - growth))
+    dps = [row["dps"] for row in yearly]
+    transition_dps = [row["dps"] for row in transition]
+    year_5_value, _ = per_share_present_value(transition_dps, terminal_10, discount)
+    value, terminal_pv = per_share_present_value(dps, year_5_value, discount)
+    checks = per_share_present_value(dps + transition_dps, terminal_10, discount)
+    assert math.isclose(value, checks[0])
     return {
-        "rows": rows,
-        "value_per_share": value / INPUT["shares_million"],
-        "terminal_year5_per_share": tv5 / INPUT["shares_million"],
-        "terminal_pv_share": terminal / (1 + discount) ** 10 / value,
-        "opening_bvps": initial["opening_bvps"],
-        "discount": discount,
-        "terminal_roe": terminal_roe,
-        "steady_growth": growth,
-        "terminal_payout": terminal_payout,
-        "cash_yield": cash_yield,
-        "terminal_10": terminal,
-        "value": value,
-        "steady_bank_check": steady_bank_check,
+        "value": value, "discount_rate": discount, "terminal_5": year_5_value,
+        "year_5_terminal_pv_share": terminal_pv / value,
+        "terminal_10": terminal_10, "steady_roe": steady_roe, "steady_growth": growth,
+        "steady_payout": steady_payout, "steady_year_11_dps": steady_profit * steady_payout / state["shares"],
+        "years_1_to_5": yearly, "transition_6_to_10": transition,
     }
 
 
-def main():
-    # 正式计算链手算特例，ROE等于资本成本时任何有界留存均应等于初始账面。
-    special = equity_cashflows(100, [0.10] * 10, [0.50] * 10, 0.10, 0.10, 0.05)
-    assert abs(special["value"] - 100) < 1e-10
-    # 无增长全分配，利润10，资本成本10%，价值100。
-    special2 = equity_cashflows(100, [0.10] * 10, [1.0] * 10, 0.10, 0.10, 0)
-    assert abs(special2["value"] - 100) < 1e-10
-    # 稳态手算特例，通过正式双资本终值函数。
-    assert abs(policy_value(100, 20, 0.10, 0.50, 0.05, 0.10, 0.10) - 120) < 1e-9
-    assert abs(policy_value(100, 0, 0.10, 1.0, 0, 0.02, 0.10) - 100) < 1e-9
-    low = run_policy(0.11, 0.11, 0.45)
-    high = run_policy(0.10, 0.12, 0.55)
-    base = run_policy()
-    b = base["opening_bvps"]
-    auxiliary = [b * (0.11 - 0.035) / (0.11 - 0.035), b * (0.12 - 0.035) / (0.10 - 0.035)]
-    output = {
-        "symbol": INPUT["symbol"],
-        "report_period": INPUT["report_period"],
-        "value_range": {
-            "low": round(low["value_per_share"], 1),
-            "high": round(high["value_per_share"], 1),
-            "currency": "CNY",
-        },
+def rounded(value):
+    return round(value, 6)
+
+
+def compact_path(path):
+    return {
+        key: rounded(value) if isinstance(value, float) else [
+            {name: rounded(val) for name, val in row.items()} for row in value
+        ]
+        for key, value in path.items()
+    }
+
+
+def build(data):
+    facts = data["facts"]
+    model = data["model"]
+    paths = {key: calculate_path(facts, model, data["paths"][key]) for key in PATHS}
+    base_keys = ("base_low", "base_high")
+    # 先在各自法定及资本范围内计算股息，再取两条基准路径都可支付的预算。
+    # 向下截到六位小数后把同一组股息带回正式模型，逐年重算留存、融资和终值。
+    shared_dps = [
+        math.floor(min(paths[key]["years_1_to_5"][i]["dps"] for key in base_keys) * 1_000_000) / 1_000_000
+        for i in range(5)
+    ]
+    for key in base_keys:
+        paths[key] = calculate_path(facts, model, data["paths"][key], shared_dps)
+        assert [rounded(row["dps"]) for row in paths[key]["years_1_to_5"]] == shared_dps
+    values = {key: round(paths[key]["value"], 2) for key in PATHS}
+    assert 0 <= values[PATHS[0]] <= values[PATHS[1]] <= values[PATHS[2]] <= values[PATHS[3]] <= values[PATHS[4]]
+    assert any(row["new_shares_bn"] > 0 for row in paths["structural_bear"]["years_1_to_5"])
+    assert all(
+        row["issue_bn"] == 0
+        for key in PATHS[1:] for row in paths[key]["years_1_to_5"]
+    )
+    low = paths["base_low"]
+    high = paths["base_high"]
+    terminal_5 = {"low": rounded(low["terminal_5"]), "high": rounded(high["terminal_5"])}
+    for label, path in zip(("low", "high"), (low, high)):
+        present_value, _ = per_share_present_value(shared_dps, terminal_5[label], path["discount_rate"])
+        assert round(present_value, 2) == values[f"base_{label}"]
+    book_per_share = opening_state(facts)["book"] / facts["shares_bn"]
+    comparables = data["pb_cross_check"]
+    pbs = {
+        key: (item["roe"] - item["growth"]) / (item["discount_rate"] - item["growth"])
+        for key, item in comparables.items()
+    }
+    sensitivities = {}
+    for label, changed_rates, terminal_roe_change in data["sensitivities"]:
+        work = deepcopy(data["paths"]["base_low"])
+        for rate, diff in changed_rates.items():
+            work["rates"][rate] = [p + diff for p in work["rates"][rate]]
+        work["steady_roe"] += terminal_roe_change
+        stressed = calculate_path(facts, model, work, shared_dps)
+        sensitivities[label] = {"value": round(stressed["value"], 2), "delta": round(stressed["value"] - low["value"], 2)}
+
+    limited = deepcopy(data["paths"]["base_low"])
+    limited.update(data["payout_sensitivity"])
+    limited_path = calculate_path(facts, model, limited, shared_dps)
+    sensitivities["长期实际派息停在50%，超出经营需要的留存收益2%"] = {
+        "value": round(limited_path["value"], 2),
+        "delta": round(limited_path["value"] - low["value"], 2),
+    }
+
+    return {
+        "symbol": data["symbol"], "report_period": data["report_period"],
+        "value_range": {"low": values["base_low"], "high": values["base_high"], "currency": "CNY"},
         "return_model": {
-            "schema_version": 1,
-            "method": "annual_common_equity_irr_v1",
-            "currency": "CNY",
-            "model_as_of": INPUT["information_cutoff"],
-            "base_case_distributions_per_share": [round(r["dps"], 6) for r in base["rows"][:5]],
+            "schema_version": 1, "method": "annual_common_equity_irr_v1", "currency": "CNY",
+            "model_as_of": data["information_cutoff"],
+            "base_case_distributions_per_share": shared_dps,
             "base_case_terminal_equity_value_range_per_share": {
-                "year_5": {
-                    "low": round(low["terminal_year5_per_share"], 6),
-                    "high": round(high["terminal_year5_per_share"], 6),
-                }
+                "year_5": terminal_5,
             },
         },
-        "core_low": low,
-        "core_high": high,
-        "base": base,
-        "auxiliary_current_pb_roe": auxiliary,
-        "cycle": run_policy(scenario="cycle"),
-        "structural": run_policy(scenario="structural"),
-        "strong": run_policy(terminal_payout=0.60, scenario="strong"),
-        "discount_plus_1pct": run_policy(0.115),
-        "terminal_roe_minus_1pct": run_policy(0.105, 0.105),
-        "payout_40": run_policy(terminal_payout=0.40),
-        "payout_50": run_policy(terminal_payout=0.50),
-        "payout_60": run_policy(terminal_payout=0.60),
-        "return_model_note": (
-            "未来五年现金按30%-35%普通股利润预算，股数6603590792不变。"
-            "Y5终值从55.6113元权益开始，分开生产性资本与额外留存，"
-            "Y6-10逐步提高派息至45%-55%，生产性资本增速降至3.5%，"
-            "长期ROE11%-12%，多余资金2%税后收益，未假设额外本金一次释放。"
-            "普通和优先股已知分配从起点扣除，已付0.4元不在未来现金重复。"
-            "母行一般准备由前五年余额接续逐年滚动，"
-            "成熟期留存覆盖按3.5%增长所需总资本及法定准备。"
-        ),
-        "tests": (
-            "4 hand-computable cases, clean-surplus reconciliation, "
-            "capital and legal-profit checks passed"
-        ),
+        "scenarios": {"currency": "CNY", **values, "horizon_note": data["horizon_note"]},
+        "valuation_note": data["valuation_note"],
+        "return_model_note": data["return_model_note"],
+        "opening_common_book_bn": rounded(book_per_share * facts["shares_bn"]),
+        "pb_cross_check": {
+            key: {"pb": rounded(pb), "value": round(book_per_share * pb, 2)} for key, pb in pbs.items()
+        },
+        "sensitivities": sensitivities,
+        "paths": {key: compact_path(value) for key, value in paths.items()},
     }
-    (ROOT / "2026-Q3-output.json").write_text(
-        json.dumps(output, ensure_ascii=False, indent=2) + "\n"
-    )
-    print(
-        json.dumps(
-            {
-                key: output[key]
-                for key in ["value_range", "return_model", "auxiliary_current_pb_roe", "tests"]
-            },
-            ensure_ascii=False,
-            indent=2,
-        )
-    )
-    for name in [
-        "base",
-        "core_low",
-        "core_high",
-        "cycle",
-        "structural",
-        "strong",
-        "discount_plus_1pct",
-        "terminal_roe_minus_1pct",
-    ]:
-        r = output[name]
-        print(
-            name,
-            round(r["value_per_share"], 4),
-            round(r["terminal_pv_share"] * 100, 2),
-            round(r["terminal_year5_per_share"], 4),
-        )
+
+
+def verify_hand_example():
+    # 两个年度各收1元，第二年末另收121元，10%折现。
+    total, exit_pv = per_share_present_value([1.0, 1.0], 121.0, 0.10)
+    assert math.isclose(exit_pv, 100.0)
+    assert math.isclose(total, 101.73553719008265)
 
 
 if __name__ == "__main__":
-    main()
+    here = Path(__file__).resolve()
+    source = Path(sys.argv[1]) if len(sys.argv) > 1 else here.with_name(f"{here.stem}-input.json")
+    output = Path(sys.argv[2]) if len(sys.argv) > 2 else here.with_name(f"{here.stem}-output.json")
+    verify_hand_example()
+    result = build(json.loads(source.read_text(encoding="utf-8")))
+    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

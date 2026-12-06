@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "topic": "grid-electrical-equipment",
+  "title": "电网投资与下游负荷",
+  "scopeNote": "中电联工程投资为年初累计，国家能源局用电为单月。10月国家能源局电力统计原表未列同口径电网工程投资。",
+  "checkedOn": "2026-12-06",
+  "reviewAfter": "2026-12-26",
+  "releaseLinks": [
+    "nea-10",
+    "cec-q3",
+    "cec-h1"
+  ],
+  "headlines": [
+    "grid-investment",
+    "grid-investment-yoy",
+    "use-yoy",
+    "data-electricity"
+  ],
+  "series": [
+    {
+      "id": "grid-investment",
+      "label": "电网工程完成投资",
+      "unit": "亿元",
+      "frequency": "ytd",
+      "valueType": "level",
+      "definition": "中电联全国电网工程完成投资、当年累计值。",
+      "interpretation": "工程投资包括土建、线路和设备，各类采购与验收时点不同。",
+      "points": [
+        {
+          "period": "2026-06",
+          "value": 3027,
+          "sourceId": "cec-h1"
+        },
+        {
+          "period": "2026-09",
+          "value": 4594,
+          "sourceId": "cec-q3"
+        }
+      ]
+    },
+    {
+      "id": "grid-investment-yoy",
+      "label": "电网工程完成投资同比",
+      "unit": "%",
+      "frequency": "ytd",
+      "valueType": "change",
+      "definition": "中电联全国累计电网工程完成投资同比。",
+      "interpretation": "新增容量、线路公里、设备交付分别检验投资落实。",
+      "points": [
+        {
+          "period": "2026-06",
+          "value": 4,
+          "sourceId": "cec-h1"
+        },
+        {
+          "period": "2026-09",
+          "value": 4.9,
+          "sourceId": "cec-q3"
+        }
+      ]
+    },
+    {
+      "id": "use-yoy",
+      "label": "全社会用电当月同比",
+      "unit": "%",
+      "frequency": "monthly",
+      "valueType": "change",
+      "definition": "国家能源局全社会用电量当月同比。",
+      "interpretation": "负荷的地域和行业结构决定配网及送出新增需求。",
+      "points": [
+        {
+          "period": "2026-08",
+          "value": 1.7,
+          "sourceId": "nea-08"
+        },
+        {
+          "period": "2026-09",
+          "value": 1.2,
+          "sourceId": "nea-09"
+        },
+        {
+          "period": "2026-10",
+          "value": 1.6,
+          "sourceId": "nea-10"
+        }
+      ]
+    },
+    {
+      "id": "data-electricity",
+      "label": "互联网数据服务用电当月值",
+      "unit": "亿千瓦时",
+      "frequency": "monthly",
+      "valueType": "level",
+      "definition": "国家能源局10月发布的互联网数据服务业当月用电。",
+      "interpretation": "新建数据中心的负荷地理分布和现有容量决定设备用量。",
+      "points": [
+        {
+          "period": "2026-10",
+          "value": 99,
+          "sourceId": "nea-10"
+        }
+      ]
+    },
+    {
+      "id": "charging-electricity",
+      "label": "充换电服务用电当月值",
+      "unit": "亿千瓦时",
+      "frequency": "monthly",
+      "valueType": "level",
+      "definition": "国家能源局10月发布的充换电服务业当月用电。",
+      "interpretation": "观察充电负荷对局部供配电能力的要求。",
+      "points": [
+        {
+          "period": "2026-10",
+          "value": 186,
+          "sourceId": "nea-10"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cec-h1",
+      "title": "中电联2026年上半年全国电力供需形势",
+      "publisher": "中国电力企业联合会",
+      "publishedOn": "2026-07-30",
+      "url": "https://chinapower.org.cn/index.php/detail/460836.html"
+    },
+    {
+      "id": "cec-q3",
+      "title": "中电联2026年三季度全国电力供需形势",
+      "publisher": "中国电力企业联合会",
+      "publishedOn": "2026-10-29",
+      "url": "https://www.chinapower.org.cn/detail/463605.html"
+    },
+    {
+      "id": "nea-08",
+      "title": "8月份全国用电及峰值负荷",
+      "publisher": "国家能源局",
+      "publishedOn": "2026-09-20",
+      "url": "https://www.nea.gov.cn/20260920/bd277235282140f4b43e9e0f5f0af3d9/c.html"
+    },
+    {
+      "id": "nea-09",
+      "title": "前三季度全国用电",
+      "publisher": "国家能源局",
+      "publishedOn": "2026-10-21",
+      "url": "https://www.nea.gov.cn/20261021/bab7b2135e424adeaacf169cb40115ae/c.html"
+    },
+    {
+      "id": "nea-10",
+      "title": "前十个月全国用电",
+      "publisher": "国家能源局",
+      "publishedOn": "2026-11-23",
+      "url": "https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html"
+    }
+  ],
+  "rankings": []
+}

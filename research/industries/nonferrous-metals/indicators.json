@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "topic": "nonferrous-metals",
+  "title": "金属流通价与矿冶利润",
+  "scopeNote": "价格点为各月下旬市场均价，归入所在自然月。利润为按统计局可比口径公布的年初累计同比，不能从两期累计比率差分单月。",
+  "checkedOn": "2026-12-06",
+  "reviewAfter": "2026-12-22",
+  "releaseLinks": [
+    "prices-nov",
+    "profit-10",
+    "prices-oct",
+    "profit-09"
+  ],
+  "headlines": [
+    "copper-physical",
+    "aluminium-physical",
+    "mining-profit-growth",
+    "processing-profit-growth"
+  ],
+  "series": [
+    {
+      "id": "copper-physical",
+      "label": "1号电解铜月下旬流通价",
+      "unit": "元/吨",
+      "frequency": "monthly",
+      "valueType": "level",
+      "definition": "国家统计局每月下旬发布的1号电解铜在流通环节的市场均价。",
+      "interpretation": "按月下旬同一观察窗口比较，与矿产铜的净实现价分列。",
+      "points": [
+        {
+          "period": "2026-10",
+          "value": 110175,
+          "sourceId": "prices-oct"
+        },
+        {
+          "period": "2026-11",
+          "value": 96643.3,
+          "sourceId": "prices-nov"
+        }
+      ]
+    },
+    {
+      "id": "aluminium-physical",
+      "label": "A00铝锭月下旬流通价",
+      "unit": "元/吨",
+      "frequency": "monthly",
+      "valueType": "level",
+      "definition": "国家统计局每月下旬发布的A00铝锭在流通环节的市场均价。",
+      "interpretation": "需结合氧化铝、电力和废铝成本判断吨毛利。",
+      "points": [
+        {
+          "period": "2026-10",
+          "value": 23787.1,
+          "sourceId": "prices-oct"
+        },
+        {
+          "period": "2026-11",
+          "value": 22675,
+          "sourceId": "prices-nov"
+        }
+      ]
+    },
+    {
+      "id": "mining-profit-growth",
+      "label": "有色矿采选利润累计同比",
+      "unit": "%",
+      "frequency": "ytd",
+      "valueType": "change",
+      "definition": "规上工业有色金属矿采选业利润总额累计同比。",
+      "interpretation": "价格和权益产量共同作用，个股仍须扣必要资本。",
+      "points": [
+        {
+          "period": "2026-09",
+          "value": 68,
+          "sourceId": "profit-09"
+        },
+        {
+          "period": "2026-10",
+          "value": 60.2,
+          "sourceId": "profit-10"
+        }
+      ]
+    },
+    {
+      "id": "processing-profit-growth",
+      "label": "有色冶炼及加工利润累计同比",
+      "unit": "%",
+      "frequency": "ytd",
+      "valueType": "change",
+      "definition": "规上工业有色金属冶炼和压延加工业利润总额累计同比。",
+      "interpretation": "需同时观察原料、加工费、联产品和占款。",
+      "points": [
+        {
+          "period": "2026-09",
+          "value": 79.7,
+          "sourceId": "profit-09"
+        },
+        {
+          "period": "2026-10",
+          "value": 71.7,
+          "sourceId": "profit-10"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "prices-oct",
+      "title": "10月下旬流通领域重要生产资料市场价格",
+      "publisher": "国家统计局",
+      "publishedOn": "2026-11-04",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261103_1965738.html"
+    },
+    {
+      "id": "prices-nov",
+      "title": "11月下旬流通领域重要生产资料市场价格",
+      "publisher": "国家统计局",
+      "publishedOn": "2026-12-03",
+      "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261203_1966001.html"
+    },
+    {
+      "id": "profit-09",
+      "title": "1—9月规上工业企业利润原表",
+      "publisher": "国家统计局",
+      "publishedOn": "2026-10-27",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261027_1965697.html"
+    },
+    {
+      "id": "profit-10",
+      "title": "1—10月规上工业企业利润原表",
+      "publisher": "国家统计局",
+      "publishedOn": "2026-11-27",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261127_1965949.html"
+    }
+  ],
+  "rankings": []
+}

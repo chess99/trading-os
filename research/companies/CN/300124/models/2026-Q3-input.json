@@ -1,23 +1,771 @@
 {
   "symbol": "CN:300124",
-  "information_cutoff": "2026-10-26T22:00:00+00:00",
-  "valuation_note": "当前三核心10年现金价值37.2904159587–45.4589518597元，基准41.4158217698，尾值份额76.2255%；成熟盈利辅助26.9718398049–31.1115254187元，不能平均。原16条其他资本/经营压力诊断保留历史。",
-  "return_model_note": "资本补证截至2026-11-02，原2026-10-26估值及十个12个月预算桶不变。三核心完整前十年现金行一致，终端r/g/新增回报不同，D与Y5为同一经营/资本状态。母公司回购17,352,964.94元全扣一次，不乘汽车少数权益；年度享权排除3,985,992库存股，终端仍按原最终全发行授予口径，登记股未注销。母利润、集团及母现金/优先义务全受约束。",
-  "financial_inputs": {
-    "event": {
-      "deduction": "Full listed-parent payment; not multiplied by automotive minority interest",
-      "fees": "Source transaction amount does not state inclusion of fees",
-      "full_treasury_after": "3985992",
-      "full_treasury_before": "3566367",
-      "holder_policy": "Annual distribution excludes treasury; terminal uses original conservative fully reissued shares; registered shares not cancelled",
-      "paid_transaction_oct30": "179221269.54",
-      "paid_transaction_q3": "161868304.60",
-      "post_q3_cash": "17352964.94",
-      "source_ids": [
-        "1225596797",
-        "1225652002"
+  "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-01T16:00:00+08:00",
+  "valuation_note": "主方法为普通股现金分配和独立终值折现。五年接口后显式过渡至第十年，并扣除稳态再投资。正常化盈利倍数是辅助检验。未定价的母公司H股发行另列同时计入净募资和股份的条件检验。",
+  "return_model_note": "五年年度普通股现金分配为税前预测，首年包含已审议每股0.26元中期方案。先经过集团资金、母公司现金、法定利润和库存股调整。第五年终值包括第六至十年分配、第十年末经营价值及当时尚未分配的可实现资产。",
+  "horizon_note": "以9月末财务余额为开账代理，按截止前已披露的证券事项更新，未来五个12个月为分配接口。各路径重算分部收入、毛利和费用、周转、资本付款、激励稀释与上划能力，之后过渡至第十年，再按稳态再投资及普通股归属计价。",
+  "units": "集团财务和模型现金为人民币十亿元，股数为十亿股，每股价值为人民币元。财务时点为2026-09-30，涉及已核期后信息另标。",
+  "sources_and_estimates": {
+    "group_q3": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225623209.PDF，第2–5、7–12页。其他非流动资产扣除H1口径9.24亿元作为长期存款代理。限制或质押款暂留14亿元。非主业投资抵减外部合伙人约13.16亿元与其他少数权益预算1.70亿元。",
+    "group_h1": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225524610.PDF，第28、37、63–70、115–118、134、152–155、168–172页。母公司流动性使用H1现金、短期投资及预计一年内/剩余可动用定存，保守扣除母公司已列有息负债后取21亿元。名义增长、新增资本和现金可实现率均为估计。",
+    "joint_q3": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225622743.PDF，第1、4、8–13页。联合动力股权为20亿股和24.4173116亿股。其他非流动资产的定存约7.5亿元为代理，周转包含应收、存货、预付、合同、其余往来和应付款。 11月20日2026-056进展，已支出约0.649亿元，后续按各路径预算至3–5亿元，假设未来用于员工安排并维持相同登记股口径。",
+    "dividend": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225623208.PDF，第1页，中期每股0.26元、母公司可供分配利润与法定公积。",
+    "equity": "母公司回购完成公告2026-099，第1–3页。9月底同计划累计购回金额按三季报现金与9月底进度公告，11月25日累计付约2亿元；采用11月26日核实的登记股本、库存股。第八期首次授予见https://static.cninfo.com.cn/finalpage/2026-10-14/1225604455.PDF，第1、5–6、8页；存量第六/七期使用2026-09至10月行权及更新披露的保守粗预算，含不确定的取消、行权价差与适用条件。",
+    "base_sales": "2026财年近似年化底数530亿元，工业自动化与数字化275亿元、汽车219亿元、其他34亿元。基于前三季379.56亿元以及期内分部199/155/21亿元和第四季季节交付量级。模型估算，不是已披露的2026年全年数据。",
+    "other": "小额其他少数权益维持0.25亿元/年。全部资本开支由折旧对应维护和增量支出组成，初始固定资本按Q3固定、在建、无形及相关资产粗分，不视为公司披露分部固定资本。初始运营资金不进入可分现金，后续缺口增量另扣。",
+    "operating_cases": "growth 为销量及业务量增速，net_price_change 为名义净价及组合因素，gross_margin 为扣成本后的合成结果。公开资料没有同规格净价和分部周转。量、价和成本差的预测在各路径中用同方向的经营解释约束。"
+  },
+  "financial": {
+    "initial_sales": [
+      27.5,
+      21.9,
+      3.4
+    ],
+    "initial_fixed_capital": [
+      6.05,
+      6.6,
+      1.05
+    ],
+    "depreciation_rate": 0.1,
+    "cash_tax": 0.15,
+    "deposits": [
+      6.11774603506,
+      2.88814033572,
+      3.97137282189,
+      3.38021957769
+    ],
+    "restricted": 1.4,
+    "other_minority_cash": 0.17,
+    "other_minority_annual_nopat": 0.025,
+    "debt": [
+      0.55047696978,
+      1.34337002006,
+      1.07762025839,
+      0.20428499029
+    ],
+    "nonop_investments": [
+      2.3268120991,
+      3.48365106216
+    ],
+    "outside_partnership_claim": 1.316,
+    "operating_floor": 5.0,
+    "group_current_assets": [
+      5.32878475815,
+      13.33346580955,
+      3.25065559237,
+      12.45814369716,
+      0.7071928641,
+      0.07008380242,
+      0.90764778674,
+      0.08852489222
+    ],
+    "group_operating_liabilities": [
+      9.41703644482,
+      15.1703103389,
+      0.00143483149,
+      1.0528197907,
+      1.11630211133,
+      0.69693922849,
+      1.00772690972,
+      2.47789083639
+    ],
+    "joint_held": 2.0,
+    "joint_shares": 2.44173116,
+    "joint_awards": 0.03960375,
+    "joint_strike": 2.857,
+    "joint_liquid": 5.78023215824,
+    "joint_debt": 1.01305748174,
+    "joint_working_capital": -2.29785879884,
+    "buyback_q3": 0.1618683046,
+    "buyback_total_nov": 0.19999965854,
+    "registered_nov": 2.712360503,
+    "treasury_nov": 0.003951967,
+    "parent_cash_after_debt_h1_proxy": 2.1,
+    "parent_distributable_q3": 8.19165228829,
+    "parent_statutory_reserve_q3": 1.3549350945,
+    "parent_floor": 0.4,
+    "interim_dividend": 0.26,
+    "liquid_after_tax_yield": 0.012,
+    "mother_share_operating_profit": 0.26,
+    "initial_plan8_assessment": 4.8,
+    "assessment_adjustment": 0.35,
+    "legacy_awards": [
+      0.008,
+      0.008,
+      0.006
+    ],
+    "legacy_strike": 44.0,
+    "plan8_restricted": 0.0127686,
+    "plan8_grant": 39.41,
+    "plan8_option": 0.0314478,
+    "plan8_strike": 56.3,
+    "plan8_hurdles": [
+      4.9,
+      5.7,
+      6.8,
+      8.3
+    ],
+    "treasury_proposed_cancel": 0.000739967,
+    "joint_buyback_confirmed": 0.06487672827,
+    "group_legacy_provision": 0.6157770512,
+    "joint_legacy_provision": 0.59109205054
+  },
+  "base_endpoint_terms": {
+    "base_low": {
+      "discount": 0.105,
+      "terminal_growth": 0.02,
+      "terminal_roic": 0.145
+    },
+    "base_high": {
+      "discount": 0.095,
+      "terminal_growth": 0.025,
+      "terminal_roic": 0.17
+    }
+  },
+  "auxiliary_multiples": {
+    "low": 11.75,
+    "high": 14.0
+  },
+  "conditional_h_issue": {
+    "new_shares_fraction": 0.08,
+    "offer_fraction_of_model_value": 0.8,
+    "fees": 0.025
+  },
+  "cases": {
+    "structural_bear": {
+      "growth": [
+        [
+          0.057,
+          0.085,
+          0.092
+        ],
+        [
+          0.057,
+          0.063,
+          0.082
+        ],
+        [
+          0.051,
+          0.052,
+          0.071
+        ],
+        [
+          0.051,
+          0.047,
+          0.066
+        ],
+        [
+          0.046,
+          0.041,
+          0.051
+        ]
       ],
-      "treasury_increment": "419625"
+      "year10_growth": [
+        0.025,
+        0.01,
+        0.025
+      ],
+      "gross_margin": [
+        [
+          0.367,
+          0.108,
+          0.249
+        ],
+        [
+          0.355,
+          0.108,
+          0.246
+        ],
+        [
+          0.35,
+          0.112,
+          0.245
+        ],
+        [
+          0.35,
+          0.115,
+          0.247
+        ],
+        [
+          0.35,
+          0.115,
+          0.25
+        ]
+      ],
+      "cash_expense": [
+        0.212,
+        0.134,
+        0.246
+      ],
+      "working_capital": [
+        [
+          0.203,
+          0.075,
+          0.21
+        ],
+        [
+          0.207,
+          0.085,
+          0.21
+        ],
+        [
+          0.21,
+          0.085,
+          0.21
+        ],
+        [
+          0.21,
+          0.085,
+          0.21
+        ],
+        [
+          0.21,
+          0.085,
+          0.21
+        ]
+      ],
+      "fixed_intensity": [
+        0.13,
+        0.27,
+        0.16
+      ],
+      "completion": [
+        [
+          0.23,
+          0.72,
+          0.08
+        ],
+        [
+          0.1,
+          0.49,
+          0.02
+        ]
+      ],
+      "operating_cash_ratio": 0.109,
+      "joint_issue_fraction": 0.35,
+      "legacy_fraction": 0.05,
+      "restricted_fraction": 0.1,
+      "option_fraction": 0.0,
+      "credit_limit": 2.5,
+      "credit_rate": 0.075,
+      "parent_cash_conversion": 0.55,
+      "upstream_share": 0.08,
+      "parent_support": [
+        0.48,
+        0.35,
+        0.25
+      ],
+      "payout": 0.19,
+      "investment_recovery": 0.65,
+      "cash_realization": 0.78,
+      "discount": 0.12,
+      "terminal_growth": 0.01,
+      "terminal_roic": 0.1,
+      "net_price_change": [
+        [
+          -0.035,
+          -0.06,
+          -0.02
+        ],
+        [
+          -0.03,
+          -0.045,
+          -0.02
+        ],
+        [
+          -0.02,
+          -0.04,
+          -0.02
+        ],
+        [
+          -0.02,
+          -0.035,
+          -0.015
+        ],
+        [
+          -0.015,
+          -0.03,
+          -0.01
+        ]
+      ],
+      "joint_buyback_total": 0.3
+    },
+    "cyclical_bear": {
+      "growth": [
+        [
+          0.056,
+          0.058,
+          0.107
+        ],
+        [
+          0.091,
+          0.088,
+          0.141
+        ],
+        [
+          0.13,
+          0.128,
+          0.16
+        ],
+        [
+          0.114,
+          0.112,
+          0.14
+        ],
+        [
+          0.095,
+          0.105,
+          0.12
+        ]
+      ],
+      "year10_growth": [
+        0.046,
+        0.033,
+        0.06
+      ],
+      "gross_margin": [
+        [
+          0.373,
+          0.115,
+          0.26
+        ],
+        [
+          0.384,
+          0.12,
+          0.27
+        ],
+        [
+          0.395,
+          0.133,
+          0.275
+        ],
+        [
+          0.398,
+          0.142,
+          0.279
+        ],
+        [
+          0.4,
+          0.149,
+          0.284
+        ]
+      ],
+      "cash_expense": [
+        0.195,
+        0.119,
+        0.223
+      ],
+      "working_capital": [
+        [
+          0.195,
+          0.024,
+          0.18
+        ],
+        [
+          0.19,
+          0.01,
+          0.17
+        ],
+        [
+          0.183,
+          -0.015,
+          0.165
+        ],
+        [
+          0.177,
+          -0.03,
+          0.16
+        ],
+        [
+          0.173,
+          -0.035,
+          0.15
+        ]
+      ],
+      "fixed_intensity": [
+        0.15,
+        0.25,
+        0.22
+      ],
+      "completion": [
+        [
+          0.28,
+          0.62,
+          0.1
+        ],
+        [
+          0.25,
+          0.5,
+          0.08
+        ]
+      ],
+      "operating_cash_ratio": 0.105,
+      "joint_issue_fraction": 0.7,
+      "legacy_fraction": 0.4,
+      "restricted_fraction": 0.5,
+      "option_fraction": 0.0,
+      "credit_limit": 3.0,
+      "credit_rate": 0.065,
+      "parent_cash_conversion": 0.68,
+      "upstream_share": 0.17,
+      "parent_support": [
+        0.4,
+        0.35,
+        0.2
+      ],
+      "payout": 0.3,
+      "investment_recovery": 0.74,
+      "cash_realization": 0.89,
+      "discount": 0.11,
+      "terminal_growth": 0.019,
+      "terminal_roic": 0.14,
+      "net_price_change": [
+        [
+          -0.015,
+          -0.045,
+          -0.015
+        ],
+        [
+          -0.01,
+          -0.035,
+          -0.01
+        ],
+        [
+          0,
+          -0.025,
+          0
+        ],
+        [
+          0.005,
+          -0.02,
+          0
+        ],
+        [
+          0.005,
+          -0.018,
+          0
+        ]
+      ],
+      "joint_buyback_total": 0.35
+    },
+    "base": {
+      "growth": [
+        [
+          0.149,
+          0.124,
+          0.16
+        ],
+        [
+          0.134,
+          0.119,
+          0.16
+        ],
+        [
+          0.119,
+          0.109,
+          0.14
+        ],
+        [
+          0.1,
+          0.1,
+          0.12
+        ],
+        [
+          0.085,
+          0.091,
+          0.1
+        ]
+      ],
+      "year10_growth": [
+        0.045,
+        0.032,
+        0.06
+      ],
+      "gross_margin": [
+        [
+          0.399,
+          0.123,
+          0.272
+        ],
+        [
+          0.4,
+          0.134,
+          0.28
+        ],
+        [
+          0.402,
+          0.143,
+          0.286
+        ],
+        [
+          0.401,
+          0.151,
+          0.289
+        ],
+        [
+          0.4,
+          0.155,
+          0.29
+        ]
+      ],
+      "cash_expense": [
+        0.193,
+        0.116,
+        0.219
+      ],
+      "working_capital": [
+        [
+          0.18,
+          -0.038,
+          0.16
+        ],
+        [
+          0.176,
+          -0.038,
+          0.16
+        ],
+        [
+          0.173,
+          -0.042,
+          0.16
+        ],
+        [
+          0.171,
+          -0.043,
+          0.155
+        ],
+        [
+          0.17,
+          -0.045,
+          0.15
+        ]
+      ],
+      "fixed_intensity": [
+        0.16,
+        0.25,
+        0.22
+      ],
+      "completion": [
+        [
+          0.33,
+          0.6,
+          0.12
+        ],
+        [
+          0.31,
+          0.51,
+          0.1
+        ]
+      ],
+      "operating_cash_ratio": 0.103,
+      "joint_issue_fraction": 1.0,
+      "legacy_fraction": 0.8,
+      "restricted_fraction": 0.75,
+      "option_fraction": 0.15,
+      "credit_limit": 3.5,
+      "credit_rate": 0.055,
+      "parent_cash_conversion": 0.78,
+      "upstream_share": 0.24,
+      "parent_support": [
+        0.28,
+        0.22,
+        0.12
+      ],
+      "payout": 0.36,
+      "investment_recovery": 0.83,
+      "cash_realization": 0.93,
+      "net_price_change": [
+        [
+          0.005,
+          -0.035,
+          0
+        ],
+        [
+          0.01,
+          -0.026,
+          0
+        ],
+        [
+          0.005,
+          -0.022,
+          0
+        ],
+        [
+          0.005,
+          -0.018,
+          0
+        ],
+        [
+          0,
+          -0.015,
+          0
+        ]
+      ],
+      "joint_buyback_total": 0.4
+    },
+    "bull": {
+      "growth": [
+        [
+          0.182,
+          0.149,
+          0.234
+        ],
+        [
+          0.172,
+          0.161,
+          0.214
+        ],
+        [
+          0.158,
+          0.14,
+          0.184
+        ],
+        [
+          0.134,
+          0.121,
+          0.154
+        ],
+        [
+          0.114,
+          0.104,
+          0.13
+        ]
+      ],
+      "year10_growth": [
+        0.055,
+        0.036,
+        0.07
+      ],
+      "gross_margin": [
+        [
+          0.407,
+          0.135,
+          0.28
+        ],
+        [
+          0.414,
+          0.151,
+          0.298
+        ],
+        [
+          0.419,
+          0.163,
+          0.306
+        ],
+        [
+          0.42,
+          0.172,
+          0.312
+        ],
+        [
+          0.419,
+          0.178,
+          0.317
+        ]
+      ],
+      "cash_expense": [
+        0.194,
+        0.12,
+        0.226
+      ],
+      "working_capital": [
+        [
+          0.172,
+          -0.045,
+          0.15
+        ],
+        [
+          0.168,
+          -0.046,
+          0.148
+        ],
+        [
+          0.163,
+          -0.049,
+          0.145
+        ],
+        [
+          0.16,
+          -0.05,
+          0.145
+        ],
+        [
+          0.16,
+          -0.05,
+          0.14
+        ]
+      ],
+      "fixed_intensity": [
+        0.17,
+        0.26,
+        0.23
+      ],
+      "completion": [
+        [
+          0.38,
+          0.72,
+          0.15
+        ],
+        [
+          0.35,
+          0.66,
+          0.15
+        ],
+        [
+          0.1,
+          0.12,
+          0.08
+        ]
+      ],
+      "operating_cash_ratio": 0.1,
+      "joint_issue_fraction": 1.0,
+      "legacy_fraction": 1.0,
+      "restricted_fraction": 0.9,
+      "option_fraction": 0.75,
+      "credit_limit": 4.0,
+      "credit_rate": 0.05,
+      "parent_cash_conversion": 0.82,
+      "upstream_share": 0.3,
+      "parent_support": [
+        0.37,
+        0.3,
+        0.18
+      ],
+      "payout": 0.41,
+      "investment_recovery": 0.9,
+      "cash_realization": 0.96,
+      "discount": 0.094,
+      "terminal_growth": 0.028,
+      "terminal_roic": 0.19,
+      "net_price_change": [
+        [
+          0.015,
+          -0.025,
+          0.005
+        ],
+        [
+          0.015,
+          -0.018,
+          0.005
+        ],
+        [
+          0.01,
+          -0.013,
+          0.005
+        ],
+        [
+          0.01,
+          -0.01,
+          0.005
+        ],
+        [
+          0.005,
+          -0.008,
+          0
+        ]
+      ],
+      "joint_buyback_total": 0.5
     }
   }
 }

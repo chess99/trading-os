@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "topic": "banking",
+  "title": "银行信贷、息差与资本",
+  "scopeNote": "金融监管总局商业银行法人口径，人民银行信贷口径包含相应金融机构。监管比率只填季末，前述季度累计监管息差和资本利润率按年化原值列示。",
+  "checkedOn": "2026-12-06",
+  "reviewAfter": "2027-01-20",
+  "releaseLinks": [
+    "nfra-q3",
+    "pboc-credit-10",
+    "pboc-alloc-q3",
+    "nfra-h1"
+  ],
+  "headlines": [
+    "sector-nim",
+    "npl-ratio",
+    "sector-cet1",
+    "housing-loan-yoy"
+  ],
+  "series": [
+    {
+      "id": "sector-nim",
+      "label": "商业银行净息差",
+      "unit": "%",
+      "frequency": "ytd",
+      "valueType": "level",
+      "definition": "商业银行法人口径，年初至期末累计的年化净息差。",
+      "interpretation": "与新贷款定价、存量资产重定价及存款成本合看，累计水平持平也可能含单季变化。",
+      "points": [
+        {
+          "period": "2026-03",
+          "value": 1.4,
+          "sourceId": "nim-q1"
+        },
+        {
+          "period": "2026-06",
+          "value": 1.41,
+          "sourceId": "nim-h1"
+        },
+        {
+          "period": "2026-09",
+          "value": 1.41,
+          "sourceId": "nim-q3"
+        }
+      ]
+    },
+    {
+      "id": "npl-ratio",
+      "label": "商业银行期末不良贷款率",
+      "unit": "%",
+      "frequency": "monthly",
+      "valueType": "share",
+      "definition": "商业银行法人口径，季末不良贷款余额占贷款总额。",
+      "interpretation": "新不良流入和核销、转让、回收及贷款分母同时改变不良率。",
+      "points": [
+        {
+          "period": "2026-03",
+          "value": 1.51,
+          "sourceId": "nfra-q1"
+        },
+        {
+          "period": "2026-06",
+          "value": 1.52,
+          "sourceId": "nfra-h1"
+        },
+        {
+          "period": "2026-09",
+          "value": 1.54,
+          "sourceId": "nfra-q3"
+        }
+      ]
+    },
+    {
+      "id": "provision-coverage",
+      "label": "商业银行期末拨备覆盖率",
+      "unit": "%",
+      "frequency": "monthly",
+      "valueType": "level",
+      "definition": "商业银行法人口径，季末贷款损失准备余额除以不良贷款余额。",
+      "interpretation": "覆盖比率随不良分母变化；贷款拨备率与实际回收验证准备是否充足。",
+      "points": [
+        {
+          "period": "2026-03",
+          "value": 203.14,
+          "sourceId": "nfra-q1"
+        },
+        {
+          "period": "2026-06",
+          "value": 202.87,
+          "sourceId": "nfra-h1"
+        },
+        {
+          "period": "2026-09",
+          "value": 199.49,
+          "sourceId": "nfra-q3"
+        }
+      ]
+    },
+    {
+      "id": "sector-cet1",
+      "label": "商业银行期末核心一级资本充足率",
+      "unit": "%",
+      "frequency": "monthly",
+      "valueType": "level",
+      "definition": "商业银行法人口径，不含外国银行分行，季度末核心一级资本净额除以风险加权资产。",
+      "interpretation": "盈利留存、权益融资、监管扣减和风险资产扩张共同决定缓冲，集团数据须另核母行。",
+      "points": [
+        {
+          "period": "2026-03",
+          "value": 10.71,
+          "sourceId": "nfra-q1"
+        },
+        {
+          "period": "2026-06",
+          "value": 10.72,
+          "sourceId": "nfra-h1"
+        },
+        {
+          "period": "2026-09",
+          "value": 10.79,
+          "sourceId": "nfra-q3"
+        }
+      ]
+    },
+    {
+      "id": "sector-roe",
+      "label": "商业银行平均资本利润率",
+      "unit": "%",
+      "frequency": "ytd",
+      "valueType": "level",
+      "definition": "商业银行法人口径，年初至期末年化平均资本利润率。",
+      "interpretation": "与不良和息差共同判断资产扩张的回报；与上市公司普通股加权ROE分别阅读。",
+      "points": [
+        {
+          "period": "2026-03",
+          "value": 7.97,
+          "sourceId": "nfra-q1"
+        },
+        {
+          "period": "2026-06",
+          "value": 7.72,
+          "sourceId": "nfra-h1"
+        },
+        {
+          "period": "2026-09",
+          "value": 7.65,
+          "sourceId": "nfra-q3"
+        }
+      ]
+    },
+    {
+      "id": "rmb-loan-yoy",
+      "label": "金融机构人民币各项贷款余额同比",
+      "unit": "%",
+      "frequency": "monthly",
+      "valueType": "change",
+      "definition": "人民银行各项人民币贷款余额同比，期末时点。",
+      "interpretation": "反映金融机构信贷盘子变化，须与对公、个人结构及社会融资中债券替代合看。",
+      "points": [
+        {
+          "period": "2026-06",
+          "value": 5.2,
+          "sourceId": "pboc-alloc-h1"
+        },
+        {
+          "period": "2026-09",
+          "value": 4.8,
+          "sourceId": "pboc-alloc-q3"
+        },
+        {
+          "period": "2026-10",
+          "value": 4.7,
+          "sourceId": "pboc-credit-10"
+        }
+      ]
+    },
+    {
+      "id": "housing-loan-yoy",
+      "label": "人民币个人住房贷款余额同比",
+      "unit": "%",
+      "frequency": "monthly",
+      "valueType": "change",
+      "definition": "人民银行贷款投向报告的季末人民币个人住房贷款余额同比。",
+      "interpretation": "存量变化包括新发、正常还本、提前偿还和其他调整，宜与住房交易和新发贷款单列。",
+      "points": [
+        {
+          "period": "2026-06",
+          "value": -3.8,
+          "sourceId": "pboc-alloc-h1"
+        },
+        {
+          "period": "2026-09",
+          "value": -4.1,
+          "sourceId": "pboc-alloc-q3"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "nfra-q1",
+      "title": "2026年一季度银行业保险业主要监管指标数据情况",
+      "publisher": "国家金融监督管理总局",
+      "publishedOn": "2026-05-15",
+      "url": "https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1258013&itemId=915"
+    },
+    {
+      "id": "nfra-h1",
+      "title": "2026年二季度银行业保险业主要监管指标数据情况",
+      "publisher": "国家金融监督管理总局",
+      "publishedOn": "2026-08-14",
+      "url": "https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1268038&itemId=954"
+    },
+    {
+      "id": "nfra-q3",
+      "title": "2026年三季度银行业保险业主要监管指标数据情况",
+      "publisher": "国家金融监督管理总局",
+      "publishedOn": "2026-11-20",
+      "url": "https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1279786&itemId=915"
+    },
+    {
+      "id": "nim-q1",
+      "title": "一季度净息差下探至1.40%",
+      "publisher": "经济参考报引述国家金融监督管理总局监管表",
+      "publishedOn": "2026-05-23",
+      "url": "https://www.jjckb.cn/20260523/0b2a68f3d8c64c919c7c048c9b4c57ce/c.html"
+    },
+    {
+      "id": "nim-h1",
+      "title": "2026年二季度商业银行净息差及监管指标",
+      "publisher": "新华财经引述国家金融监督管理总局监管表",
+      "publishedOn": "2026-08-17",
+      "url": "https://www.cnfin.com/yw-lb/detail/20260817/4456279_1.html"
+    },
+    {
+      "id": "nim-q3",
+      "title": "2026年前三季商业银行净息差及监管指标",
+      "publisher": "第一财经引述国家金融监督管理总局监管表",
+      "publishedOn": "2026-11-22",
+      "url": "https://www.yicai.com/news/103449309.html"
+    },
+    {
+      "id": "pboc-alloc-h1",
+      "title": "2026年二季度金融机构贷款投向统计报告",
+      "publisher": "中国人民银行，中房网转载",
+      "publishedOn": "2026-07-31",
+      "url": "https://www.fangchan.com/data/142/2026-07-31/7488801793242370620.html"
+    },
+    {
+      "id": "pboc-alloc-q3",
+      "title": "2026年三季度金融机构贷款投向统计报告",
+      "publisher": "中国人民银行，上海市金融办转载",
+      "publishedOn": "2026-10-29",
+      "url": "https://jrj.sh.gov.cn/SCDT197/20261029/ef0635afddcd4b73a684a2c1e10ec846.html"
+    },
+    {
+      "id": "pboc-credit-10",
+      "title": "2026年10月金融统计数据报告",
+      "publisher": "中国人民银行，上海市金融办转载",
+      "publishedOn": "2026-11-16",
+      "url": "https://jrj.sh.gov.cn/SCGK194/20261116/00d09e641a1148d5bdee81e3f0f483de.html"
+    }
+  ],
+  "rankings": []
+}
