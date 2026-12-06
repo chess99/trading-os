@@ -1,14 +1,215 @@
-"""重算当前采用的普通股模型；完整轨迹通过 --full-output 另存工作目录。"""
-import importlib.util
+"""安杰思普通股估值。金额为人民币百万元，股数为百万股。
+
+运行 python 2026-Q3.py > 2026-Q3-output.json。
+"""
+
+import json
+import math
+from copy import deepcopy
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[5]
-spec = importlib.util.spec_from_file_location("research_model_io", ROOT / "research/model_io.py")
-model_io = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(model_io)
 
-SELECTORS = {'low': {'path': ['results', 'core_low', 'pv_explicit'], 'round': 2}, 'high': {'path': ['results', 'core_high', 'pv_explicit'], 'round': 1}, 'distributions': {'path': ['results', 'base', 'rows'], 'column': 'holder_per_share', 'take': 5, 'round_items': [6, 6, 6, 6, 5]}, 'terminal_low': {'path': ['terminal_same_base_y5', 'core_low', 'pv_explicit'], 'round': 2}, 'terminal_high': {'path': ['terminal_same_base_y5', 'core_high', 'pv_explicit'], 'round': 2}}
-METADATA = {'symbol': 'CN:688581', 'report_period': '2026-Q3', 'information_cutoff': '2026-10-29T00:55:00+00:00', 'valuation_note': '主法为地区销售及资本支出驱动的长期实际普通股现金现值，9.5%—10.5%资本成本，五年同一状态后增长衰减至Y20零增长。辅法从历史正常化母公司经营EBIT195—225百万元及十五年18%竞争衰减出发，19.40—25.65元；同一普通股现金桥，不平均。项目失败退出、法律利润、税亏、借款及金融本金均实际滚动；未来同比例资本返还是有成本和程序条件的预算，非现有授权。 设备退出按自身费用、外债、内部借款、股权顺序结算；未收借款面额与减值准备分别留账，母公司历史投资成本单独计提，不自动豁免债权。', 'return_model_note': '五年分配为预算的实际普通股现金而非FCF或回购。第五年终值38.57—48.75元从完全同一基准Y5全状态续算，非当前价值复制。完全稀释分母80.740656百万当前所有权单位；新回购52.5百万元用于激励，前三年SBC各17.5，现金只扣一次，未假设库存注销。母公司金融现金与法定利润、独立子公司亏损/法储/上划、少数权益、债务及内部贷款全部约束分配；未来同比例资本返还需新决议和债权人程序。 子股利在预算中已拨入受限清算账户，母应收与子应付抵销；集团现金不把应收重复计入，翌年实际转账清算。法储按先弥亏后当年正盈利的10%计提。'}
+CASE_NAMES = ('structural_bear', 'cyclical_bear', 'base_low', 'base_high', 'bull')
 
-if __name__ == "__main__":
-    raise SystemExit(model_io.main(__file__, SELECTORS, METADATA, source_file='stdout.json'))
+
+def present_value(dividends, exit_value, rate):
+    return sum(payment / (1 + rate) ** year for year, payment in enumerate(dividends, 1)) + (
+        exit_value / (1 + rate) ** len(dividends)
+    )
+
+
+def cash_bridge(facts):
+    financial_assets = sum(facts['financial_assets'].values())
+    deductions = {
+        'margin_collateral': facts['cash_excluded_from_cashflow_cash'],
+        'interest_bearing_debt': facts['short_term_bank_debt'] + facts['lease_debt'],
+        'derivative_liability': facts['derivative_liability'],
+        'minority_equity': facts['minority_equity'],
+        'post_q3_buyback_paid': facts['post_q3_buyback_paid'],
+        'operating_cash_floor': facts['operating_cash_floor'],
+    }
+    net = financial_assets - sum(deductions.values())
+    restricted = facts['ipo_cash_proxy_before_buyback'] - facts['post_q3_buyback_paid']
+    assert 0 <= restricted < net
+    return {
+        'gross_financial_assets': financial_assets,
+        'deductions': deductions,
+        'net_cash_allocated': net,
+        'ipo_cash_after_buyback': restricted,
+        'other_net_cash': net - restricted,
+    }
+
+
+def operating_value(last_profit, rate, growth, reinvestment_return):
+    next_profit = last_profit * (1 + growth)
+    reinvestment = next_profit * growth / reinvestment_return
+    assert rate > growth and reinvestment_return > growth
+    return (next_profit - reinvestment) / (rate - growth)
+
+
+def model_case(data, case, dividends):
+    facts = data['facts']
+    bridge = cash_bridge(facts)
+    restricted = bridge['ipo_cash_after_buyback']
+    ordinary_cash = bridge['other_net_cash']
+    shares = facts['fully_diluted_million_shares']
+    opening = data['forecast_opening']
+    sales_domestic, sales_export = opening['domestic'], opening['export']
+    working_capital = opening['normalized_working_capital']
+    invested = opening['operating_invested_capital']
+    parent_reserve = facts['parent_retained_earnings_h1']
+    years = []
+    for i, dividend_per_share in enumerate(dividends):
+        opening_cash = restricted + ordinary_cash
+        sales_domestic *= (1 + case['domestic_unit_growth'][i]) * (1 + case['domestic_net_price_mix'][i])
+        sales_export *= (1 + case['export_unit_growth'][i]) * (1 + case['export_net_price_mix'][i])
+        revenue = sales_domestic + sales_export + opening['other_revenue'] + case['equipment_revenue'][i]
+        operating_common_profit = revenue * case['after_tax_common_operating_margin'][i]
+        capex = sum(case[key][i] for key in ('maintenance_capex', 'thai_capex', 'equipment_capex', 'other_growth_capex'))
+        depreciation = case['depreciation'][i]
+        next_working_capital = revenue * case['operating_working_capital_ratio']
+        working_capital_investment = next_working_capital - working_capital
+        common_free_cash = operating_common_profit + depreciation - capex - working_capital_investment
+        interest_after_tax = opening_cash * case['retained_cash_yield']
+        other_buyback = case['remaining_buyback'][i]
+        reserved_project_payments = case['thai_capex'][i] + other_buyback
+        dividend = dividend_per_share * shares
+        assert reserved_project_payments <= restricted
+        restricted -= reserved_project_payments
+        parent_reserve += operating_common_profit * case['parent_profit_retention_fraction']
+        parent_cash_after_commitments = ordinary_cash + common_free_cash + interest_after_tax + case['thai_capex'][i]
+        liquidity_cap = max(0, parent_cash_after_commitments * case['parent_cash_availability_fraction'])
+        assert dividend <= min(parent_reserve, liquidity_cap, case['annual_payout_budget'][i])
+        ordinary_cash = parent_cash_after_commitments - dividend
+        parent_reserve -= dividend
+        assert math.isclose(
+            restricted + ordinary_cash, opening_cash + common_free_cash + interest_after_tax - other_buyback - dividend,
+            abs_tol=1e-8,
+        )
+        working_capital = next_working_capital
+        invested += capex - depreciation + working_capital_investment
+        years.append({
+            'year': 2027 + i,
+            'domestic_revenue': sales_domestic,
+            'export_revenue': sales_export,
+            'revenue': revenue,
+            'common_operating_profit': operating_common_profit,
+            'common_profit_including_cash_yield': operating_common_profit + interest_after_tax,
+            'capex': capex,
+            'depreciation': depreciation,
+            'working_capital_investment': working_capital_investment,
+            'common_free_cash_before_cash_yield': common_free_cash,
+            'cash_distributed': dividend,
+            'remaining_ipo_cash': restricted,
+            'remaining_other_net_cash': ordinary_cash,
+            'modeled_parent_earnings_available_after_dividend': parent_reserve,
+            'operating_invested_capital': invested,
+        })
+
+    discounted_ipo_cash = restricted * case['terminal_ipo_cash_recovery_fraction']
+    rate = case['equity_discount_rate']
+    supported_ordinary_cash = min(parent_reserve, ordinary_cash * case['parent_cash_availability_fraction'])
+    recoverable_ordinary_cash = (
+        supported_ordinary_cash / (1 + rate) ** case['supported_cash_release_years']
+        + (ordinary_cash - supported_ordinary_cash) / (1 + rate) ** case['other_cash_release_years']
+    )
+    terminal_net_cash = recoverable_ordinary_cash + discounted_ipo_cash
+    terminal_operating_equity = operating_value(
+        operating_common_profit, case['equity_discount_rate'], case['terminal_growth'], case['terminal_incremental_return']
+    )
+    exit_value = (terminal_operating_equity + terminal_net_cash) / shares
+    matrix_exit = (operating_common_profit * case['normalized_earnings_multiple'] + terminal_net_cash) / shares
+    value = present_value(dividends, exit_value, rate)
+    invested_change = years[-1]['operating_invested_capital'] - years[0]['operating_invested_capital']
+    profit_change = years[-1]['common_operating_profit'] - years[0]['common_operating_profit']
+    return {
+        'equity_discount_rate': rate,
+        'distributions_per_share': dividends,
+        'year_5_equity_per_share': exit_value,
+        'year_5_operating_equity': terminal_operating_equity,
+        'year_5_net_cash_recognised': terminal_net_cash,
+        'year_5_ordinary_cash_supported_by_parent_budget': supported_ordinary_cash,
+        'year_5_discounted_ordinary_cash': recoverable_ordinary_cash,
+        'year_5_discounted_ipo_cash': discounted_ipo_cash,
+        'year_5_terminal_share_of_present_value': (exit_value / (1 + rate) ** 5) / value,
+        'present_value_per_share': value,
+        'matrix_present_value_per_share': present_value(dividends, matrix_exit, rate),
+        'y1_to_y5_incremental_operating_return': profit_change / invested_change if invested_change > 0 else None,
+        'opening_to_y5_incremental_operating_return': (
+            (operating_common_profit - opening['normalized_common_operating_profit'])
+            / (invested - opening['operating_invested_capital'])
+        ),
+        'years': years,
+    }
+
+
+def calculate(data):
+    results = {
+        name: model_case(data, data['cases'][name], data['base_distributions_per_share'] if name.startswith('base') else data['cases'][name]['distributions_per_share'])
+        for name in CASE_NAMES
+    }
+    values = {name: round(results[name]['present_value_per_share'], 2) for name in CASE_NAMES}
+    assert list(values.values()) == sorted(values.values()) and values['structural_bear'] >= 0
+    for name in ('base_low', 'base_high'):
+        case = results[name]
+        assert math.isclose(
+            case['present_value_per_share'],
+            present_value(data['base_distributions_per_share'], case['year_5_equity_per_share'], case['equity_discount_rate']),
+        )
+    lower_terminal = round(results['base_low']['year_5_equity_per_share'], 6)
+    upper_terminal = round(results['base_high']['year_5_equity_per_share'], 6)
+    assert lower_terminal <= upper_terminal
+    sensitivity = {}
+    for change, field, delta in (
+        ('export_net_price_three_points_below_each_year', 'export_net_price_mix', -0.03),
+        ('common_operating_margin_three_points_lower', 'after_tax_common_operating_margin', -0.03),
+    ):
+        case = deepcopy(data['cases']['base_low'])
+        case[field] = [value + delta for value in case[field]]
+        sensitivity[change] = round(model_case(data, case, data['base_distributions_per_share'])['present_value_per_share'], 2)
+    case = deepcopy(data['cases']['base_low'])
+    case['equipment_capex'][1] += 50
+    sensitivity['equipment_capex_extra_50m_in_y2_no_extra_revenue'] = round(
+        model_case(data, case, data['base_distributions_per_share'])['present_value_per_share'], 2
+    )
+    case = deepcopy(data['cases']['base_low'])
+    case['terminal_ipo_cash_recovery_fraction'] = 0
+    sensitivity['remaining_ipo_cash_has_no_y5_value'] = round(
+        model_case(data, case, data['base_distributions_per_share'])['present_value_per_share'], 2
+    )
+    case = {**data['cases']['base_low'], **data['slow_export_counterfactual']}
+    slow_export = model_case(data, case, data['base_distributions_per_share'])
+    return {
+        'symbol': data['symbol'],
+        'report_period': data['report_period'],
+        'information_cutoff': data['information_cutoff'],
+        'value_range': {'low': values['base_low'], 'high': values['base_high'], 'currency': 'CNY'},
+        'return_model': {
+            'schema_version': 1,
+            'method': 'annual_common_equity_irr_v1',
+            'currency': 'CNY',
+            'model_as_of': data['information_cutoff'],
+            'base_case_distributions_per_share': data['base_distributions_per_share'],
+            'base_case_terminal_equity_value_range_per_share': {'year_5': {'low': lower_terminal, 'high': upper_terminal}},
+        },
+        'scenarios': {'currency': 'CNY', **values, 'horizon_note': data['horizon_note']},
+        'return_model_note': data['return_model_note'],
+        'cash_bridge_cny_mn': cash_bridge(data['facts']),
+        'operating_case_summary_cny_mn': results,
+        'base_low_sensitivity_cny_per_share': sensitivity,
+        'same_cash_bridge_slow_export_and_terminal_return': {
+            'present_value_per_share': slow_export['present_value_per_share'],
+            'year_1_export_revenue': slow_export['years'][0]['export_revenue'],
+            'year_5_export_revenue': slow_export['years'][-1]['export_revenue'],
+            'year_5_common_operating_profit': slow_export['years'][-1]['common_operating_profit'],
+            'year_5_equity_per_share': slow_export['year_5_equity_per_share'],
+        },
+    }
+
+
+if __name__ == '__main__':
+    # 一个直观现金流与永续特例复用正式估值公式、检查期末现金分配只计一次。
+    assert math.isclose(present_value([1.0] * 5, 10.0, 0.10), 10.0)
+    assert math.isclose(operating_value(10.0, 0.10, 0.0, 0.25), 100.0)
+    inputs = Path(__file__).with_name('2026-Q3-input.json')
+    print(json.dumps(calculate(json.loads(inputs.read_text())), ensure_ascii=False, indent=2))

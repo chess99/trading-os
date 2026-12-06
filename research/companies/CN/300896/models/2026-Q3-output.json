@@ -1,32 +1,282 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:300896",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-28T13:35:00+00:00",
   "value_range": {
-    "low": 26.5,
-    "high": 34.0,
+    "low": 32.18,
+    "high": 46.72,
     "currency": "CNY"
   },
-  "valuation_note": "主法逐主体收入、利润、资本、补亏储备与现金分配折现；核心两端资本成本11%/10%、成熟名义增长1%/2%、税后留存收益1%/2%、经营盈利中心的97%/103%。未来五年净新增经营资本8.345亿元，成熟母公司EBIT率Y1—Y5从54%降至51%，Y6—Y10再降4个百分点；Y6起普通股分配正常可归属收入85%加超额现金12%。精确当前端点26.5257/34.0204元，TV5为34.8751/45.1494元，终值现值占78.0%/82.4%。独立正常化盈利容量辅法24.5—27.1元，采用8年低增长后12年衰减、18%更新投入，仍走同一现金桥；不平均。周期28.83、结构17.27、乐观36.28元不混入核心。无证券行情。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-28T13:35:00+00:00",
+    "model_as_of": "2026-12-07T02:42:41+08:00",
     "base_case_distributions_per_share": [
       1.4,
-      1.45,
-      1.6,
+      1.55,
       1.75,
-      1.8
+      1.95,
+      2.15
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 34.88,
-        "high": 45.15
+        "low": 45.8109,
+        "high": 68.0038
       }
     }
   },
-  "return_model_note": "五个截止日起滚动年度实际现金预算1.40/1.45/1.60/1.75/1.80元，核心两端同额并经母公司法定利润/可用现金封顶。302592061股包含10月20日已完成员工持股过户的库存股；无未来融资、注销假设。9月末金融资金45.2716亿元逐户分列，非Huons权益5.1209亿元Y6—10回收70%，Huons只估持股现金不再加含商誉账面值；留存获息与本金分配只计一次。母公司起始现金38.5亿、未分配43.5亿为明确预算，其他亏损及储备逐户处理，境内上划滞后一年/REGEN两年并预算5%税费，已宣派及到账分别入账。Y1偿债及旧租赁0.3187亿，少数分配与补资贯通；已付9月每股1元不列未来，也不重扣期末现金。第五年价值来自之后持续同一付款政策，不把现金余额直接加入TV。全部情景400/600/800年级数收敛；无三年终值或IRR。 非经营资金主体Y12预算合规清算/减资返还剩余本金，成本回收不增母利润，返还减滚动母权益成本的处置净损益入法定利润、税费付现，成本不重扣现金；审批延至Y25已测，不永久锁死。 所有600年度均保存9主体完整明细。0.31869亿元母承担为代偿资金预算非法律债务归属断言，52%子公司付款替代29.94元；treasury99.75%是H1披露权益比例代理而非余额归属事实，57.5%—100%范围已测。其母权益成本初始0.42051亿元按追加资本滚动，50%/150%成本预算已测；母起始UR43.5=约46.149-3.014+0.365，41/46范围不改变分配。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 10.51,
+    "cyclical_bear": 23.46,
+    "base_low": 32.18,
+    "base_high": 46.72,
+    "bull": 67.4,
+    "horizon_note": "单位为当前人民币元/完全稀释普通股。四档同时调整各品类收入、费率、资本开支和仲裁占用。基准两端使用同一组现金分配及各自第五年终值。"
+  },
+  "return_model_note": "两端均采用每股1.40、1.55、1.75、1.95、2.15元五笔普通股现金分配，分别按12.0%和11.0%折现各自第五年末权益。终值计入第六至十年经营过渡、稳态再投资和净金融储备分期回收价值。采用3.02592061亿完全稀释股，无净注销回购。",
+  "opening_cash_cny": {
+    "gross_hundred_million": 45.2716,
+    "parent_adjusted_hundred_million": 37.3526
+  },
+  "cases": {
+    "structural_bear": {
+      "value": 10.51,
+      "secondary": 10.6,
+      "discount_rate": 0.145,
+      "year5_terminal": 16.6035,
+      "year5_operating_value": 10.2823,
+      "year5_cash_value_per_share": 6.3212,
+      "year5_cash_balance_hundred_million": 43.9932,
+      "terminal_pv_fraction": 0.803,
+      "sales": [
+        20.1,
+        18.6,
+        17.3,
+        16.9,
+        16.8
+      ],
+      "parent_operating_profit_after_tax": [
+        5.329,
+        4.85,
+        4.587,
+        4.548,
+        4.523
+      ],
+      "parent_fcfe_before_special_items": [
+        4.716,
+        4.745,
+        4.547,
+        4.511,
+        4.455
+      ],
+      "net_reinvestment": [
+        0.613,
+        0.105,
+        0.04,
+        0.037,
+        0.068
+      ],
+      "cash_capex": [
+        1.35,
+        1.2,
+        1.05,
+        0.95,
+        0.95
+      ],
+      "arbitration_cash_y2": 10.0
+    },
+    "cyclical_bear": {
+      "value": 23.46,
+      "secondary": 24.48,
+      "discount_rate": 0.125,
+      "year5_terminal": 35.6063,
+      "year5_operating_value": 25.0116,
+      "year5_cash_value_per_share": 10.5946,
+      "year5_cash_balance_hundred_million": 57.2474,
+      "terminal_pv_fraction": 0.8424,
+      "sales": [
+        21.4,
+        22.15,
+        23.4,
+        24.8,
+        25.9
+      ],
+      "parent_operating_profit_after_tax": [
+        6.66,
+        6.919,
+        7.562,
+        8.18,
+        8.557
+      ],
+      "parent_fcfe_before_special_items": [
+        5.825,
+        6.515,
+        7.18,
+        7.856,
+        8.262
+      ],
+      "net_reinvestment": [
+        0.835,
+        0.404,
+        0.383,
+        0.325,
+        0.295
+      ],
+      "cash_capex": [
+        1.55,
+        1.45,
+        1.45,
+        1.45,
+        1.5
+      ],
+      "arbitration_cash_y2": 3.0
+    },
+    "base_low": {
+      "value": 32.18,
+      "secondary": 35.57,
+      "discount_rate": 0.12,
+      "year5_terminal": 45.8109,
+      "year5_operating_value": 34.7411,
+      "year5_cash_value_per_share": 11.0697,
+      "year5_cash_balance_hundred_million": 55.4781,
+      "terminal_pv_fraction": 0.8077,
+      "sales": [
+        23.4,
+        24.8,
+        26.5,
+        28.3,
+        30.1
+      ],
+      "parent_operating_profit_after_tax": [
+        7.905,
+        8.473,
+        9.209,
+        10.006,
+        10.709
+      ],
+      "parent_fcfe_before_special_items": [
+        6.824,
+        7.805,
+        8.653,
+        9.583,
+        10.375
+      ],
+      "net_reinvestment": [
+        1.082,
+        0.668,
+        0.556,
+        0.424,
+        0.334
+      ],
+      "cash_capex": [
+        1.85,
+        1.8,
+        1.75,
+        1.7,
+        1.7
+      ],
+      "arbitration_cash_y2": 1.75
+    },
+    "base_high": {
+      "value": 46.72,
+      "secondary": 50.29,
+      "discount_rate": 0.11,
+      "year5_terminal": 68.0038,
+      "year5_operating_value": 53.2392,
+      "year5_cash_value_per_share": 14.7646,
+      "year5_cash_balance_hundred_million": 65.8979,
+      "terminal_pv_fraction": 0.8639,
+      "sales": [
+        24.7,
+        27.0,
+        30.0,
+        32.6,
+        35.1
+      ],
+      "parent_operating_profit_after_tax": [
+        8.98,
+        9.994,
+        11.329,
+        12.559,
+        13.793
+      ],
+      "parent_fcfe_before_special_items": [
+        7.515,
+        9.079,
+        10.549,
+        11.984,
+        13.292
+      ],
+      "net_reinvestment": [
+        1.465,
+        0.915,
+        0.78,
+        0.576,
+        0.5
+      ],
+      "cash_capex": [
+        2.05,
+        2.0,
+        1.95,
+        1.9,
+        1.95
+      ],
+      "arbitration_cash_y2": 0.75
+    },
+    "bull": {
+      "value": 67.4,
+      "secondary": 74.12,
+      "discount_rate": 0.105,
+      "year5_terminal": 97.8288,
+      "year5_operating_value": 81.7662,
+      "year5_cash_value_per_share": 16.0626,
+      "year5_cash_balance_hundred_million": 68.4879,
+      "terminal_pv_fraction": 0.881,
+      "sales": [
+        26.0,
+        30.3,
+        35.0,
+        40.0,
+        44.5
+      ],
+      "parent_operating_profit_after_tax": [
+        9.588,
+        11.401,
+        13.516,
+        15.867,
+        18.124
+      ],
+      "parent_fcfe_before_special_items": [
+        7.596,
+        9.966,
+        12.162,
+        14.567,
+        16.975
+      ],
+      "net_reinvestment": [
+        1.992,
+        1.435,
+        1.354,
+        1.3,
+        1.149
+      ],
+      "cash_capex": [
+        2.3,
+        2.45,
+        2.55,
+        2.7,
+        2.8
+      ],
+      "arbitration_cash_y2": 0.0
+    }
+  },
+  "base_low_change_in_value_per_share": {
+    "discount_rate_up_1pp": -3.29,
+    "long_growth_down_1pp": -0.94,
+    "selling_rate_up_2pp": -1.3,
+    "cash_recovery_down_to_8pct": -1.78,
+    "legacy_net_realization_down_5pct": -1.07,
+    "full_legal_claim_at_current_group_attribution": -1.11
+  }
 }

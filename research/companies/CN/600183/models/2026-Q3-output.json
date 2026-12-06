@@ -1,32 +1,965 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:600183",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-03T10:15:00+00:00",
   "value_range": {
-    "low": 29.80699287504298,
-    "high": 38.9121694140597,
+    "low": 36.73,
+    "high": 53.63,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-11-03T10:15:00+00:00",
+    "model_as_of": "2026-12-07T02:52:00+08:00",
     "base_case_distributions_per_share": [
-      1.136386436192804,
-      1.0214618895160186,
-      1.0615690084562455,
-      1.2447864999612264,
-      1.4132432721495964
+      1.45,
+      1.6,
+      1.8,
+      2.05,
+      2.3
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 43.46574909454301,
-        "high": 54.14744248814456
+        "low": 50.1887,
+        "high": 74.6437
       }
     }
   },
-  "valuation_note": "原经营与折现率/价格预算锚为2026-10-30T07:41:00+00:00，无新行情或经营预测。当前完整接口：{\"main_low\":29.80699287504298,\"main_high\":38.9121694140597,\"main_base\":34.06586674025054,\"aux_base\":31.705394918637996,\"D\":[1.136386436192804,1.0214618895160186,1.0615690084562455,1.2447864999612264,1.4132432721495964],\"Y5_low\":43.46574909454301,\"Y5_high\":54.14744248814456}。不平均主辅或跨海天条件拼值；未选旧诊断保留历史。",
-  "return_model_note": "当前现金/权利事件截止2026-11-03T10:15:00+00:00；原经营与周年预算起点2026-10-30T07:41:00+00:00不变。五笔D及Y5直接绑定同组完整base前五年状态，既有已付D不重复计入。母新增19,993,232元及227,300股；余款170,079,692元与未来190万股独立预算，电子回购另列；旧30天经营桥不重造，母子法律与经济容量分开。 全精度取完整作者结果，独立账式用于逐项核对；原经营预算与未选历史诊断保持其原时点。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 15.63,
+    "cyclical_bear": 29.63,
+    "base_low": 36.73,
+    "base_high": 53.63,
+    "bull": 85.17,
+    "horizon_note": "五年普通股现金加第五年剩余权益折现。结构受损同时降低产品毛利和融资余量，周期偏弱保留认证能力，较乐观情景纳入更快放量并承担对应资本投入。"
+  },
+  "return_model_note": "两端同用第1—5年每股税前现金1.45、1.60、1.80、2.05、2.30元，第一年含已批准的0.60元。分别以10.8%和9.8%折现各自第五年普通股终值；终值含第6—10年经营现金、稳态续值及各主体留存净现金，已按生益电子可交换债及其独立现金边界处理，采用24.40亿股完全稀释口径。",
+  "opening_bridge": {
+    "materials_cash": 43.41344836129717,
+    "pcb_cash": 18.2629188416,
+    "materials_debt": 18.4380330523,
+    "pcb_debt": 28.810654831,
+    "parent_payable_cash": 37.579256705097166,
+    "legal_profit": 67.7530085961,
+    "pcb_economic_stake": 0.5845080887717237,
+    "shares": 24.400000000000002,
+    "exchange_tax_budget": 1.6114873337028424,
+    "pcb_current_economic_stake": 0.5976582885390533,
+    "pcb_exchange_face_estimate": 10.955126568799999,
+    "pcb_additional_exchange_shares": 0.11312604883106153
+  },
+  "scenario_results": {
+    "structural_bear": {
+      "discount": 0.13,
+      "present": 15.6326994,
+      "terminal": 23.6620566,
+      "secondary_present": 17.3700992,
+      "secondary_terminal": 26.863103,
+      "terminal_pv_share": 0.8215354,
+      "post_y10_perpetuity_pv_share": 0.373568,
+      "incremental_capital_y1_y5": 63.36,
+      "incremental_nopat_y1_y5": -19.71,
+      "schedule": [
+        {
+          "materials": {
+            "revenue": 342.0,
+            "nopat": 63.269999999999996,
+            "capex": 24,
+            "depreciation": 14,
+            "nwc": 87.21000000000001,
+            "operating_cash": 53.05999999999999,
+            "after_tax_interest": 0.84630571710057,
+            "cash_after_interest": 52.21369428289942
+          },
+          "pcb": {
+            "revenue": 143,
+            "nopat": 21.45,
+            "capex": 33,
+            "depreciation": 12,
+            "nwc": 37.18,
+            "operating_cash": -1.7299999999999969,
+            "after_tax_interest": 1.5183215095937,
+            "cash_after_interest": -3.248321509593697
+          },
+          "pcb_distributed": 0.0,
+          "pcb_upstream_parent": 0.0,
+          "owner_distributed": 26.840000000000003,
+          "distribution_per_share": 1.1,
+          "parent_accessible_after_payment": 41.023199389178814,
+          "parent_legal_profit_after_payment": 72.12485573754971,
+          "materials_cash": 68.78714264419659,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 15.014597332006304,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 42.28520239057498
+        },
+        {
+          "materials": {
+            "revenue": 332.99999999999994,
+            "nopat": 49.94999999999999,
+            "capex": 21,
+            "depreciation": 15,
+            "nwc": 86.57999999999998,
+            "operating_cash": 44.58000000000001,
+            "after_tax_interest": 0.84630571710057,
+            "cash_after_interest": 43.73369428289944
+          },
+          "pcb": {
+            "revenue": 146,
+            "nopat": 17.52,
+            "capex": 28,
+            "depreciation": 13,
+            "nwc": 39.42,
+            "operating_cash": 0.2799999999999976,
+            "after_tax_interest": 1.5183215095937,
+            "cash_after_interest": -1.2383215095937024
+          },
+          "pcb_distributed": 0.0,
+          "pcb_upstream_parent": 0.0,
+          "owner_distributed": 18.3,
+          "distribution_per_share": 0.75,
+          "parent_accessible_after_payment": 48.08874207326049,
+          "parent_legal_profit_after_payment": 78.37670287899942,
+          "materials_cash": 94.22083692709604,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 13.7762758224126,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 66.9950877346169
+        },
+        {
+          "materials": {
+            "revenue": 333.0,
+            "nopat": 44.955000000000005,
+            "capex": 18,
+            "depreciation": 15,
+            "nwc": 89.91000000000001,
+            "operating_cash": 38.62499999999998,
+            "after_tax_interest": 0.84630571710057,
+            "cash_after_interest": 37.77869428289941
+          },
+          "pcb": {
+            "revenue": 149,
+            "nopat": 16.39,
+            "capex": 21,
+            "depreciation": 14,
+            "nwc": 40.230000000000004,
+            "operating_cash": 8.579999999999998,
+            "after_tax_interest": 1.5183215095937,
+            "cash_after_interest": 7.061678490406298
+          },
+          "pcb_distributed": 1.1298685584650077,
+          "pcb_upstream_parent": 0.6604173116716442,
+          "owner_distributed": 15.860000000000001,
+          "distribution_per_share": 0.65,
+          "parent_accessible_after_payment": 54.8008020690138,
+          "parent_legal_profit_after_payment": 85.23146733212079,
+          "materials_cash": 116.79994852166708,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 19.70808575435389,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 93.04139021546406
+        },
+        {
+          "materials": {
+            "revenue": 346.0,
+            "nopat": 44.980000000000004,
+            "capex": 18,
+            "depreciation": 15,
+            "nwc": 93.42,
+            "operating_cash": 38.47000000000001,
+            "after_tax_interest": 0.84630571710057,
+            "cash_after_interest": 37.62369428289944
+          },
+          "pcb": {
+            "revenue": 156,
+            "nopat": 17.16,
+            "capex": 18,
+            "depreciation": 14,
+            "nwc": 42.120000000000005,
+            "operating_cash": 11.27,
+            "after_tax_interest": 1.5183215095937,
+            "cash_after_interest": 9.751678490406299
+          },
+          "pcb_distributed": 1.5602685584650078,
+          "pcb_upstream_parent": 0.9119895930789941,
+          "owner_distributed": 15.860000000000001,
+          "distribution_per_share": 0.65,
+          "parent_accessible_after_payment": 61.67453434617447,
+          "parent_legal_profit_after_payment": 92.3503040666495,
+          "materials_cash": 139.4756323976455,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 27.89949568629518,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 120.50501945510722
+        },
+        {
+          "materials": {
+            "revenue": 363.0,
+            "nopat": 47.190000000000005,
+            "capex": 19,
+            "depreciation": 15,
+            "nwc": 98.01,
+            "operating_cash": 38.6,
+            "after_tax_interest": 0.84630571710057,
+            "cash_after_interest": 37.75369428289943
+          },
+          "pcb": {
+            "revenue": 162,
+            "nopat": 17.82,
+            "capex": 18,
+            "depreciation": 14,
+            "nwc": 43.74,
+            "operating_cash": 12.200000000000003,
+            "after_tax_interest": 1.5183215095937,
+            "cash_after_interest": 10.681678490406302
+          },
+          "pcb_distributed": 1.7090685584650083,
+          "pcb_upstream_parent": 0.9989643966882269,
+          "owner_distributed": 17.080000000000002,
+          "distribution_per_share": 0.7000000000000001,
+          "parent_accessible_after_payment": 67.49064142694436,
+          "parent_legal_profit_after_payment": 99.44111560478744,
+          "materials_cash": 161.14829107723315,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 36.872105618236475,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 147.42224121730806
+        }
+      ]
+    },
+    "cyclical_bear": {
+      "discount": 0.118,
+      "present": 29.6326196,
+      "terminal": 42.0867422,
+      "secondary_present": 35.76904,
+      "secondary_terminal": 52.8049981,
+      "terminal_pv_share": 0.8131417,
+      "post_y10_perpetuity_pv_share": 0.4845449,
+      "incremental_capital_y1_y5": 117.51,
+      "incremental_nopat_y1_y5": 15.796,
+      "schedule": [
+        {
+          "materials": {
+            "revenue": 373.0,
+            "nopat": 71.989,
+            "capex": 30,
+            "depreciation": 14,
+            "nwc": 96.98,
+            "operating_cash": 46.009,
+            "after_tax_interest": 0.736599420439385,
+            "cash_after_interest": 45.27240057956062
+          },
+          "pcb": {
+            "revenue": 151,
+            "nopat": 23.858,
+            "capex": 36,
+            "depreciation": 12,
+            "nwc": 39.26,
+            "operating_cash": -4.401999999999994,
+            "after_tax_interest": 1.34689811334925,
+            "cash_after_interest": -5.748898113349243
+          },
+          "pcb_distributed": 0.0,
+          "pcb_upstream_parent": 0.0,
+          "owner_distributed": 35.38,
+          "distribution_per_share": 1.45,
+          "parent_accessible_after_payment": 31.173593076015955,
+          "parent_legal_profit_after_payment": 67.99920888588031,
+          "materials_cash": 53.30584894085779,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 12.514020728250758,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 25.342301435747736
+        },
+        {
+          "materials": {
+            "revenue": 393.0,
+            "nopat": 65.631,
+            "capex": 26,
+            "depreciation": 15,
+            "nwc": 106.11000000000001,
+            "operating_cash": 45.50099999999999,
+            "after_tax_interest": 0.736599420439385,
+            "cash_after_interest": 44.76440057956061
+          },
+          "pcb": {
+            "revenue": 161,
+            "nopat": 23.828,
+            "capex": 32,
+            "depreciation": 14,
+            "nwc": 43.470000000000006,
+            "operating_cash": 1.617999999999995,
+            "after_tax_interest": 1.34689811334925,
+            "cash_after_interest": 0.2711018866507451
+          },
+          "pcb_distributed": 0.059642415063163916,
+          "pcb_upstream_parent": 0.034861474038299804,
+          "owner_distributed": 32.940000000000005,
+          "distribution_per_share": 1.35,
+          "parent_accessible_after_payment": 26.917670920973038,
+          "parent_legal_profit_after_payment": 67.5412706496989,
+          "materials_cash": 65.16511099445668,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 12.725480199838339,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 37.32516326093696
+        },
+        {
+          "materials": {
+            "revenue": 434.0,
+            "nopat": 70.742,
+            "capex": 24,
+            "depreciation": 16,
+            "nwc": 113.708,
+            "operating_cash": 55.14400000000002,
+            "after_tax_interest": 0.736599420439385,
+            "cash_after_interest": 54.40740057956064
+          },
+          "pcb": {
+            "revenue": 181,
+            "nopat": 27.15,
+            "capex": 27,
+            "depreciation": 15,
+            "nwc": 47.965,
+            "operating_cash": 10.655000000000001,
+            "after_tax_interest": 1.34689811334925,
+            "cash_after_interest": 9.308101886650752
+          },
+          "pcb_distributed": 2.0477824150631654,
+          "pcb_upstream_parent": 1.1969453856489154,
+          "owner_distributed": 36.6,
+          "distribution_per_share": 1.5,
+          "parent_accessible_after_payment": 26.33535267754076,
+          "parent_legal_profit_after_payment": 67.14091632512813,
+          "materials_cash": 84.16945695966623,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 19.985799671425927,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 60.573224684356305
+        },
+        {
+          "materials": {
+            "revenue": 465.0,
+            "nopat": 74.865,
+            "capex": 24,
+            "depreciation": 17,
+            "nwc": 118.11,
+            "operating_cash": 63.462999999999994,
+            "after_tax_interest": 0.736599420439385,
+            "cash_after_interest": 62.72640057956061
+          },
+          "pcb": {
+            "revenue": 197,
+            "nopat": 29.747,
+            "capex": 24,
+            "depreciation": 16,
+            "nwc": 50.235,
+            "operating_cash": 19.477000000000004,
+            "after_tax_interest": 1.34689811334925,
+            "cash_after_interest": 18.130101886650753
+          },
+          "pcb_distributed": 3.9886224150631655,
+          "pcb_upstream_parent": 2.3313820646606276,
+          "owner_distributed": 40.26,
+          "distribution_per_share": 1.6499999999999997,
+          "parent_accessible_after_payment": 28.551631113120187,
+          "parent_legal_profit_after_payment": 66.27649867956907,
+          "materials_cash": 108.96723960388749,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 34.12727914301351,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 93.63681646691978
+        },
+        {
+          "materials": {
+            "revenue": 496.0,
+            "nopat": 79.36,
+            "capex": 25,
+            "depreciation": 18,
+            "nwc": 124.0,
+            "operating_cash": 66.47,
+            "after_tax_interest": 0.736599420439385,
+            "cash_after_interest": 65.73340057956061
+          },
+          "pcb": {
+            "revenue": 211,
+            "nopat": 32.283,
+            "capex": 23,
+            "depreciation": 17,
+            "nwc": 52.75,
+            "operating_cash": 23.768,
+            "after_tax_interest": 1.34689811334925,
+            "cash_after_interest": 22.42110188665075
+          },
+          "pcb_distributed": 4.932642415063165,
+          "pcb_upstream_parent": 2.8831693906229097,
+          "owner_distributed": 43.92,
+          "distribution_per_share": 1.7999999999999998,
+          "parent_accessible_after_payment": 29.584176874661892,
+          "parent_legal_profit_after_payment": 64.55136835997229,
+          "materials_cash": 133.66380957407102,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 51.61573861460109,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 128.55553245840272
+        }
+      ]
+    },
+    "base_low": {
+      "discount": 0.108,
+      "present": 36.7270651,
+      "terminal": 50.188725,
+      "secondary_present": 41.6444549,
+      "secondary_terminal": 58.400432,
+      "terminal_pv_share": 0.8183162,
+      "post_y10_perpetuity_pv_share": 0.5237695,
+      "incremental_capital_y1_y5": 139.30704,
+      "incremental_nopat_y1_y5": 16.81114,
+      "schedule": [
+        {
+          "materials": {
+            "revenue": 370.22,
+            "nopat": 77.37598,
+            "capex": 32,
+            "depreciation": 15,
+            "nwc": 93.29544000000001,
+            "operating_cash": 54.080539999999985,
+            "after_tax_interest": 0.642565451872655,
+            "cash_after_interest": 53.43797454812733
+          },
+          "pcb": {
+            "revenue": 150,
+            "nopat": 25.500000000000004,
+            "capex": 37,
+            "depreciation": 13,
+            "nwc": 37.05,
+            "operating_cash": -0.5499999999999972,
+            "after_tax_interest": 1.1754747171048,
+            "cash_after_interest": -1.725474717104797
+          },
+          "pcb_distributed": 0.0,
+          "pcb_upstream_parent": 0.0,
+          "owner_distributed": 35.38,
+          "distribution_per_share": 1.45,
+          "parent_accessible_after_payment": 40.674598379748836,
+          "parent_legal_profit_after_payment": 70.73971587016368,
+          "materials_cash": 61.4714229094245,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 16.537444124495202,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 35.85959892397272
+        },
+        {
+          "materials": {
+            "revenue": 402.4,
+            "nopat": 79.6752,
+            "capex": 33,
+            "depreciation": 17,
+            "nwc": 99.7952,
+            "operating_cash": 57.17544000000002,
+            "after_tax_interest": 0.642565451872655,
+            "cash_after_interest": 56.53287454812737
+          },
+          "pcb": {
+            "revenue": 171,
+            "nopat": 28.215,
+            "capex": 34,
+            "depreciation": 16,
+            "nwc": 41.382,
+            "operating_cash": 5.883000000000003,
+            "after_tax_interest": 1.1754747171048,
+            "cash_after_interest": 4.707525282895203
+          },
+          "pcb_distributed": 1.2710318263817049,
+          "pcb_upstream_parent": 0.7429283836064036,
+          "owner_distributed": 39.040000000000006,
+          "distribution_per_share": 1.6,
+          "parent_accessible_after_payment": 43.08119643800693,
+          "parent_legal_profit_after_payment": 71.95896152783375,
+          "materials_cash": 79.70722584115826,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 19.973937581008702,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 56.10406007804973
+        },
+        {
+          "materials": {
+            "revenue": 439.74,
+            "nopat": 79.59294,
+            "capex": 30,
+            "depreciation": 18,
+            "nwc": 107.29656,
+            "operating_cash": 60.09157999999999,
+            "after_tax_interest": 0.642565451872655,
+            "cash_after_interest": 59.44901454812734
+          },
+          "pcb": {
+            "revenue": 190,
+            "nopat": 30.59,
+            "capex": 30,
+            "depreciation": 17,
+            "nwc": 45.41,
+            "operating_cash": 13.562000000000005,
+            "after_tax_interest": 1.1754747171048,
+            "cash_after_interest": 12.386525282895205
+          },
+          "pcb_distributed": 3.3443618263817054,
+          "pcb_upstream_parent": 1.9548065392994818,
+          "owner_distributed": 43.92,
+          "distribution_per_share": 1.7999999999999998,
+          "parent_accessible_after_payment": 43.9192934519581,
+          "parent_legal_profit_after_payment": 69.4689553411969,
+          "materials_cash": 97.19104692858507,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 29.016101037522198,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 78.87309884580476
+        },
+        {
+          "materials": {
+            "revenue": 480.61,
+            "nopat": 81.22309000000001,
+            "capex": 28,
+            "depreciation": 19,
+            "nwc": 117.26884,
+            "operating_cash": 62.250810000000016,
+            "after_tax_interest": 0.642565451872655,
+            "cash_after_interest": 61.60824454812736
+          },
+          "pcb": {
+            "revenue": 209,
+            "nopat": 32.604,
+            "capex": 26,
+            "depreciation": 19,
+            "nwc": 49.532999999999994,
+            "operating_cash": 21.481,
+            "after_tax_interest": 1.1754747171048,
+            "cash_after_interest": 20.305525282895204
+          },
+          "pcb_distributed": 5.482491826381706,
+          "pcb_upstream_parent": 3.2045608191449673,
+          "owner_distributed": 50.02,
+          "distribution_per_share": 2.05,
+          "parent_accessible_after_payment": 41.46179034575477,
+          "parent_legal_profit_after_payment": 62.94377843440555,
+          "materials_cash": 111.98385229585739,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 43.8391344940357,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 102.3300871685431
+        },
+        {
+          "materials": {
+            "revenue": 531.9200000000001,
+            "nopat": 85.63912000000002,
+            "capex": 28,
+            "depreciation": 20,
+            "nwc": 129.78848000000002,
+            "operating_cash": 65.11948,
+            "after_tax_interest": 0.642565451872655,
+            "cash_after_interest": 64.47691454812734
+          },
+          "pcb": {
+            "revenue": 224,
+            "nopat": 34.048,
+            "capex": 24,
+            "depreciation": 20,
+            "nwc": 52.864,
+            "operating_cash": 26.717,
+            "after_tax_interest": 1.1754747171048,
+            "cash_after_interest": 25.5415252828952
+          },
+          "pcb_distributed": 6.8962118263817045,
+          "pcb_upstream_parent": 4.030891594403328,
+          "owner_distributed": 56.12,
+          "distribution_per_share": 2.3,
+          "parent_accessible_after_payment": 35.79606041480978,
+          "parent_legal_profit_after_payment": 53.35294730287257,
+          "materials_cash": 124.37165843838807,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 62.484447950549196,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 125.61622984409018
+        }
+      ]
+    },
+    "base_high": {
+      "discount": 0.098,
+      "present": 53.6305907,
+      "terminal": 74.6437075,
+      "secondary_present": 57.9868619,
+      "secondary_terminal": 81.5959772,
+      "terminal_pv_share": 0.8721053,
+      "post_y10_perpetuity_pv_share": 0.5736882,
+      "incremental_capital_y1_y5": 160.25094,
+      "incremental_nopat_y1_y5": 28.79954,
+      "schedule": [
+        {
+          "materials": {
+            "revenue": 398.48,
+            "nopat": 88.46256000000001,
+            "capex": 35,
+            "depreciation": 15,
+            "nwc": 98.42456,
+            "operating_cash": 57.03800000000001,
+            "after_tax_interest": 0.59554846758929,
+            "cash_after_interest": 56.44245153241072
+          },
+          "pcb": {
+            "revenue": 161,
+            "nopat": 29.141,
+            "capex": 40,
+            "depreciation": 13,
+            "nwc": 38.801,
+            "operating_cash": -1.6600000000000037,
+            "after_tax_interest": 1.1264966038921,
+            "cash_after_interest": -2.786496603892104
+          },
+          "pcb_distributed": 0.0,
+          "pcb_upstream_parent": 0.0,
+          "owner_distributed": 35.38,
+          "distribution_per_share": 1.45,
+          "parent_accessible_after_payment": 45.09551986972931,
+          "parent_legal_profit_after_payment": 76.30651436230536,
+          "materials_cash": 64.47589989370789,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 15.476422237707897,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 38.243900033065096
+        },
+        {
+          "materials": {
+            "revenue": 443.86,
+            "nopat": 96.31762,
+            "capex": 36,
+            "depreciation": 17,
+            "nwc": 108.30184,
+            "operating_cash": 67.44034,
+            "after_tax_interest": 0.59554846758929,
+            "cash_after_interest": 66.84479153241071
+          },
+          "pcb": {
+            "revenue": 180,
+            "nopat": 32.22,
+            "capex": 37,
+            "depreciation": 16,
+            "nwc": 42.48,
+            "operating_cash": 7.541000000000004,
+            "after_tax_interest": 1.1264966038921,
+            "cash_after_interest": 6.414503396107904
+          },
+          "pcb_distributed": 1.924351018832371,
+          "pcb_upstream_parent": 1.1247987361436282,
+          "owner_distributed": 39.040000000000006,
+          "distribution_per_share": 1.6,
+          "parent_accessible_after_payment": 57.982360170505075,
+          "parent_legal_profit_after_payment": 86.25234886465434,
+          "materials_cash": 93.40549016226221,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 19.96657461498343,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 69.79802068595455
+        },
+        {
+          "materials": {
+            "revenue": 489.4,
+            "nopat": 100.81639999999999,
+            "capex": 34,
+            "depreciation": 20,
+            "nwc": 117.45599999999999,
+            "operating_cash": 77.66224,
+            "after_tax_interest": 0.59554846758929,
+            "cash_after_interest": 77.0666915324107
+          },
+          "pcb": {
+            "revenue": 206,
+            "nopat": 36.256,
+            "capex": 33,
+            "depreciation": 19,
+            "nwc": 47.998000000000005,
+            "operating_cash": 16.737999999999992,
+            "after_tax_interest": 1.1264966038921,
+            "cash_after_interest": 15.611503396107892
+          },
+          "pcb_distributed": 4.6834510188323675,
+          "pcb_upstream_parent": 2.737515003873689,
+          "owner_distributed": 43.92,
+          "distribution_per_share": 1.7999999999999998,
+          "parent_accessible_after_payment": 75.37056073901088,
+          "parent_legal_profit_after_payment": 95.18028963473337,
+          "materials_cash": 129.2896966985466,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 30.894626992258953,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 112.06976223127755
+        },
+        {
+          "materials": {
+            "revenue": 539.2,
+            "nopat": 100.2912,
+            "capex": 32,
+            "depreciation": 21,
+            "nwc": 127.7904,
+            "operating_cash": 78.95679999999999,
+            "after_tax_interest": 0.59554846758929,
+            "cash_after_interest": 78.36125153241069
+          },
+          "pcb": {
+            "revenue": 225,
+            "nopat": 38.025000000000006,
+            "capex": 30,
+            "depreciation": 21,
+            "nwc": 51.75,
+            "operating_cash": 25.27300000000001,
+            "after_tax_interest": 1.1264966038921,
+            "cash_after_interest": 24.14650339610791
+          },
+          "pcb_distributed": 7.243951018832373,
+          "pcb_upstream_parent": 4.23414796517369,
+          "owner_distributed": 50.02,
+          "distribution_per_share": 2.05,
+          "parent_accessible_after_payment": 89.13925986881668,
+          "parent_legal_profit_after_payment": 99.24226336611241,
+          "materials_cash": 161.86509619613096,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 47.79717936953449,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 154.52484031426718
+        },
+        {
+          "materials": {
+            "revenue": 598.3,
+            "nopat": 105.89909999999999,
+            "capex": 31,
+            "depreciation": 23,
+            "nwc": 140.60049999999998,
+            "operating_cash": 85.089,
+            "after_tax_interest": 0.59554846758929,
+            "cash_after_interest": 84.4934515324107
+          },
+          "pcb": {
+            "revenue": 244,
+            "nopat": 40.504000000000005,
+            "capex": 28,
+            "depreciation": 23,
+            "nwc": 55.876000000000005,
+            "operating_cash": 31.378,
+            "after_tax_interest": 1.1264966038921,
+            "cash_after_interest": 30.2515033961079
+          },
+          "pcb_distributed": 9.07545101883237,
+          "pcb_upstream_parent": 5.304674529759101,
+          "owner_distributed": 56.12,
+          "distribution_per_share": 2.3,
+          "parent_accessible_after_payment": 102.5389575632079,
+          "parent_legal_profit_after_payment": 101.07871366207684,
+          "materials_cash": 195.54322225830077,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 68.97323174681001,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 200.58054027920824
+        }
+      ]
+    },
+    "bull": {
+      "discount": 0.095,
+      "present": 85.1709788,
+      "terminal": 120.374548,
+      "secondary_present": 91.440398,
+      "secondary_terminal": 130.2441106,
+      "terminal_pv_share": 0.8977852,
+      "post_y10_perpetuity_pv_share": 0.6263357,
+      "incremental_capital_y1_y5": 204.1030062,
+      "incremental_nopat_y1_y5": 69.346006,
+      "schedule": [
+        {
+          "materials": {
+            "revenue": 433.99997500000006,
+            "nopat": 104.15999400000001,
+            "capex": 38,
+            "depreciation": 15,
+            "nwc": 107.19799382500001,
+            "operating_cash": 60.962000175,
+            "after_tax_interest": 0.59554846758929,
+            "cash_after_interest": 60.36645170741071
+          },
+          "pcb": {
+            "revenue": 171,
+            "nopat": 32.49,
+            "capex": 42,
+            "depreciation": 13,
+            "nwc": 41.211,
+            "operating_cash": -2.7209999999999965,
+            "after_tax_interest": 1.1264966038921,
+            "cash_after_interest": -3.847496603892097
+          },
+          "pcb_distributed": 0.0,
+          "pcb_upstream_parent": 0.0,
+          "owner_distributed": 43.92,
+          "distribution_per_share": 1.7999999999999998,
+          "parent_accessible_after_payment": 39.537760002729314,
+          "parent_legal_profit_after_payment": 75.61523136230535,
+          "materials_cash": 59.85990006870789,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 14.415422237707904,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 33.0077371258783
+        },
+        {
+          "materials": {
+            "revenue": 520.000034,
+            "nopat": 122.720008024,
+            "capex": 39,
+            "depreciation": 17,
+            "nwc": 126.880008296,
+            "operating_cash": 81.03799355299999,
+            "after_tax_interest": 0.59554846758929,
+            "cash_after_interest": 80.4424450854107
+          },
+          "pcb": {
+            "revenue": 199,
+            "nopat": 38.208,
+            "capex": 40,
+            "depreciation": 16,
+            "nwc": 46.964,
+            "operating_cash": 8.454999999999998,
+            "after_tax_interest": 1.1264966038921,
+            "cash_after_interest": 7.328503396107898
+          },
+          "pcb_distributed": 2.198551018832369,
+          "pcb_upstream_parent": 1.285070854084834,
+          "owner_distributed": 51.24000000000001,
+          "distribution_per_share": 2.1,
+          "parent_accessible_after_payment": 50.71908912172627,
+          "parent_legal_profit_after_payment": 86.72253199459553,
+          "materials_cash": 90.34741600820342,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 19.545374614983434,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 66.49375172490512
+        },
+        {
+          "materials": {
+            "revenue": 588.999984,
+            "nopat": 133.70299636800002,
+            "capex": 36,
+            "depreciation": 20,
+            "nwc": 141.35999616,
+            "operating_cash": 103.223008504,
+            "after_tax_interest": 0.59554846758929,
+            "cash_after_interest": 102.62746003641071
+          },
+          "pcb": {
+            "revenue": 226,
+            "nopat": 43.392,
+            "capex": 36,
+            "depreciation": 19,
+            "nwc": 52.658,
+            "operating_cash": 20.698,
+            "after_tax_interest": 1.1264966038921,
+            "cash_after_interest": 19.5715033961079
+          },
+          "pcb_distributed": 5.87145101883237,
+          "pcb_upstream_parent": 3.431910613334498,
+          "owner_distributed": 57.34000000000001,
+          "distribution_per_share": 2.35,
+          "parent_accessible_after_payment": 74.8078693627329,
+          "parent_legal_profit_after_payment": 99.36816655813539,
+          "materials_cash": 139.06678665794863,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 33.24542699225896,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 123.22091380576416
+        },
+        {
+          "materials": {
+            "revenue": 650.00008,
+            "nopat": 141.70001744,
+            "capex": 35,
+            "depreciation": 21,
+            "nwc": 154.05001896,
+            "operating_cash": 115.00999464000003,
+            "after_tax_interest": 0.59554846758929,
+            "cash_after_interest": 114.41444617241073
+          },
+          "pcb": {
+            "revenue": 254,
+            "nopat": 49.276,
+            "capex": 33,
+            "depreciation": 21,
+            "nwc": 58.42,
+            "operating_cash": 31.51400000000001,
+            "after_tax_interest": 1.1264966038921,
+            "cash_after_interest": 30.38750339610791
+          },
+          "pcb_distributed": 9.116251018832372,
+          "pcb_upstream_parent": 5.328522459780989,
+          "owner_distributed": 62.22,
+          "distribution_per_share": 2.55,
+          "parent_accessible_after_payment": 104.87137091354606,
+          "parent_legal_profit_after_payment": 113.02892350412174,
+          "materials_cash": 196.58975529014035,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 54.5166793695345,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 193.1771015107782
+        },
+        {
+          "materials": {
+            "revenue": 710.0,
+            "nopat": 151.23,
+            "capex": 33,
+            "depreciation": 23,
+            "nwc": 166.85,
+            "operating_cash": 128.43001895999998,
+            "after_tax_interest": 0.59554846758929,
+            "cash_after_interest": 127.83447049241069
+          },
+          "pcb": {
+            "revenue": 278,
+            "nopat": 54.766000000000005,
+            "capex": 30,
+            "depreciation": 23,
+            "nwc": 63.662,
+            "operating_cash": 42.52400000000001,
+            "after_tax_interest": 1.1264966038921,
+            "cash_after_interest": 41.39750339610791
+          },
+          "pcb_distributed": 12.419251018832371,
+          "pcb_upstream_parent": 7.259152676993991,
+          "owner_distributed": 67.10000000000001,
+          "distribution_per_share": 2.75,
+          "parent_accessible_after_payment": 142.18472116477216,
+          "parent_legal_profit_after_payment": 128.50530194732107,
+          "materials_cash": 264.58337845954503,
+          "materials_debt": 18.4380330523,
+          "pcb_cash": 83.49493174681004,
+          "pcb_debt": 28.810654831,
+          "owner_net_cash": 278.10874759316886
+        }
+      ]
+    }
+  },
+  "previous_report_comparison_per_share": {
+    "base_low": {
+      "prior_operating_path_on_current_method_before_extra_buybacks": 32.38,
+      "prior_operating_path_on_current_opening": 32.32,
+      "updated_first_five_with_legacy_transition_and_reinvestment": 33.49,
+      "current_full_path": 36.73
+    },
+    "base_high": {
+      "prior_operating_path_on_current_method_before_extra_buybacks": 41.81,
+      "prior_operating_path_on_current_opening": 41.74,
+      "updated_first_five_with_legacy_transition_and_reinvestment": 47.83,
+      "current_full_path": 53.63
+    }
+  },
+  "base_low_sensitivities_per_share": {
+    "materials_nopat_margin_minus_3pp": 30.98,
+    "materials_nwc_pct_plus_5pp": 36.07,
+    "discount_plus_1pp": 32.38,
+    "materials_index_minus_15pct_and_margin_minus_4pp": 25.97,
+    "repay_pcb_exchange_bond_keep_custody": 36.62
+  }
 }

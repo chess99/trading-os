@@ -1,481 +1,587 @@
 {
   "symbol": "CN:002557",
-  "information_cutoff": "2026-11-03T00:00:00+00:00",
-  "valuation_note": "主法同一基准实际付款链约11.99—13.68元，辅助约17.45—19.73元不平均。新增对价47,376,153.98元和真实2,509,100股同步，余款1,146,782.02元；旧库存9,382,517股保持的条件独列。Y2按20元受让与未转让Y4注销互斥，实际股数不按预算价倒推。 信息版本2026-11-03 00UTC；model_as_of为本次信息版本；经营预测/PV计时锚仍为2026-10-26T07:51:00+00:00，不按信息版本日期重新生成现金或改变年度期数。当前接口采用未舍入own源值，不把两位展示送回现金或IRR。数值表示误差：保存配对≤1e-12元/股；若经正确舍入binary64再预留1e-12，每个D及TV5腿合计≤2e-12，IRR应按同向现金端点求根包络并计求解残差，非固定收益率误差。全尾部最低约−1e-5元为扣floor/locked/payable后的数值余量，不是实际负银行现金；不提升strict_feasible，不认证法人法定可分利润。",
-  "return_model_note": "五年D显示约0.75/0.80/0.85/0.89/0.93；TV5约14.60—16.48来自同一Y2受让基准。未转让Y4注销为另一路径，不混其D或TV5。注册505,855,092元与已发行505,856,969股分离，受让不是新发行。 信息版本2026-11-03 00UTC；model_as_of为本次信息版本；经营预测/PV计时锚仍为2026-10-26T07:51:00+00:00，不按信息版本日期重新生成现金或改变年度期数。当前接口采用未舍入own源值，不把两位展示送回现金或IRR。数值表示误差：保存配对≤1e-12元/股；若经正确舍入binary64再预留1e-12，每个D及TV5腿合计≤2e-12，IRR应按同向现金端点求根包络并计求解残差，非固定收益率误差。全尾部最低约−1e-5元为扣floor/locked/payable后的数值余量，不是实际负银行现金；不提升strict_feasible，不认证法人法定可分利润。",
-  "financial_inputs": {
-    "code": "002557",
-    "event": {
-      "actual_new_treasury": 2509100,
-      "advance_CNY": "47376153.98",
-      "advance_model_units": "0.04737615398",
-      "conditional_Y2_transfer_price_CNY": "20",
-      "current_cumulative_CNY": "48853217.98",
-      "current_same_plan_treasury": 2587000,
-      "fee_policy": "No disclosed fees; retain unknown fee budget condition, do not call price consideration all-in paid bank cash.",
-      "future_new_CNY": "1146782.02",
-      "future_old_CNY": "48522936",
-      "future_price_budget_CNY": "20",
-      "group_new_budget_CNY": "2431554553.27",
-      "group_old_budget_CNY": "2478930707.25",
-      "issued_shares": 505856969,
-      "name": "洽洽食品",
-      "new_opening_participating_conditional": 493887452,
-      "new_total_treasury_conditional": 11969517,
-      "no_transfer_cancellation_year": 4,
-      "older_treasury_conditional": 9382517,
-      "parent_new_budget_CNY": "1152623846.02",
-      "parent_old_budget_CNY": "1200000000",
-      "parent_position_policy": "Original issuer cash-location budget less full advance; not certified current bank or legal availability.",
-      "preserved_total_CNY": "50000000",
-      "prior_paid_CNY": "1477064",
-      "prior_same_plan_treasury": 77900,
-      "registered_capital_CNY": "505855092",
-      "settlement_policy": "Disclosed cumulative成交/price consideration is committed; deduct or fully segregate at opening before yield. Bank settlement date not separately known.",
-      "treasury_addition_model_units": "0.0025091",
-      "unit_CNY": "1000000000"
+  "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-07T01:55:28+08:00",
+  "units": "金额亿元人民币，股数原始单位股或输出注明亿股，增长和费率小数",
+  "capital_facts": {
+    "cash_equivalents": 31.1039224728,
+    "trading_financial_assets": 12.330801131,
+    "current_debt_investments": 3.8220270827,
+    "noncurrent_debt_investments": 3.5562269185,
+    "bond_redeemed_notes": 13397393,
+    "bond_redemption_cny_per_note": 115,
+    "actual_redemption_cash": 15.40700195,
+    "bank_debt": 9.895,
+    "other_financial_claims": 0.1,
+    "noncontrolling_equity": 0.3593239247,
+    "earmarked_securities": 4.565195,
+    "seasonal_cash_floor": 8.3,
+    "buyback_cash_spent": 0.5001339898,
+    "issued_after_conversion": 505856969,
+    "q3_treasury_stock": 9382517,
+    "new_treasury_stock": 2647000,
+    "option_upper_bound": 1556000
+  },
+  "operating_opening": {
+    "revenue_by_product": {
+      "sunflower": 43.5,
+      "nuts": 23.0,
+      "other": 9.0
     },
-    "cases": {
-      "base": {
-        "arguments": {
-          "p": {
-            "revenues": [
-              7.7,
-              8.1,
-              8.5,
-              8.9,
-              9.3
-            ],
-            "margins": [
-              0.093,
-              0.096,
-              0.097,
-              0.097,
-              0.097
-            ],
-            "growth_capex": [
-              0.13,
-              0.1,
-              0.08,
-              0.08,
-              0.08
-            ],
-            "working_capital": [
-              0.1,
-              0.072,
-              0.072,
-              0.072,
-              0.072
-            ],
-            "tax": 0.25,
-            "minority": [
-              0.005,
-              0.005,
-              0.005,
-              0.005,
-              0.005
-            ],
-            "g": 0.02,
-            "terminal_margin": 0.097,
-            "terminal_capital_intensity": 0.5,
-            "payout": 0.7,
-            "upstream": 0.72,
-            "arrival": 0.75,
-            "parent_operating_share": 0.1,
-            "cash_yield": 0.015,
-            "min_cash_ratio": 0.10810810810810811,
-            "parent_min": 0.3,
-            "cash0": 2.47893070725,
-            "parent_cash0": 1.2,
-            "parent_re0": 1.71515294101,
-            "subs_re0": 0.0,
-            "restricted0": 0.46,
-            "parent_extra_transfer": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "loss_sub": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "debt_limit": 0.5,
-            "financing_rate": 0.04,
-            "buyback_year1": 0.048522936,
-            "repurchase_price": 20.0,
-            "treasury_transfer_year": 2,
-            "treasury_transfer_price": 20.0,
-            "extra_cost": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "parent_registered": 0.505855092,
-            "parent_paid": 0.505856969,
-            "parent_statutory": 0.2535,
-            "source_buffer": 0.1,
-            "tail_source_buffer": 0.0,
-            "tail_release": 0.1,
-            "parent_release": 0.1,
-            "restriction_parent_fraction": 0.0,
-            "restriction_release_year": 10,
-            "restriction_exit_cost": 0.0,
-            "illiquid_book": 0.21359620125,
-            "mother_illiquid_book": 0.06056887145,
-            "illiquid_net_rate": 0.7,
-            "illiquid_year": 10,
-            "illiquid_legal_haircut": 0.3,
-            "cash_release_delay": 0,
-            "horizon": 320,
-            "shares_issued": 0.505856969,
-            "treasury_initial": 0.009460417
-          },
-          "years": 320
-        },
-        "globals": {
-          "C0": 2.47893070725,
-          "BASE": {
-            "revenues": [
-              7.7,
-              8.1,
-              8.5,
-              8.9,
-              9.3
-            ],
-            "margins": [
-              0.093,
-              0.096,
-              0.097,
-              0.097,
-              0.097
-            ],
-            "growth_capex": [
-              0.13,
-              0.1,
-              0.08,
-              0.08,
-              0.08
-            ],
-            "working_capital": [
-              0.1,
-              0.072,
-              0.072,
-              0.072,
-              0.072
-            ],
-            "tax": 0.25,
-            "minority": [
-              0.005,
-              0.005,
-              0.005,
-              0.005,
-              0.005
-            ],
-            "g": 0.02,
-            "terminal_margin": 0.097,
-            "terminal_capital_intensity": 0.5,
-            "payout": 0.7,
-            "upstream": 0.72,
-            "arrival": 0.75,
-            "parent_operating_share": 0.1,
-            "cash_yield": 0.015,
-            "min_cash_ratio": 0.10810810810810811,
-            "parent_min": 0.3,
-            "cash0": 2.47893070725,
-            "parent_cash0": 1.2,
-            "parent_re0": 1.71515294101,
-            "subs_re0": 0.0,
-            "restricted0": 0.46,
-            "parent_extra_transfer": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "loss_sub": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "debt_limit": 0.5,
-            "financing_rate": 0.04,
-            "buyback_year1": 0.048522936,
-            "repurchase_price": 20.0,
-            "treasury_transfer_year": 2,
-            "treasury_transfer_price": 20.0,
-            "extra_cost": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "parent_registered": 0.505855092,
-            "parent_paid": 0.505856969,
-            "parent_statutory": 0.2535,
-            "source_buffer": 0.1,
-            "tail_source_buffer": 0.0,
-            "tail_release": 0.1,
-            "parent_release": 0.1,
-            "restriction_parent_fraction": 0.0,
-            "restriction_release_year": 10,
-            "restriction_exit_cost": 0.0,
-            "illiquid_book": 0.21359620125,
-            "mother_illiquid_book": 0.06056887145,
-            "illiquid_net_rate": 0.7,
-            "illiquid_year": 10,
-            "illiquid_legal_haircut": 0.3,
-            "cash_release_delay": 0,
-            "horizon": 320,
-            "shares_issued": 0.505856969,
-            "treasury_initial": 0.009460417
-          },
-          "ACTUAL": {
-            "cash_equivalents": 3.11039224728,
-            "trading_financial": 1.2330801131,
-            "deposits_current": 0.38220270827,
-            "deposits_long": 0.35562269185,
-            "short_debt": 0.9895,
-            "due_liabilities": 1.54880849806,
-            "lease_debt": 0.00364909872,
-            "redemption_paid": 1.540700195,
-            "minority_equity": 0.03593239247,
-            "repurchase_paid": 0.001477064,
-            "shares_issued": 0.505856969,
-            "treasury_shares": 0.009460417
-          }
-        }
+    "working_capital_rate": 0.175,
+    "operating_fixed_assets": 15.05,
+    "parent_cash_budget": 7.2,
+    "parent_retained_earnings_budget": 17.15
+  },
+  "base_common_distributions_per_share": [
+    0.72,
+    0.76,
+    0.8,
+    0.84,
+    0.88
+  ],
+  "return_model_note": "以2027—2031年每股0.72、0.76、0.80、0.84、0.88元税前现金分配和各自第五年权益为低、高端共同复算口径，折现率分别为10.4%和9.4%。按期后股本、员工用途库存股最终重新流通及剩余155.6万份期权上限使用约5.074亿股；转债已现金兑付，模型净现金扣除实际兑付额、剩余金融负债、专项资金、采购周转储备和已执行回购。未实现的回购按零净注销，金融收益和净现金本金不重复计价。",
+  "scenario_note": "以同一季末资产桥、转债兑付、库存股及期权上限为起点，结构受损、周期偏弱和向上兑现分别传导到销量、毛利、渠道费用、周转、资本开支及母公司支付能力；基准两端使用同五期普通股现金和各自独立终值。",
+  "source_locations": {
+    "Q3 p5-10": "https://static.cninfo.com.cn/finalpage/2026-10-23/1225615635.PDF",
+    "H1 p11-12,18-19,23-25,55-64,144-145,159-162,191": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225496055.PDF",
+    "FY p19-20,53-54,98-99": "https://static.cninfo.com.cn/finalpage/2026-04-21/1225132043.PDF",
+    "redemption p1-3": "https://static.cninfo.com.cn/finalpage/2026-10-21/1225613042.PDF",
+    "proceeds balance p2-3": "https://static.cninfo.com.cn/finalpage/2026-10-23/1225615639.PDF",
+    "options remaining p1-2": "https://static.cninfo.com.cn/finalpage/2026-09-01/1225535966.PDF",
+    "repurchase p1-2": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225699633.PDF"
+  },
+  "assumption_notes": {
+    "operating_opening": "2026全年预测作为2027推演起点。2026前三季度收入53.62亿元，结合上年Q4 20.72亿元及备货较早，估算全年75.5亿元。瓜子43.5、坚果23.0、其他9.0亿元为预测，海外已含在各品类内。",
+    "cash_bridge": "Q3货币资金与现金等价物差额全部留出。交易性金融资产及两档债权投资作为已核实现金类，未计战略权益投资。专项款为10月延期公告的转债来源余额加H1 IPO余额近似。季节余额系压力预算，随营收规模变动，不计为终值剩余现金。",
+    "capital": "维护资本开支与折旧同额；未受限现金扣额外增长资本、迁移项目和年际周转。已在起点留出的专项资金仅覆盖列明的模型期部分预算，项目投入进入经营资本，不再从可分配现金扣除。分红加总须与可支付与期末剩余现金勾稽。",
+    "share_count": "当前经济流通股不含Q3库存股和期后实际回购；完全稀释口径假设全部库存股员工用途回流，再加截至9月1日注销完成所余155.6万份，忽略未确认的行权收入。已转员工持股计划账户的股份已计在总股本。",
+    "tax": "按普通股个人长期持有的税前现金口径。假设经营现金税24%，接近23%左右当期有效所得税，留出波动余量。",
+    "terminal": "方法一第6年现金＝第6年经济利润×(1−长期成长率/长期新增资本收益率)。方法二用第五年正常化经营性税后归母利润乘经验性盈利倍数，均将可支付剩余现金计入第五年末权益一次；根据母公司资金上划与处置摩擦对年末余额打折。"
+  },
+  "paths": {
+    "structural_bear": {
+      "cash_tax_rate": 0.24,
+      "maintenance_capex_rate": 0.024,
+      "minority_operating_leakage": [
+        0.04,
+        0.05,
+        0.06,
+        0.07,
+        0.08
+      ],
+      "earmarked_projects_capex": [
+        0.35,
+        0.15,
+        0.05,
+        0.0,
+        0.0
+      ],
+      "growth": {
+        "sunflower": [
+          -0.07,
+          -0.04,
+          -0.02,
+          0,
+          0.01
+        ],
+        "nuts": [
+          0,
+          0.01,
+          0.01,
+          0.02,
+          0.02
+        ],
+        "other": [
+          0.01,
+          0.01,
+          0.02,
+          0.02,
+          0.02
+        ]
       },
-      "no_transfer_cancel_after_expiry": {
-        "arguments": {
-          "p": {
-            "revenues": [
-              7.7,
-              8.1,
-              8.5,
-              8.9,
-              9.3
-            ],
-            "margins": [
-              0.093,
-              0.096,
-              0.097,
-              0.097,
-              0.097
-            ],
-            "growth_capex": [
-              0.13,
-              0.1,
-              0.08,
-              0.08,
-              0.08
-            ],
-            "working_capital": [
-              0.1,
-              0.072,
-              0.072,
-              0.072,
-              0.072
-            ],
-            "tax": 0.25,
-            "minority": [
-              0.005,
-              0.005,
-              0.005,
-              0.005,
-              0.005
-            ],
-            "g": 0.02,
-            "terminal_margin": 0.097,
-            "terminal_capital_intensity": 0.5,
-            "payout": 0.7,
-            "upstream": 0.72,
-            "arrival": 0.75,
-            "parent_operating_share": 0.1,
-            "cash_yield": 0.015,
-            "min_cash_ratio": 0.10810810810810811,
-            "parent_min": 0.3,
-            "cash0": 2.47893070725,
-            "parent_cash0": 1.2,
-            "parent_re0": 1.71515294101,
-            "subs_re0": 0.0,
-            "restricted0": 0.46,
-            "parent_extra_transfer": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "loss_sub": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "debt_limit": 0.5,
-            "financing_rate": 0.04,
-            "buyback_year1": 0.048522936,
-            "repurchase_price": 20.0,
-            "treasury_transfer_year": 99,
-            "treasury_transfer_price": 0,
-            "extra_cost": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "parent_registered": 0.505855092,
-            "parent_paid": 0.505856969,
-            "parent_statutory": 0.2535,
-            "source_buffer": 0.1,
-            "tail_source_buffer": 0.0,
-            "tail_release": 0.1,
-            "parent_release": 0.1,
-            "restriction_parent_fraction": 0.0,
-            "restriction_release_year": 10,
-            "restriction_exit_cost": 0.0,
-            "illiquid_book": 0.21359620125,
-            "mother_illiquid_book": 0.06056887145,
-            "illiquid_net_rate": 0.7,
-            "illiquid_year": 10,
-            "illiquid_legal_haircut": 0.3,
-            "cash_release_delay": 0,
-            "horizon": 320,
-            "shares_issued": 0.505856969,
-            "treasury_initial": 0.009460417
-          },
-          "years": 320
-        },
-        "globals": {
-          "C0": 2.47893070725,
-          "BASE": {
-            "revenues": [
-              7.7,
-              8.1,
-              8.5,
-              8.9,
-              9.3
-            ],
-            "margins": [
-              0.093,
-              0.096,
-              0.097,
-              0.097,
-              0.097
-            ],
-            "growth_capex": [
-              0.13,
-              0.1,
-              0.08,
-              0.08,
-              0.08
-            ],
-            "working_capital": [
-              0.1,
-              0.072,
-              0.072,
-              0.072,
-              0.072
-            ],
-            "tax": 0.25,
-            "minority": [
-              0.005,
-              0.005,
-              0.005,
-              0.005,
-              0.005
-            ],
-            "g": 0.02,
-            "terminal_margin": 0.097,
-            "terminal_capital_intensity": 0.5,
-            "payout": 0.7,
-            "upstream": 0.72,
-            "arrival": 0.75,
-            "parent_operating_share": 0.1,
-            "cash_yield": 0.015,
-            "min_cash_ratio": 0.10810810810810811,
-            "parent_min": 0.3,
-            "cash0": 2.47893070725,
-            "parent_cash0": 1.2,
-            "parent_re0": 1.71515294101,
-            "subs_re0": 0.0,
-            "restricted0": 0.46,
-            "parent_extra_transfer": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "loss_sub": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "debt_limit": 0.5,
-            "financing_rate": 0.04,
-            "buyback_year1": 0.048522936,
-            "repurchase_price": 20.0,
-            "treasury_transfer_year": 2,
-            "treasury_transfer_price": 20.0,
-            "extra_cost": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "parent_registered": 0.505855092,
-            "parent_paid": 0.505856969,
-            "parent_statutory": 0.2535,
-            "source_buffer": 0.1,
-            "tail_source_buffer": 0.0,
-            "tail_release": 0.1,
-            "parent_release": 0.1,
-            "restriction_parent_fraction": 0.0,
-            "restriction_release_year": 10,
-            "restriction_exit_cost": 0.0,
-            "illiquid_book": 0.21359620125,
-            "mother_illiquid_book": 0.06056887145,
-            "illiquid_net_rate": 0.7,
-            "illiquid_year": 10,
-            "illiquid_legal_haircut": 0.3,
-            "cash_release_delay": 0,
-            "horizon": 320,
-            "shares_issued": 0.505856969,
-            "treasury_initial": 0.009460417
-          },
-          "ACTUAL": {
-            "cash_equivalents": 3.11039224728,
-            "trading_financial": 1.2330801131,
-            "deposits_current": 0.38220270827,
-            "deposits_long": 0.35562269185,
-            "short_debt": 0.9895,
-            "due_liabilities": 1.54880849806,
-            "lease_debt": 0.00364909872,
-            "redemption_paid": 1.540700195,
-            "minority_equity": 0.03593239247,
-            "repurchase_paid": 0.001477064,
-            "shares_issued": 0.505856969,
-            "treasury_shares": 0.009460417
-          }
-        }
-      }
+      "gross_margin": {
+        "sunflower": [
+          0.24,
+          0.235,
+          0.235,
+          0.24,
+          0.245
+        ],
+        "nuts": [
+          0.175,
+          0.17,
+          0.175,
+          0.18,
+          0.185
+        ],
+        "other": [
+          0.235,
+          0.235,
+          0.24,
+          0.24,
+          0.245
+        ]
+      },
+      "selling_rate": [
+        0.121,
+        0.122,
+        0.122,
+        0.121,
+        0.12
+      ],
+      "other_operating_expense_rate": 0.067,
+      "working_capital_rate": [
+        0.205,
+        0.215,
+        0.215,
+        0.21,
+        0.205
+      ],
+      "growth_capital_rate": 0.11,
+      "own_transition_capex": [
+        0.33,
+        0.22,
+        0.13,
+        0.06,
+        0.04
+      ],
+      "parent_payment_capacity": [
+        1.7,
+        1.4,
+        1.5,
+        1.65,
+        1.85
+      ],
+      "payout_rate": [
+        0.45,
+        0.45,
+        0.45,
+        0.48,
+        0.5
+      ],
+      "equity_discount_rate": 0.13,
+      "terminal_growth": 0.008,
+      "terminal_incremental_roic": 0.09,
+      "exit_earnings_multiple": 8.5,
+      "parent_cash_access": 0.67,
+      "surplus_realization_rate": 0.55
+    },
+    "cyclical_bear": {
+      "cash_tax_rate": 0.24,
+      "maintenance_capex_rate": 0.024,
+      "minority_operating_leakage": [
+        0.04,
+        0.05,
+        0.06,
+        0.07,
+        0.08
+      ],
+      "earmarked_projects_capex": [
+        0.45,
+        0.24,
+        0.14,
+        0.08,
+        0.03
+      ],
+      "growth": {
+        "sunflower": [
+          -0.02,
+          0.01,
+          0.03,
+          0.03,
+          0.025
+        ],
+        "nuts": [
+          0.04,
+          0.05,
+          0.07,
+          0.06,
+          0.05
+        ],
+        "other": [
+          0.03,
+          0.04,
+          0.05,
+          0.04,
+          0.04
+        ]
+      },
+      "gross_margin": {
+        "sunflower": [
+          0.255,
+          0.26,
+          0.28,
+          0.285,
+          0.287
+        ],
+        "nuts": [
+          0.19,
+          0.193,
+          0.205,
+          0.21,
+          0.215
+        ],
+        "other": [
+          0.24,
+          0.245,
+          0.25,
+          0.25,
+          0.255
+        ]
+      },
+      "selling_rate": [
+        0.118,
+        0.118,
+        0.116,
+        0.115,
+        0.115
+      ],
+      "other_operating_expense_rate": 0.067,
+      "working_capital_rate": [
+        0.2,
+        0.195,
+        0.19,
+        0.185,
+        0.185
+      ],
+      "growth_capital_rate": 0.13,
+      "own_transition_capex": [
+        0.36,
+        0.28,
+        0.22,
+        0.16,
+        0.1
+      ],
+      "parent_payment_capacity": [
+        2.4,
+        2.9,
+        3.4,
+        3.8,
+        4.2
+      ],
+      "payout_rate": [
+        0.55,
+        0.6,
+        0.65,
+        0.65,
+        0.68
+      ],
+      "equity_discount_rate": 0.114,
+      "terminal_growth": 0.019,
+      "terminal_incremental_roic": 0.125,
+      "exit_earnings_multiple": 10.5,
+      "parent_cash_access": 0.77,
+      "surplus_realization_rate": 0.73
+    },
+    "base_low": {
+      "cash_tax_rate": 0.24,
+      "maintenance_capex_rate": 0.024,
+      "minority_operating_leakage": [
+        0.04,
+        0.05,
+        0.06,
+        0.07,
+        0.08
+      ],
+      "earmarked_projects_capex": [
+        0.45,
+        0.24,
+        0.14,
+        0.08,
+        0.03
+      ],
+      "growth": {
+        "sunflower": [
+          0.03,
+          0.03,
+          0.028,
+          0.025,
+          0.02
+        ],
+        "nuts": [
+          0.09,
+          0.08,
+          0.07,
+          0.06,
+          0.05
+        ],
+        "other": [
+          0.06,
+          0.05,
+          0.05,
+          0.04,
+          0.04
+        ]
+      },
+      "gross_margin": {
+        "sunflower": [
+          0.293,
+          0.293,
+          0.295,
+          0.295,
+          0.294
+        ],
+        "nuts": [
+          0.213,
+          0.216,
+          0.219,
+          0.221,
+          0.224
+        ],
+        "other": [
+          0.25,
+          0.255,
+          0.26,
+          0.263,
+          0.265
+        ]
+      },
+      "selling_rate": [
+        0.115,
+        0.114,
+        0.113,
+        0.112,
+        0.111
+      ],
+      "other_operating_expense_rate": 0.064,
+      "working_capital_rate": [
+        0.181,
+        0.184,
+        0.186,
+        0.188,
+        0.189
+      ],
+      "growth_capital_rate": 0.14,
+      "own_transition_capex": [
+        0.35,
+        0.3,
+        0.23,
+        0.17,
+        0.13
+      ],
+      "parent_payment_capacity": [
+        3.8,
+        4.0,
+        4.18,
+        4.41,
+        4.65
+      ],
+      "payout_rate": null,
+      "equity_discount_rate": 0.104,
+      "terminal_growth": 0.024,
+      "terminal_incremental_roic": 0.15,
+      "exit_earnings_multiple": 11.5,
+      "parent_cash_access": 0.92,
+      "surplus_realization_rate": 0.84
+    },
+    "base_high": {
+      "cash_tax_rate": 0.24,
+      "maintenance_capex_rate": 0.024,
+      "minority_operating_leakage": [
+        0.04,
+        0.05,
+        0.06,
+        0.07,
+        0.08
+      ],
+      "earmarked_projects_capex": [
+        0.45,
+        0.24,
+        0.14,
+        0.08,
+        0.03
+      ],
+      "growth": {
+        "sunflower": [
+          0.04,
+          0.04,
+          0.035,
+          0.03,
+          0.03
+        ],
+        "nuts": [
+          0.12,
+          0.1,
+          0.09,
+          0.08,
+          0.07
+        ],
+        "other": [
+          0.085,
+          0.075,
+          0.065,
+          0.055,
+          0.05
+        ]
+      },
+      "gross_margin": {
+        "sunflower": [
+          0.302,
+          0.304,
+          0.305,
+          0.305,
+          0.303
+        ],
+        "nuts": [
+          0.23,
+          0.234,
+          0.238,
+          0.241,
+          0.243
+        ],
+        "other": [
+          0.27,
+          0.273,
+          0.277,
+          0.278,
+          0.278
+        ]
+      },
+      "selling_rate": [
+        0.113,
+        0.112,
+        0.11,
+        0.109,
+        0.108
+      ],
+      "other_operating_expense_rate": 0.062,
+      "working_capital_rate": [
+        0.177,
+        0.179,
+        0.18,
+        0.181,
+        0.182
+      ],
+      "growth_capital_rate": 0.15,
+      "own_transition_capex": [
+        0.38,
+        0.31,
+        0.26,
+        0.2,
+        0.14
+      ],
+      "parent_payment_capacity": [
+        4.2,
+        4.5,
+        4.8,
+        5.1,
+        5.4
+      ],
+      "payout_rate": null,
+      "equity_discount_rate": 0.094,
+      "terminal_growth": 0.028,
+      "terminal_incremental_roic": 0.185,
+      "exit_earnings_multiple": 14,
+      "parent_cash_access": 0.94,
+      "surplus_realization_rate": 0.94
+    },
+    "bull": {
+      "cash_tax_rate": 0.24,
+      "maintenance_capex_rate": 0.024,
+      "minority_operating_leakage": [
+        0.04,
+        0.05,
+        0.06,
+        0.07,
+        0.08
+      ],
+      "earmarked_projects_capex": [
+        0.45,
+        0.45,
+        0.34,
+        0.26,
+        0.16
+      ],
+      "growth": {
+        "sunflower": [
+          0.05,
+          0.05,
+          0.044,
+          0.04,
+          0.035
+        ],
+        "nuts": [
+          0.15,
+          0.15,
+          0.13,
+          0.115,
+          0.1
+        ],
+        "other": [
+          0.115,
+          0.1,
+          0.09,
+          0.08,
+          0.07
+        ]
+      },
+      "gross_margin": {
+        "sunflower": [
+          0.316,
+          0.32,
+          0.321,
+          0.322,
+          0.32
+        ],
+        "nuts": [
+          0.25,
+          0.26,
+          0.264,
+          0.268,
+          0.272
+        ],
+        "other": [
+          0.278,
+          0.285,
+          0.29,
+          0.29,
+          0.292
+        ]
+      },
+      "selling_rate": [
+        0.112,
+        0.109,
+        0.106,
+        0.104,
+        0.103
+      ],
+      "other_operating_expense_rate": 0.061,
+      "working_capital_rate": [
+        0.177,
+        0.176,
+        0.175,
+        0.174,
+        0.174
+      ],
+      "growth_capital_rate": 0.18,
+      "own_transition_capex": [
+        0.52,
+        0.46,
+        0.37,
+        0.3,
+        0.23
+      ],
+      "parent_payment_capacity": [
+        4.65,
+        5.2,
+        5.65,
+        6.2,
+        6.7
+      ],
+      "payout_rate": [
+        0.98,
+        0.9,
+        0.82,
+        0.78,
+        0.75
+      ],
+      "equity_discount_rate": 0.09,
+      "terminal_growth": 0.032,
+      "terminal_incremental_roic": 0.21,
+      "exit_earnings_multiple": 16,
+      "parent_cash_access": 0.96,
+      "surplus_realization_rate": 1.0
     }
   }
 }

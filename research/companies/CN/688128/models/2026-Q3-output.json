@@ -1,30 +1,363 @@
 {
   "symbol": "CN:688128",
   "report_period": "2026-Q3",
-  "valuation_note": "主法为八期经营FCFF及持续经营尾部，加条件金融资产桥、扣NCI并除404.5百万股。核心低高仅用基准经营/再投资和正常本金可用路径，r=9.5%/8.5%、g=2.5%；原计算23.0230522163—26.3414235874元，展示取分。辅法R3分部正常化EBIT资本化19.13—24.66元。核心非全风险包络；结构压力12.58元单列。Sep30资产代理cutoff、October变化0，金融收益与本金不双计；无现价或交易结论。",
-  "return_model_note": "与information_cutoff完全同一时点，未来五个滚动周年，TV5为2031-10-31T23:59:59+08:00，Nov1仅晚1秒显示。基准D来自母35百万元25+10预算、150可用存款池及盈利相关上划；D可调整而非承诺。TV5独立由R6以后经营价值加第五年扣除已派D后的净金融资产、扣NCI并除404.5百万股形成，29.7769635607—33.5768332187元。研发、维护/成长及NWC继续投入；无Y6派清、无自动资本释放，无假定新增稀释。联合锁定时须使用其D/TV，不与基准混配；年度可行不证明年内不需授信。",
   "value_range": {
-    "low": 23.02,
-    "high": 26.34,
+    "low": 14.74,
+    "high": 19.99,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T23:59:59+08:00",
+    "model_as_of": "2026-12-07T03:13:28+08:00",
     "base_case_distributions_per_share": [
-      0.5630124604915007,
-      0.6079062537340221,
-      0.6462589717820533,
-      0.6828320572615366,
-      0.7176806021033868
+      0.42,
+      0.46,
+      0.59,
+      0.65,
+      0.7
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 29.776963560732753,
-        "high": 33.57683321872027
+        "low": 20.895719260808075,
+        "high": 28.415786051430768
       }
     }
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 3.92,
+    "cyclical_bear": 10.01,
+    "base_low": 14.74,
+    "base_high": 19.99,
+    "bull": 29.85,
+    "horizon_note": "四档采用同一普通股股本和已核实的初始权益口径。结构性压力下认证复购和装备盈利持续退化，周期压力下仅验收与回款先弱后修复。基准上下沿来自同一五笔现金分配，终值随资本回报、上划与经营路径变化。"
+  },
+  "return_model_note": "未来五年普通股现金股利以合并经营现金、子公司上划、母公司现金及可分配利润逐年约束。两端共用相同五笔股利，第五年末普通股权益为第六至十年及稳态经营现金流加期末可归属净资产，按各端折现率复算。",
+  "valuation_detail": {
+    "structural_bear": {
+      "current_value": 3.92,
+      "sum_of_parts_current_value": 5.44,
+      "annual_common_distributions": [
+        0.27,
+        0.22516394991576014,
+        0.1984608011953648,
+        0.28,
+        0.28661089097667214
+      ],
+      "year5_equity_per_share": 5.478093204930904,
+      "year5_operating_equity_per_share": 3.9469748009307293,
+      "year5_accessible_net_assets_per_share": 1.5311184040001746,
+      "year5_share_of_current": 0.7729683758759099,
+      "discount": 0.126,
+      "opening_amounts": {
+        "parent_surplus": 1.2907043511,
+        "subsidiary_surplus": 8.291818972899998,
+        "nonoperating_holdings_net_of_minority_equity": 0.500963069124
+      },
+      "annual_common_profit": [
+        3.2448858449999998,
+        3.081852092775,
+        3.0259447535750006,
+        2.9953626405485307,
+        2.962687872481372
+      ],
+      "annual_common_operating_cash": [
+        1.4126108449999994,
+        1.2514694927750005,
+        1.6611551355750007,
+        2.1597091161885307,
+        2.3598658576341713
+      ],
+      "annual_cash_upstream": [
+        1.7169492661499994,
+        1.5352845601592504,
+        1.7427739408352505,
+        2.0366051078463157,
+        2.1573101246148947
+      ],
+      "year5_revenue": 49.943983722480006,
+      "year5_parent_cash": 0.16197417846057172,
+      "year5_parent_legal_profit": 0.0,
+      "year5_parent_statutory_reserve": 1.753274482260571,
+      "year5_subsidiary_cash": 13.167706420466988,
+      "year1_5_annual_capex": [
+        2.800275,
+        2.3255033999999997,
+        2.091502586,
+        1.8689406977199998,
+        1.6983195116744
+      ],
+      "year1_5_capex": 10.7845411953944,
+      "year1_5_nwc_use": 2.965922757207201,
+      "year1_to_5_profit_added": -0.2821979725186279,
+      "year1_to_5_capital_added": 4.6336477572072,
+      "year1_to_5_incremental_return": -0.06090190435379894
+    },
+    "cyclical_bear": {
+      "current_value": 10.01,
+      "sum_of_parts_current_value": 13.59,
+      "annual_common_distributions": [
+        0.3386463590605685,
+        0.15046346878946223,
+        0.42183589717337566,
+        0.48,
+        0.53
+      ],
+      "year5_equity_per_share": 14.779323150138389,
+      "year5_operating_equity_per_share": 12.211341437894996,
+      "year5_accessible_net_assets_per_share": 2.567981712243391,
+      "year5_share_of_current": 0.8646296505146327,
+      "discount": 0.113,
+      "opening_amounts": {
+        "parent_surplus": 1.1407043511,
+        "subsidiary_surplus": 9.0418189729,
+        "nonoperating_holdings_net_of_minority_equity": 0.7512754196520001
+      },
+      "annual_common_profit": [
+        4.104794269999999,
+        4.5059629722875,
+        5.074584518409499,
+        5.631538392028487,
+        6.196110099642131
+      ],
+      "annual_common_operating_cash": [
+        1.2649567699999995,
+        1.5796010597874997,
+        3.0255452232844995,
+        3.706880165888488,
+        4.742721926765482
+      ],
+      "annual_cash_upstream": [
+        1.7491201712999995,
+        1.9386247312533746,
+        2.9363262040663045,
+        3.427147314463056,
+        4.141878129468182
+      ],
+      "year5_revenue": 63.40464130898218,
+      "year5_parent_cash": 0.9635754439312385,
+      "year5_parent_legal_profit": 1.762375747731237,
+      "year5_parent_statutory_reserve": 2.0225,
+      "year5_subsidiary_cash": 15.768427568075051,
+      "year1_5_annual_capex": [
+        3.531005,
+        3.4415905625,
+        3.2544682309999997,
+        2.8547379218081246,
+        2.5521392392694655
+      ],
+      "year1_5_capex": 15.63394095457759,
+      "year1_5_nwc_use": 4.093285106641648,
+      "year1_to_5_profit_added": 2.0913158296421317,
+      "year1_to_5_capital_added": 8.353447606641648,
+      "year1_to_5_incremental_return": 0.2503536178259347
+    },
+    "base_low": {
+      "current_value": 14.74,
+      "sum_of_parts_current_value": 18.31,
+      "annual_common_distributions": [
+        0.42,
+        0.46,
+        0.59,
+        0.65,
+        0.7
+      ],
+      "year5_equity_per_share": 20.895719260808075,
+      "year5_operating_equity_per_share": 17.792620787061498,
+      "year5_accessible_net_assets_per_share": 3.103098473746579,
+      "year5_share_of_current": 0.8605719389670304,
+      "discount": 0.105,
+      "opening_amounts": {
+        "parent_surplus": 1.1407043511,
+        "subsidiary_surplus": 9.741818972899999,
+        "nonoperating_holdings_net_of_minority_equity": 0.7512754196520001
+      },
+      "annual_common_profit": [
+        5.4115704625,
+        5.8951608448281245,
+        6.386018646289375,
+        6.865233809949367,
+        7.341166386186622
+      ],
+      "annual_common_operating_cash": [
+        1.4344429625000004,
+        2.4206515073281256,
+        3.8268155007893743,
+        4.847325008949368,
+        5.902107444262371
+      ],
+      "annual_cash_upstream": [
+        2.3474877922500004,
+        3.299482115422813,
+        3.904843470584137,
+        4.674820506622532,
+        5.477559508754155
+      ],
+      "year5_revenue": 69.1956733342875,
+      "year5_parent_cash": 1.8379977447336384,
+      "year5_parent_legal_profit": 3.0967980485336386,
+      "year5_parent_statutory_reserve": 2.0225,
+      "year5_subsidiary_cash": 16.068968003095602,
+      "year1_5_annual_capex": [
+        4.212255,
+        4.0705025,
+        3.427189403375,
+        3.1285922177218746,
+        2.7300314747527503
+      ],
+      "year1_5_capex": 17.568570595849625,
+      "year1_5_nwc_use": 5.263646451200125,
+      "year1_to_5_profit_added": 1.9295959236866214,
+      "year1_to_5_capital_added": 9.49068022592425,
+      "year1_to_5_incremental_return": 0.20331481809026053
+    },
+    "base_high": {
+      "current_value": 19.99,
+      "sum_of_parts_current_value": 23.02,
+      "annual_common_distributions": [
+        0.42,
+        0.46,
+        0.59,
+        0.65,
+        0.7
+      ],
+      "year5_equity_per_share": 28.415786051430768,
+      "year5_operating_equity_per_share": 24.083462800161858,
+      "year5_accessible_net_assets_per_share": 4.332323251268911,
+      "year5_share_of_current": 0.8948627063087758,
+      "discount": 0.097,
+      "opening_amounts": {
+        "parent_surplus": 1.1407043511,
+        "subsidiary_surplus": 10.6418189729,
+        "nonoperating_holdings_net_of_minority_equity": 0.7512754196520001
+      },
+      "annual_common_profit": [
+        5.811227712499999,
+        6.409195099156249,
+        7.018707019061625,
+        7.620145677002259,
+        8.209112849228022
+      ],
+      "annual_common_operating_cash": [
+        1.8436677125000003,
+        2.850535774156249,
+        4.339227927161625,
+        5.477029195015258,
+        6.64329967349131
+      ],
+      "annual_cash_upstream": [
+        2.6314241386250004,
+        3.549812546100312,
+        4.419205503914451,
+        5.318412480161749,
+        6.239540748588309
+      ],
+      "year5_revenue": 72.03002411083125,
+      "year5_parent_cash": 4.542199768489823,
+      "year5_parent_legal_profit": 5.841000072289825,
+      "year5_parent_statutory_reserve": 2.0225,
+      "year5_subsidiary_cash": 16.987183837834614,
+      "year1_5_annual_capex": [
+        4.3316574999999995,
+        4.1077360249999995,
+        3.53139107215,
+        3.1999832655595,
+        2.897119862565075
+      ],
+      "year1_5_capex": 18.067887725274574,
+      "year1_5_nwc_use": 5.478408935383575,
+      "year1_to_5_profit_added": 2.397885136728023,
+      "year1_to_5_capital_added": 9.947068074623713,
+      "year1_to_5_incremental_return": 0.24106451456237094
+    },
+    "bull": {
+      "current_value": 29.85,
+      "sum_of_parts_current_value": 32.65,
+      "annual_common_distributions": [
+        0.549397228145859,
+        0.5468135602612791,
+        0.8,
+        0.88,
+        0.97
+      ],
+      "year5_equity_per_share": 41.97910470361451,
+      "year5_operating_equity_per_share": 37.18200611369234,
+      "year5_accessible_net_assets_per_share": 4.797098589922167,
+      "year5_share_of_current": 0.9055552909183844,
+      "discount": 0.092,
+      "opening_amounts": {
+        "parent_surplus": 1.1707043511,
+        "subsidiary_surplus": 11.0618189729,
+        "nonoperating_holdings_net_of_minority_equity": 0.7512754196520001
+      },
+      "annual_common_profit": [
+        6.314347175,
+        7.341604095687501,
+        8.44411234875875,
+        9.556829793223242,
+        10.636624049274
+      ],
+      "annual_common_operating_cash": [
+        1.9071696749999996,
+        3.159087470687499,
+        4.97463826050875,
+        6.667734375936992,
+        8.171001192595511
+      ],
+      "annual_cash_upstream": [
+        2.58160743675,
+        3.6118608512568744,
+        5.0986569910120885,
+        6.494364844508964,
+        7.736310966002364
+      ],
+      "year5_revenue": 80.07862929424877,
+      "year5_parent_cash": 4.560082801523416,
+      "year5_parent_legal_profit": 5.5988831053234165,
+      "year5_parent_statutory_reserve": 2.0225,
+      "year5_subsidiary_cash": 17.398648858098458,
+      "year1_5_annual_capex": [
+        4.5719025,
+        4.550793475000001,
+        4.08004782275,
+        3.84968213704375,
+        3.7523588788274633
+      ],
+      "year1_5_capex": 20.804784813621215,
+      "year1_5_nwc_use": 6.96388648721474,
+      "year1_to_5_profit_added": 4.322276874273999,
+      "year1_to_5_capital_added": 13.00670898721474,
+      "year1_to_5_incremental_return": 0.33231133859631107
+    }
+  },
+  "reported_profit_comparison": {
+    "broker_2026_2028": [
+      6.1,
+      6.96,
+      7.86
+    ],
+    "research_by_year": {
+      "2026": [
+        5.62,
+        5.87
+      ],
+      "2027": [
+        5.69,
+        6.09
+      ],
+      "2028": [
+        6.18,
+        6.69
+      ]
+    }
+  },
+  "sensitivities_yuan_per_share": {
+    "quality_margin_minus_3pp": -1.0531014337928646,
+    "terminal_cash_access_minus_10pp": -1.6300572020262791,
+    "upstream_share_minus_12pp": -0.15825403932193183,
+    "one_extra_hundred_million_capex_annual": -0.7797542530803518,
+    "overseas_collections_tie_up_1bn": -1.7221660777130232
   }
 }

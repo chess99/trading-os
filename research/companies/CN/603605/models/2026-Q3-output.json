@@ -1,32 +1,919 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:603605",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-03T00:00:00+00:00",
   "value_range": {
-    "low": 37.482179151187786,
-    "high": 51.61084561873629,
+    "low": 41.39,
+    "high": 54.14,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-11-03T00:00:00+00:00",
+    "model_as_of": "2026-12-06T23:59:59+08:00",
     "base_case_distributions_per_share": [
-      1.6352247894482999,
-      1.9157523004977361,
-      2.2337403335785546,
-      2.372140768252649,
-      2.4863838372497
+      1.6,
+      1.7,
+      1.85,
+      2.0,
+      2.2
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 52.481006683852506,
-        "high": 64.22863980369083
+        "low": 55.700459,
+        "high": 74.095692
       }
     }
   },
-  "valuation_note": "主法当前基准43.713724元，辅助39.001724元；核心经营区间37.482179—51.610846元，非同base holder区间。原经营缓存与Nov1 PV锚不变。",
-  "return_model_note": "Nov3为信息版本，原现金/PV锚2026-11-01，Y5为2031-11-01。base D5与真实同base holder Y5端点采用canonical原数值；条件注销、Y3无偿回授和Y2转股不是已发生事实。分配受母现金与法律RE约束，未知费用未确认为零。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 3.73,
+    "cyclical_bear": 25.86,
+    "base_low": 41.39,
+    "base_high": 54.14,
+    "bull": 85.18,
+    "horizon_note": "2027—2031年持有人分配与第5年普通股权益，期限后经五年收敛进入稳态；结构、周期、基准与乐观分别联动扣退款净销售、营销、资本占用和可分配现金；基准两端使用同五笔每股现金股利。"
+  },
+  "return_model_note": "每股按3.943亿完全稀释股数，以2027—2031年相同五笔母公司现金股利及各自第5年末股权价值折现。期末股权价值由第6—10年及稳态经营现金现值与第5年可归属留存现金组成。期初已扣10月股息、追加回购、可转债兑付和基金出资预算；五年内另支付浙江智能工厂余款。预测股利受母公司现金及法定留存约束。",
+  "common_equity_bridge_cny_100m_unless_shares": {
+    "current_outstanding_shares": 391885170,
+    "fully_diluted_shares": 394346457,
+    "convertible_redemption_and_coupon_reserved": 8.76832784,
+    "incremental_repurchase_since_q3": 0.21157225000000013,
+    "post_q3_interim_dividend": 4.629399127999999,
+    "common_opening_excess_cash": 18.218020586500003,
+    "parent_opening_cash_budget": 14.0
+  },
+  "scenarios_cny_100m_unless_per_share": {
+    "structural_bear": {
+      "y1_to_y5_common_earnings_gain": -1.8651331437659842,
+      "y1_to_y5_incremental_capital_cash": 11.305681111021228,
+      "discount_rate": 0.125,
+      "perpetual_growth": 0.005,
+      "distributions_per_share": [
+        0.3490240799703696,
+        0.2959466780503625,
+        0.2571728208069586,
+        0.08837639261563321,
+        0.04621591686819747
+      ],
+      "year5_equity_per_share": 5.267810201078923,
+      "value_per_share": 3.7287786501953057,
+      "year5_pv_share": 0.7839726345839577,
+      "retained_cash_y5": 11.610175123064886,
+      "recognized_cash_y5": 8.707631342298665,
+      "normalized_pe": 8.5,
+      "method2_value_per_share": 4.9446444726931995,
+      "y1_y3_y5_operating_data": [
+        {
+          "year": 1,
+          "revenue": 117.41600000000001,
+          "brand_revenue": {
+            "proya": 63.19,
+            "color": 9.09,
+            "or": 9.936,
+            "other": 13.780000000000001,
+            "flower": 21.42
+          },
+          "brand_common_earnings_before_shared": {
+            "proya": 6.116791999999997,
+            "color": 0.5708229119999998,
+            "or": 0.6080831999999995,
+            "other": 0.6250608000000004,
+            "flower": 0.4194892800000002
+          },
+          "ebit": 6.387541999999996,
+          "common_earnings": 4.301137791999998,
+          "minority_profit": 0.808895808,
+          "capex": 4.936210600000001,
+          "depreciation": 1.52172636,
+          "working_capital": 5.57966332,
+          "delta_working_capital": 3.47966332,
+          "factory_cash": 2.4,
+          "other_brand_maintenance_capex": 0.9564606000000002,
+          "other_brand_working_capital": 2.1042133200000004,
+          "incremental_investment_budget": 0.65,
+          "common_free_cash": -3.243009768000003,
+          "distributions_per_share": 0.3490240799703696,
+          "retained_common_cash": 13.59864672506,
+          "parent_cash": 7.779737680319997,
+          "parent_legal_buffer": 32.364261221744
+        },
+        {
+          "year": 3,
+          "revenue": 110.1314146,
+          "brand_revenue": {
+            "proya": 55.518733999999995,
+            "color": 8.202815999999999,
+            "or": 10.438761600000001,
+            "other": 14.336367499999998,
+            "flower": 21.634735499999998
+          },
+          "brand_common_earnings_before_shared": {
+            "proya": 4.907856085599999,
+            "color": 0.46828235980799965,
+            "or": 0.6033604204800004,
+            "other": 0.5986867068000002,
+            "flower": 0.3795597996120001
+          },
+          "ebit": 4.8685485566999995,
+          "common_earnings": 3.16922471006,
+          "minority_profit": 0.7256141353,
+          "capex": 4.883633134252,
+          "depreciation": 1.412724850689,
+          "working_capital": 5.650899402756,
+          "delta_working_capital": -0.14642453084399953,
+          "factory_cash": 3.0,
+          "other_brand_maintenance_capex": 0.7732584542520001,
+          "other_brand_working_capital": 2.3197753627560003,
+          "incremental_investment_budget": 0.55,
+          "common_free_cash": -0.7052590426590009,
+          "distributions_per_share": 0.2571728208069586,
+          "retained_common_cash": 9.815213086601002,
+          "parent_cash": 0.9824609507201985,
+          "parent_legal_buffer": 33.60524039314728
+        },
+        {
+          "year": 5,
+          "revenue": 108.73326768200246,
+          "brand_revenue": {
+            "proya": 53.58945799349999,
+            "color": 8.038759679999998,
+            "or": 10.70129645424,
+            "other": 14.552129830874996,
+            "flower": 21.851623723387494
+          },
+          "brand_common_earnings_before_shared": {
+            "proya": 4.2871566394799965,
+            "color": 0.41302504135065565,
+            "or": 0.5821505271106562,
+            "other": 0.5553092743461902,
+            "flower": 0.33878757420739974
+          },
+          "ebit": 3.8646319590881895,
+          "common_earnings": 2.4360046482340136,
+          "minority_profit": 0.6557009190365382,
+          "capex": 1.8532652766793423,
+          "depreciation": 1.3899489575095065,
+          "working_capital": 5.559795830038026,
+          "delta_working_capital": -0.019838641926352985,
+          "factory_cash": 0,
+          "other_brand_maintenance_capex": 0.7814761168093424,
+          "other_brand_working_capital": 2.3444283504280268,
+          "incremental_investment_budget": 0.45,
+          "common_free_cash": 1.5425269709905312,
+          "distributions_per_share": 0.04621591686819747,
+          "retained_common_cash": 11.610175123064886,
+          "parent_cash": 0.0,
+          "parent_legal_buffer": 35.266413594318706
+        }
+      ],
+      "parent_payout_checks": [
+        {
+          "year": 1,
+          "common_free_cash": -3.243009768000003,
+          "retained_common_cash": 13.59864672506,
+          "parent_cash": 7.779737680319997,
+          "parent_legal_buffer": 32.364261221744
+        },
+        {
+          "year": 2,
+          "common_free_cash": -0.896967449079996,
+          "retained_common_cash": 11.534624036479203,
+          "parent_cash": 4.1777921870223995,
+          "parent_legal_buffer": 33.09541831909408
+        },
+        {
+          "year": 3,
+          "common_free_cash": -0.7052590426590009,
+          "retained_common_cash": 9.815213086601002,
+          "parent_cash": 0.9824609507201985,
+          "parent_legal_buffer": 33.60524039314728
+        },
+        {
+          "year": 4,
+          "common_free_cash": 0.7831950693173146,
+          "retained_common_cash": 10.249898982814157,
+          "parent_cash": 0.0,
+          "parent_legal_buffer": 34.48050876787355
+        },
+        {
+          "year": 5,
+          "common_free_cash": 1.5425269709905312,
+          "retained_common_cash": 11.610175123064886,
+          "parent_cash": 0.0,
+          "parent_legal_buffer": 35.266413594318706
+        }
+      ],
+      "y6_y10_free_cash": [
+        1.5041803209150595,
+        1.485125454227966,
+        1.4718650741946586,
+        1.4642731489952614,
+        1.462276502177395
+      ],
+      "y11_free_cash": 1.4695878846882837
+    },
+    "cyclical_bear": {
+      "y1_to_y5_common_earnings_gain": 3.823099742100392,
+      "y1_to_y5_incremental_capital_cash": 9.862003873289348,
+      "discount_rate": 0.109,
+      "perpetual_growth": 0.016,
+      "distributions_per_share": [
+        0.966169423391066,
+        1.0520128747078459,
+        1.170200985262939,
+        1.3009880927200104,
+        1.4412133448910864
+      ],
+      "year5_equity_per_share": 36.16792578540924,
+      "value_per_share": 25.864642322534614,
+      "year5_pv_share": 0.8336032422598432,
+      "retained_cash_y5": 25.621396370793267,
+      "recognized_cash_y5": 23.05925673371394,
+      "normalized_pe": 12,
+      "method2_value_per_share": 28.83013337128063,
+      "y1_y3_y5_operating_data": [
+        {
+          "year": 1,
+          "revenue": 123.92099999999999,
+          "brand_revenue": {
+            "proya": 66.74,
+            "color": 9.594999999999999,
+            "or": 10.395999999999999,
+            "other": 14.3,
+            "flower": 22.89
+          },
+          "brand_common_earnings_before_shared": {
+            "proya": 7.6884479999999975,
+            "color": 0.7668631039999997,
+            "or": 0.9331449599999996,
+            "other": 0.9884160000000005,
+            "flower": 0.86853816
+          },
+          "ebit": 11.490466999999995,
+          "common_earnings": 7.775622223999997,
+          "minority_profit": 1.4167513759999997,
+          "capex": 5.160252316,
+          "depreciation": 1.60451238,
+          "working_capital": 4.920504632,
+          "delta_working_capital": 2.820504632,
+          "factory_cash": 2.7,
+          "other_brand_maintenance_capex": 0.9252323160000002,
+          "other_brand_working_capital": 1.8504646320000004,
+          "incremental_investment_budget": 0.7,
+          "common_free_cash": 0.6993776559999965,
+          "distributions_per_share": 0.966169423391066,
+          "retained_common_cash": 15.107343352740003,
+          "parent_cash": 8.826284676319998,
+          "parent_legal_buffer": 32.641671745712
+        },
+        {
+          "year": 3,
+          "revenue": 131.83923959999998,
+          "brand_revenue": {
+            "proya": 66.58249359999999,
+            "color": 10.178376,
+            "or": 12.407625999999999,
+            "other": 16.219060000000002,
+            "flower": 26.451684000000004
+          },
+          "brand_common_earnings_before_shared": {
+            "proya": 8.708990162880001,
+            "color": 0.8774053249228805,
+            "or": 1.1854245880399994,
+            "other": 1.2203220744,
+            "flower": 1.1170017119520004
+          },
+          "ebit": 13.984711610600002,
+          "common_earnings": 9.417645153394881,
+          "minority_profit": 1.7701241350851205,
+          "capex": 4.8371157754184,
+          "depreciation": 1.6871966648039998,
+          "working_capital": 5.061589994411999,
+          "delta_working_capital": -0.3628151975880005,
+          "factory_cash": 2.7,
+          "other_brand_maintenance_capex": 0.8720483970183998,
+          "other_brand_working_capital": 2.0653777824119994,
+          "incremental_investment_budget": 0.52,
+          "common_free_cash": 6.110541240368482,
+          "distributions_per_share": 1.170200985262939,
+          "retained_common_cash": 16.136314395686753,
+          "parent_cash": 5.001820412226041,
+          "parent_legal_buffer": 35.60607153211143
+        },
+        {
+          "year": 5,
+          "revenue": 142.7140311344072,
+          "brand_revenue": {
+            "proya": 70.7739947371072,
+            "color": 10.9560039264,
+            "or": 14.0063486101,
+            "other": 17.677153494000006,
+            "flower": 29.300530366800004
+          },
+          "brand_common_earnings_before_shared": {
+            "proya": 10.361312829512494,
+            "color": 1.0132392904835235,
+            "or": 1.4191232411753318,
+            "other": 1.43821320827184,
+            "flower": 1.362826268420602
+          },
+          "ebit": 17.156247332805265,
+          "common_earnings": 11.598721966100388,
+          "minority_profit": 2.126275900143823,
+          "capex": 2.305655777695546,
+          "depreciation": 1.8202545613385888,
+          "working_capital": 4.368610947212613,
+          "delta_working_capital": -0.42478728545749167,
+          "factory_cash": 0,
+          "other_brand_maintenance_capex": 0.9609498776905091,
+          "other_brand_working_capital": 1.8207471366767538,
+          "incremental_investment_budget": 0.43,
+          "common_free_cash": 11.108108035200921,
+          "distributions_per_share": 1.4412133448910864,
+          "retained_common_cash": 25.621396370793267,
+          "parent_cash": 8.650105053824412,
+          "parent_legal_buffer": 39.40121398774837
+        }
+      ],
+      "parent_payout_checks": [
+        {
+          "year": 1,
+          "common_free_cash": 0.6993776559999965,
+          "retained_common_cash": 15.107343352740003,
+          "parent_cash": 8.826284676319998,
+          "parent_legal_buffer": 32.641671745712
+        },
+        {
+          "year": 2,
+          "common_free_cash": 3.6816514263360007,
+          "retained_common_cash": 14.640419280481764,
+          "parent_cash": 6.058014442623681,
+          "parent_legal_buffer": 34.04171725026189
+        },
+        {
+          "year": 3,
+          "common_free_cash": 6.110541240368482,
+          "retained_common_cash": 16.136314395686753,
+          "parent_cash": 5.001820412226041,
+          "parent_legal_buffer": 35.60607153211143
+        },
+        {
+          "year": 4,
+          "common_free_cash": 9.190748152928021,
+          "retained_common_cash": 20.196662098981538,
+          "parent_cash": 6.260743946856432,
+          "parent_legal_buffer": 37.37757383000659
+        },
+        {
+          "year": 5,
+          "common_free_cash": 11.108108035200921,
+          "retained_common_cash": 25.621396370793267,
+          "parent_cash": 8.650105053824412,
+          "parent_legal_buffer": 39.40121398774837
+        }
+      ],
+      "y6_y10_free_cash": [
+        10.826710252232282,
+        11.153262064928539,
+        11.443836727021697,
+        11.694805140913106,
+        11.902955724316449
+      ],
+      "y11_free_cash": 12.093403015905512
+    },
+    "base_low": {
+      "y1_to_y5_common_earnings_gain": 4.878182758656752,
+      "y1_to_y5_incremental_capital_cash": 11.885551240701727,
+      "discount_rate": 0.101,
+      "perpetual_growth": 0.019,
+      "distributions_per_share": [
+        1.6,
+        1.7,
+        1.85,
+        2.0,
+        2.2
+      ],
+      "year5_equity_per_share": 55.70045937178094,
+      "value_per_share": 41.39150945322564,
+      "year5_pv_share": 0.831784680873481,
+      "retained_cash_y5": 30.27159945748494,
+      "recognized_cash_y5": 28.758019484610692,
+      "normalized_pe": 13.0,
+      "method2_value_per_share": 44.02458216628639,
+      "y1_y3_y5_operating_data": [
+        {
+          "year": 1,
+          "revenue": 128.654,
+          "brand_revenue": {
+            "proya": 69.58,
+            "color": 10.1,
+            "or": 10.764,
+            "other": 14.689999999999998,
+            "flower": 23.520000000000003
+          },
+          "brand_common_earnings_before_shared": {
+            "proya": 9.852528,
+            "color": 0.9571374079999999,
+            "or": 1.1052475199999998,
+            "other": 1.1317175999999993,
+            "flower": 1.0363852800000002
+          },
+          "ebit": 15.998647999999998,
+          "common_earnings": 11.098243007999997,
+          "minority_profit": 1.700675392,
+          "capex": 5.65651808,
+          "depreciation": 1.6672943999999998,
+          "working_capital": 3.77920064,
+          "delta_working_capital": 1.67920064,
+          "factory_cash": 3.1,
+          "other_brand_maintenance_capex": 0.9561780799999998,
+          "other_brand_working_capital": 1.41348064,
+          "incremental_investment_budget": 0.72,
+          "common_free_cash": 4.709818687999998,
+          "distributions_per_share": 1.6,
+          "retained_common_cash": 16.6182959625,
+          "parent_cash": 10.538860740479999,
+          "parent_legal_buffer": 33.314003138032
+        },
+        {
+          "year": 3,
+          "revenue": 144.536488,
+          "brand_revenue": {
+            "proya": 73.3846344,
+            "color": 11.102727999999999,
+            "or": 13.620765600000002,
+            "other": 17.45172,
+            "flower": 28.976640000000007
+          },
+          "brand_common_earnings_before_shared": {
+            "proya": 11.154464428800004,
+            "color": 1.1282219141939196,
+            "or": 1.4958324781919998,
+            "other": 1.5078286080000003,
+            "flower": 1.4186962944
+          },
+          "ebit": 19.498964812400004,
+          "common_earnings": 13.351797201985924,
+          "minority_profit": 2.2473746479340795,
+          "capex": 5.0907663514768,
+          "depreciation": 1.8505473939119998,
+          "working_capital": 4.0712042666064,
+          "delta_working_capital": 0.09744425700639958,
+          "factory_cash": 2.5,
+          "other_brand_maintenance_capex": 1.0496890290768002,
+          "other_brand_working_capital": 1.6495113314064,
+          "incremental_investment_budget": 0.65,
+          "common_free_cash": 9.364133987414725,
+          "distributions_per_share": 1.85,
+          "retained_common_cash": 19.189065238254724,
+          "parent_cash": 8.51976032346332,
+          "parent_legal_buffer": 38.12519752084107
+        },
+        {
+          "year": 5,
+          "revenue": 160.65807910282803,
+          "brand_revenue": {
+            "proya": 78.76336117834799,
+            "color": 12.299046941999999,
+            "or": 15.885898919280006,
+            "other": 19.756394143200005,
+            "flower": 33.95337792000001
+          },
+          "brand_common_earnings_before_shared": {
+            "proya": 12.791169855363716,
+            "color": 1.3340431844673024,
+            "or": 1.8580147375989893,
+            "other": 1.891872303152832,
+            "flower": 1.8285931212595206
+          },
+          "ebit": 23.508517864804393,
+          "common_earnings": 15.97642576665675,
+          "minority_profit": 2.8303885251867653,
+          "capex": 2.7227990525125443,
+          "depreciation": 2.0420992893844083,
+          "working_capital": 4.356478484020071,
+          "delta_working_capital": 0.20142174681226255,
+          "factory_cash": 0,
+          "other_brand_maintenance_capex": 1.1475318289455845,
+          "other_brand_working_capital": 1.8360509263129352,
+          "incremental_investment_budget": 0.55,
+          "common_free_cash": 14.544304256716348,
+          "distributions_per_share": 2.2,
+          "retained_common_cash": 30.27159945748494,
+          "parent_cash": 13.81592287272786,
+          "parent_legal_buffer": 43.90417013193663
+        }
+      ],
+      "parent_payout_checks": [
+        {
+          "year": 1,
+          "common_free_cash": 4.709818687999998,
+          "retained_common_cash": 16.6182959625,
+          "parent_cash": 10.538860740479999,
+          "parent_legal_buffer": 33.314003138032
+        },
+        {
+          "year": 2,
+          "common_free_cash": 7.20593451184,
+          "retained_common_cash": 17.12034070534,
+          "parent_cash": 8.893290680254399,
+          "parent_legal_buffer": 35.60201889428896
+        },
+        {
+          "year": 3,
+          "common_free_cash": 9.364133987414725,
+          "retained_common_cash": 19.189065238254724,
+          "parent_cash": 8.51976032346332,
+          "parent_legal_buffer": 38.12519752084107
+        },
+        {
+          "year": 4,
+          "common_free_cash": 13.100781156513868,
+          "retained_common_cash": 24.402917254768592,
+          "parent_cash": 10.988750942462119,
+          "parent_legal_buffer": 40.9383682411511
+        },
+        {
+          "year": 5,
+          "common_free_cash": 14.544304256716348,
+          "retained_common_cash": 30.27159945748494,
+          "parent_cash": 13.81592287272786,
+          "parent_legal_buffer": 43.90417013193663
+        }
+      ],
+      "y6_y10_free_cash": [
+        15.15211455778281,
+        15.70265798123577,
+        16.192475565950055,
+        16.613398738759134,
+        16.958266860847136
+      ],
+      "y11_free_cash": 17.280473931203222
+    },
+    "base_high": {
+      "y1_to_y5_common_earnings_gain": 7.004629343864979,
+      "y1_to_y5_incremental_capital_cash": 13.266332820504019,
+      "discount_rate": 0.095,
+      "perpetual_growth": 0.022,
+      "distributions_per_share": [
+        1.6,
+        1.7,
+        1.85,
+        2.0,
+        2.2
+      ],
+      "year5_equity_per_share": 74.09569225389129,
+      "value_per_share": 54.14434853242157,
+      "year5_pv_share": 0.8692991027438187,
+      "retained_cash_y5": 37.82221823308116,
+      "recognized_cash_y5": 37.065773868419534,
+      "normalized_pe": 14.5,
+      "method2_value_per_share": 57.19941667608116,
+      "y1_y3_y5_operating_data": [
+        {
+          "year": 1,
+          "revenue": 131.9125,
+          "brand_revenue": {
+            "proya": 71.0,
+            "color": 10.3525,
+            "or": 11.04,
+            "other": 14.95,
+            "flower": 24.57
+          },
+          "brand_common_earnings_before_shared": {
+            "proya": 10.2808,
+            "color": 1.0106160192,
+            "or": 1.1711231999999998,
+            "other": 1.2378599999999993,
+            "flower": 1.1528244000000003
+          },
+          "ebit": 17.194767499999998,
+          "common_earnings": 11.898383619199999,
+          "minority_profit": 1.8574303808,
+          "capex": 6.030173855999999,
+          "depreciation": 1.70635866,
+          "working_capital": 3.526474564,
+          "delta_working_capital": 1.4264745639999998,
+          "factory_cash": 3.3,
+          "other_brand_maintenance_capex": 1.026173856,
+          "other_brand_working_capital": 1.325474564,
+          "incremental_investment_budget": 0.95,
+          "common_free_cash": 5.198093859199999,
+          "distributions_per_share": 1.6,
+          "retained_common_cash": 17.1065711337,
+          "parent_cash": 11.151029571904,
+          "parent_legal_buffer": 34.1456339823136
+        },
+        {
+          "year": 3,
+          "revenue": 152.90727542,
+          "brand_revenue": {
+            "proya": 77.08746899999998,
+            "color": 11.642918419999999,
+            "or": 14.471231999999997,
+            "other": 18.33468,
+            "flower": 31.370976000000006
+          },
+          "brand_common_earnings_before_shared": {
+            "proya": 12.241490077199998,
+            "color": 1.2429346330429953,
+            "or": 1.6925552947199993,
+            "other": 1.7491284719999993,
+            "flower": 1.6831156043520006
+          },
+          "ebit": 22.24136497728,
+          "common_earnings": 15.184101111906998,
+          "minority_profit": 2.6089908699170055,
+          "capex": 5.064329875979264,
+          "depreciation": 1.95295218816768,
+          "working_capital": 4.1662980014243844,
+          "delta_working_capital": 0.2726764971683848,
+          "factory_cash": 2.2,
+          "other_brand_maintenance_capex": 1.1684055579792643,
+          "other_brand_working_capital": 1.6994989934243845,
+          "incremental_investment_budget": 0.76,
+          "common_free_cash": 11.040046926927026,
+          "distributions_per_share": 1.85,
+          "retained_common_cash": 22.174719417544633,
+          "parent_cash": 11.729671152301602,
+          "parent_legal_buffer": 41.86713543829861
+        },
+        {
+          "year": 5,
+          "revenue": 173.2945840418933,
+          "brand_revenue": {
+            "proya": 83.77896965907598,
+            "color": 13.08179685001728,
+            "or": 17.349921825599996,
+            "other": 21.1281518448,
+            "flower": 37.95574386240001
+          },
+          "brand_common_earnings_before_shared": {
+            "proya": 14.477005957088332,
+            "color": 1.5160316457047869,
+            "or": 2.2180140061847036,
+            "other": 2.2818403992384,
+            "flower": 2.2919196373871626
+          },
+          "ebit": 27.948072025308914,
+          "common_earnings": 18.903012963064977,
+          "minority_profit": 3.455444657182155,
+          "capex": 3.070921128936199,
+          "depreciation": 2.1935150920972846,
+          "working_capital": 4.679498863140874,
+          "delta_working_capital": 0.24775601221220978,
+          "factory_cash": 0,
+          "other_brand_maintenance_capex": 1.311562766095603,
+          "other_brand_working_capital": 1.9985718340504428,
+          "incremental_investment_budget": 0.65,
+          "common_free_cash": 17.127850914013855,
+          "distributions_per_share": 2.2,
+          "retained_common_cash": 37.82221823308116,
+          "parent_cash": 21.432676313347322,
+          "parent_legal_buffer": 52.2826305463162
+        }
+      ],
+      "parent_payout_checks": [
+        {
+          "year": 1,
+          "common_free_cash": 5.198093859199999,
+          "retained_common_cash": 17.1065711337,
+          "parent_cash": 11.151029571904,
+          "parent_legal_buffer": 34.1456339823136
+        },
+        {
+          "year": 2,
+          "common_free_cash": 8.027400580417604,
+          "retained_common_cash": 18.430081945117607,
+          "parent_cash": 10.404772601438275,
+          "parent_legal_buffer": 37.674618921489646
+        },
+        {
+          "year": 3,
+          "common_free_cash": 11.040046926927026,
+          "retained_common_cash": 22.174719417544633,
+          "parent_cash": 11.729671152301602,
+          "parent_legal_buffer": 41.86713543829861
+        },
+        {
+          "year": 4,
+          "common_free_cash": 15.082199095522672,
+          "retained_common_cash": 29.369989373067305,
+          "parent_cash": 16.13741361496919,
+          "parent_legal_buffer": 46.786810479029874
+        },
+        {
+          "year": 5,
+          "common_free_cash": 17.127850914013855,
+          "retained_common_cash": 37.82221823308116,
+          "parent_cash": 21.432676313347322,
+          "parent_legal_buffer": 52.2826305463162
+        }
+      ],
+      "y6_y10_free_cash": [
+        17.936869199189477,
+        18.688828497492867,
+        19.361410570954067,
+        19.94139475231492,
+        20.417158452536395
+      ],
+      "y11_free_cash": 20.866335938492192
+    },
+    "bull": {
+      "y1_to_y5_common_earnings_gain": 11.39928409792778,
+      "y1_to_y5_incremental_capital_cash": 17.319558570397543,
+      "discount_rate": 0.089,
+      "perpetual_growth": 0.027,
+      "distributions_per_share": [
+        2.002861624845789,
+        2.3478876222389595,
+        2.747647444959902,
+        3.172493237583785,
+        3.5927342210284596
+      ],
+      "year5_equity_per_share": 114.30947382073964,
+      "value_per_share": 85.18307625499644,
+      "year5_pv_share": 0.876172275880368,
+      "retained_cash_y5": 37.153141822539396,
+      "recognized_cash_y5": 37.153141822539396,
+      "normalized_pe": 18.5,
+      "method2_value_per_share": 95.60270716066596,
+      "y1_y3_y5_operating_data": [
+        {
+          "year": 1,
+          "revenue": 136.802,
+          "brand_revenue": {
+            "proya": 72.77499999999999,
+            "color": 10.807,
+            "or": 11.5,
+            "other": 15.469999999999999,
+            "flower": 26.25
+          },
+          "brand_common_earnings_before_shared": {
+            "proya": 11.87688,
+            "color": 1.13518802944,
+            "or": 1.32158,
+            "other": 1.5036839999999994,
+            "flower": 1.4779800000000003
+          },
+          "ebit": 20.795384000000002,
+          "common_earnings": 14.360388829440002,
+          "minority_profit": 2.2759183705600003,
+          "capex": 7.0920265056,
+          "depreciation": 1.763585628,
+          "working_capital": 3.9974607568000002,
+          "delta_working_capital": 1.8974607568000001,
+          "factory_cash": 3.8,
+          "other_brand_maintenance_capex": 1.2543265056000001,
+          "other_brand_working_capital": 1.5231107568000002,
+          "incremental_investment_budget": 1.25,
+          "common_free_cash": 5.884487195040003,
+          "distributions_per_share": 2.002861624845789,
+          "retained_common_cash": 16.204293925348004,
+          "parent_cash": 10.245975089427201,
+          "parent_legal_buffer": 34.770268580625284
+        },
+        {
+          "year": 3,
+          "revenue": 170.09644020000002,
+          "brand_revenue": {
+            "proya": 83.3957835,
+            "color": 12.839796700000003,
+            "or": 16.145999999999997,
+            "other": 19.92536,
+            "flower": 37.7895
+          },
+          "brand_common_earnings_before_shared": {
+            "proya": 15.111315970199994,
+            "color": 1.5136415184298242,
+            "or": 2.1135113999999997,
+            "other": 2.2308433055999997,
+            "flower": 2.4052260960000007
+          },
+          "ebit": 29.04961957589999,
+          "common_earnings": 19.700455181909817,
+          "minority_profit": 3.5392404788101763,
+          "capex": 5.374171448478239,
+          "depreciation": 2.1523174713767994,
+          "working_capital": 5.022074099879199,
+          "delta_working_capital": 0.4725809359991997,
+          "factory_cash": 1.5,
+          "other_brand_maintenance_capex": 1.6224852939782393,
+          "other_brand_working_capital": 2.103221677379199,
+          "incremental_investment_budget": 1.15,
+          "common_free_cash": 14.856020268809177,
+          "distributions_per_share": 2.747647444959902,
+          "retained_common_cash": 21.208611042603504,
+          "parent_cash": 10.433123996176642,
+          "parent_legal_buffer": 43.22194755651883
+        },
+        {
+          "year": 5,
+          "revenue": 201.2610761532826,
+          "brand_revenue": {
+            "proya": 94.14349849434599,
+            "color": 14.713097358936603,
+            "or": 20.517529499999995,
+            "other": 23.5617382,
+            "flower": 48.3252126
+          },
+          "brand_common_earnings_before_shared": {
+            "proya": 18.753384900073723,
+            "color": 1.9234655816417676,
+            "or": 3.0136147329599994,
+            "other": 2.9857434647039987,
+            "flower": 3.430703492899201
+          },
+          "ebit": 38.364220651749996,
+          "common_earnings": 25.75967292736778,
+          "minority_profit": 4.931703594032219,
+          "capex": 4.0304181036163955,
+          "depreciation": 2.519011314760247,
+          "working_capital": 5.877693067773911,
+          "delta_working_capital": 0.3958049536867527,
+          "factory_cash": 0,
+          "other_brand_maintenance_capex": 1.770974139752092,
+          "other_brand_working_capital": 2.582670620471801,
+          "incremental_investment_budget": 0.9,
+          "common_free_cash": 22.952461184824884,
+          "distributions_per_share": 3.5927342210284596,
+          "retained_common_cash": 37.153141822539396,
+          "parent_cash": 19.5949705668093,
+          "parent_legal_buffer": 54.09471754425498
+        }
+      ],
+      "parent_payout_checks": [
+        {
+          "year": 1,
+          "common_free_cash": 5.884487195040003,
+          "retained_common_cash": 16.204293925348004,
+          "parent_cash": 10.245975089427201,
+          "parent_legal_buffer": 34.770268580625284
+        },
+        {
+          "year": 2,
+          "common_free_cash": 10.242358851137602,
+          "retained_common_cash": 17.187841123844727,
+          "parent_cash": 9.05658521982741,
+          "parent_legal_buffer": 38.70659627101899
+        },
+        {
+          "year": 3,
+          "common_free_cash": 14.856020268809177,
+          "retained_common_cash": 21.208611042603504,
+          "parent_cash": 10.433123996176642,
+          "parent_legal_buffer": 43.22194755651883
+        },
+        {
+          "year": 4,
+          "common_free_cash": 19.670504386139537,
+          "retained_common_cash": 28.368500747766795,
+          "parent_cash": 14.443458219142292,
+          "parent_legal_buffer": 48.34864787407129
+        },
+        {
+          "year": 5,
+          "common_free_cash": 22.952461184824884,
+          "retained_common_cash": 37.153141822539396,
+          "parent_cash": 19.5949705668093,
+          "parent_legal_buffer": 54.09471754425498
+        }
+      ],
+      "y6_y10_free_cash": [
+        24.356215879993986,
+        25.676649150127258,
+        26.858174841298975,
+        27.870642022409513,
+        28.68720828749999
+      ],
+      "y11_free_cash": 29.46176291126249
+    }
+  },
+  "sensitivity_cny_per_share": {
+    "base_low": {
+      "extra_selling_cost_1pp_per_share": -2.97
+    },
+    "base_high": {
+      "extra_selling_cost_1pp_per_share": -3.63
+    }
+  },
+  "interest_paid_then_full_conversion_stress": {
+    "shares_added": 8063512,
+    "cash_released_cny_100m": 8.6331995,
+    "value_per_share": {
+      "base_low": 41.82,
+      "base_high": 54.39
+    }
+  },
+  "turnover_cny_100m": {
+    "first_date": "2026-11-09",
+    "last_date": "2026-12-04",
+    "days": 20,
+    "mean": 1.73810395,
+    "median": 1.7772299999999999,
+    "min": 1.017596,
+    "max": 2.597095
+  }
 }

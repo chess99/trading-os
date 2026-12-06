@@ -1,30 +1,1279 @@
 {
   "symbol": "CN:601888",
   "report_period": "2026-Q3",
-  "valuation_note": "采纳温和海南恢复、完整付租及持续资本占用。主法十年现金租金经营DCF加同口径普通股资产桥，中枢28.82元；辅助正常化法29.09元，共享假设不构成独立证明。核心25.65—32.05元为同一经营路径合理毛利、周转、税、金融归属和9.5%—10.5%折现参数组合，非全部情景包络；Base长期增长2%、增量ROIC10%，当前经营终值贡献51.60%。",
-  "return_model_note": "同一Base年度经营和实际可行D1—D5；每股0.40元待付已包含首年一次，未来日期为预测，年度现金目标为普通股正常利润40%，受母体现金和可分留存约束。第五年富余金融资产304.14亿元、普通股银行债14.98亿元、联营18.24亿元及其他义务0.392亿元构成307.01亿元净桥；以同Base第6—10年现金重新估计T5为33.266335—36.367363元，已扣五年分红、不假设本金全部返还。股数2,077,796,644股，无未宣布融资。",
   "value_range": {
-    "low": 25.65,
-    "high": 32.05,
+    "low": 26.73,
+    "high": 31.72,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T23:59:59+08:00",
+    "model_as_of": "2026-12-07T03:08:59+08:00",
     "base_case_distributions_per_share": [
-      0.7085354664402495,
-      0.7600832343717607,
-      0.8234377272282812,
-      0.86465546309345,
-      0.8980879563557371
+      0.8348583156329094,
+      0.8913492197389642,
+      0.9463743652843152,
+      1.004305270136758,
+      1.0753824142788557
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 33.266335358330366,
-        "high": 36.36736288707564
+        "low": 38.62751362064223,
+        "high": 44.25762657727039
       }
     }
-  }
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 9.03,
+    "cyclical_bear": 24.36,
+    "base_low": 26.73,
+    "base_high": 31.72,
+    "bull": 47.2,
+    "horizon_note": "同一普通股、同一除息起点。结构性不利计入持续折价、机场标段影响、库存与资金折损；周期偏弱计入前三年弱需求及固定租金刚性。基准两端共用五年现金，以长期增长、再投资回报及资金回收率形成区间。较乐观要求产品结构、渠道销量与新增资本回报共同改善。"
+  },
+  "return_model_note": "五年共用实际可支付股息预测，母公司现金、子公司可上划股利及法定利润共同约束。已除权的每股0.40元从新持有人现金与期初普通股金融资产中剔除。第五年余值由第6—10年经营现金、稳态必要资本及第五年末扣除已派股利的普通股金融净权益构成。股本20.78亿，港股通20%税只作用于现金股息。",
+  "base_reconciliation": {
+    "base_low": {
+      "rate": 0.107,
+      "terminal_growth": 0.019,
+      "terminal_incremental_roic": 0.095,
+      "cash_recovery": 0.94,
+      "today": 555.4086334057414,
+      "year_5_residual": 802.6011816703472,
+      "year_5_operating_value": 496.17736347988995,
+      "year_5_financial_value": 306.42381819045727,
+      "year_10_operating_terminal_pv_share": 0.34860037435511176
+    },
+    "base_high": {
+      "rate": 0.095,
+      "terminal_growth": 0.024,
+      "terminal_incremental_roic": 0.113,
+      "cash_recovery": 0.99,
+      "today": 659.1182936377951,
+      "year_5_residual": 919.5834797365764,
+      "year_5_operating_value": 596.6424371742862,
+      "year_5_financial_value": 322.94104256229014,
+      "year_10_operating_terminal_pv_share": 0.4016833211233342
+    }
+  },
+  "operating_forecast": {
+    "base": {
+      "1": {
+        "channels": {
+          "hainan": {
+            "revenue": 335.0,
+            "fixed_cash_rent": 4.35,
+            "variable_cash_rent": 19.43,
+            "after_rent_ebitda": 50.925,
+            "owner_operating_profit": 37.036187999999996,
+            "owner_operating_cash_pre_working_capital": 35.146787999999994,
+            "owner_working_capital": 74.0015,
+            "owner_depreciation": 3.7788000000000004,
+            "owner_maintenance_capex": 5.668199999999999
+          },
+          "airports": {
+            "revenue": 90.0,
+            "fixed_cash_rent": 12.311976765999999,
+            "variable_cash_rent": 9.629999999999999,
+            "after_rent_ebitda": 3.168023234000005,
+            "owner_operating_profit": 1.254066754340403,
+            "owner_operating_cash_pre_working_capital": 0.9030667543404032,
+            "owner_working_capital": 16.497,
+            "owner_depreciation": 0.8424,
+            "owner_maintenance_capex": 1.1934
+          },
+          "other_port_and_retail": {
+            "revenue": 93.0,
+            "fixed_cash_rent": 2.3,
+            "variable_cash_rent": 5.766,
+            "after_rent_ebitda": 7.186000000000001,
+            "owner_operating_profit": 4.576643800000001,
+            "owner_operating_cash_pre_working_capital": 4.0521238,
+            "owner_working_capital": 13.550099999999999,
+            "owner_depreciation": 0.9616199999999998,
+            "owner_maintenance_capex": 1.48614
+          },
+          "dfs": {
+            "revenue": 25.0,
+            "fixed_cash_rent": 6,
+            "variable_cash_rent": 1.3,
+            "after_rent_ebitda": 0.7749999999999995,
+            "owner_operating_profit": 0.28349999999999953,
+            "owner_operating_cash_pre_working_capital": 0.1084999999999996,
+            "owner_working_capital": 3.6249999999999996,
+            "owner_depreciation": 0.42500000000000004,
+            "owner_maintenance_capex": 0.6
+          }
+        },
+        "revenue": 543.0,
+        "owner_profit_pre_finance": 40.8003985543404,
+        "owner_operating_cash": 23.186878554340403,
+        "owner_operating_cash_before_nonmaintenance_investment": 37.860478554340396,
+        "owner_working_capital": 107.6736,
+        "working_capital_investment": -3.3264000000000067,
+        "growth_capex": 18,
+        "net_owned_capital_addition": 20.939919999999997,
+        "owner_common_profit": 43.366645160938795,
+        "legal_retained": 12.804526053190763,
+        "cash": 283.26035097976325,
+        "parent_cash": 20.876879844031464,
+        "debt": 28.5,
+        "dividends": 17.346658064375518,
+        "interest": 0.75,
+        "principal": 1.5,
+        "deposit_income": 3.3162466065983995,
+        "upstream": 13.399602274777859,
+        "owner_operating_capital": 296.61352
+      },
+      "3": {
+        "channels": {
+          "hainan": {
+            "revenue": 365.82837499999994,
+            "fixed_cash_rent": 4.5,
+            "variable_cash_rent": 21.218045749999998,
+            "after_rent_ebitda": 57.69082374999998,
+            "owner_operating_profit": 40.750301940733316,
+            "owner_operating_cash_pre_working_capital": 38.68702990573332,
+            "owner_working_capital": 80.81148803749998,
+            "owner_depreciation": 4.126544069999999,
+            "owner_maintenance_capex": 6.1898161049999985
+          },
+          "airports": {
+            "revenue": 97.90640999999998,
+            "fixed_cash_rent": 12.596216301319998,
+            "variable_cash_rent": 10.475985869999997,
+            "after_rent_ebitda": 4.831124678679998,
+            "owner_operating_profit": 2.195942403863207,
+            "owner_operating_cash_pre_working_capital": 1.8141074048632073,
+            "owner_working_capital": 17.946244952999997,
+            "owner_depreciation": 0.9164039975999998,
+            "owner_maintenance_capex": 1.2982389965999999
+          },
+          "other_port_and_retail": {
+            "revenue": 97.137012,
+            "fixed_cash_rent": 2.35,
+            "variable_cash_rent": 6.022494744,
+            "after_rent_ebitda": 7.849386260000001,
+            "owner_operating_profit": 5.0354808404528,
+            "owner_operating_cash_pre_working_capital": 4.487628092772801,
+            "owner_working_capital": 14.1528626484,
+            "owner_depreciation": 1.00439670408,
+            "owner_maintenance_capex": 1.55224945176
+          },
+          "dfs": {
+            "revenue": 27.300624999999997,
+            "fixed_cash_rent": 6.15,
+            "variable_cash_rent": 1.4196324999999999,
+            "after_rent_ebitda": 1.371322187499998,
+            "owner_operating_profit": 0.7348413656249984,
+            "owner_operating_cash_pre_working_capital": 0.5437369906249985,
+            "owner_working_capital": 3.9585906249999994,
+            "owner_depreciation": 0.464110625,
+            "owner_maintenance_capex": 0.6552149999999999
+          }
+        },
+        "revenue": 588.1724219999999,
+        "owner_profit_pre_finance": 46.36656655067432,
+        "owner_operating_cash": 27.487581830094342,
+        "owner_operating_cash_before_nonmaintenance_investment": 43.182502393994326,
+        "owner_working_capital": 116.86918626389998,
+        "working_capital_investment": 4.694920563899984,
+        "growth_capex": 11,
+        "net_owned_capital_addition": 14.18406415668,
+        "owner_common_profit": 49.159337003884495,
+        "legal_retained": 4.316415438902823,
+        "cash": 297.5974885825986,
+        "parent_cash": 15.688330158779323,
+        "debt": 25.0,
+        "dividends": 19.6637348015538,
+        "interest": 0.675,
+        "principal": 2,
+        "deposit_income": 3.4677704532101745,
+        "upstream": 15.880052371260378,
+        "owner_operating_capital": 336.05262086057996
+      },
+      "5": {
+        "channels": {
+          "hainan": {
+            "revenue": 399.4937312093749,
+            "fixed_cash_rent": 4.7,
+            "variable_cash_rent": 23.170636410143747,
+            "after_rent_ebitda": 65.2114029616406,
+            "owner_operating_profit": 45.43394359672033,
+            "owner_operating_cash_pre_working_capital": 43.180798952699455,
+            "owner_working_capital": 88.24816522415091,
+            "owner_depreciation": 4.506289288041749,
+            "owner_maintenance_capex": 6.759433932062622
+          },
+          "airports": {
+            "revenue": 106.50739021208997,
+            "fixed_cash_rent": 13.5331744426,
+            "variable_cash_rent": 11.396290752693627,
+            "after_rent_ebitda": 6.064185356424559,
+            "owner_operating_profit": 2.874529662332016,
+            "owner_operating_cash_pre_working_capital": 2.4591508405048645,
+            "owner_working_capital": 19.52280462587609,
+            "owner_depreciation": 0.9969091723851622,
+            "owner_maintenance_capex": 1.4122879942123132
+          },
+          "other_port_and_retail": {
+            "revenue": 101.458054841808,
+            "fixed_cash_rent": 2.45,
+            "variable_cash_rent": 6.290399400192096,
+            "after_rent_ebitda": 8.507469922915266,
+            "owner_operating_profit": 5.488876897976084,
+            "owner_operating_cash_pre_working_capital": 4.916653468668287,
+            "owner_working_capital": 14.782438590451425,
+            "owner_depreciation": 1.0490762870642947,
+            "owner_maintenance_capex": 1.6212997163720921
+          },
+          "dfs": {
+            "revenue": 29.812965015624993,
+            "fixed_cash_rent": 6.3,
+            "variable_cash_rent": 1.5502741808124996,
+            "after_rent_ebitda": 2.0476302043749977,
+            "owner_operating_profit": 1.248055937278592,
+            "owner_operating_cash_pre_working_capital": 1.0393651821692171,
+            "owner_working_capital": 4.322879927265624,
+            "owner_depreciation": 0.5068204052656249,
+            "owner_maintenance_capex": 0.7155111603749998
+          }
+        },
+        "revenue": 637.2721412788978,
+        "owner_profit_pre_finance": 52.695406094307025,
+        "owner_operating_cash": 40.13657139125404,
+        "owner_operating_cash_before_nonmaintenance_investment": 49.24596844404182,
+        "owner_working_capital": 126.87628836774405,
+        "working_capital_investment": 5.109397052787784,
+        "growth_capex": 4,
+        "net_owned_capital_addition": 7.449437650265196,
+        "owner_common_profit": 55.8606492851306,
+        "legal_retained": 4.264709614594494,
+        "cash": 330.34448743665666,
+        "parent_cash": 20.432177122044394,
+        "debt": 20.7,
+        "dividends": 22.344259714052242,
+        "interest": 0.5750000000000001,
+        "principal": 2.3,
+        "deposit_income": 3.740243190823576,
+        "upstream": 23.847405690402585,
+        "owner_operating_capital": 363.8231433752252
+      },
+      "10": {
+        "channels": {
+          "hainan": {
+            "revenue": 458.64381592677245,
+            "fixed_cash_rent": 5.2,
+            "variable_cash_rent": 26.601341323752802,
+            "after_rent_ebitda": 75.06266778718516,
+            "owner_operating_profit": 52.308324381040045,
+            "owner_operating_cash_pre_working_capital": 49.721573259213045,
+            "owner_working_capital": 101.31441893822402,
+            "owner_depreciation": 5.173502243653993,
+            "owner_maintenance_capex": 7.760253365480989
+          },
+          "airports": {
+            "revenue": 123.4712561942295,
+            "fixed_cash_rent": 15.03073142218,
+            "variable_cash_rent": 13.211424412782556,
+            "after_rent_ebitda": 7.687979717558232,
+            "owner_operating_profit": 3.7275185807224234,
+            "owner_operating_cash_pre_working_capital": 3.245980681564928,
+            "owner_working_capital": 22.632281260402266,
+            "owner_depreciation": 1.1556909579779882,
+            "owner_maintenance_capex": 1.6372288571354834
+          },
+          "other_port_and_retail": {
+            "revenue": 113.12042047218875,
+            "fixed_cash_rent": 2.65,
+            "variable_cash_rent": 7.013466069275703,
+            "after_rent_ebitda": 9.567005410996387,
+            "owner_operating_profit": 6.1804227515367955,
+            "owner_operating_cash_pre_working_capital": 5.542423580073651,
+            "owner_working_capital": 16.4816452627979,
+            "owner_depreciation": 1.1696651476824316,
+            "owner_maintenance_capex": 1.8076643191455763
+          },
+          "dfs": {
+            "revenue": 34.898250598416446,
+            "fixed_cash_rent": 6.9,
+            "variable_cash_rent": 1.814709031117655,
+            "after_rent_ebitda": 2.871510167556604,
+            "owner_operating_profit": 1.845374324980655,
+            "owner_operating_cash_pre_working_capital": 1.6010865707917397,
+            "owner_working_capital": 5.060246336770384,
+            "owner_depreciation": 0.5932702601730796,
+            "owner_maintenance_capex": 0.8375580143619947
+          }
+        },
+        "revenue": 730.1337431916071,
+        "owner_profit_pre_finance": 61.71164003827992,
+        "owner_operating_cash": 50.230637069599474,
+        "owner_operating_cash_before_nonmaintenance_investment": 57.76106409164336,
+        "owner_working_capital": 145.48859179819456,
+        "working_capital_investment": 3.9304270220438866,
+        "growth_capex": 3.6,
+        "net_owned_capital_addition": 7.550575946636551,
+        "owner_common_profit": 66.54993550536501,
+        "legal_retained": 17.29447633887334,
+        "cash": 447.51524725829614,
+        "parent_cash": 48.70275006557543,
+        "debt": 5.800000000000001,
+        "dividends": 26.619974202146008,
+        "interest": 0.23250000000000004,
+        "principal": 3.5,
+        "deposit_income": 5.070795467085092,
+        "upstream": 29.75880772454366,
+        "owner_operating_capital": 417.9586174270719
+      }
+    },
+    "cyclical_bear": {
+      "1": {
+        "channels": {
+          "hainan": {
+            "revenue": 314.9,
+            "fixed_cash_rent": 4.35,
+            "variable_cash_rent": 18.2642,
+            "after_rent_ebitda": 44.144599999999976,
+            "owner_operating_profit": 31.872835679999984,
+            "owner_operating_cash_pre_working_capital": 30.096799679999982,
+            "owner_working_capital": 71.33744599999999,
+            "owner_depreciation": 3.552072,
+            "owner_maintenance_capex": 5.3281079999999985
+          },
+          "airports": {
+            "revenue": 81.0,
+            "fixed_cash_rent": 12.311976765999999,
+            "variable_cash_rent": 8.667,
+            "after_rent_ebitda": 0.8910232340000022,
+            "owner_operating_profit": -0.0631618774799983,
+            "owner_operating_cash_pre_working_capital": -0.3790618774799983,
+            "owner_working_capital": 15.22638,
+            "owner_depreciation": 0.7581600000000001,
+            "owner_maintenance_capex": 1.07406
+          },
+          "other_port_and_retail": {
+            "revenue": 87.42,
+            "fixed_cash_rent": 2.3,
+            "variable_cash_rent": 5.42004,
+            "after_rent_ebitda": 6.0049,
+            "owner_operating_profit": 3.745139728,
+            "owner_operating_cash_pre_working_capital": 3.2520909279999994,
+            "owner_working_capital": 13.230142800000001,
+            "owner_depreciation": 0.9039227999999999,
+            "owner_maintenance_capex": 1.3969716
+          },
+          "dfs": {
+            "revenue": 22.5,
+            "fixed_cash_rent": 6,
+            "variable_cash_rent": 1.17,
+            "after_rent_ebitda": -0.15000000000000124,
+            "owner_operating_profit": -0.5325000000000013,
+            "owner_operating_cash_pre_working_capital": -0.6900000000000013,
+            "owner_working_capital": 3.3975,
+            "owner_depreciation": 0.3825,
+            "owner_maintenance_capex": 0.54
+          }
+        },
+        "revenue": 505.82,
+        "owner_profit_pre_finance": 32.67231353051998,
+        "owner_operating_cash": 20.738359930519998,
+        "owner_operating_cash_before_nonmaintenance_investment": 29.92982873051998,
+        "owner_working_capital": 103.19146879999998,
+        "working_capital_investment": -7.808531200000019,
+        "growth_capex": 17,
+        "net_owned_capital_addition": 19.7424848,
+        "owner_common_profit": 34.533528511293575,
+        "legal_retained": 15.317125126625196,
+        "cash": 280.90245910065374,
+        "parent_cash": 23.04585010667686,
+        "debt": 28.5,
+        "dividends": 11.741399693839817,
+        "interest": 0.99,
+        "principal": 1.5,
+        "deposit_income": 2.8512149807736,
+        "upstream": 10.219081561091201,
+        "owner_operating_capital": 290.9339536
+      },
+      "3": {
+        "channels": {
+          "hainan": {
+            "revenue": 354.8535237499999,
+            "fixed_cash_rent": 4.5,
+            "variable_cash_rent": 20.581504377499996,
+            "after_rent_ebitda": 53.87340465687497,
+            "owner_operating_profit": 37.7769846299456,
+            "owner_operating_cash_pre_working_capital": 35.775610755995594,
+            "owner_working_capital": 80.38851727032498,
+            "owner_depreciation": 4.002747747899998,
+            "owner_maintenance_capex": 6.004121621849998
+          },
+          "airports": {
+            "revenue": 93.01108949999998,
+            "fixed_cash_rent": 12.68833606898,
+            "variable_cash_rent": 9.952186576499997,
+            "after_rent_ebitda": 3.449087959269999,
+            "owner_operating_profit": 1.4011727040931619,
+            "owner_operating_cash_pre_working_capital": 1.0384294550431614,
+            "owner_working_capital": 17.48422460421,
+            "owner_depreciation": 0.8705837977199998,
+            "owner_maintenance_capex": 1.23332704677
+          },
+          "other_port_and_retail": {
+            "revenue": 95.19427175999999,
+            "fixed_cash_rent": 2.35,
+            "variable_cash_rent": 5.902044849119999,
+            "after_rent_ebitda": 7.31221858364,
+            "owner_operating_profit": 4.652449591912328,
+            "owner_operating_cash_pre_working_capital": 4.115553899185928,
+            "owner_working_capital": 14.406701088158398,
+            "owner_depreciation": 0.9843087699983998,
+            "owner_maintenance_capex": 1.5212044627247998
+          },
+          "dfs": {
+            "revenue": 25.935593749999995,
+            "fixed_cash_rent": 6.15,
+            "variable_cash_rent": 1.3486508749999997,
+            "after_rent_ebitda": 0.8526103124999969,
+            "owner_operating_profit": 0.33348122718749745,
+            "owner_operating_cash_pre_working_capital": 0.1519320709374976,
+            "owner_working_capital": 3.9162746562499993,
+            "owner_depreciation": 0.44090509375,
+            "owner_maintenance_capex": 0.6224542499999999
+          }
+        },
+        "revenue": 568.9944787599999,
+        "owner_profit_pre_finance": 41.814088153138584,
+        "owner_operating_cash": 22.588152453618775,
+        "owner_operating_cash_before_nonmaintenance_investment": 38.73152618116218,
+        "owner_working_capital": 116.19571761894338,
+        "working_capital_investment": 7.1433737275434055,
+        "growth_capex": 9,
+        "net_owned_capital_addition": 12.0825619719764,
+        "owner_common_profit": 43.89902425930268,
+        "legal_retained": 6.448763255667055,
+        "cash": 291.1699066129623,
+        "parent_cash": 16.32603644849334,
+        "debt": 25.0,
+        "dividends": 14.925668248162912,
+        "interest": 0.891,
+        "principal": 2,
+        "deposit_income": 2.9759361061640948,
+        "upstream": 11.030405374026516,
+        "owner_operating_capital": 331.9179626133198
+      },
+      "5": {
+        "channels": {
+          "hainan": {
+            "revenue": 395.4987938972812,
+            "fixed_cash_rent": 4.7,
+            "variable_cash_rent": 22.93893004604231,
+            "after_rent_ebitda": 64.51228893202419,
+            "owner_operating_profit": 44.66335853474841,
+            "owner_operating_cash_pre_working_capital": 42.43274533716775,
+            "owner_working_capital": 89.59629676949008,
+            "owner_depreciation": 4.461226395161332,
+            "owner_maintenance_capex": 6.691839592741997
+          },
+          "airports": {
+            "revenue": 104.37724240784817,
+            "fixed_cash_rent": 13.809533745579998,
+            "variable_cash_rent": 11.168364937639755,
+            "after_rent_ebitda": 5.395878857464069,
+            "owner_operating_profit": 2.4884971803110765,
+            "owner_operating_cash_pre_working_capital": 2.0814259349204693,
+            "owner_working_capital": 19.6208340278273,
+            "owner_depreciation": 0.976970988937459,
+            "owner_maintenance_capex": 1.384042234328067
+          },
+          "other_port_and_retail": {
+            "revenue": 101.458054841808,
+            "fixed_cash_rent": 2.45,
+            "variable_cash_rent": 6.290399400192096,
+            "after_rent_ebitda": 8.507469922915266,
+            "owner_operating_profit": 5.488876897976084,
+            "owner_operating_cash_pre_working_capital": 4.916653468668287,
+            "owner_working_capital": 15.354662019759223,
+            "owner_depreciation": 1.0490762870642947,
+            "owner_maintenance_capex": 1.6212997163720921
+          },
+          "dfs": {
+            "revenue": 29.812965015624993,
+            "fixed_cash_rent": 6.3,
+            "variable_cash_rent": 1.5502741808124996,
+            "after_rent_ebitda": 2.0476302043749977,
+            "owner_operating_profit": 1.248055937278592,
+            "owner_operating_cash_pre_working_capital": 1.0393651821692171,
+            "owner_working_capital": 4.501757717359374,
+            "owner_depreciation": 0.5068204052656249,
+            "owner_maintenance_capex": 0.7155111603749998
+          }
+        },
+        "revenue": 631.1470561625623,
+        "owner_profit_pre_finance": 51.53878855031416,
+        "owner_operating_cash": 38.21754003995262,
+        "owner_operating_cash_before_nonmaintenance_investment": 48.120189922925725,
+        "owner_working_capital": 129.07355053443598,
+        "working_capital_investment": 5.902649882973108,
+        "growth_capex": 4,
+        "net_owned_capital_addition": 7.4185986273884446,
+        "owner_common_profit": 53.98413622703072,
+        "legal_retained": 6.192170198958557,
+        "cash": 325.1842506105795,
+        "parent_cash": 19.926118479176154,
+        "debt": 20.7,
+        "dividends": 18.354606317190445,
+        "interest": 0.759,
+        "principal": 2.3,
+        "deposit_income": 3.204347676716559,
+        "upstream": 19.688782422373468,
+        "owner_operating_capital": 361.4800934290319
+      },
+      "10": {
+        "channels": {
+          "hainan": {
+            "revenue": 458.64381592677245,
+            "fixed_cash_rent": 5.2,
+            "variable_cash_rent": 26.601341323752802,
+            "after_rent_ebitda": 75.06266778718515,
+            "owner_operating_profit": 51.98139735365854,
+            "owner_operating_cash_pre_working_capital": 49.39464623183154,
+            "owner_working_capital": 103.90117006005103,
+            "owner_depreciation": 5.173502243653993,
+            "owner_maintenance_capex": 7.760253365480989
+          },
+          "airports": {
+            "revenue": 123.4712561942295,
+            "fixed_cash_rent": 15.58345002814,
+            "variable_cash_rent": 13.211424412782556,
+            "after_rent_ebitda": 7.135261111598233,
+            "owner_operating_profit": 3.3955557859828476,
+            "owner_operating_cash_pre_working_capital": 2.9140178868253526,
+            "owner_working_capital": 23.21012673939126,
+            "owner_depreciation": 1.1556909579779882,
+            "owner_maintenance_capex": 1.6372288571354834
+          },
+          "other_port_and_retail": {
+            "revenue": 113.12042047218875,
+            "fixed_cash_rent": 2.65,
+            "variable_cash_rent": 7.013466069275703,
+            "after_rent_ebitda": 9.567005410996387,
+            "owner_operating_profit": 6.1804227515367955,
+            "owner_operating_cash_pre_working_capital": 5.542423580073651,
+            "owner_working_capital": 17.119644434261044,
+            "owner_depreciation": 1.1696651476824316,
+            "owner_maintenance_capex": 1.8076643191455763
+          },
+          "dfs": {
+            "revenue": 34.898250598416446,
+            "fixed_cash_rent": 6.9,
+            "variable_cash_rent": 1.814709031117655,
+            "after_rent_ebitda": 2.871510167556604,
+            "owner_operating_profit": 1.845374324980655,
+            "owner_operating_cash_pre_working_capital": 1.6010865707917397,
+            "owner_working_capital": 5.269635840360883,
+            "owner_depreciation": 0.5932702601730796,
+            "owner_maintenance_capex": 0.8375580143619947
+          }
+        },
+        "revenue": 730.1337431916071,
+        "owner_profit_pre_finance": 61.052750216158834,
+        "owner_operating_cash": 49.7642340052613,
+        "owner_operating_cash_before_nonmaintenance_investment": 57.10217426952228,
+        "owner_working_capital": 149.5005770740642,
+        "working_capital_investment": 4.037940264260982,
+        "growth_capex": 3.3,
+        "net_owned_capital_addition": 7.250575946636551,
+        "owner_common_profit": 65.23957654593066,
+        "legal_retained": 20.836560264593437,
+        "cash": 456.24354047816246,
+        "parent_cash": 47.67439210986346,
+        "debt": 5.800000000000001,
+        "dividends": 22.181456025616427,
+        "interest": 0.30690000000000006,
+        "principal": 3.5,
+        "deposit_income": 4.493726329771831,
+        "upstream": 25.736107042946333,
+        "owner_operating_capital": 416.0260121881915
+      }
+    },
+    "structural_bear": {
+      "1": {
+        "channels": {
+          "hainan": {
+            "revenue": 314.9,
+            "fixed_cash_rent": 4.35,
+            "variable_cash_rent": 20.7834,
+            "after_rent_ebitda": 34.06779999999999,
+            "owner_operating_profit": 23.661766799999995,
+            "owner_operating_cash_pre_working_capital": 21.904624799999997,
+            "owner_working_capital": 79.07139,
+            "owner_depreciation": 3.514284,
+            "owner_maintenance_capex": 5.271425999999999
+          },
+          "airports": {
+            "revenue": 81.0,
+            "fixed_cash_rent": 12.311976765999999,
+            "variable_cash_rent": 9.315,
+            "after_rent_ebitda": -0.8909767659999979,
+            "owner_operating_profit": -1.3040837361999984,
+            "owner_operating_cash_pre_working_capital": -1.5875837361999983,
+            "owner_working_capital": 15.309,
+            "owner_depreciation": 0.6803999999999999,
+            "owner_maintenance_capex": 0.9639
+          },
+          "other_port_and_retail": {
+            "revenue": 84.63000000000001,
+            "fixed_cash_rent": 2.3,
+            "variable_cash_rent": 5.924100000000001,
+            "after_rent_ebitda": 4.21651,
+            "owner_operating_profit": 2.3360473800000006,
+            "owner_operating_cash_pre_working_capital": 1.8790453800000002,
+            "owner_working_capital": 14.471730000000003,
+            "owner_depreciation": 0.837837,
+            "owner_maintenance_capex": 1.2948390000000003
+          },
+          "dfs": {
+            "revenue": 22.5,
+            "fixed_cash_rent": 6,
+            "variable_cash_rent": 1.3499999999999999,
+            "after_rent_ebitda": -0.7575000000000003,
+            "owner_operating_profit": -1.1400000000000003,
+            "owner_operating_cash_pre_working_capital": -1.2975000000000003,
+            "owner_working_capital": 4.05,
+            "owner_depreciation": 0.3825,
+            "owner_maintenance_capex": 0.54
+          }
+        },
+        "revenue": 503.03,
+        "owner_profit_pre_finance": 21.203730443799994,
+        "owner_operating_cash": 0.6464664438000027,
+        "owner_operating_cash_before_nonmaintenance_investment": 18.548586443799998,
+        "owner_working_capital": 112.90212,
+        "working_capital_investment": 1.9021199999999965,
+        "growth_capex": 16,
+        "net_owned_capital_addition": 18.655144,
+        "owner_common_profit": 21.902177514865592,
+        "legal_retained": 15.643105544811387,
+        "cash": 250.34477164269947,
+        "parent_cash": 21.0,
+        "debt": 28.5,
+        "dividends": 1.8060257553660826,
+        "interest": 1.3199999999999998,
+        "principal": 1.5,
+        "deposit_income": 2.0184470710655997,
+        "upstream": 0.0,
+        "owner_operating_capital": 299.55726400000003
+      },
+      "3": {
+        "channels": {
+          "hainan": {
+            "revenue": 313.7725641999999,
+            "fixed_cash_rent": 4.5,
+            "variable_cash_rent": 20.708989237199997,
+            "after_rent_ebitda": 33.78025283239998,
+            "owner_operating_profit": 22.331146654127988,
+            "owner_operating_cash_pre_working_capital": 20.58029574589199,
+            "owner_working_capital": 78.78829087061999,
+            "owner_depreciation": 3.501701816471999,
+            "owner_maintenance_capex": 5.252552724707999
+          },
+          "airports": {
+            "revenue": 79.42548059999999,
+            "fixed_cash_rent": 12.8725756043,
+            "variable_cash_rent": 9.133930268999997,
+            "after_rent_ebitda": -1.6735828396999999,
+            "owner_operating_profit": -1.8386820248299998,
+            "owner_operating_cash_pre_working_capital": -2.11667120693,
+            "owner_working_capital": 15.0114158334,
+            "owner_depreciation": 0.6671740370399999,
+            "owner_maintenance_capex": 0.9451632191399999
+          },
+          "other_port_and_retail": {
+            "revenue": 84.76839887999999,
+            "fixed_cash_rent": 2.35,
+            "variable_cash_rent": 5.9337879216000005,
+            "after_rent_ebitda": 4.177166713759998,
+            "owner_operating_profit": 2.306991885842879,
+            "owner_operating_cash_pre_working_capital": 1.849242531890879,
+            "owner_working_capital": 14.495396208479999,
+            "owner_depreciation": 0.8392071489119999,
+            "owner_maintenance_capex": 1.296956502864
+          },
+          "dfs": {
+            "revenue": 22.447446874999997,
+            "fixed_cash_rent": 6.15,
+            "variable_cash_rent": 1.3468468124999997,
+            "after_rent_ebitda": -0.9197448781250017,
+            "owner_operating_profit": -1.3013514750000017,
+            "owner_operating_cash_pre_working_capital": -1.4584836031250017,
+            "owner_working_capital": 4.040540437499999,
+            "owner_depreciation": 0.381606596875,
+            "owner_maintenance_capex": 0.538738725
+          }
+        },
+        "revenue": 500.4138905549999,
+        "owner_profit_pre_finance": 19.148105040140862,
+        "owner_operating_cash": 8.7623437627279,
+        "owner_operating_cash_before_nonmaintenance_investment": 16.504383467727866,
+        "owner_working_capital": 112.33564334999998,
+        "working_capital_investment": -0.25796029500003215,
+        "growth_capex": 8,
+        "net_owned_capital_addition": 10.643721572413,
+        "owner_common_profit": 19.985803105899762,
+        "legal_retained": 15.08920357389551,
+        "cash": 257.5799154823451,
+        "parent_cash": 21.0,
+        "debt": 25.0,
+        "dividends": 3.232384566003997,
+        "interest": 1.188,
+        "principal": 2,
+        "deposit_income": 2.025698065758898,
+        "upstream": 2.118250629836602,
+        "owner_operating_capital": 324.282813323413
+      },
+      "5": {
+        "channels": {
+          "hainan": {
+            "revenue": 319.4458859333001,
+            "fixed_cash_rent": 4.136,
+            "variable_cash_rent": 21.083428471597806,
+            "after_rent_ebitda": 34.836398083862605,
+            "owner_operating_profit": 22.489610622161745,
+            "owner_operating_cash_pre_working_capital": 20.70710257865393,
+            "owner_working_capital": 80.21286195785166,
+            "owner_depreciation": 3.565016087015629,
+            "owner_maintenance_capex": 5.347524130523443
+          },
+          "airports": {
+            "revenue": 67.28815797824787,
+            "fixed_cash_rent": 10.730060483439999,
+            "variable_cash_rent": 7.738138167498504,
+            "after_rent_ebitda": -1.2424302085070487,
+            "owner_operating_profit": -1.434921672972216,
+            "owner_operating_cash_pre_working_capital": -1.6704302258960837,
+            "owner_working_capital": 12.717461857888848,
+            "owner_depreciation": 0.5652205270172821,
+            "owner_maintenance_capex": 0.8007290799411496
+          },
+          "other_port_and_retail": {
+            "revenue": 85.83959713511425,
+            "fixed_cash_rent": 2.156,
+            "variable_cash_rent": 6.008771799457998,
+            "after_rent_ebitda": 4.453648979403795,
+            "owner_operating_profit": 2.4951929351623696,
+            "owner_operating_cash_pre_working_capital": 2.0316591106327526,
+            "owner_working_capital": 14.678571110104535,
+            "owner_depreciation": 0.849812011637631,
+            "owner_maintenance_capex": 1.313345836167248
+          },
+          "dfs": {
+            "revenue": 22.90324626020174,
+            "fixed_cash_rent": 5.544,
+            "variable_cash_rent": 1.3741947756121045,
+            "after_rent_ebitda": -0.2075436213729942,
+            "owner_operating_profit": -0.5968988077964238,
+            "owner_operating_cash_pre_working_capital": -0.757221531617836,
+            "owner_working_capital": 4.122584326836313,
+            "owner_depreciation": 0.3893551864234296,
+            "owner_maintenance_capex": 0.5496779102448418
+          }
+        },
+        "revenue": 495.47688730686394,
+        "owner_profit_pre_finance": 20.602983076555475,
+        "owner_operating_cash": 16.330955305844377,
+        "owner_operating_cash_before_nonmaintenance_investment": 17.96110993177276,
+        "owner_working_capital": 111.73147925268135,
+        "working_capital_investment": -1.369845374071616,
+        "growth_capex": 3,
+        "net_owned_capital_addition": 5.641873144782711,
+        "owner_common_profit": 21.69300896293081,
+        "legal_retained": 14.785360989808757,
+        "cash": 272.45096474840426,
+        "parent_cash": 21.680065012994596,
+        "debt": 20.7,
+        "dividends": 5.423252240732703,
+        "interest": 1.012,
+        "principal": 2.3,
+        "deposit_income": 2.1020258863753383,
+        "upstream": 4.947203016220863,
+        "owner_operating_capital": 336.9817621760446
+      },
+      "10": {
+        "channels": {
+          "hainan": {
+            "revenue": 319.4458859333001,
+            "fixed_cash_rent": 4.5760000000000005,
+            "variable_cash_rent": 21.083428471597806,
+            "after_rent_ebitda": 34.39639808386261,
+            "owner_operating_profit": 22.170434622161746,
+            "owner_operating_cash_pre_working_capital": 20.387926578653932,
+            "owner_working_capital": 80.21286195785166,
+            "owner_depreciation": 3.565016087015629,
+            "owner_maintenance_capex": 5.347524130523443
+          },
+          "airports": {
+            "revenue": 63.49727583862828,
+            "fixed_cash_rent": 12.65221630132,
+            "variable_cash_rent": 7.3021867214422524,
+            "after_rent_ebitda": -3.699100408073411,
+            "owner_operating_profit": -3.1227474026958655,
+            "owner_operating_cash_pre_working_capital": -3.3449878681310645,
+            "owner_working_capital": 12.000985133500745,
+            "owner_depreciation": 0.5333771170444775,
+            "owner_maintenance_capex": 0.7556175824796766
+          },
+          "other_port_and_retail": {
+            "revenue": 85.83959713511425,
+            "fixed_cash_rent": 2.332,
+            "variable_cash_rent": 6.008771799457998,
+            "after_rent_ebitda": 4.2776489794037955,
+            "owner_operating_profit": 2.37005693516237,
+            "owner_operating_cash_pre_working_capital": 1.906523110632753,
+            "owner_working_capital": 14.678571110104535,
+            "owner_depreciation": 0.849812011637631,
+            "owner_maintenance_capex": 1.313345836167248
+          },
+          "dfs": {
+            "revenue": 22.90324626020174,
+            "fixed_cash_rent": 6.072,
+            "variable_cash_rent": 1.3741947756121045,
+            "after_rent_ebitda": -0.7355436213729947,
+            "owner_operating_profit": -1.1248988077964244,
+            "owner_operating_cash_pre_working_capital": -1.2852215316178364,
+            "owner_working_capital": 4.122584326836313,
+            "owner_depreciation": 0.3893551864234296,
+            "owner_maintenance_capex": 0.5496779102448418
+          }
+        },
+        "revenue": 491.68600516724433,
+        "owner_profit_pre_finance": 17.942845346831824,
+        "owner_operating_cash": 12.814240289537784,
+        "owner_operating_cash_before_nonmaintenance_investment": 15.314240289537784,
+        "owner_working_capital": 111.01500252829325,
+        "working_capital_investment": 0.0,
+        "growth_capex": 2.5,
+        "net_owned_capital_addition": 5.128605057294042,
+        "owner_common_profit": 19.9630917282921,
+        "legal_retained": 12.419607434734154,
+        "cash": 310.024511421459,
+        "parent_cash": 21.91910296699001,
+        "debt": 5.800000000000001,
+        "dividends": 4.990772932073025,
+        "interest": 0.4092,
+        "principal": 3.5,
+        "deposit_income": 2.429446381460272,
+        "upstream": 3.3839153100243577,
+        "owner_operating_capital": 361.934846913104
+      }
+    },
+    "bull": {
+      "1": {
+        "channels": {
+          "hainan": {
+            "revenue": 335.0,
+            "fixed_cash_rent": 4.35,
+            "variable_cash_rent": 19.43,
+            "after_rent_ebitda": 54.94499999999999,
+            "owner_operating_profit": 40.210379999999994,
+            "owner_operating_cash_pre_working_capital": 38.32097999999999,
+            "owner_working_capital": 70.22269999999999,
+            "owner_depreciation": 3.7788000000000004,
+            "owner_maintenance_capex": 5.668199999999999
+          },
+          "airports": {
+            "revenue": 90.0,
+            "fixed_cash_rent": 12.311976765999999,
+            "variable_cash_rent": 9.629999999999999,
+            "after_rent_ebitda": 4.608023234000006,
+            "owner_operating_profit": 2.1189307543404037,
+            "owner_operating_cash_pre_working_capital": 1.7679307543404041,
+            "owner_working_capital": 15.654599999999999,
+            "owner_depreciation": 0.8424,
+            "owner_maintenance_capex": 1.1934
+          },
+          "other_port_and_retail": {
+            "revenue": 93.0,
+            "fixed_cash_rent": 2.3,
+            "variable_cash_rent": 5.766,
+            "after_rent_ebitda": 8.116,
+            "owner_operating_profit": 5.267261799999999,
+            "owner_operating_cash_pre_working_capital": 4.742741799999999,
+            "owner_working_capital": 12.501059999999999,
+            "owner_depreciation": 0.9616199999999998,
+            "owner_maintenance_capex": 1.48614
+          },
+          "dfs": {
+            "revenue": 25.0,
+            "fixed_cash_rent": 6,
+            "variable_cash_rent": 1.3,
+            "after_rent_ebitda": 1.2249999999999988,
+            "owner_operating_profit": 0.647999999999999,
+            "owner_operating_cash_pre_working_capital": 0.4729999999999991,
+            "owner_working_capital": 3.3249999999999993,
+            "owner_depreciation": 0.42500000000000004,
+            "owner_maintenance_capex": 0.6
+          }
+        },
+        "revenue": 543.0,
+        "owner_profit_pre_finance": 45.89457255434039,
+        "owner_operating_cash": 31.251292554340402,
+        "owner_operating_cash_before_nonmaintenance_investment": 42.95465255434039,
+        "owner_working_capital": 101.70335999999999,
+        "working_capital_investment": -9.29664000000001,
+        "growth_capex": 21,
+        "net_owned_capital_addition": 23.939919999999997,
+        "owner_common_profit": 49.1484165287052,
+        "legal_retained": 15.153882005296886,
+        "cash": 289.95714880870077,
+        "parent_cash": 24.071899072908145,
+        "debt": 28.5,
+        "dividends": 22.608271603204393,
+        "interest": 0.6599999999999999,
+        "principal": 1.5,
+        "deposit_income": 3.9138439743648,
+        "upstream": 21.527556490211897,
+        "owner_operating_capital": 293.64328
+      },
+      "3": {
+        "channels": {
+          "hainan": {
+            "revenue": 383.5415,
+            "fixed_cash_rent": 4.5,
+            "variable_cash_rent": 22.245407,
+            "after_rent_ebitda": 66.071636,
+            "owner_operating_profit": 47.53449420965333,
+            "owner_operating_cash_pre_working_capital": 45.37132014965333,
+            "owner_working_capital": 80.39796922999997,
+            "owner_depreciation": 4.32634812,
+            "owner_maintenance_capex": 6.489522179999999
+          },
+          "airports": {
+            "revenue": 103.81284000000001,
+            "fixed_cash_rent": 12.596216301319998,
+            "variable_cash_rent": 11.107973880000001,
+            "after_rent_ebitda": 8.062538858680007,
+            "owner_operating_profit": 4.094160938075212,
+            "owner_operating_cash_pre_working_capital": 3.6892908620752127,
+            "owner_working_capital": 18.0572053896,
+            "owner_depreciation": 0.9716881824000002,
+            "owner_maintenance_capex": 1.3765582584000002
+          },
+          "other_port_and_retail": {
+            "revenue": 100.97605200000001,
+            "fixed_cash_rent": 2.35,
+            "variable_cash_rent": 6.260515224000001,
+            "after_rent_ebitda": 9.464198084,
+            "owner_operating_profit": 6.203280518811199,
+            "owner_operating_cash_pre_working_capital": 5.6337755855311995,
+            "owner_working_capital": 13.573200909839999,
+            "owner_depreciation": 1.04409237768,
+            "owner_maintenance_capex": 1.6135973109600001
+          },
+          "dfs": {
+            "revenue": 28.890624999999996,
+            "fixed_cash_rent": 6.15,
+            "variable_cash_rent": 1.5023124999999997,
+            "after_rent_ebitda": 2.531632812499998,
+            "owner_operating_profit": 1.6527986718749985,
+            "owner_operating_cash_pre_working_capital": 1.4505642968749983,
+            "owner_working_capital": 3.842453124999999,
+            "owner_depreciation": 0.491140625,
+            "owner_maintenance_capex": 0.693375
+          }
+        },
+        "revenue": 617.221017,
+        "owner_profit_pre_finance": 57.13473433841474,
+        "owner_operating_cash": 33.475931159694746,
+        "owner_operating_cash_before_nonmaintenance_investment": 53.794950894134736,
+        "owner_working_capital": 115.87082865443998,
+        "working_capital_investment": 7.3190197344399905,
+        "growth_capex": 13,
+        "net_owned_capital_addition": 16.33978344428,
+        "owner_common_profit": 60.629796281313055,
+        "legal_retained": 2.1506481188091797,
+        "cash": 299.15713987735484,
+        "parent_cash": 15.524407306726754,
+        "debt": 25.0,
+        "dividends": 27.889706289404007,
+        "interest": 0.594,
+        "principal": 2,
+        "deposit_income": 4.08906194289832,
+        "upstream": 22.85262905817411,
+        "owner_operating_capital": 343.28383893871995
+      },
+      "5": {
+        "channels": {
+          "hainan": {
+            "revenue": 439.11666335000007,
+            "fixed_cash_rent": 4.7,
+            "variable_cash_rent": 25.468766474300004,
+            "after_rent_ebitda": 79.17128269985001,
+            "owner_operating_profit": 56.5467645970706,
+            "owner_operating_cash_pre_working_capital": 54.07014661577659,
+            "owner_working_capital": 92.047634971427,
+            "owner_depreciation": 4.953235962588001,
+            "owner_maintenance_capex": 7.429853943882001
+          },
+          "airports": {
+            "revenue": 119.74561943184003,
+            "fixed_cash_rent": 13.44105467494,
+            "variable_cash_rent": 12.812781279206883,
+            "after_rent_ebitda": 11.705525405746412,
+            "owner_operating_profit": 6.1673079303221385,
+            "owner_operating_cash_pre_working_capital": 5.700300014537962,
+            "owner_working_capital": 20.828553043974253,
+            "owner_depreciation": 1.1208189978820227,
+            "owner_maintenance_capex": 1.5878269136661989
+          },
+          "other_port_and_retail": {
+            "revenue": 109.63616212372801,
+            "fixed_cash_rent": 2.45,
+            "variable_cash_rent": 6.797442051671137,
+            "after_rent_ebitda": 10.925611779094819,
+            "owner_operating_profit": 7.217785353231927,
+            "owner_operating_cash_pre_working_capital": 6.599437398854101,
+            "owner_working_capital": 14.737292912671517,
+            "owner_depreciation": 1.1336379163593475,
+            "owner_maintenance_capex": 1.7519858707371738
+          },
+          "dfs": {
+            "revenue": 33.386728515624995,
+            "fixed_cash_rent": 6.3,
+            "variable_cash_rent": 1.7361098828124997,
+            "after_rent_ebitda": 4.116659296874999,
+            "owner_operating_profit": 2.8747587788085927,
+            "owner_operating_cash_pre_working_capital": 2.641051679199218,
+            "owner_working_capital": 4.440434892578124,
+            "owner_depreciation": 0.5675743847656249,
+            "owner_maintenance_capex": 0.8012814843749999
+          }
+        },
+        "revenue": 701.8851734211931,
+        "owner_profit_pre_finance": 70.45661665943327,
+        "owner_operating_cash": 52.30019800967563,
+        "owner_operating_cash_before_nonmaintenance_investment": 66.66093570836787,
+        "owner_working_capital": 132.0539158206509,
+        "working_capital_investment": 8.360737698692233,
+        "growth_capex": 6,
+        "net_owned_capital_addition": 9.795680951065378,
+        "owner_common_profit": 74.3318458438371,
+        "legal_retained": 1.2651874030505184,
+        "cash": 332.6277198490455,
+        "parent_cash": 21.763281492645362,
+        "debt": 20.7,
+        "dividends": 34.19264908816507,
+        "interest": 0.506,
+        "principal": 2.3,
+        "deposit_income": 4.381229184403836,
+        "upstream": 36.62570652715997,
+        "owner_operating_capital": 381.822859855423
+      },
+      "10": {
+        "channels": {
+          "hainan": {
+            "revenue": 547.2192543892779,
+            "fixed_cash_rent": 5.2,
+            "variable_cash_rent": 31.73871675457812,
+            "after_rent_ebitda": 99.31887758835207,
+            "owner_operating_profit": 70.97030895924145,
+            "owner_operating_cash_pre_working_capital": 67.88399236448593,
+            "owner_working_capital": 114.70810010508042,
+            "owner_depreciation": 6.172633189511054,
+            "owner_maintenance_capex": 9.258949784266582
+          },
+          "airports": {
+            "revenue": 150.65829329121425,
+            "fixed_cash_rent": 14.7543721192,
+            "variable_cash_rent": 16.120437382159924,
+            "after_rent_ebitda": 16.883869471955006,
+            "owner_operating_profit": 9.054627553447737,
+            "owner_operating_cash_pre_working_capital": 8.467060209612002,
+            "owner_working_capital": 26.205503535073802,
+            "owner_depreciation": 1.4101616252057654,
+            "owner_maintenance_capex": 1.997728969041501
+          },
+          "other_port_and_retail": {
+            "revenue": 125.86917849191241,
+            "fixed_cash_rent": 2.65,
+            "variable_cash_rent": 7.803889066498569,
+            "after_rent_ebitda": 12.706039776013311,
+            "owner_operating_profit": 8.407330166238449,
+            "owner_operating_cash_pre_working_capital": 7.697427999544064,
+            "owner_working_capital": 16.919334972882865,
+            "owner_depreciation": 1.301487305606374,
+            "owner_maintenance_capex": 2.01138947230076
+          },
+          "dfs": {
+            "revenue": 41.60593803350039,
+            "fixed_cash_rent": 6.9,
+            "variable_cash_rent": 2.16350877774202,
+            "after_rent_ebitda": 6.08105266645212,
+            "owner_operating_profit": 4.352738893104917,
+            "owner_operating_cash_pre_working_capital": 4.0614973268704135,
+            "owner_working_capital": 5.533589758455551,
+            "owner_depreciation": 0.7073009465695066,
+            "owner_maintenance_capex": 0.9985425128040093
+          }
+        },
+        "revenue": 865.352664205905,
+        "owner_profit_pre_finance": 90.43500557203257,
+        "owner_operating_cash": 74.34489886201543,
+        "owner_operating_cash_before_nonmaintenance_investment": 85.75997790051242,
+        "owner_working_capital": 163.36652837149265,
+        "working_capital_investment": 6.815079038497004,
+        "growth_capex": 4.6,
+        "net_owned_capital_addition": 9.275027671520151,
+        "owner_common_profit": 96.47277358037663,
+        "legal_retained": 26.777474290716476,
+        "cash": 478.3886201908186,
+        "parent_cash": 72.37342916529516,
+        "debt": 5.800000000000001,
+        "dividends": 44.37747584697325,
+        "interest": 0.2046,
+        "principal": 3.5,
+        "deposit_income": 6.242368008344053,
+        "upstream": 52.27382115789142,
+        "owner_operating_capital": 456.377108417306
+      }
+    }
+  },
+  "opening_common_financial": {
+    "owner_surplus_cash": 276.35388388319996,
+    "parent_available_cash": 23,
+    "owner_debt": 30
+  },
+  "first_to_fifth_year_capital_return": {
+    "operating_capital_increase": 67.20962337522519,
+    "taxed_operating_profit_increase": 11.895007539966628,
+    "increase_ratio": 0.17698369582519285
+  },
+  "auxiliary_earnings_power": {
+    "cash": 38.734323938954205,
+    "operating": 421.025260206024,
+    "financial": 251.89972852787193,
+    "growth_capex_pv": 41.961249905034435,
+    "equity": 630.9637388288616,
+    "per_share": 30.3669630351401
+  },
+  "sensitivities_cny_per_share_vs_base_high": {
+    "海南租前现金利润率下降1个百分点": -1.6099986306467156,
+    "机场收入加权提成上升2个百分点": -0.6865405013449449,
+    "海南周转资本率上升3个百分点": -0.4277912843446746,
+    "关联财务公司存款额外折损10个百分点": -0.517361864639201,
+    "少数股东应占金融资产多15亿元": -0.4840586308375725,
+    "新增项目头三年各多支出5亿元": -0.5204633359366644
+  },
+  "trading_amount_last_20_sessions": {
+    "CN:601888": {
+      "currency": "CNY",
+      "first": "2026-11-09",
+      "last": "2026-12-04",
+      "sessions": 20,
+      "daily_mean": 768876915,
+      "daily_median": 727869550.0
+    },
+    "HK:01880": {
+      "currency": "HKD",
+      "first": "2026-11-09",
+      "last": "2026-12-04",
+      "sessions": 20,
+      "daily_mean": 30857874.05,
+      "daily_median": 31967610.0
+    }
+  },
+  "h_share_economic_bridge": {
+    "cny_per_hkd": 0.85596,
+    "ordinary_shares_per_unit": 1,
+    "gross_scenario_hkd": {
+      "structural_bear": 10.55,
+      "cyclical_bear": 28.46,
+      "base_low": 31.23,
+      "base_high": 37.06,
+      "bull": 55.14
+    },
+    "gross_distributions_hkd_per_share": [
+      0.975347347578052,
+      1.041344478408996,
+      1.1056291944533798,
+      1.1733086477601269,
+      1.2563465749320715
+    ],
+    "southbound_net_dividend_hkd_per_share": [
+      0.7802778780624416,
+      0.8330755827271968,
+      0.8845033555627039,
+      0.9386469182081015,
+      1.0050772599456572
+    ],
+    "year_5_residual_hkd_per_share": {
+      "low": 45.1277087955538,
+      "high": 51.705250919751386
+    }
+  },
+  "annual_dividend_and_financial_bridge": [
+    {
+      "dividends": 17.346658064375518,
+      "owner_common_profit": 43.366645160938795,
+      "cash": 283.26035097976325,
+      "debt": 28.5,
+      "upstream": 13.399602274777859,
+      "interest": 0.75,
+      "principal": 1.5,
+      "parent_cash": 20.876879844031464,
+      "deposit_income": 3.3162466065983995,
+      "legal_retained": 12.804526053190763
+    },
+    {
+      "dividends": 18.520424174056384,
+      "owner_common_profit": 46.30106043514096,
+      "cash": 288.9808711008479,
+      "debt": 27.0,
+      "upstream": 13.338764853365634,
+      "interest": 0.7125,
+      "principal": 1.5,
+      "parent_cash": 17.564738839807152,
+      "deposit_income": 3.399124211757159,
+      "legal_retained": 7.971556731983245
+    },
+    {
+      "dividends": 19.6637348015538,
+      "owner_common_profit": 49.159337003884495,
+      "cash": 297.5974885825986,
+      "debt": 25.0,
+      "upstream": 15.880052371260378,
+      "interest": 0.675,
+      "principal": 2,
+      "parent_cash": 15.688330158779323,
+      "deposit_income": 3.4677704532101745,
+      "legal_retained": 4.316415438902823
+    },
+    {
+      "dividends": 20.867421198416693,
+      "owner_common_profit": 52.168552996041726,
+      "cash": 311.68693256863133,
+      "debt": 23.0,
+      "upstream": 20.086845005733302,
+      "interest": 0.625,
+      "principal": 2.0,
+      "parent_cash": 16.871897390741083,
+      "deposit_income": 3.571169862991183,
+      "legal_retained": 3.2948838278267374
+    },
+    {
+      "dividends": 22.344259714052242,
+      "owner_common_profit": 55.8606492851306,
+      "cash": 330.34448743665666,
+      "debt": 20.7,
+      "upstream": 23.847405690402585,
+      "interest": 0.5750000000000001,
+      "principal": 2.3,
+      "parent_cash": 20.432177122044394,
+      "deposit_income": 3.740243190823576,
+      "legal_retained": 4.264709614594494
+    }
+  ]
 }

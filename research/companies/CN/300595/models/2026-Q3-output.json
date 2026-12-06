@@ -1,32 +1,551 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:300595",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-26T21:00:00+00:00",
+  "information_cutoff": "2026-12-07T03:37:00+08:00",
   "value_range": {
-    "low": 6.14,
-    "high": 7.67,
+    "low": 5.28,
+    "high": 6.87,
     "currency": "CNY"
   },
-  "valuation_note": "主方法为普通股可到手现金折现，基准7.0275元，核心6.14—7.67元；独立正常经营业主现金加资产法7.69—9.45元，不简单平均。结构替代4.4872元，乐观8.6830元；资本释放延迟四年6.4941元。母单体法律利润与合并盈利保护均约束，子公司为经济预算非伪法律实体，贷款本金与股利、资产实现与经营投资分别记录。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-26T21:00:00+00:00",
+    "model_as_of": "2026-12-07T03:37:00+08:00",
     "base_case_distributions_per_share": [
-      0.1872,
-      0.1979,
-      0.2103,
-      0.2231,
-      0.2304
+      0.15,
+      0.16,
+      0.17,
+      0.18,
+      0.19
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 8.8292,
-        "high": 10.5513
+        "low": 7.65556179,
+        "high": 9.79332254
       }
     }
   },
-  "return_model_note": "未来五年滚动现金0.1872/0.1979/0.2103/0.2231/0.2304元，Y5剩余权益8.8292—10.5513元由同一前五年状态折回第6年以后现金。已于10月20日支付的0.052元从期初扣除且不再分配。实际股本89435.6608万股，加第二类潜在138.5586万股从第一年稀释，无未收认股款；第一类回购义务与169.3727万股按三年退款注销预算同步处理，已付旧退款不重复。经营必要现金3.2亿元保留并计收益；闲置本金第6—11年有条件释放、联营第8年净变现、子资本第10年有成本实现，均非董事会承诺。20年全场景包含损失冲减、付款约束、少数权益与退出未偿权利。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 2.59,
+    "cyclical_bear": 3.98,
+    "base_low": 5.28,
+    "base_high": 6.87,
+    "bull": 9.28,
+    "horizon_note": "结构性不利反映功能镜替代与价格权受损；周期性偏弱反映一至三年旺季走弱、验证后恢复；基准要求镜片降幅缓和和服务经营利润改善；乐观需要换片留存与门店效率同时改善。五档联动调整资本开支、现金转移与分配预算，恒熠合同付款据同一上限列支。"
+  },
+  "return_model_note": "2027—2031年每股税前现金分配依次为0.15、0.16、0.17、0.18、0.19元，两端相同；第五年末每股普通股价值由第六年经营现金与第五年末留存现金独立计算。低端按10.5%、高端按9.5%分别折现。分配以母公司历史实际派息、可分配利润和可上划现金为约束，已派中期息从期初资金扣除，恒熠未付合同分期逐年扣除。",
+  "fully_diluted_shares": 895742194,
+  "opening_equity_bridge_m": {
+    "liquid_asset_budget_m": 3396.10489408,
+    "deductions_m": {
+      "earmarked_funding": 766.8342,
+      "bank_and_trading_debt": 78.71501818,
+      "subsidiary_cash_reserve": 350,
+      "operating_cash_floor": 220,
+      "previous_acquisition_payables": 106.36733768,
+      "restricted_stock_refund_budget": 22.89917864,
+      "october_dividend": 46.50654362,
+      "hengyi_upfront": 48.0
+    },
+    "opening_excess_cash_m": 1756.7826159600002,
+    "acquisition_installment_m": 9.600000000000001
+  },
+  "assumption_sensitivities_per_share": {
+    "hard_net_price_minus_1pp_each_year": [
+      5.19,
+      6.75
+    ],
+    "other_gross_margin_minus_3pp": [
+      4.96,
+      6.47
+    ],
+    "opening_cash_minus_300m": [
+      5.07,
+      6.65
+    ]
+  },
+  "turnover": {
+    "last_twenty_sessions": [
+      "2026-11-09",
+      "2026-12-04"
+    ],
+    "average_10k_cny": 7624.9685,
+    "median_10k_cny": 7510.475,
+    "lowest_10k_cny": 4714.93,
+    "highest_10k_cny": 12812.42
+  },
+  "scenarios_detail": {
+    "structural_bear": {
+      "distribution_per_share": [
+        0.1,
+        0.08000000000000002,
+        0.07,
+        0.07,
+        0.07
+      ],
+      "discount_rate": 0.125,
+      "terminal_growth": -0.005,
+      "terminal_year_6_operating_cash_m": 180.48397461516117,
+      "terminal_year_5_equity_per_share": 4.151549888703598,
+      "terminal_pv_share": 0.8903210814895812,
+      "value_per_share": 2.587622936087648,
+      "check_cash_earnings_m": 251.43498563074556,
+      "check_value_per_share": 3.888000456631799,
+      "years": [
+        {
+          "hard_revenue_m": 562.5899999999999,
+          "other_organic_revenue_m": 1145,
+          "owner_operating_profit_m": 299.94445334399995,
+          "minority_profit_m": 40.49242545599999,
+          "incremental_capital_m": 14.0,
+          "net_investment_m": 29.0,
+          "owner_operating_cash_m": 270.94445334399995,
+          "year": 2027,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 147.54778293951998,
+          "cash_dividend_per_share": 0.1,
+          "upstream_haircut_m": 31.863067713254402,
+          "ending_excess_cash_m": 1896.6897821907457
+        },
+        {
+          "hard_revenue_m": 489.1157459999999,
+          "other_organic_revenue_m": 1133.55,
+          "owner_operating_profit_m": 250.57111201616624,
+          "minority_profit_m": 33.75969709311357,
+          "incremental_capital_m": 12.0,
+          "net_investment_m": 27.0,
+          "owner_operating_cash_m": 223.57111201616624,
+          "year": 2028,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 120.07124496937641,
+          "cash_dividend_per_share": 0.08000000000000002,
+          "upstream_haircut_m": 26.291962773101154,
+          "ending_excess_cash_m": 2012.7095559138108
+        },
+        {
+          "hard_revenue_m": 439.07920518419985,
+          "other_organic_revenue_m": 1133.55,
+          "owner_operating_profit_m": 220.83178503636543,
+          "minority_profit_m": 29.70433432314074,
+          "incremental_capital_m": 6.0,
+          "net_investment_m": 21.0,
+          "owner_operating_cash_m": 199.83178503636543,
+          "year": 2029,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 106.30243532109193,
+          "cash_dividend_per_share": 0.07,
+          "upstream_haircut_m": 23.50021792027658,
+          "ending_excess_cash_m": 2116.7391694498997
+        },
+        {
+          "hard_revenue_m": 402.52586135261515,
+          "other_organic_revenue_m": 1144.8854999999999,
+          "owner_operating_profit_m": 218.42378511556868,
+          "minority_profit_m": 29.375970697577547,
+          "incremental_capital_m": 3.0,
+          "net_investment_m": 18.0,
+          "owner_operating_cash_m": 200.42378511556868,
+          "year": 2030,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 106.64579536702982,
+          "cash_dividend_per_share": 0.07,
+          "upstream_haircut_m": 23.56983712959088,
+          "ending_excess_cash_m": 2221.2911638558776
+        },
+        {
+          "hard_revenue_m": 376.7642062260478,
+          "other_organic_revenue_m": 1156.334355,
+          "owner_operating_profit_m": 220.56542300710387,
+          "minority_profit_m": 29.668012228241434,
+          "incremental_capital_m": 0.0,
+          "net_investment_m": 15.0,
+          "owner_operating_cash_m": 205.56542300710387,
+          "year": 2031,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 109.62794534412023,
+          "cash_dividend_per_share": 0.07,
+          "upstream_haircut_m": 24.17449374563542,
+          "ending_excess_cash_m": 2330.380139537346
+        }
+      ]
+    },
+    "cyclical_bear": {
+      "distribution_per_share": [
+        0.12,
+        0.12,
+        0.13,
+        0.14,
+        0.15
+      ],
+      "discount_rate": 0.115,
+      "terminal_growth": 0.005,
+      "terminal_year_6_operating_cash_m": 317.7862577604683,
+      "terminal_year_5_equity_per_share": 6.037469581995647,
+      "terminal_pv_share": 0.880481971089005,
+      "value_per_share": 3.9788736759271632,
+      "check_cash_earnings_m": 298.6704487232627,
+      "check_value_per_share": 4.923043546096879,
+      "years": [
+        {
+          "hard_revenue_m": 587.3280000000001,
+          "other_organic_revenue_m": 1156.45,
+          "owner_operating_profit_m": 338.00786366159986,
+          "minority_profit_m": 41.03467977839998,
+          "incremental_capital_m": 20.0,
+          "net_investment_m": 34.0,
+          "owner_operating_cash_m": 304.00786366159986,
+          "year": 2027,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 191.0451900166559,
+          "cash_dividend_per_share": 0.12,
+          "upstream_haircut_m": 23.773414938337105,
+          "ending_excess_cash_m": 1919.928001403263
+        },
+        {
+          "hard_revenue_m": 544.0125600000001,
+          "other_organic_revenue_m": 1173.79675,
+          "owner_operating_profit_m": 325.81959005360795,
+          "minority_profit_m": 39.40466843359199,
+          "incremental_capital_m": 18.0,
+          "net_investment_m": 32.0,
+          "owner_operating_cash_m": 293.81959005360795,
+          "year": 2028,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 184.32092943538126,
+          "cash_dividend_per_share": 0.12,
+          "upstream_haircut_m": 22.97669194219214,
+          "ending_excess_cash_m": 2073.6818362346785
+        },
+        {
+          "hard_revenue_m": 522.4152613680002,
+          "other_organic_revenue_m": 1197.272685,
+          "owner_operating_profit_m": 327.5337405209254,
+          "minority_profit_m": 39.492934221687406,
+          "incremental_capital_m": 16.60116363776004,
+          "net_investment_m": 30.60116363776004,
+          "owner_operating_cash_m": 296.9325768831653,
+          "year": 2029,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 186.37550074288913,
+          "cash_dividend_per_share": 0.13,
+          "upstream_haircut_m": 23.220127512263527,
+          "ending_excess_cash_m": 2221.3478003855803
+        },
+        {
+          "hard_revenue_m": 525.0012169117717,
+          "other_organic_revenue_m": 1233.19086555,
+          "owner_operating_profit_m": 342.3679669828516,
+          "minority_profit_m": 41.202782436082785,
+          "incremental_capital_m": 24.32132355000693,
+          "net_investment_m": 38.32132355000693,
+          "owner_operating_cash_m": 304.0466434328447,
+          "year": 2030,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 191.0707846656775,
+          "cash_dividend_per_share": 0.14,
+          "upstream_haircut_m": 23.776447516448453,
+          "ending_excess_cash_m": 2366.6140891419764
+        },
+        {
+          "hard_revenue_m": 532.8762351654483,
+          "other_organic_revenue_m": 1270.1865915165,
+          "owner_operating_profit_m": 359.9007404529588,
+          "minority_profit_m": 43.36975443800614,
+          "incremental_capital_m": 24.358638150456464,
+          "net_investment_m": 38.358638150456464,
+          "owner_operating_cash_m": 321.54210230250237,
+          "year": 2031,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 202.61778751965159,
+          "cash_dividend_per_share": 0.15,
+          "upstream_haircut_m": 25.144592400055682,
+          "ending_excess_cash_m": 2519.050269944423
+        }
+      ]
+    },
+    "base_low": {
+      "distribution_per_share": [
+        0.15,
+        0.16000000000000003,
+        0.17,
+        0.18,
+        0.19
+      ],
+      "discount_rate": 0.105,
+      "terminal_growth": 0.015,
+      "terminal_year_6_operating_cash_m": 384.22490745869845,
+      "terminal_year_5_equity_per_share": 7.655561793091351,
+      "terminal_pv_share": 0.88080527087107,
+      "value_per_share": 5.275768996227676,
+      "check_cash_earnings_m": 339.13236378550386,
+      "check_value_per_share": 5.517891940431471,
+      "years": [
+        {
+          "hard_revenue_m": 606.3469999999999,
+          "other_organic_revenue_m": 1174.77,
+          "owner_operating_profit_m": 372.2503853659999,
+          "minority_profit_m": 42.73328543399998,
+          "incremental_capital_m": 30.0,
+          "net_investment_m": 43.0,
+          "owner_operating_cash_m": 329.2503853659999,
+          "year": 2027,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 227.4602774635199,
+          "cash_dividend_per_share": 0.15,
+          "upstream_haircut_m": 18.438021580495995,
+          "ending_excess_cash_m": 1923.6336506455038
+        },
+        {
+          "hard_revenue_m": 585.3067590999999,
+          "other_organic_revenue_m": 1215.8869499999998,
+          "owner_operating_profit_m": 377.8504322579092,
+          "minority_profit_m": 43.27295573975471,
+          "incremental_capital_m": 34.82608109399993,
+          "net_investment_m": 47.82608109399993,
+          "owner_operating_cash_m": 330.0243511639093,
+          "year": 2028,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 228.01753283801466,
+          "cash_dividend_per_share": 0.16000000000000003,
+          "upstream_haircut_m": 18.48136366517892,
+          "ending_excess_cash_m": 2082.257887104234
+        },
+        {
+          "hard_revenue_m": 579.4536915089999,
+          "other_organic_revenue_m": 1260.8747671499998,
+          "owner_operating_profit_m": 391.52176944574836,
+          "minority_profit_m": 44.759537197545896,
+          "incremental_capital_m": 37.30581485006002,
+          "net_investment_m": 50.30581485006002,
+          "owner_operating_cash_m": 341.21595459568834,
+          "year": 2029,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 236.07548730889562,
+          "cash_dividend_per_share": 0.17,
+          "upstream_haircut_m": 19.10809345735855,
+          "ending_excess_cash_m": 2242.489575262564
+        },
+        {
+          "hard_revenue_m": 582.3219872819694,
+          "other_organic_revenue_m": 1310.0488830688496,
+          "owner_operating_profit_m": 408.3621982759811,
+          "minority_profit_m": 46.73522996533856,
+          "incremental_capital_m": 35.69441997521865,
+          "net_investment_m": 48.69441997521865,
+          "owner_operating_cash_m": 359.66777830076245,
+          "year": 2030,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 249.36080037654895,
+          "cash_dividend_per_share": 0.18,
+          "upstream_haircut_m": 20.1413955848427,
+          "ending_excess_cash_m": 2411.1823630584836
+        },
+        {
+          "hard_revenue_m": 588.1015330057429,
+          "other_organic_revenue_m": 1362.4508383916036,
+          "owner_operating_profit_m": 423.8036724508992,
+          "minority_profit_m": 48.546799561278675,
+          "incremental_capital_m": 32.78171035581936,
+          "net_investment_m": 45.78171035581936,
+          "owner_operating_cash_m": 378.02196209507986,
+          "year": 2031,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 262.5758127084575,
+          "cash_dividend_per_share": 0.19,
+          "upstream_haircut_m": 21.169229877324476,
+          "ending_excess_cash_m": 2588.2440784162386
+        }
+      ]
+    },
+    "base_high": {
+      "distribution_per_share": [
+        0.15,
+        0.16000000000000003,
+        0.17,
+        0.18,
+        0.19
+      ],
+      "discount_rate": 0.095,
+      "terminal_growth": 0.018,
+      "terminal_year_6_operating_cash_m": 458.30262741792063,
+      "terminal_year_5_equity_per_share": 9.793322544556254,
+      "terminal_pv_share": 0.905952366996587,
+      "value_per_share": 6.866795255422214,
+      "check_cash_earnings_m": 379.8417979695847,
+      "check_value_per_share": 6.7967124123883345,
+      "years": [
+        {
+          "hard_revenue_m": 627.60705,
+          "other_organic_revenue_m": 1185.0749999999998,
+          "owner_operating_profit_m": 406.5998316741998,
+          "minority_profit_m": 44.06664796379997,
+          "incremental_capital_m": 35.96553799999996,
+          "net_investment_m": 47.96553799999996,
+          "owner_operating_cash_m": 358.6342936741998,
+          "year": 2027,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 270.13474906587584,
+          "cash_dividend_per_share": 0.15,
+          "upstream_haircut_m": 13.412922583415071,
+          "ending_excess_cash_m": 1958.042657950785
+        },
+        {
+          "hard_revenue_m": 620.0757653999999,
+          "other_organic_revenue_m": 1240.7735249999998,
+          "owner_operating_profit_m": 427.83939737420957,
+          "minority_profit_m": 46.3154885971344,
+          "incremental_capital_m": 51.340206544000026,
+          "net_investment_m": 63.340206544000026,
+          "owner_operating_cash_m": 364.49919083020956,
+          "year": 2028,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 274.70936884756344,
+          "cash_dividend_per_share": 0.16000000000000003,
+          "upstream_haircut_m": 13.632269737049835,
+          "ending_excess_cash_m": 2155.990828003945
+        },
+        {
+          "hard_revenue_m": 629.3148943044599,
+          "other_organic_revenue_m": 1302.8122012499998,
+          "owner_operating_profit_m": 450.6641959521381,
+          "minority_profit_m": 48.74046621690423,
+          "incremental_capital_m": 55.66000985560556,
+          "net_investment_m": 67.66000985560555,
+          "owner_operating_cash_m": 383.0041860965325,
+          "year": 2029,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 289.14326515529535,
+          "cash_dividend_per_share": 0.17,
+          "upstream_haircut_m": 14.324356560010315,
+          "ending_excess_cash_m": 2362.794484560467
+        },
+        {
+          "hard_revenue_m": 641.8225278287609,
+          "other_organic_revenue_m": 1367.9528113124998,
+          "owner_operating_profit_m": 470.9030803196048,
+          "minority_profit_m": 50.98923114662276,
+          "incremental_capital_m": 52.95336769124839,
+          "net_investment_m": 64.95336769124839,
+          "owner_operating_cash_m": 405.9497126283564,
+          "year": 2030,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 307.040775850118,
+          "cash_dividend_per_share": 0.18,
+          "upstream_haircut_m": 15.182519252300528,
+          "ending_excess_cash_m": 2582.7280830165228
+        },
+        {
+          "hard_revenue_m": 657.8680910244799,
+          "other_organic_revenue_m": 1433.6145462554998,
+          "owner_operating_profit_m": 493.00384631524,
+          "minority_profit_m": 53.44487181280445,
+          "incremental_capital_m": 47.41462732993888,
+          "net_investment_m": 59.41462732993888,
+          "owner_operating_cash_m": 433.58921898530116,
+          "year": 2031,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 328.5995908085349,
+          "cash_dividend_per_share": 0.19,
+          "upstream_haircut_m": 16.21623679005026,
+          "ending_excess_cash_m": 2820.3100483517733
+        }
+      ]
+    },
+    "bull": {
+      "distribution_per_share": [
+        0.17,
+        0.2,
+        0.23000000000000004,
+        0.26,
+        0.29
+      ],
+      "discount_rate": 0.09,
+      "terminal_growth": 0.023,
+      "terminal_year_6_operating_cash_m": 593.1923862475638,
+      "terminal_year_5_equity_per_share": 12.933554486382826,
+      "terminal_pv_share": 0.9057623387503879,
+      "value_per_share": 9.280495155823095,
+      "check_cash_earnings_m": 424.77391459877737,
+      "check_value_per_share": 8.321467784865025,
+      "years": [
+        {
+          "hard_revenue_m": 661.675,
+          "other_organic_revenue_m": 1207.975,
+          "owner_operating_profit_m": 446.0892277719998,
+          "minority_profit_m": 44.56096822799998,
+          "incremental_capital_m": 81.82499999999993,
+          "net_investment_m": 94.82499999999993,
+          "owner_operating_cash_m": 351.26422777199986,
+          "year": 2027,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 285.46195132847987,
+          "cash_dividend_per_share": 0.17,
+          "upstream_haircut_m": 6.744273173222398,
+          "ending_excess_cash_m": 1939.4263975787776
+        },
+        {
+          "hard_revenue_m": 688.1419999999999,
+          "other_organic_revenue_m": 1286.4933749999998,
+          "owner_operating_profit_m": 490.95683265998474,
+          "minority_profit_m": 49.00770169501497,
+          "incremental_capital_m": 114.49268749999999,
+          "net_investment_m": 127.49268749999999,
+          "owner_operating_cash_m": 363.46414515998475,
+          "year": 2028,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 295.70988193438717,
+          "cash_dividend_per_share": 0.2,
+          "upstream_haircut_m": 6.978511587071708,
+          "ending_excess_cash_m": 2107.1635923516906
+        },
+        {
+          "hard_revenue_m": 729.6197590499999,
+          "other_organic_revenue_m": 1382.9803781249998,
+          "owner_operating_profit_m": 548.9216500754711,
+          "minority_profit_m": 54.797368750847646,
+          "incremental_capital_m": 128.98238108750013,
+          "net_investment_m": 141.98238108750013,
+          "owner_operating_cash_m": 406.939268987971,
+          "year": 2029,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 332.2289859498956,
+          "cash_dividend_per_share": 0.23000000000000004,
+          "upstream_haircut_m": 7.813233964569044,
+          "ending_excess_cash_m": 2290.668922755093
+        },
+        {
+          "hard_revenue_m": 777.2639293159649,
+          "other_organic_revenue_m": 1479.78900459375,
+          "owner_operating_profit_m": 594.9089943897676,
+          "minority_profit_m": 59.43069071471708,
+          "incremental_capital_m": 122.22639836735755,
+          "net_investment_m": 135.22639836735755,
+          "owner_operating_cash_m": 459.68259602241005,
+          "year": 2030,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 376.5333806588244,
+          "cash_dividend_per_share": 0.26,
+          "upstream_haircut_m": 8.825905843630274,
+          "ending_excess_cash_m": 2499.0326424938726
+        },
+        {
+          "hard_revenue_m": 824.1135126554846,
+          "other_organic_revenue_m": 1575.9752898923437,
+          "owner_operating_profit_m": 631.1873474814794,
+          "minority_profit_m": 63.150521847604836,
+          "incremental_capital_m": 106.51793431905651,
+          "net_investment_m": 119.51793431905651,
+          "owner_operating_cash_m": 511.66941316242287,
+          "year": 2031,
+          "acquisition_cash_payment_m": 9.600000000000001,
+          "parent_cash_capacity_m": 420.2023070564352,
+          "cash_dividend_per_share": 0.29,
+          "upstream_haircut_m": 9.82405273271852,
+          "ending_excess_cash_m": 2731.5127666635767
+        }
+      ]
+    }
+  }
 }

@@ -1,98 +1,252 @@
 {
   "symbol": "CN:603939",
-  "information_cutoff": "2026-11-03T10:15:00+00:00",
-  "valuation_note": "原经营与折现率/价格预算锚为2026-10-29T12:00:00+00:00，无新行情或经营预测。当前完整接口：{\"main_low\":15.520166165619013,\"main_high\":21.785674652317756,\"main_base\":18.33289229692047,\"aux_low\":16.48896125397468,\"aux_high\":22.415630766336037,\"aux_RI_low\":16.48896125399718,\"aux_RI_high\":22.415630766794706,\"D\":[0.8487509215237247,0.8855339764361417,0.9644780059911593,0.9923106705098211,1.0429494541353415],\"Y5_low\":20.402099999869723,\"Y5_high\":26.48596689142554}。不平均主辅或跨海天条件拼值；未选旧诊断保留历史。",
-  "return_model_note": "当前现金/权利事件截止2026-11-03T10:15:00+00:00；原经营与周年预算起点2026-10-29T12:00:00+00:00不变。五笔D及Y5直接绑定同组完整base前五年状态，既有已付D不重复计入。新增显示差13,228,300元约±100元、519,300股；费用/账面差独列；最低200m未来余款80,014,600；受限本金/收益、母普通子少数、Y3退款与Y4CB现金赎回仍为条件。 全精度取完整作者结果，独立账式用于逐项核对；原经营预算与未选历史诊断保持其原时点。",
-  "financial_inputs": {
-    "event": {
-      "paid_increment_CNY": 13228300.0,
-      "incremental_fee_CNY": 0.0,
-      "bought_increment_shares": 519300,
-      "condition": "Display-centre only: old and new cumulative costs each ±50 CNY, delta ±100 CNY. New fees unobserved. Preserve old book-vs-trade difference 10596.26 CNY separately. Existing 10.2011m grant, strike, performance/refund and convertible mechanics are budgets, not newly confirmed grants."
-    },
-    "cases": [
-      {
-        "name": "core_low",
-        "method": null,
-        "parameters": {
-          "discount": 0.1,
-          "name": "core_low",
-          "opens": 320,
-          "retail_margin": 0.405,
-          "same_store_extra": 0.002
-        },
-        "years": 320
-      },
-      {
-        "name": "base",
-        "method": null,
-        "parameters": {
-          "name": "base"
-        },
-        "years": 320
-      },
-      {
-        "name": "core_high",
-        "method": null,
-        "parameters": {
-          "discount": 0.09,
-          "name": "core_high",
-          "opens": 440,
-          "retail_margin": 0.413,
-          "same_store_extra": 0.008
-        },
-        "years": 320
-      },
-      {
-        "name": "earnings_low",
-        "method": null,
-        "parameters": {
-          "discount": 0.1,
-          "earnings_cash_margin": 0.12,
-          "kind": "earnings",
-          "name": "earnings_low",
-          "sales_growth": 0.03
-        },
-        "years": 320
-      },
-      {
-        "name": "earnings_high",
-        "method": null,
-        "parameters": {
-          "discount": 0.09,
-          "earnings_cash_margin": 0.13,
-          "kind": "earnings",
-          "name": "earnings_high",
-          "sales_growth": 0.05
-        },
-        "years": 320
-      },
-      {
-        "name": "holder_y5_low",
-        "method": null,
-        "parameters": {
-          "base_first_five": true,
-          "discount": 0.1,
-          "name": "holder_y5_low",
-          "opens": 320,
-          "retail_margin": 0.405,
-          "same_store_extra": 0.002
-        },
-        "years": 320
-      },
-      {
-        "name": "holder_y5_high",
-        "method": null,
-        "parameters": {
-          "base_first_five": true,
-          "discount": 0.09,
-          "name": "holder_y5_high",
-          "opens": 440,
-          "retail_margin": 0.413,
-          "same_store_extra": 0.008
-        },
-        "years": 320
-      }
+  "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-07T01:26:20+08:00",
+  "units": "集团金额为十亿元人民币，股数为十亿股，估值为元/股，比例用小数。",
+  "facts": {
+    "cash_equivalents": 3.06477846357,
+    "monetary_funds": 4.30827464718,
+    "trading_financial_assets": 5.24037359208,
+    "unused_project_budget": 1.263995,
+    "unclosed_acquisitions": 0.01765,
+    "q3_treasury_cash": 0.09642169626,
+    "november_cumulative_buyback_cash": 0.1840218,
+    "employee_subscription_cash": 0.110427048,
+    "shares_at_q3": 1.212392486,
+    "new_incentive_shares": 0.00303735,
+    "treasury_shares_reissued": 0.0069651,
+    "november_cumulative_buyback_shares": 0.0076773,
+    "total_shares_after_registration": 1.215429836,
+    "cb_face_remaining": 1.797232,
+    "cb_conversion_price": 31.14,
+    "cb_redemption_multiple": 1.1,
+    "cb_coupon_rates_by_model_year": [
+      0.01,
+      0.015,
+      0.018
+    ],
+    "buyback_authorized_floor": 0.2
+  },
+  "source_refs": {
+    "q3": "季报第7至14页，交易性金融资产与现金分别取合并资产负债表和现金流量表。https://static.cninfo.com.cn/finalpage/2026-10-30/1225640401.PDF",
+    "h1": "半年报募集资金进度表、合并及母公司报表、受限资金与租赁附注。未投入预算为物流43,202.15−29,551.74万元、新店126,759.88−14,010.82万元；数字化投入已满足预算。https://static.cninfo.com.cn/finalpage/2026-08-28/1225519720.PDF",
+    "fy": "年报第8页季度值及现金流、装修和租赁附注。https://static.cninfo.com.cn/finalpage/2026-04-23/1225151847.PDF",
+    "repurchase": "2026-12-02回购进展公告。https://static.cninfo.com.cn/finalpage/2026-12-02/1225698949.PDF",
+    "grant": "2026-12-01限制性股票激励计划授予结果公告。https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-12-01/603939_20261201_60X7.pdf",
+    "funded_projects": "2026-12-05募集资金现金管理进展，项目进度列仍为6月30日。https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-12-05/603939_20261205_DSA3.pdf",
+    "bond": "2026-10-10季末转股结果、2026-09-23转股价调整及受托报告赎回条款。https://static.cninfo.com.cn/finalpage/2026-10-10/1225598754.PDF https://static.cninfo.com.cn/finalpage/2026-09-23/1225577104.PDF https://epaper.stcn.com/pic/202506/28/22373fec37fc34e2b6e6048c939a13a6.pdf"
+  },
+  "assumptions": {
+    "fy26_revenue": 25.65,
+    "tax_rate": 0.25,
+    "nonlease_da_rate": 0.0105,
+    "accounting_rent_rate": 0.05,
+    "formal_distributions": [
+      0.72,
+      0.76,
+      0.81,
+      0.86,
+      0.92
     ]
+  },
+  "paths": {
+    "structural_bear": {
+      "revenue_growth": [
+        -0.01,
+        -0.012,
+        0.005,
+        0.01,
+        0.015
+      ],
+      "ebit_margin": [
+        0.094,
+        0.085,
+        0.077,
+        0.073,
+        0.073
+      ],
+      "cash_rent_rate": 0.054,
+      "maintenance_rate": 0.0098,
+      "acquisition_rate": 0.0015,
+      "growth_investment_per_increment": 0.15,
+      "working_capital_per_increment": 0.14,
+      "working_capital_reset": [
+        0.22,
+        0.12,
+        0.05,
+        0,
+        0
+      ],
+      "parent_share": 0.86,
+      "cash_access_rate": 0.82,
+      "core_liquidity": 3.65,
+      "cash_release_rate": 0.55,
+      "distributions": [
+        0.42,
+        0.43,
+        0.43,
+        0.44,
+        0.45
+      ],
+      "discount_rate": 0.126,
+      "long_run_growth": 0.012,
+      "long_run_ebit_margin": 0.073
+    },
+    "cyclical_bear": {
+      "revenue_growth": [
+        0.015,
+        0.025,
+        0.044,
+        0.05,
+        0.049
+      ],
+      "ebit_margin": [
+        0.097,
+        0.098,
+        0.104,
+        0.107,
+        0.107
+      ],
+      "cash_rent_rate": 0.0515,
+      "maintenance_rate": 0.0095,
+      "acquisition_rate": 0.0015,
+      "growth_investment_per_increment": 0.14,
+      "working_capital_per_increment": 0.1,
+      "working_capital_reset": [
+        0.12,
+        0.09,
+        0.02,
+        0,
+        0
+      ],
+      "parent_share": 0.88,
+      "cash_access_rate": 0.89,
+      "core_liquidity": 3.25,
+      "cash_release_rate": 0.68,
+      "distributions": [
+        0.6,
+        0.63,
+        0.67,
+        0.72,
+        0.76
+      ],
+      "discount_rate": 0.115,
+      "long_run_growth": 0.021,
+      "long_run_ebit_margin": 0.106
+    },
+    "base_low": {
+      "revenue_growth": [
+        0.052,
+        0.052,
+        0.053,
+        0.052,
+        0.048
+      ],
+      "ebit_margin": [
+        0.108,
+        0.109,
+        0.11,
+        0.111,
+        0.112
+      ],
+      "cash_rent_rate": 0.05,
+      "maintenance_rate": 0.009,
+      "acquisition_rate": 0.002,
+      "growth_investment_per_increment": 0.14,
+      "working_capital_per_increment": 0.08,
+      "working_capital_reset": [
+        0.07,
+        0.03,
+        0,
+        0,
+        0
+      ],
+      "parent_share": 0.89,
+      "cash_access_rate": 0.91,
+      "core_liquidity": 3,
+      "cash_release_rate": 0.72,
+      "discount_rate": 0.108,
+      "long_run_growth": 0.023,
+      "long_run_ebit_margin": 0.108,
+      "normal_profit_multiple": 12.8
+    },
+    "base_high": {
+      "revenue_growth": [
+        0.065,
+        0.061,
+        0.059,
+        0.056,
+        0.052
+      ],
+      "ebit_margin": [
+        0.112,
+        0.114,
+        0.116,
+        0.118,
+        0.119
+      ],
+      "cash_rent_rate": 0.049,
+      "maintenance_rate": 0.0085,
+      "acquisition_rate": 0.0022,
+      "growth_investment_per_increment": 0.13,
+      "working_capital_per_increment": 0.075,
+      "working_capital_reset": [
+        0.05,
+        0.025,
+        0,
+        0,
+        0
+      ],
+      "parent_share": 0.9,
+      "cash_access_rate": 0.94,
+      "core_liquidity": 2.8,
+      "cash_release_rate": 0.8,
+      "discount_rate": 0.093,
+      "long_run_growth": 0.029,
+      "long_run_ebit_margin": 0.115,
+      "normal_profit_multiple": 16.3
+    },
+    "bull": {
+      "revenue_growth": [
+        0.085,
+        0.085,
+        0.078,
+        0.071,
+        0.064
+      ],
+      "ebit_margin": [
+        0.116,
+        0.12,
+        0.123,
+        0.126,
+        0.128
+      ],
+      "cash_rent_rate": 0.048,
+      "maintenance_rate": 0.0083,
+      "acquisition_rate": 0.003,
+      "growth_investment_per_increment": 0.14,
+      "working_capital_per_increment": 0.09,
+      "working_capital_reset": [
+        0.02,
+        0,
+        0,
+        0,
+        0
+      ],
+      "parent_share": 0.91,
+      "cash_access_rate": 0.96,
+      "core_liquidity": 2.65,
+      "cash_release_rate": 0.9,
+      "distributions": [
+        0.77,
+        0.86,
+        0.96,
+        1.07,
+        1.18
+      ],
+      "discount_rate": 0.088,
+      "long_run_growth": 0.033,
+      "long_run_ebit_margin": 0.125
+    }
   }
 }

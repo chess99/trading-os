@@ -1,30 +1,444 @@
 {
   "symbol": "CN:688169",
   "report_period": "2026-Q3",
-  "valuation_note": "方法一经营FCFF DCF为主，方法二正常化所有者经营收益为辅。核心仅采用base完整经营、资本、股份及分配路径，WACC 11%/9%、终端增长2%形成两端，原数152.21157614212802/187.39324202978892元作分位展示舍入；中点167.59元，辅助138.05元，不平均。核心不拼95.74—241.12的替代经营路径；严重境外压力66.39/44.58两法差32.86%，来自恢复持续期和近期收益锚不同，不是清算底。约49%终端净账面资本代理回报及可回收金融本金均有条件。",
-  "return_model_note": "五个完整前瞻年度止于2027—2031年10月31日；D为受母现金/法定RE及集团现金约束后的普通股实际现金预算，不含公开市场回购。五项数值与第五年211.64497235273882—250.67245913711844元终值沿同一base经营及分配后现金/股份状态，两端仅改变WACC为11%/9%。当前发行259,588,001股、专户3,013,028股，最终完全稀释预算261,105,601股；实际D按年度参与股，未来认购/专户出售与股数配对。第五年金融池204.69亿元已扣全部已付D、金融债务10.05亿元只扣一次；有限已承诺SBC在第五年后无加回，未来滚动激励保留为成本。预算非公司承诺，金融本金回收、库存及海外通行条件是经济限制；不输出三年终值或现价IRR。",
   "value_range": {
-    "low": 152.21,
-    "high": 187.39,
+    "low": 124.71,
+    "high": 156.75,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T23:59:59+08:00",
+    "model_as_of": "2026-12-07T01:25:24+08:00",
     "base_case_distributions_per_share": [
-      1.6419832006166033,
-      2.150791928441486,
-      2.8725347124699767,
-      3.6608688262522477,
-      4.335576622774598
+      0.7,
+      1.0,
+      1.3,
+      1.6,
+      2.0
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 211.64497235273882,
-        "high": 250.67245913711844
+        "low": 202.33,
+        "high": 256.33
       }
     }
-  }
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 33.78,
+    "cyclical_bear": 89.19,
+    "base_low": 124.71,
+    "base_high": 156.75,
+    "bull": 241.75,
+    "horizon_note": "同一A股普通股股数和起始权益桥。按终端净售价、渠道促销及退货、海外库存回收和现金可上划比例改变经营路径。结构受损路径的利润率长期低迷，周期弱路径恢复到较低的正常利润率，核心两端含相同的五年股息预算。"
+  },
+  "return_model_note": "按2027—2031年五笔税前实际现金股息预算与独立第五年末普通股权益折现。两端分别按11%折现，使用同样的每股派息路径。每股权益按约2.606亿股完全稀释，年度剩余现金滚存，终值另计第六至第十年现金与稳态经营权益。股权激励及可能重新出售的库存股已在分母预留，暂未计入H股融资或注销增厚。",
+  "basis": {
+    "opening_net_nonoperating_assets": 8.217421,
+    "opening_trade_nwc": 2.623564,
+    "parent_opening_accessible_cash": 2.0,
+    "parent_minimum_cash": 1.0,
+    "parent_h1_undistributed_profit": 7.0414,
+    "fully_diluted_shares": 260588001
+  },
+  "scenarios_audit": {
+    "structural_bear": {
+      "year_1_to_5": [
+        {
+          "revenue": 24.3,
+          "operating_profit_after_tax": 0.9963,
+          "net_capex": 0.1215,
+          "ending_nwc": 3.4263,
+          "change_nwc": 2.222736,
+          "owner_cash_before_dividends": -1.347936,
+          "distribution_per_share": 0.3,
+          "retained_excess_cash": 6.041309,
+          "parent_cash_after_dividends": 1.671824
+        },
+        {
+          "revenue": 23.8,
+          "operating_profit_after_tax": 0.8806,
+          "net_capex": 0.0476,
+          "ending_nwc": 3.1654,
+          "change_nwc": -0.2609,
+          "owner_cash_before_dividends": 1.0939,
+          "distribution_per_share": 0.3,
+          "retained_excess_cash": 7.057032,
+          "parent_cash_after_dividends": 1.473647
+        },
+        {
+          "revenue": 23.5,
+          "operating_profit_after_tax": 0.9635,
+          "net_capex": 0.047,
+          "ending_nwc": 2.8905,
+          "change_nwc": -0.2749,
+          "owner_cash_before_dividends": 1.1914,
+          "distribution_per_share": 0.3,
+          "retained_excess_cash": 8.170256,
+          "parent_cash_after_dividends": 1.345471
+        },
+        {
+          "revenue": 23.8,
+          "operating_profit_after_tax": 1.071,
+          "net_capex": 0.0476,
+          "ending_nwc": 2.7846,
+          "change_nwc": -0.1059,
+          "owner_cash_before_dividends": 1.1293,
+          "distribution_per_share": 0.4,
+          "retained_excess_cash": 9.195321,
+          "parent_cash_after_dividends": 1.241236
+        },
+        {
+          "revenue": 24.3,
+          "operating_profit_after_tax": 1.1664,
+          "net_capex": 0.0486,
+          "ending_nwc": 2.7459,
+          "change_nwc": -0.0387,
+          "owner_cash_before_dividends": 1.1565,
+          "distribution_per_share": 0.4,
+          "retained_excess_cash": 10.247585,
+          "parent_cash_after_dividends": 1.137
+        }
+      ],
+      "opening_inventory_loss_bn": 1.42,
+      "net_nonoperating_assets_after_availability_bn": 7.467421,
+      "discount_rate": 0.13,
+      "year_6_to_10_accessible_owner_cash_bn": [
+        0.955943,
+        0.985613,
+        1.013525,
+        1.039475,
+        1.063269
+      ],
+      "year_11_accessible_owner_cash_bn": 1.076028,
+      "year_5_operating_equity_bn": 8.484265,
+      "year_5_accessible_retained_cash_bn": 7.17331,
+      "year_5_terminal_per_share": 60.08555456271506,
+      "terminal_pct_of_pv": 0.96534,
+      "current_value_per_share": 33.782808993781295,
+      "multiple_check_per_share": 34.33,
+      "y1_to_y5_incremental_operating_capital_bn": -0.4896,
+      "y1_to_y5_incremental_after_tax_profit_bn": 0.1701
+    },
+    "cyclical_bear": {
+      "year_1_to_5": [
+        {
+          "revenue": 24.8,
+          "operating_profit_after_tax": 1.364,
+          "net_capex": 0.1984,
+          "ending_nwc": 3.224,
+          "change_nwc": 1.420436,
+          "owner_cash_before_dividends": -0.254836,
+          "distribution_per_share": 0.45,
+          "retained_excess_cash": 7.49532,
+          "parent_cash_after_dividends": 1.732735
+        },
+        {
+          "revenue": 26.0,
+          "operating_profit_after_tax": 1.69,
+          "net_capex": 0.208,
+          "ending_nwc": 2.938,
+          "change_nwc": -0.286,
+          "owner_cash_before_dividends": 1.768,
+          "distribution_per_share": 0.6,
+          "retained_excess_cash": 9.106968,
+          "parent_cash_after_dividends": 1.626383
+        },
+        {
+          "revenue": 28.8,
+          "operating_profit_after_tax": 2.1024,
+          "net_capex": 0.1728,
+          "ending_nwc": 2.9664,
+          "change_nwc": 0.0284,
+          "owner_cash_before_dividends": 1.9012,
+          "distribution_per_share": 0.8,
+          "retained_excess_cash": 10.799697,
+          "parent_cash_after_dividends": 1.517912
+        },
+        {
+          "revenue": 31.8,
+          "operating_profit_after_tax": 2.5758,
+          "net_capex": 0.1908,
+          "ending_nwc": 2.862,
+          "change_nwc": -0.1044,
+          "owner_cash_before_dividends": 2.4894,
+          "distribution_per_share": 1.1,
+          "retained_excess_cash": 13.00245,
+          "parent_cash_after_dividends": 1.401265
+        },
+        {
+          "revenue": 34.0,
+          "operating_profit_after_tax": 2.856,
+          "net_capex": 0.17,
+          "ending_nwc": 2.958,
+          "change_nwc": 0.096,
+          "owner_cash_before_dividends": 2.59,
+          "distribution_per_share": 1.4,
+          "retained_excess_cash": 15.227627,
+          "parent_cash_after_dividends": 1.286442
+        }
+      ],
+      "opening_inventory_loss_bn": 0.82,
+      "net_nonoperating_assets_after_availability_bn": 7.867421,
+      "discount_rate": 0.12,
+      "year_6_to_10_accessible_owner_cash_bn": [
+        2.45725,
+        2.581869,
+        2.694344,
+        2.792448,
+        2.874151
+      ],
+      "year_11_accessible_owner_cash_bn": 2.943131,
+      "year_5_operating_equity_bn": 26.971481,
+      "year_5_accessible_retained_cash_bn": 12.638931,
+      "year_5_terminal_per_share": 152.00397278299826,
+      "terminal_pct_of_pv": 0.967,
+      "current_value_per_share": 89.19413005631064,
+      "multiple_check_per_share": 101.98,
+      "y1_to_y5_incremental_operating_capital_bn": 0.4756,
+      "y1_to_y5_incremental_after_tax_profit_bn": 1.492
+    },
+    "base_low": {
+      "year_1_to_5": [
+        {
+          "revenue": 26.2,
+          "operating_profit_after_tax": 1.965,
+          "net_capex": 0.2096,
+          "ending_nwc": 2.6724,
+          "change_nwc": 0.468836,
+          "owner_cash_before_dividends": 1.286564,
+          "distribution_per_share": 0.7,
+          "retained_excess_cash": 9.221573,
+          "parent_cash_after_dividends": 1.917588
+        },
+        {
+          "revenue": 29.2,
+          "operating_profit_after_tax": 2.4236,
+          "net_capex": 0.2336,
+          "ending_nwc": 2.8616,
+          "change_nwc": 0.1892,
+          "owner_cash_before_dividends": 2.0008,
+          "distribution_per_share": 1.0,
+          "retained_excess_cash": 10.961785,
+          "parent_cash_after_dividends": 1.787
+        },
+        {
+          "revenue": 32.1,
+          "operating_profit_after_tax": 2.7927,
+          "net_capex": 0.2568,
+          "ending_nwc": 3.0174,
+          "change_nwc": 0.1558,
+          "owner_cash_before_dividends": 2.3801,
+          "distribution_per_share": 1.3,
+          "retained_excess_cash": 13.003121,
+          "parent_cash_after_dividends": 1.628236
+        },
+        {
+          "revenue": 34.8,
+          "operating_profit_after_tax": 3.1668,
+          "net_capex": 0.2436,
+          "ending_nwc": 3.132,
+          "change_nwc": 0.1146,
+          "owner_cash_before_dividends": 2.8086,
+          "distribution_per_share": 1.6,
+          "retained_excess_cash": 15.39478,
+          "parent_cash_after_dividends": 1.461295
+        },
+        {
+          "revenue": 37.0,
+          "operating_profit_after_tax": 3.404,
+          "net_capex": 0.222,
+          "ending_nwc": 3.293,
+          "change_nwc": 0.161,
+          "owner_cash_before_dividends": 3.021,
+          "distribution_per_share": 2.0,
+          "retained_excess_cash": 17.894604,
+          "parent_cash_after_dividends": 1.260119
+        }
+      ],
+      "opening_inventory_loss_bn": 0.42,
+      "net_nonoperating_assets_after_availability_bn": 8.117421,
+      "discount_rate": 0.11,
+      "year_6_to_10_accessible_owner_cash_bn": [
+        3.000109,
+        3.139753,
+        3.264232,
+        3.371123,
+        3.458256
+      ],
+      "year_11_accessible_owner_cash_bn": 3.548171,
+      "year_5_operating_equity_bn": 36.978304,
+      "year_5_accessible_retained_cash_bn": 15.747252,
+      "year_5_terminal_per_share": 202.33301502610735,
+      "terminal_pct_of_pv": 0.96284,
+      "current_value_per_share": 124.70847055165072,
+      "multiple_check_per_share": 141.27,
+      "y1_to_y5_incremental_operating_capital_bn": 1.5766,
+      "y1_to_y5_incremental_after_tax_profit_bn": 1.439
+    },
+    "base_high": {
+      "year_1_to_5": [
+        {
+          "revenue": 27.0,
+          "operating_profit_after_tax": 2.187,
+          "net_capex": 0.243,
+          "ending_nwc": 2.565,
+          "change_nwc": 0.191436,
+          "owner_cash_before_dividends": 1.752564,
+          "distribution_per_share": 0.7,
+          "retained_excess_cash": 9.687573,
+          "parent_cash_after_dividends": 1.917588
+        },
+        {
+          "revenue": 30.6,
+          "operating_profit_after_tax": 2.6928,
+          "net_capex": 0.2448,
+          "ending_nwc": 2.754,
+          "change_nwc": 0.189,
+          "owner_cash_before_dividends": 2.259,
+          "distribution_per_share": 1.0,
+          "retained_excess_cash": 11.685985,
+          "parent_cash_after_dividends": 1.787
+        },
+        {
+          "revenue": 34.3,
+          "operating_profit_after_tax": 3.2585,
+          "net_capex": 0.2401,
+          "ending_nwc": 2.9498,
+          "change_nwc": 0.1958,
+          "owner_cash_before_dividends": 2.8226,
+          "distribution_per_share": 1.3,
+          "retained_excess_cash": 14.169821,
+          "parent_cash_after_dividends": 1.628236
+        },
+        {
+          "revenue": 37.8,
+          "operating_profit_after_tax": 3.78,
+          "net_capex": 0.2646,
+          "ending_nwc": 3.1752,
+          "change_nwc": 0.2254,
+          "owner_cash_before_dividends": 3.29,
+          "distribution_per_share": 1.6,
+          "retained_excess_cash": 17.04288,
+          "parent_cash_after_dividends": 1.461295
+        },
+        {
+          "revenue": 40.5,
+          "operating_profit_after_tax": 4.0905,
+          "net_capex": 0.243,
+          "ending_nwc": 3.402,
+          "change_nwc": 0.2268,
+          "owner_cash_before_dividends": 3.6207,
+          "distribution_per_share": 2.0,
+          "retained_excess_cash": 20.142404,
+          "parent_cash_after_dividends": 1.260119
+        }
+      ],
+      "opening_inventory_loss_bn": 0.25,
+      "net_nonoperating_assets_after_availability_bn": 8.117421,
+      "discount_rate": 0.11,
+      "year_6_to_10_accessible_owner_cash_bn": [
+        3.695018,
+        3.891729,
+        4.068958,
+        4.222944,
+        4.350261
+      ],
+      "year_11_accessible_owner_cash_bn": 4.480769,
+      "year_5_operating_equity_bn": 48.06508,
+      "year_5_accessible_retained_cash_bn": 18.732436,
+      "year_5_terminal_per_share": 256.3338114949207,
+      "terminal_pct_of_pv": 0.97044,
+      "current_value_per_share": 156.75531493228792,
+      "multiple_check_per_share": 187.03,
+      "y1_to_y5_incremental_operating_capital_bn": 1.8295,
+      "y1_to_y5_incremental_after_tax_profit_bn": 1.9035
+    },
+    "bull": {
+      "year_1_to_5": [
+        {
+          "revenue": 28.5,
+          "operating_profit_after_tax": 2.5935,
+          "net_capex": 0.3705,
+          "ending_nwc": 2.5935,
+          "change_nwc": 0.119936,
+          "owner_cash_before_dividends": 2.103064,
+          "distribution_per_share": 0.9,
+          "retained_excess_cash": 9.985956,
+          "parent_cash_after_dividends": 1.915471
+        },
+        {
+          "revenue": 33.4,
+          "operating_profit_after_tax": 3.4736,
+          "net_capex": 0.4008,
+          "ending_nwc": 2.839,
+          "change_nwc": 0.2455,
+          "owner_cash_before_dividends": 2.8273,
+          "distribution_per_share": 1.3,
+          "retained_excess_cash": 12.474491,
+          "parent_cash_after_dividends": 1.796706
+        },
+        {
+          "revenue": 38.8,
+          "operating_profit_after_tax": 4.3068,
+          "net_capex": 0.388,
+          "ending_nwc": 3.2204,
+          "change_nwc": 0.3814,
+          "owner_cash_before_dividends": 3.5374,
+          "distribution_per_share": 1.65,
+          "retained_excess_cash": 15.581921,
+          "parent_cash_after_dividends": 1.666736
+        },
+        {
+          "revenue": 44.0,
+          "operating_profit_after_tax": 5.148,
+          "net_capex": 0.352,
+          "ending_nwc": 3.564,
+          "change_nwc": 0.3436,
+          "owner_cash_before_dividends": 4.4524,
+          "distribution_per_share": 2.1,
+          "retained_excess_cash": 19.487086,
+          "parent_cash_after_dividends": 1.499501
+        },
+        {
+          "revenue": 48.3,
+          "operating_profit_after_tax": 5.8926,
+          "net_capex": 0.3381,
+          "ending_nwc": 3.864,
+          "change_nwc": 0.3,
+          "owner_cash_before_dividends": 5.2545,
+          "distribution_per_share": 2.6,
+          "retained_excess_cash": 24.064058,
+          "parent_cash_after_dividends": 1.301973
+        }
+      ],
+      "opening_inventory_loss_bn": 0.15,
+      "net_nonoperating_assets_after_availability_bn": 8.117421,
+      "discount_rate": 0.105,
+      "year_6_to_10_accessible_owner_cash_bn": [
+        5.439708,
+        5.752908,
+        6.025257,
+        6.248855,
+        6.416845
+      ],
+      "year_11_accessible_owner_cash_bn": 6.628601,
+      "year_5_operating_equity_bn": 78.069174,
+      "year_5_accessible_retained_cash_bn": 23.101495,
+      "year_5_terminal_per_share": 388.2399377538409,
+      "terminal_pct_of_pv": 0.97481,
+      "current_value_per_share": 241.75041737054664,
+      "multiple_check_per_share": 279.51,
+      "y1_to_y5_incremental_operating_capital_bn": 2.7494,
+      "y1_to_y5_incremental_after_tax_profit_bn": 3.2991
+    }
+  },
+  "sensitivity_base_low_change_per_share": {
+    "margin_minus_1pp": -13.49,
+    "nwc_plus_3pp": -3.15,
+    "overseas_access_stress": -11.95
+  },
+  "h_share_mechanical_no_proceeds_fractional_dilution": 0.11273
 }

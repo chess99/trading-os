@@ -1,32 +1,305 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:603129",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-26T00:00:00+00:00",
+  "information_cutoff": "2026-12-07T03:18:05+08:00",
   "value_range": {
-    "low": 169.1,
-    "high": 206.84,
+    "low": 206.63,
+    "high": 273.22,
     "currency": "CNY"
   },
-  "valuation_note": "核心为逐年普通股实际现金分配折现，前五年同一经营预算；低端资本成本11.5%、尾期增量回报16%、长期增长2.5%，高端10.5%/20%/3%。母子现金和母法定利润贯通，超额资金三年滚动释放，境外经济上划80%当前能力/20%延迟三年及7%摩擦为条件预算，不冒充逐户法律账。辅助第五年经营收益10—12倍及同口径金融债权桥得184.02—222.04元，不与主法平均。无现价判断。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-26T00:00:00+00:00",
+    "model_as_of": "2026-12-07T03:18:05+08:00",
     "base_case_distributions_per_share": [
-      6.4922159219840285,
-      7.571052939151165,
-      8.507656860262921,
-      11.231773737334047,
-      6.569961439868693
+      5.5,
+      6.5,
+      7.7,
+      9.0,
+      10.0
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 241.22469129422484,
-        "high": 291.4899779479177
+        "low": 301.46,
+        "high": 403.8
       }
     }
   },
-  "return_model_note": "五次分配包括普通及可实现特别股息，不含已付2025年度4.20元。基准不转换，转债前五年实际票息及第六年108%偿付；已知激励现金与股份同步，第四年股数1.60634038亿。期末值来自第六年以后实际普通股现金分配现值，不复制当前价值、不再加已派现金。前五年不依赖子股利；之后宣派记母利润、翌年到账仅加现金，跨层7%摩擦、真实亏损当年冲减能力预算，非母税后金融收益及25%激励费用完整进入来源利润；仅注入本金不确认新利润。必要资产持续维护与生息，超额现金分批释放，320年数值逼近经640年收敛验证。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 45.91,
+    "cyclical_bear": 144.89,
+    "base_low": 206.63,
+    "base_high": 273.22,
+    "bull": 512.24,
+    "horizon_note": "五年普通股现金分配与第五年权益折现。结构受损、周期弱及乐观路径联动净售价、毛利、再投资、营运资本和资金回流，基准两端使用同一分配序列。"
+  },
+  "return_model_note": "两端共享未来五年逐年普通股现金分配，分别以11.0%和10.5%折现。第五年权益由第六至十年普通股现金流、稳态延续价值及第五年末扣除历年分配、按预计回流时间折现的可归属现金构成。使用统一备考转股及激励稀释股数，现金只计算一次，未把未来期权行权款或净注销计入主估值。",
+  "equity_bridge": {
+    "fully_diluted_shares_100m": 1.6959819324026513,
+    "conversion_shares_100m": 0.0902553024026512,
+    "legacy_options_100m": 0.023573,
+    "opening_allocatable_cash": 77.38659535240001,
+    "balance_sheet_common_equity_excluding_bond_option": 90.1042101021,
+    "theoretical_registered_option_proceeds_excluded": 10.1172013,
+    "financing_headroom_after_prepayment_replacement_before_further_use": 10.940859
+  },
+  "cases": {
+    "structural_bear": {
+      "value_per_share": 45.91,
+      "matrix_value_per_share": 53.23,
+      "discount_rate": 0.125,
+      "terminal_growth": 0.02,
+      "distributions_per_share": [
+        3.2,
+        2.5,
+        2.5,
+        2.6,
+        3.0
+      ],
+      "distribution_pv_per_share": 9.8635,
+      "terminal_y5_per_share": 64.95,
+      "terminal_y5_share_of_pv": 0.7851,
+      "perpetuity_share_of_current_value": 0.3459,
+      "terminal_y5_operating_equity": 75.6324,
+      "terminal_y5_retained_cash": 55.2872,
+      "terminal_y5_retained_cash_present_value": 34.5155,
+      "terminal_y5_cash_delay_years": 4,
+      "five_year_gross_capex": 55.1,
+      "five_year_working_capital": 14.6331,
+      "minimum_parent_cash_after_reserve": 18.7653,
+      "minimum_parent_retained_earnings": 39.3821,
+      "stable_y11_owner_cash": 9.1814,
+      "exit_pe": 8.0,
+      "first_year_revenue": 246.8991,
+      "first_year_ordinary_operating_profit": 6.4586,
+      "second_year_ordinary_operating_profit": 7.1452,
+      "y5_revenue": 268.0692,
+      "y5_ordinary_operating_profit": 12.2544,
+      "y5_common_margin": 0.0457,
+      "y5_sales_breakdown": {
+        "all_terrain": 131.9352,
+        "gas_motorcycle": 89.2165,
+        "electric_two_wheeler": 21.3677,
+        "other": 25.5497
+      },
+      "y1_to_y5_incremental_profit": 5.7958,
+      "y1_to_y5_incremental_capital": 29.5223,
+      "minimum_year_end_retained_cash": 54.1875,
+      "y1_to_y5_cash_after_reinvestment": [
+        -6.6522,
+        -3.2662,
+        1.0287,
+        4.0073,
+        6.1876
+      ]
+    },
+    "cyclical_bear": {
+      "value_per_share": 144.89,
+      "matrix_value_per_share": 173.04,
+      "discount_rate": 0.115,
+      "terminal_growth": 0.028,
+      "distributions_per_share": [
+        4.5,
+        4.2,
+        4.8,
+        5.8,
+        6.8
+      ],
+      "distribution_pv_per_share": 18.5753,
+      "terminal_y5_per_share": 217.68,
+      "terminal_y5_share_of_pv": 0.8718,
+      "perpetuity_share_of_current_value": 0.5311,
+      "terminal_y5_operating_equity": 314.5488,
+      "terminal_y5_retained_cash": 75.7374,
+      "terminal_y5_retained_cash_present_value": 54.6369,
+      "terminal_y5_cash_delay_years": 3,
+      "five_year_gross_capex": 64.7,
+      "five_year_working_capital": 27.4238,
+      "minimum_parent_cash_after_reserve": 16.4946,
+      "minimum_parent_retained_earnings": 40.9184,
+      "stable_y11_owner_cash": 33.7197,
+      "exit_pe": 12.0,
+      "first_year_revenue": 273.3051,
+      "first_year_ordinary_operating_profit": 12.697,
+      "second_year_ordinary_operating_profit": 15.886,
+      "y5_revenue": 398.0273,
+      "y5_ordinary_operating_profit": 33.0686,
+      "y5_common_margin": 0.0831,
+      "y5_sales_breakdown": {
+        "all_terrain": 215.3182,
+        "gas_motorcycle": 121.7029,
+        "electric_two_wheeler": 31.5527,
+        "other": 29.4536
+      },
+      "y1_to_y5_incremental_profit": 20.3716,
+      "y1_to_y5_incremental_capital": 49.2611,
+      "minimum_year_end_retained_cash": 60.6658,
+      "y1_to_y5_cash_after_reinvestment": [
+        -3.0657,
+        1.1,
+        8.1493,
+        15.4538,
+        20.9785
+      ]
+    },
+    "base_low": {
+      "value_per_share": 206.63,
+      "matrix_value_per_share": 244.28,
+      "discount_rate": 0.11,
+      "terminal_growth": 0.03,
+      "distributions_per_share": [
+        5.5,
+        6.5,
+        7.7,
+        9.0,
+        10.0
+      ],
+      "distribution_pv_per_share": 27.7238,
+      "terminal_y5_per_share": 301.46,
+      "terminal_y5_share_of_pv": 0.8658,
+      "perpetuity_share_of_current_value": 0.568,
+      "terminal_y5_operating_equity": 457.9945,
+      "terminal_y5_retained_cash": 72.8658,
+      "terminal_y5_retained_cash_present_value": 53.2788,
+      "terminal_y5_cash_delay_years": 3,
+      "five_year_gross_capex": 86.1,
+      "five_year_working_capital": 30.221,
+      "minimum_parent_cash_after_reserve": 3.4492,
+      "minimum_parent_retained_earnings": 43.1758,
+      "stable_y11_owner_cash": 45.2176,
+      "exit_pe": 13.5,
+      "first_year_revenue": 306.7243,
+      "first_year_ordinary_operating_profit": 19.8848,
+      "second_year_ordinary_operating_profit": 24.5906,
+      "y5_revenue": 464.4359,
+      "y5_ordinary_operating_profit": 41.8956,
+      "y5_common_margin": 0.0902,
+      "y5_sales_breakdown": {
+        "all_terrain": 252.8873,
+        "gas_motorcycle": 136.8537,
+        "electric_two_wheeler": 40.2735,
+        "other": 34.4214
+      },
+      "y1_to_y5_incremental_profit": 22.0108,
+      "y1_to_y5_incremental_capital": 69.2796,
+      "minimum_year_end_retained_cash": 60.7456,
+      "y1_to_y5_cash_after_reinvestment": [
+        -0.0566,
+        4.6867,
+        12.1398,
+        18.9733,
+        25.3705
+      ]
+    },
+    "base_high": {
+      "value_per_share": 273.22,
+      "matrix_value_per_share": 315.37,
+      "discount_rate": 0.105,
+      "terminal_growth": 0.032,
+      "distributions_per_share": [
+        5.5,
+        6.5,
+        7.7,
+        9.0,
+        10.0
+      ],
+      "distribution_pv_per_share": 28.1143,
+      "terminal_y5_per_share": 403.8,
+      "terminal_y5_share_of_pv": 0.8971,
+      "perpetuity_share_of_current_value": 0.6029,
+      "terminal_y5_operating_equity": 611.7124,
+      "terminal_y5_retained_cash": 89.2956,
+      "terminal_y5_retained_cash_present_value": 73.1317,
+      "terminal_y5_cash_delay_years": 2,
+      "five_year_gross_capex": 91.6,
+      "five_year_working_capital": 33.7533,
+      "minimum_parent_cash_after_reserve": 10.8426,
+      "minimum_parent_retained_earnings": 44.809,
+      "stable_y11_owner_cash": 55.3542,
+      "exit_pe": 15.0,
+      "first_year_revenue": 316.2976,
+      "first_year_ordinary_operating_profit": 22.8544,
+      "second_year_ordinary_operating_profit": 29.1607,
+      "y5_revenue": 502.9873,
+      "y5_ordinary_operating_profit": 48.6316,
+      "y5_common_margin": 0.0967,
+      "y5_sales_breakdown": {
+        "all_terrain": 276.516,
+        "gas_motorcycle": 144.9739,
+        "electric_two_wheeler": 45.8126,
+        "other": 35.6849
+      },
+      "y1_to_y5_incremental_profit": 25.7772,
+      "y1_to_y5_incremental_capital": 76.0031,
+      "minimum_year_end_retained_cash": 65.2384,
+      "y1_to_y5_cash_after_reinvestment": [
+        0.577,
+        7.6266,
+        15.6735,
+        23.4347,
+        30.2317
+      ]
+    },
+    "bull": {
+      "value_per_share": 512.24,
+      "matrix_value_per_share": 552.11,
+      "discount_rate": 0.097,
+      "terminal_growth": 0.038,
+      "distributions_per_share": [
+        6.1,
+        7.6,
+        9.2,
+        11.5,
+        13.7
+      ],
+      "distribution_pv_per_share": 35.4095,
+      "terminal_y5_per_share": 757.52,
+      "terminal_y5_share_of_pv": 0.9309,
+      "perpetuity_share_of_current_value": 0.6715,
+      "terminal_y5_operating_equity": 1170.9601,
+      "terminal_y5_retained_cash": 124.816,
+      "terminal_y5_retained_cash_present_value": 113.7794,
+      "terminal_y5_cash_delay_years": 1,
+      "five_year_gross_capex": 102.1,
+      "five_year_working_capital": 37.273,
+      "minimum_parent_cash_after_reserve": 18.0586,
+      "minimum_parent_retained_earnings": 46.1811,
+      "stable_y11_owner_cash": 86.8699,
+      "exit_pe": 18.0,
+      "first_year_revenue": 334.6159,
+      "first_year_ordinary_operating_profit": 27.1992,
+      "second_year_ordinary_operating_profit": 37.7522,
+      "y5_revenue": 630.7299,
+      "y5_ordinary_operating_profit": 71.0222,
+      "y5_common_margin": 0.1126,
+      "y5_sales_breakdown": {
+        "all_terrain": 365.6344,
+        "gas_motorcycle": 166.2144,
+        "electric_two_wheeler": 59.8962,
+        "other": 38.985
+      },
+      "y1_to_y5_incremental_profit": 43.823,
+      "y1_to_y5_incremental_capital": 87.0114,
+      "minimum_year_end_retained_cash": 68.5116,
+      "y1_to_y5_cash_after_reinvestment": [
+        1.8698,
+        12.4902,
+        25.6372,
+        38.6936,
+        50.3153
+      ]
+    }
+  },
+  "base_low_sensitivities": {
+    "two_more_years_for_cash_remittance": 203.11,
+    "all_terrain_gross_margin_lower": 184.66,
+    "higher_working_capital": 201.41,
+    "higher_discount_rate": 179.6,
+    "higher_annual_net_capex": 204.1,
+    "unconverted_bond_debt_alternative": 211.03,
+    "including_remaining_registered_option_cash": 209.21
+  },
+  "structural_bear_unconverted_bond": 42.94
 }

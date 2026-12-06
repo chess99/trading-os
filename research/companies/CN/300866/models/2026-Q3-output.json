@@ -1,30 +1,249 @@
 {
   "symbol": "CN:300866",
   "report_period": "2026-Q3",
-  "valuation_note": "主法为十年普通股经营FCFF加相容净金融资产、旧激励缴款PV，另减历史社保现金预算PV一次。核心前段增长12%—16%，扣持续合规成本后EBIT8.2%—9.3%、远期7.2%—8.3%，资本成本9%—10%、长期增长2%—2.5%。base合规增量0.25个百分点是作者条件假设（2025原披露不足约0.20%收入），low0.30/high0.20；三核心路径均留约1.9亿元Y1历史现金准备，不当作已披露当前净债务或硬责任上限。实际端点55.09/94.93，基准75.56，辅助99.17高31.23%因资本和持续期不同而不平均。历史已付或另有现值及现金覆盖条件诊断75.86，但仅已计提不能免支付，不作为核心上端默认。旧周期/结构/上行诊断未叠加本次社保条件，非新核心包络。9月底财务余额carry-forward至10月底，未声称已观测10月资产。",
-  "return_model_note": "未来五周年实际现金预算2.0971814465、2.3689067835、2.6485121665、2.8832894926、3.0811040879元/股，合计13.078994；已支付2026中期0.8元不重复。起点实发589432146股，旧激励450万股分三年归属及缴款同时计入，最终完全稀释593932146股。普通股经营税后利润归属95%，持续合规成本0.25个百分点各年及终值显式扣；历史1.9亿元Y1付一次，母体现金和集团现金是同笔。H1母体账面未分配利润42.2691亿元与起算37亿元预算分开，额外1.9亿元审慎分配准备使模型起点35.1亿元，非已入账调整；法定公积另列。正常银行续作/摊还和2031转债约11.60亿元偿付进入现金。Y5经营价值465.23亿元、分配后普通股净金融资产109.37亿元、转债零，历史现金已付不再扣本金；以同base经营和资金状态，低端10%折现/2%增长、高端9%/2.5%，得88.9312879339—102.9075760609元。Y5→Y6无巨额特别分红；母体高端Y7、baseY10减派，非集团破产。罚息/实体和覆盖映射不明仍保留尾部风险。",
   "value_range": {
-    "low": 55,
-    "high": 95,
+    "low": 83.83,
+    "high": 99.56,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T00:00:00+00:00",
+    "model_as_of": "2026-12-07T02:31:11+08:00",
     "base_case_distributions_per_share": [
-      2.097181446516837,
-      2.3689067834673887,
-      2.6485121664739784,
-      2.8832894926337627,
-      3.081104087877852
+      2.0423,
+      2.2914,
+      2.5736,
+      2.8061,
+      3.0219
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 88.93128793390746,
-        "high": 102.90757606092744
+        "low": 125.7142,
+        "high": 145.0843
       }
     }
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 27.11,
+    "cyclical_bear": 67.72,
+    "base_low": 83.83,
+    "base_high": 99.56,
+    "bull": 178.04,
+    "horizon_note": "四档沿用同一人民币普通股全稀释口径。毛利、推广研发、贸易周转、存量召回付款与分红预算随竞争路径联动，基准两端共用五笔普通股现金。"
+  },
+  "return_model_note": "2027—2031年按母公司分配能力及经营现金约束预算同一套普通股现金分配。基准低端按11%、高端按10%折现，各用独立的第五年普通股终值。约6.02亿股含余下激励和可转债转股。终值含扣除银行还款、再投资、历史质量付款和现金分红后保留的金融资产，基础口径为人民币每股税前普通股现金。",
+  "fully_diluted_shares": 602260916,
+  "opening_financial_assets": 74.607,
+  "valuation_endpoints": {
+    "structural_bear": {
+      "value": 27.11,
+      "rate": 0.125,
+      "terminal_multiple": 10,
+      "payouts": [
+        0.6642,
+        0.7472,
+        0.8302,
+        0.9962,
+        1.1291
+      ],
+      "terminal_per_share": 43.4214,
+      "terminal_pv_share": 0.8889,
+      "opening_financial_assets": 65.538,
+      "sales_y1": 381.67,
+      "ebit_margin_y1": 0.0485,
+      "ordinary_profit_y1": 13.574,
+      "owner_cash_y1": -9.766,
+      "sales_y5": 425.031,
+      "ordinary_profit_y5": 19.315,
+      "retained_cash_y5": 68.356,
+      "ebit_margin_y5": 0.0595,
+      "trade_capital_ratio_y5": 0.21
+    },
+    "cyclical_bear": {
+      "value": 67.72,
+      "rate": 0.1125,
+      "terminal_multiple": 13,
+      "payouts": [
+        1.1623,
+        1.3283,
+        1.6604,
+        2.0755,
+        2.4076
+      ],
+      "terminal_per_share": 105.0278,
+      "terminal_pv_share": 0.9101,
+      "opening_financial_assets": 71.045,
+      "sales_y1": 391.21,
+      "ebit_margin_y1": 0.059,
+      "ordinary_profit_y1": 17.552,
+      "owner_cash_y1": -2.203,
+      "sales_y5": 559.74,
+      "ordinary_profit_y5": 40.875,
+      "retained_cash_y5": 101.161,
+      "ebit_margin_y5": 0.0935,
+      "trade_capital_ratio_y5": 0.178
+    },
+    "base_low": {
+      "value": 83.83,
+      "rate": 0.11,
+      "terminal_multiple": 14,
+      "payouts": [
+        2.0423,
+        2.2914,
+        2.5736,
+        2.8061,
+        3.0219
+      ],
+      "terminal_per_share": 125.7142,
+      "terminal_pv_share": 0.89,
+      "opening_financial_assets": 74.607,
+      "sales_y1": 425.25,
+      "ebit_margin_y1": 0.0865,
+      "ordinary_profit_y1": 28.659,
+      "owner_cash_y1": 6.75,
+      "sales_y5": 631.242,
+      "ordinary_profit_y5": 46.663,
+      "retained_cash_y5": 103.838,
+      "ebit_margin_y5": 0.0935,
+      "trade_capital_ratio_y5": 0.175
+    },
+    "base_high": {
+      "value": 99.56,
+      "rate": 0.1,
+      "terminal_multiple": 16.5,
+      "payouts": [
+        2.0423,
+        2.2914,
+        2.5736,
+        2.8061,
+        3.0219
+      ],
+      "terminal_per_share": 145.0843,
+      "terminal_pv_share": 0.9048,
+      "opening_financial_assets": 74.607,
+      "sales_y1": 425.25,
+      "ebit_margin_y1": 0.0865,
+      "ordinary_profit_y1": 28.659,
+      "owner_cash_y1": 6.75,
+      "sales_y5": 631.242,
+      "ordinary_profit_y5": 46.663,
+      "retained_cash_y5": 103.838,
+      "ebit_margin_y5": 0.0935,
+      "trade_capital_ratio_y5": 0.175
+    },
+    "bull": {
+      "value": 178.04,
+      "rate": 0.095,
+      "terminal_multiple": 19,
+      "payouts": [
+        2.1585,
+        2.6567,
+        3.1548,
+        3.6529,
+        4.151
+      ],
+      "terminal_per_share": 261.7487,
+      "terminal_pv_share": 0.9339,
+      "opening_financial_assets": 75.382,
+      "sales_y1": 440.21,
+      "ebit_margin_y1": 0.1105,
+      "ordinary_profit_y1": 38.258,
+      "owner_cash_y1": 14.513,
+      "sales_y5": 717.899,
+      "ordinary_profit_y5": 73.86,
+      "retained_cash_y5": 173.063,
+      "ebit_margin_y5": 0.1295,
+      "trade_capital_ratio_y5": 0.153
+    }
+  },
+  "base_operating_path": [
+    {
+      "year": 2027,
+      "sales": 425.25,
+      "ebit_margin": 0.0865,
+      "ordinary_profit": 28.6593,
+      "trade_capital": 73.9935,
+      "reinvestment": 12.5095,
+      "fcfe_before_distribution": 6.7498,
+      "distribution": 12.3,
+      "retained_financial_assets": 70.5492,
+      "parent_financial_resources": 24.4101,
+      "parent_distributable_retained": 40.5378
+    },
+    {
+      "year": 2028,
+      "sales": 480.54,
+      "ebit_margin": 0.0905,
+      "ordinary_profit": 34.1313,
+      "trade_capital": 84.0945,
+      "reinvestment": 15.972,
+      "fcfe_before_distribution": 12.0393,
+      "distribution": 13.8,
+      "retained_financial_assets": 70.1995,
+      "parent_financial_resources": 23.6279,
+      "parent_distributable_retained": 44.4861
+    },
+    {
+      "year": 2029,
+      "sales": 534.1912,
+      "ebit_margin": 0.0925,
+      "ordinary_profit": 38.9628,
+      "trade_capital": 94.0177,
+      "reinvestment": 15.9454,
+      "fcfe_before_distribution": 18.8174,
+      "distribution": 15.5,
+      "retained_financial_assets": 74.9209,
+      "parent_financial_resources": 23.2715,
+      "parent_distributable_retained": 49.2468
+    },
+    {
+      "year": 2030,
+      "sales": 585.0241,
+      "ebit_margin": 0.0935,
+      "ordinary_profit": 43.2469,
+      "trade_capital": 102.9642,
+      "reinvestment": 15.3145,
+      "fcfe_before_distribution": 27.9324,
+      "distribution": 16.9,
+      "retained_financial_assets": 87.4517,
+      "parent_financial_resources": 23.4001,
+      "parent_distributable_retained": 54.8352
+    },
+    {
+      "year": 2031,
+      "sales": 631.2424,
+      "ebit_margin": 0.0935,
+      "ordinary_profit": 46.6635,
+      "trade_capital": 110.4674,
+      "reinvestment": 13.8258,
+      "fcfe_before_distribution": 32.8377,
+      "distribution": 18.2,
+      "retained_financial_assets": 103.8385,
+      "parent_financial_resources": 23.7321,
+      "parent_distributable_retained": 60.9002
+    }
+  ],
+  "base_year_5_product_sales": {
+    "charging": 191.54,
+    "storage": 146.57,
+    "smart": 177.78,
+    "audio": 115.35
+  },
+  "incremental_operating_return_y1_to_y5": 0.2867,
+  "incremental_operating_capital_y1_to_y5": 63.602,
+  "secondary_dcf": {
+    "per_share": 79.4845,
+    "terminal_pv_share": 0.5053,
+    "year_10_fcfe": 47.4717,
+    "year_10_terminal": 656.569
+  },
+  "sensitivity_value_per_share": {
+    "mid": 91.54,
+    "gross_margin_minus_one_point": 81.71,
+    "trade_capital_share_plus_three_points": 89.58,
+    "discount_rate_plus_one_point": 87.67
   }
 }

@@ -1,32 +1,304 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:001965",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-29T11:02:57+00:00",
+  "information_cutoff": "2026-12-07T03:00:30+08:00",
   "value_range": {
-    "low": 3.21,
-    "high": 3.59,
+    "low": 4.01,
+    "high": 5.63,
     "currency": "CNY"
   },
-  "valuation_note": "主方法逐年折现实际普通股现金，7.0%—8.5%。母债与少数权益/利润分开；真实未清债留face和备抵、条件非现金权利转让不计现金。基金未签计划采用条件完整付款/费用预算。动态尾期跟随最后经营/基金及清理义务，延长2070资金失败不估值。辅助调整资产法4.81—6.54元已含集团债权抵销，不另加母债，不机械平均。 到账延迟与参股/基金/清理期组合联动母体退出，108条新增路径；默认64条经济输出保持相同。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-29T11:02:57+00:00",
+    "model_as_of": "2026-12-07T03:00:30+08:00",
     "base_case_distributions_per_share": [
-      0.38,
-      0.39,
-      0.4,
-      0.41,
-      0.36593926030573876
+      0.3756,
+      0.382,
+      0.3966,
+      0.4096,
+      0.4249
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 2.5901092104435164,
-        "high": 2.8562089183675328
+        "low": 3.6619,
+        "high": 5.9237
       }
     }
   },
-  "return_model_note": "2027—2031母体本金回款、股利、权益法利润、基金付款、融资与最低现金共同约束分配；股数67.95094992亿。Y5独立折现2031以后全部现金，基准2056条件现金退出；未清内部及外部债权以零经济计价非现金权利条件转让，不作为持有人现金或法律灭债。另列继续清理费用、延长参股期限路径，未出资基金和未执行付款分开。 经济可收AR不得随提前注销丢失；末次股东分配须在实际收款并扣债务费用之后。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 0.81,
+    "cyclical_bear": 2.7,
+    "base_low": 4.01,
+    "base_high": 5.63,
+    "bull": 8.04,
+    "horizon_note": "四类情景用同一普通股股本与权益口径。结构不利同时下调收费期内现金和参股收现、缩短有效新收费期、增加工程付款及融资成本，周期偏弱保留收费结构但推迟回升。基准两端共用同一五年现金分配，各用独立的第五年末权益及折现率。"
+  },
+  "return_model_note": "2027—2031年现金分配由母公司可分配利润、收现、养护与工程付款、少数股东分配及债务和永续融资共同约束。两个端点使用同一五年每股现金。第五年末普通股权益来自剩余有效收费权、参股分红与少量非路产现金，扣当年末金融债务、永续融资本金及少数权益，计入超过运营保留额的现金。五笔现金与低、高端分别以8.4%和7.9%折现，按67.95094992亿股及人民币计。",
+  "five_year_cash_budget_base_low": [
+    {
+      "year": 2027,
+      "operating_cash": 61.5,
+      "investee_cash": 30.5,
+      "maintenance": 9,
+      "project_payments": 58,
+      "fund_commitment": 3.0,
+      "minority_cash": 6.5,
+      "ordinary_debt_interest": 15.2579,
+      "perpetual_coupon": 1.606,
+      "net_debt_issuance": 46,
+      "ending_debt": 588.1067,
+      "parent_cash_available": 47.3946,
+      "group_cash_capacity": 47.3946,
+      "parent_direct_investee_cash": 26.23,
+      "parent_subsidiary_remittance": 14,
+      "parent_ending_cash": 31.8722,
+      "parent_ending_debt": 230.0,
+      "cash_paid_to_common": 25.5224,
+      "per_share": 0.3756,
+      "ending_cash": 117.5371
+    },
+    {
+      "year": 2028,
+      "operating_cash": 62.6,
+      "investee_cash": 31,
+      "maintenance": 9.5,
+      "project_payments": 44,
+      "fund_commitment": 3.5,
+      "minority_cash": 6.7,
+      "ordinary_debt_interest": 17.083,
+      "perpetual_coupon": 1.679,
+      "net_debt_issuance": 44,
+      "ending_debt": 632.1067,
+      "parent_cash_available": 53.2112,
+      "group_cash_capacity": 53.2112,
+      "parent_direct_investee_cash": 26.66,
+      "parent_subsidiary_remittance": 14,
+      "parent_ending_cash": 37.2539,
+      "parent_ending_debt": 273.0,
+      "cash_paid_to_common": 25.9573,
+      "per_share": 0.382,
+      "ending_cash": 146.7178
+    },
+    {
+      "year": 2029,
+      "operating_cash": 65.3,
+      "investee_cash": 32,
+      "maintenance": 10,
+      "project_payments": 20,
+      "fund_commitment": 3.0,
+      "minority_cash": 7,
+      "ordinary_debt_interest": 17.811,
+      "perpetual_coupon": 1.752,
+      "net_debt_issuance": 8,
+      "ending_debt": 640.1067,
+      "parent_cash_available": 48.1939,
+      "group_cash_capacity": 48.1939,
+      "parent_direct_investee_cash": 27.52,
+      "parent_subsidiary_remittance": 15,
+      "parent_ending_cash": 31.2446,
+      "parent_ending_debt": 279.0,
+      "cash_paid_to_common": 26.9493,
+      "per_share": 0.3966,
+      "ending_cash": 165.5055
+    },
+    {
+      "year": 2030,
+      "operating_cash": 66,
+      "investee_cash": 33,
+      "maintenance": 10.5,
+      "project_payments": 6,
+      "fund_commitment": 2.0,
+      "minority_cash": 7.2,
+      "ordinary_debt_interest": 16.8779,
+      "perpetual_coupon": 1.752,
+      "net_debt_issuance": -30,
+      "ending_debt": 610.1067,
+      "parent_cash_available": 46.2611,
+      "group_cash_capacity": 46.2611,
+      "parent_direct_investee_cash": 28.38,
+      "parent_subsidiary_remittance": 16,
+      "parent_ending_cash": 28.4284,
+      "parent_ending_debt": 270.0,
+      "cash_paid_to_common": 27.8327,
+      "per_share": 0.4096,
+      "ending_cash": 162.3429
+    },
+    {
+      "year": 2031,
+      "operating_cash": 67.4,
+      "investee_cash": 34,
+      "maintenance": 11,
+      "project_payments": 3,
+      "fund_commitment": 1.0,
+      "minority_cash": 7.5,
+      "ordinary_debt_interest": 15.3298,
+      "perpetual_coupon": 1.679,
+      "net_debt_issuance": -41,
+      "ending_debt": 569.1067,
+      "parent_cash_available": 46.8254,
+      "group_cash_capacity": 46.8254,
+      "parent_direct_investee_cash": 29.24,
+      "parent_subsidiary_remittance": 16,
+      "parent_ending_cash": 27.953,
+      "parent_ending_debt": 258.0,
+      "cash_paid_to_common": 28.8724,
+      "per_share": 0.4249,
+      "ending_cash": 154.3618
+    }
+  ],
+  "scenario_bridge": {
+    "structural_bear": {
+      "value": 0.81,
+      "unrounded_value": 0.80597201,
+      "rate": 0.105,
+      "five_distributions": [
+        0.3476,
+        0.2197,
+        0.1688,
+        0.1326,
+        0.1605
+      ],
+      "terminal_value": 0.0,
+      "terminal_pv_fraction": 0.0,
+      "terminal_common_equity_bridge": {
+        "legacy_roads": 259.093,
+        "expanded_jingjintang": 23.948,
+        "other_operations": 12.5,
+        "investee_distributions": 244.2239,
+        "excess_cash": 69.8422,
+        "ordinary_debt": -668.1067,
+        "perpetual": -73.0,
+        "minority_equity": -62.2746,
+        "common_equity": 0,
+        "common_per_share": 0.0
+      },
+      "cumulative_project_cash": 162,
+      "jingjintang_project_npv_pre_financing": -118.1
+    },
+    "cyclical_bear": {
+      "value": 2.7,
+      "unrounded_value": 2.69947529,
+      "rate": 0.09,
+      "five_distributions": [
+        0.365,
+        0.3561,
+        0.3683,
+        0.3557,
+        0.3099
+      ],
+      "terminal_value": 2.0419,
+      "terminal_pv_fraction": 0.4916,
+      "terminal_common_equity_bridge": {
+        "legacy_roads": 366.7659,
+        "expanded_jingjintang": 67.3018,
+        "other_operations": 28.5714,
+        "investee_distributions": 340.542,
+        "excess_cash": 72.4652,
+        "ordinary_debt": -591.1067,
+        "perpetual": -73.0,
+        "minority_equity": -72.7891,
+        "common_equity": 138.7504,
+        "common_per_share": 2.0419
+      },
+      "cumulative_project_cash": 141,
+      "jingjintang_project_npv_pre_financing": -67.36
+    },
+    "base_low": {
+      "value": 4.01,
+      "unrounded_value": 4.01006303,
+      "rate": 0.084,
+      "five_distributions": [
+        0.3756,
+        0.382,
+        0.3966,
+        0.4096,
+        0.4249
+      ],
+      "terminal_value": 3.6619,
+      "terminal_pv_fraction": 0.6101,
+      "terminal_common_equity_bridge": {
+        "legacy_roads": 383.0641,
+        "expanded_jingjintang": 88.25,
+        "other_operations": 34.375,
+        "investee_distributions": 376.9467,
+        "excess_cash": 86.9149,
+        "ordinary_debt": -569.1067,
+        "perpetual": -73.0,
+        "minority_equity": -78.6156,
+        "common_equity": 248.8285,
+        "common_per_share": 3.6619
+      },
+      "cumulative_project_cash": 131,
+      "jingjintang_project_npv_pre_financing": -38.72
+    },
+    "base_high": {
+      "value": 5.63,
+      "unrounded_value": 5.63491641,
+      "rate": 0.079,
+      "five_distributions": [
+        0.3756,
+        0.382,
+        0.3966,
+        0.4096,
+        0.4249
+      ],
+      "terminal_value": 5.9237,
+      "terminal_pv_fraction": 0.7188,
+      "terminal_common_equity_bridge": {
+        "legacy_roads": 398.6034,
+        "expanded_jingjintang": 126.0945,
+        "other_operations": 39.3443,
+        "investee_distributions": 449.3627,
+        "excess_cash": 110.2154,
+        "ordinary_debt": -559.1067,
+        "perpetual": -73.0,
+        "minority_equity": -88.9892,
+        "common_equity": 402.5242,
+        "common_per_share": 5.9237
+      },
+      "cumulative_project_cash": 125,
+      "jingjintang_project_npv_pre_financing": -1.12
+    },
+    "bull": {
+      "value": 8.04,
+      "unrounded_value": 8.03781194,
+      "rate": 0.074,
+      "five_distributions": [
+        0.3885,
+        0.4047,
+        0.4368,
+        0.4615,
+        0.4865
+      ],
+      "terminal_value": 8.9815,
+      "terminal_pv_fraction": 0.782,
+      "terminal_common_equity_bridge": {
+        "legacy_roads": 476.1936,
+        "expanded_jingjintang": 179.5535,
+        "other_operations": 44.2623,
+        "investee_distributions": 507.8885,
+        "excess_cash": 129.0775,
+        "ordinary_debt": -554.1067,
+        "perpetual": -73.0,
+        "minority_equity": -99.5649,
+        "common_equity": 610.3039,
+        "common_per_share": 8.9815
+      },
+      "cumulative_project_cash": 123,
+      "jingjintang_project_npv_pre_financing": 46.39
+    }
+  },
+  "residual_income_check": {
+    "base_low": 6.27,
+    "base_high": 7.49
+  },
+  "sensitivity_per_share_vs_base_low": {
+    "jingjintang_new_term_ends_2041": -0.32,
+    "investee_cash_15pct_lower": -0.74,
+    "subsidiary_dividend_30pct_lower": -0.01,
+    "minority_equity_50pct_higher": -0.39,
+    "project_overrun_20_cny_100m": -0.21
+  }
 }

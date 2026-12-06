@@ -213,6 +213,156 @@ def calculate_case(facts, common, bridge, case):
     }
 
 
+def legacy_comparable_case(facts, common, comparison, end, same_bridge_case):
+    """保留旧母业务的可核参数，在统一集团资金桥上重估。"""
+    previous = comparison["earlier_" + end]
+    ratio = facts["group_revenue_ytd_q3"] / facts["parent_revenue_ytd_q3"]
+    annual_growth = previous["annual_growth_through_2036"]
+    years = common["discounting_periods"]
+    revenue_mix = comparison["parent_product_revenue_mix_levels"]
+    parent_gross_margin = sum(
+        sales * margin for sales, margin in zip(
+            revenue_mix, [previous["core_gross_margin"], *comparison["other_category_gross_margins"]]
+        )
+    ) / sum(revenue_mix)
+    expense_ratio = previous["selling_expense_ratio"] + comparison["tax_surcharge_ratio"] + comparison["credit_loss_ratio"]
+    parent_start = previous["parent_revenue_y1"]
+    platform_cost = comparison["platform_economic_cost_y1_to_y5"]
+
+    def old_economics(index, platform_expense):
+        growth = (1 + annual_growth) ** index
+        parent_revenue = parent_start * growth
+        parent_operating_profit = (
+            parent_revenue * (parent_gross_margin - expense_ratio)
+            - comparison["parent_other_opex_base"] * growth
+            - comparison["parent_cash_rent"] - platform_expense
+        )
+        return parent_revenue, parent_operating_profit
+
+    parent_revenues, parent_operating_profits = zip(*(
+        old_economics(index, cost) for index, cost in enumerate(platform_cost)
+    ))
+    comparable_revenues = [revenue * ratio for revenue in parent_revenues]
+    comparable_margins = [
+        operating_profit / group_revenue
+        for operating_profit, group_revenue in zip(parent_operating_profits, comparable_revenues)
+    ]
+    revenue_increases = [
+        0.0, *(nxt - prev for prev, nxt in zip(comparable_revenues, comparable_revenues[1:]))
+    ]
+    ordinary_capex = [
+        depreciation + park + comparison["capital_for_additional_revenue"] * increase
+        for depreciation, park, increase in zip(
+            same_bridge_case["depreciation"], common["park_completion_within_ordinary_capex"], revenue_increases
+        )
+    ]
+    end_parent_sales, end_profit = old_economics(2 * years - 1, platform_cost[-1])
+    last_margin = end_profit / (end_parent_sales * ratio)
+    capital_required_for_growth = comparison["capital_for_additional_revenue"] + comparison["working_capital_fraction"]
+    legacy_case = {
+        **same_bridge_case,
+        "core_revenue": [
+            revenue * revenue_mix[0] / sum(revenue_mix) for revenue in comparable_revenues
+        ],
+        "other_existing_revenue": [
+            revenue * sum(revenue_mix[1:]) / sum(revenue_mix) for revenue in comparable_revenues
+        ],
+        "new_revenue": [0.0] * years,
+        "gross_margin": [parent_gross_margin] * years,
+        "cash_adjusted_ebit_margin": comparable_margins,
+        "base_capex": ordinary_capex,
+        "nwc_fraction": [comparison["working_capital_fraction"]] * years,
+        "transition_growth": [annual_growth] * years,
+        "terminal_ebit_margin": last_margin,
+        "terminal_growth": comparison["perpetual_growth"],
+        "marginal_roic": last_margin * (1 - same_bridge_case["tax"]) / capital_required_for_growth,
+    }
+    scope_bridge = {
+        "parent_revenue_y1": parent_start,
+        "comparable_group_revenue_y1": comparable_revenues[0],
+        "comparable_group_revenue_y5": comparable_revenues[-1],
+        "old_common_group_ebit_margin_y1": comparable_margins[0],
+        "old_common_group_ebit_margin_y5": comparable_margins[-1],
+    }
+    return legacy_case, scope_bridge
+
+
+def value_attribution(facts, common, bridge, start, target):
+    """顺序替换经营参数，同一路径的股数、支出、现金分配和折现率固定。"""
+    steps = {
+        "years_1_to_5_revenue_path": ("core_revenue", "other_existing_revenue", "new_revenue"),
+        "years_1_to_5_margin_and_cash_efficiency": (
+            "gross_margin", "cash_adjusted_ebit_margin", "depreciation", "base_capex", "nwc_fraction",
+        ),
+        "years_6_to_10_revenue_growth": ("transition_growth",),
+        "steady_state_revenue_growth": ("terminal_growth",),
+        "terminal_margin_and_marginal_capital_return": ("terminal_ebit_margin", "marginal_roic"),
+    }
+    scenario = dict(start)
+    old_value = calculate_case(facts, common, bridge, scenario)["value_per_share"]
+    changes = {}
+    previous_value = old_value
+    for name, fields in steps.items():
+        scenario.update((field, target[field]) for field in fields)
+        current_value = calculate_case(facts, common, bridge, scenario)["value_per_share"]
+        changes[name] = current_value - previous_value
+        previous_value = current_value
+    target_value = calculate_case(facts, common, bridge, target)["value_per_share"]
+    assert close(target_value, old_value + sum(changes.values()))
+    assert close(previous_value, target_value)
+    return {
+        "start": old_value,
+        "increment_per_step": changes,
+        "end": target_value,
+    }
+
+
+def historical_comparison(facts, common, bridge, comparison, current_scenarios):
+    group_to_parent_ratio = facts["group_revenue_ytd_q3"] / facts["parent_revenue_ytd_q3"]
+    result = {
+        "old_published_value": comparison["prior_published_value"],
+        "previous_release_value": comparison["prior_released_value"],
+        "group_to_parent_revenue_ratio": {
+            "2026_first_nine_months_used_for_comparison": group_to_parent_ratio,
+            "2025_first_nine_months": facts["group_revenue_ytd_q3_prior"] / facts["parent_revenue_ytd_q3_prior"],
+            "2025_full_year": facts["group_revenue_fy25"] / facts["parent_revenue_fy25"],
+        },
+    }
+    for end in ("low", "high"):
+        current = current_scenarios["base_" + end]
+        previous_release = comparison["prior_released_paths"][end]
+        # 两个目标使用同一套息率、分配、现金保留与项目支付条件。
+        comparable, scope_bridge = legacy_comparable_case(facts, common, comparison, end, current)
+        to_previous = value_attribution(facts, common, bridge, comparable, previous_release)
+        to_current = value_attribution(facts, common, bridge, comparable, current)
+        previous_slower_tail = {
+            **previous_release,
+            "transition_growth": [comparison["comparator_frozen_growth"]] * common["discounting_periods"],
+            "terminal_growth": comparison["perpetual_growth"],
+        }
+        previous_only_steady_growth_lower = {**previous_release, "terminal_growth": comparison["perpetual_growth"]}
+        same_bridge_using_legacy_rate = {
+            **comparable, "discount_rate": comparison["earlier_" + end]["historic_discount_rate"],
+        }
+        assert round(to_previous["end"], 2) == comparison["prior_released_value"][end]
+        result[end] = {
+            **scope_bridge,
+            "old_operating_path_with_same_bridge": to_previous["start"],
+            "old_operating_path_with_same_bridge_and_old_discount_rate": calculate_case(
+                facts, common, bridge, same_bridge_using_legacy_rate
+            )["value_per_share"],
+            "previous_release_with_steady_growth_reset_to_1pct": calculate_case(
+                facts, common, bridge, previous_only_steady_growth_lower
+            )["value_per_share"],
+            "previous_release_with_years_6_to_10_growth_3_5pct_and_steady_growth_1pct": calculate_case(
+                facts, common, bridge, previous_slower_tail
+            )["value_per_share"],
+            "previous_release_vs_same_bridge_old_path": to_previous,
+            "current_core_vs_same_bridge_old_path": to_current,
+        }
+    return result
+
+
 def sensitivities(facts, common, bridge, case, base):
     stressed = {}
     levers = {
@@ -273,11 +423,14 @@ def calculate(data):
         "scenarios": {
             "currency": "CNY",
             **values,
-            "horizon_note": "结构受损路径反映份额与议价永久下滑，周期弱路径保留注册和渠道价值。各路径统一股本与项目初始资金桥，分别调整毛利、回款、投资、派息和资本成本。",
+            "horizon_note": "结构受损路径反映份额与议价永久下滑，周期弱路径保留注册和渠道价值。各路径统一股本与项目初始资金桥。较快的量价和回款修复留在乐观情景，基准稳态名义增长率1.0%—1.5%。",
         },
         "return_model_note": RETURN_NOTE,
         "opening_bridge_100m_CNY_unless_shares": bridge,
         "scenario_forecasts_100m_CNY_unless_per_share": cases,
+        "historical_comparison_100m_CNY_unless_per_share": historical_comparison(
+            facts, common, bridge, data["earlier_q3_comparison"], data["scenarios"]
+        ),
         "base_low_sensitivity_current_CNY_per_share": sensitivities(
             facts, common, bridge, data["scenarios"]["base_low"], cases["base_low"]["value_per_share"]
         ),

@@ -1,306 +1,656 @@
 {
   "symbol": "CN:688208",
-  "information_cutoff": "2026-10-31T23:59:59+08:00",
-  "valuation_note": "主方法A的条件点等值表示，不是置信区间，也不表示零不确定性、确定公允价或最可能结果。要求研发资源17%至15%、管理8%至7%、增长与开发维护60%，rest境外50%/新增正利润毛上划25%/正常企业税后增量税5%，以及2028年一次未承诺906784233.31元、5.5%票息、1%费用、五年融资。2033母现金361143137.98元等于运营与旧税保留要求、额外余量零；延续经营现值6474479339.892738元超过经营现值一半。普通股权利依赖最终正常合法分配或资本回收，不假定即时控制全部现金。B及不同投入效率的独立15.50元只作辅助挑战，不拼区间。",
-  "return_model_note": "与当前A同一主条件及2031-10-31真实模型状态。D为实际模型5/31、9/30等支付归入各10/31周年窗口的每股现金；annual_common_equity_irr_v1按第1至5年末归并，为年度近似而非逐笔日期XIRR。Y5 A等值点已经扣此前五窗现金分配，并保留906784233.31元新债本金、动态旧L及新Q、实体优先权，分母668372741股；当前663142955股及库存股净交付权利同链。Y5 B21.689227467339268508686048899825026611579213235171仅辅助。没有使用现价或初始成本，没有计算IRR。",
-  "financial_inputs": {
-    "allocation": {
-      "cash_buffer_allocation": "existing common cash-cost/revenue allocation",
-      "density_bounds": [
-        1.0,
-        2.0
-      ],
-      "development_allocation": "existing shared R&D resource allocation by revenue, not average group profit",
-      "energy_ar_density": 1.5,
-      "energy_inventory_density": 1.5,
-      "energy_warranty_density": 1.5,
-      "group_commercial_inputs_changed": false,
-      "not_a_disclosed_segment_balance_sheet": true,
-      "operating_deposit_allocation": "COGS shares; nonoperating judicial classification still unresolved separately",
-      "physical_allocation": "building-book-share times revenue-share plus remaining-share times COGS-share",
-      "physical_asset_building_net_anchor": 918874026.7,
-      "physical_asset_total_net_anchor": 1193054353.16,
-      "schema": "autel-new-explicit-entity-allocation-budget-v5",
-      "software_deferred_revenue_allocation": "zero to energy; entirety remains in other-business residual",
-      "source_limits": "AR/customer13 180-day credit and 63.25% subsequent collection; energy finished-goods 27.39% versus diagnostics 70.09% turnover evidence supports direction, not the exact 1.5 densities. These new bounded allocation judgments cannot be called old frozen budgets or official ratios.",
-      "terminal_policy": "retain actual capital floor; target ROIC is ceiling; positive-g negative-maintenance-profit component with positive required capital rejected",
-      "trade_credit_and_VAT_allocation": "COGS shares, no new energy supplier-credit advantage"
-    },
-    "asof": "2026-10-31",
-    "assumptions": {
-      "admin_rate_2031": 0.07,
-      "admin_rate_initial": 0.08,
-      "b_decay_rates": [
-        0.0,
-        0.03,
-        0.05
-      ],
-      "b_life_years": [
-        10,
-        15
-      ],
-      "b_residual_recovery": 0.0,
-      "bond_branch": "refinance",
-      "cash_buffer_months": 2,
-      "cash_release_years": 3,
-      "conversion_fraction": 1.0,
-      "financial_yield_pretax": 0.015,
-      "future_buybacks": 0.0,
-      "g_terminal": 0.02,
-      "grant_enabled": true,
-      "gross_margins": {
-        "energy": 0.41,
-        "new_ai": 0.55,
-        "repair": 0.55,
-        "software": 0.98
-      },
-      "growth_2027_2029": {
-        "energy": 0.15,
-        "new_ai": 0.2,
-        "other": 0.08,
-        "repair": 0.08,
-        "software": 0.12
-      },
-      "growth_2030_2031": {
-        "energy": 0.1,
-        "new_ai": 0.2,
-        "other": 0.06,
-        "repair": 0.06,
-        "software": 0.08
-      },
-      "inventory_days_stress_energy": 0.0,
-      "mother_ratio": 0.6,
-      "mother_tax_rate": 0.15,
-      "nci_entity_energy_share": 0.5,
-      "nci_external_debt": 0.0,
-      "nci_initial_cash_rule": "group_cash_times_energy_revenue_mix_times_entity_share",
-      "nci_minority_fraction": 0.185,
-      "nci_other_nonoperating_assets": 0.0,
-      "nci_other_priority_claims": 0.0,
-      "payout": 0.5,
-      "physical_maintenance_multiplier": 1.0,
-      "premium_tax_shield": false,
-      "r_common": 0.12,
-      "r_d": 0.055,
-      "r_u": 0.1,
-      "rd_capitalized_noncash_share": 0.0,
-      "rd_maintenance_share": 0.6,
-      "rd_rate_2031": 0.15,
-      "rd_rate_initial": 0.17,
-      "refinancing_coupon": 0.055,
-      "refinancing_fee_rate": 0.01,
-      "refinancing_term_years": 5,
-      "sales_rate": 0.12,
-      "statutory_reserve_rate": 0.1,
-      "statutory_reserve_share_cap": 0.5,
-      "tax_lag_months": 3,
-      "tax_rate": 0.2,
-      "terminal_incremental_roic": 0.12
-    },
-    "case_identity": "conditional-finite-tax-base",
-    "case_role": "conditional_core_candidate_NOT_ADOPTED",
-    "end": "2036-10-31",
-    "events": {
-      "conversion": "2028-07-07",
-      "coupon": "2027-07-08",
-      "coupon_rate": 0.018,
-      "dividend_month_days": [
-        "05-31",
-        "09-30"
-      ],
-      "final_embedded_coupon_rate": 0.02,
-      "grant": "2026-12-31",
-      "maturity": "2028-07-14",
-      "redemption_multiple": 1.15,
-      "refinancing": "2028-07-07",
-      "sale_receivable_collection": "2027-10-20"
-    },
-    "identity": "NEW_RECONSTRUCTION",
-    "information_cutoff": "2026-10-31T23:59:59+08:00",
-    "initial_date": "2026-09-30",
-    "mode": "company",
-    "observed": {
-      "bond_face": 1279618000.0,
-      "conversion_price": 20.99,
-      "grant_shares": 5229786,
-      "grant_strike": 7.0,
-      "h1_adas": 176491860.36,
-      "h1_ai_software": 331868996.54,
-      "h1_cash": 1685685133.95,
-      "h1_cash_rent_total": 28685897.98,
-      "h1_development_assets": 72378506.13,
-      "h1_diagnostics": 822727020.16,
-      "h1_energy": 636567582.61,
-      "h1_equity_sale_receivable_net": 63921389.25,
-      "h1_fixed_and_rou_depreciation": 81212237.92,
-      "h1_fixed_assets": 1193054353.16,
-      "h1_input_vat_credit_rounded": 330885150.99,
-      "h1_intangible_amortization": 29826887.82,
-      "h1_intangible_assets": 201928760.51,
-      "h1_longterm_amortization": 8490449.93,
-      "h1_longterm_prepaid": 103744197.1,
-      "h1_mother_cash": 764504736.65,
-      "h1_mother_re": 468328426.99,
-      "h1_mother_statutory_reserve": 268799367.5,
-      "h1_new_ai_rounded": 13180000.0,
-      "h1_other_cost": 41752645.24,
-      "h1_other_current_assets": 407351322.38,
-      "h1_other_revenue": 51470324.68,
-      "h1_physical_depreciation": 58689717.56,
-      "h1_rd_capitalized": 45476897.71,
-      "h1_rd_da": 69502372.03,
-      "h1_rd_rent_and_management": 446654.8,
-      "h1_rd_sbc": 10053101.41,
-      "h1_rd_total": 437657487.71,
-      "h1_repair_other": 106180373.85,
-      "h1_revenue": 2659721245.56,
-      "h1_short_rent_expense": 8833149.92,
-      "h1_statutory_reserve": 268799367.5,
-      "h1_tpms": 534415087.36,
-      "h1_warranty_liability": 38648324.08,
-      "interim_dividend_exact_cash_date": null,
-      "interim_dividend_paid_before_cutoff": 331571477.5,
-      "legal_shares": 670186411,
-      "nine_month_core_ex_fx_management_estimate": 625000000.0,
-      "parent_loan_to_nci_entity_by_age": [
-        46279873.71,
-        169946151.56,
-        880690319.8
-      ],
-      "q3_2026_revenue_growth": 0.1024,
-      "q3_ap": 638647169.08,
-      "q3_ar_net": 1007655830.07,
-      "q3_bond_book": 1228129981.83,
-      "q3_cash": 1556364457.88,
-      "q3_cash_equivalents": 1428669051.77,
-      "q3_credit_and_asset_losses": [
-        30881197.17,
-        43719469.54
-      ],
-      "q3_deferred_long": 522705893.58,
-      "q3_deferred_short": 555229951.67,
-      "q3_development_assets": 97935553.19,
-      "q3_existing_repatriation_dtl": 75689060.41,
-      "q3_fixed_assets": 1175809437.94,
-      "q3_intangible_assets": 187804022.97,
-      "q3_inventory_net": 1968048922.98,
-      "q3_longterm_prepaid": 104790503.93,
-      "q3_nci_book": -196822363.03,
-      "q3_noncurrent_equity_assets": 33632359.82,
-      "q3_nonincome_taxes": 14438167.62,
-      "q3_parent_profit_single": 85106379.33,
-      "q3_payroll_accrual": 235224063.07,
-      "q3_prepay": 80931044.51,
-      "q3_trade_notes": 201461203.81,
-      "q3_trading_assets": 5686212.71,
-      "revenue_9m_2026": 3928511694.26,
-      "revenue_quarters_2025": [
-        1093779525.58,
-        1251660083.3,
-        1150985938.17,
-        1336326313.86
-      ],
-      "tariff_refund_parent_profit_estimate": 96800000.0,
-      "treasury_book_h1": 89180183.35,
-      "treasury_book_q3": 179142985.35,
-      "treasury_shares": 7043456
-    },
-    "precision_notes": [
-      "H1 new AI 13.18m is a rounded issuer narrative anchor; VAT credit is exact H126 p152 330885150.99.",
-      "Q3 segment split uses H1 mix as explicit proxy; actual Q3 group revenue is retained separately.",
-      "Mother September cash/RE and NCI entity cash are bounded modelling proxies, not disclosed September standalone balances.",
-      "NCI external debt zero means no identified separate external claim in base; parent convertible is not allocated to minority entities.",
-      "Cash-tax lag is excluded from NWC income-tax accruals; existing repatriation DTL is a separate legacy claim, not a second tax on forecast income.",
-      "Future routine stock compensation is cash-replacement budget; known 2024 award is an outstanding net equity delivery claim, not repeated future cash replacement.",
-      "r3: mother_ratio is retained only as the historical initial-state proxy; future rest flows use explicit foreign/direct geography and actual net upstream receipts.",
-      "r3: old DTL is fully reserved in mother cash and unknown mother tax expense is separately held against distributable RE; no company legacy payment date invented.",
-      "r3: new incremental tax is full future-realisation provision after normal corporate tax, not a claim that every period tax is currently due."
+  "report_period": "2026-Q3",
+  "as_of": "2026-12-07T01:37:27+08:00",
+  "units": "人民币百万元、百万股、每股人民币元，率用小数",
+  "base_year_note": "2026全年正常规模假设并非业绩预测公告。维修硬件、诊断软件、充电设备、其余业务依次建模。用2025年报第53页、香港申请稿财务资料第160–165页、2026半年报第21–23和175页及三季报第1和9页约束。硬件和软件在集团研发及营销费用计足共同成本。",
+  "fact_sources": {
+    "q3": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225642335.PDF#page=6",
+    "h1": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498515.PDF",
+    "fy": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225023004.PDF",
+    "bond_q3_face": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12632963&stockid=688208",
+    "bond_terms": "https://static.cninfo.com.cn/finalpage/2026-01-24/1224948985.PDF",
+    "bond_conversion_price": "https://epaper.cs.com.cn/zgzqb/wap/html/2026-09/23/nw.D110000zgzqb_20260923_2-B014.htm",
+    "buyback": "https://epaper.cs.com.cn/zgzqb/html/2026-12/02/nw.D110000zgzqb_20261202_1-B030.htm",
+    "vesting": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12708383&stockid=688208",
+    "awards": "https://static.cninfo.com.cn/finalpage/2026-08-04/1225455243.PDF",
+    "hkex": "https://www.hkexnews.hk/app/sehk/2026/108705/a134793/sehk26063003443.pdf",
+    "risk_free_yield": "https://yield.chinabond.com.cn/cbweb-czb-web/czb/moreInfo?locale=cn_ZH&nameType=1"
+  },
+  "facts": {
+    "issued_q3": 670.186411,
+    "treasury_q3": 7.043456,
+    "post_q3_purchases": 3.972904,
+    "post_q3_release": 5.022175,
+    "post_q3_purchase_cash": 79.90598478,
+    "post_q3_vesting_cash": 35.15750223,
+    "outstanding_awards": 24.35,
+    "cash_book_q3": 1556.36445788,
+    "cash_equivalents_q3": 1428.66905177,
+    "trading_assets_q3": 5.68621271,
+    "bond_face": 1279.618,
+    "bond_conversion_price": 20.99,
+    "bond_year_5_coupon": 0.018,
+    "bond_redemption_fraction": 1.15,
+    "working_capital_assets_q3": [
+      1968.04892298,
+      1007.65583007,
+      80.93104451,
+      0.73806
     ],
-    "reconstruction": {
-      "book_amortization_policy": "linear_remaining_total_contract_interest_to_cash_exit_no_tax_shield_on_book_amortization",
-      "buffer_warranty_cost_share_of_energy_revenue": 0.01,
-      "capital_period_policy": "actual_Q4_only_into_2027_cumulative_cent_allocation_matches_all_period_cash",
-      "cash_check_policy": "every_actual_state_strict_no_epsilon",
-      "currency_quantum": "0.01",
-      "development_policy": "H1_capitalization_share_of_total_RD_resource",
-      "discount_day_count": "ACT_365",
-      "energy_density_override": null,
-      "entity_initial_RE_policy": "Q3_NCI_book_divided_by_actual_minority_fraction",
-      "entity_statutory_reserve_cap": null,
-      "entity_statutory_reserve_rate": 0.1,
-      "future_loan_status": "uncommitted_conditional_one_gap_loan_only_no_next_rollover",
-      "gross_margin_definition": "independent_cash_contribution_margin_excluding_all_DA_and_all_lease_cash_book_margins_calibration_only",
-      "identity": "NEW_RECONSTRUCTION_not_original_v6",
-      "judicial_restricted_cash_policy": "aggregate_cash_minus_equivalents_restriction_no_release_date",
-      "legacy_tax_claim_policy": "state_remaining_old_and_new_liability_once_cash_holds_not_second_value_deduction",
-      "legacy_tax_payment_date": null,
-      "longterm_capital_policy": "Q3_actual_fitout_stock_H1_amortization_rate_maintenance_cash_equal_amortization_no_unproved_growth_fitout",
-      "mother_flow_policy": "r3_rest_geography_direct_domestic_plus_actual_net_foreign_dividend_no_60pct_flow",
-      "mother_initial_RE_policy": "H1_RE_plus_ratio_Q3_parent_profit_minus_interimD",
-      "mother_initial_cash_policy": "H1_cash_plus_ratio_Q3_group_cash_change_grossed_up_for_interimD_and_treasury_book_delta_then_pay_all_those_events",
-      "new_results_not_claimed": true,
-      "nov3_confirmation_outside_cutoff": true,
-      "nwc_policy": "Q3_net_stocks_frozen_to_Dec2026_then_monthly_linear_annual_revenue_cost_software_drivers",
-      "october_buyback_increment_cash": 0,
-      "october_buyback_increment_shares": 0,
-      "original_23_scenario_manifest_missing": true,
-      "original_final_current_raw_missing": true,
-      "original_final_input_missing": true,
-      "original_operating_raw_missing": true,
-      "physical_capital_policy": "Q3_actual_opening_H1_normal_DA_rates_real_Q4_cash_stock_roll",
-      "postissue_dividend_horizon": "every_coupon_prefix_through_actual_new_loan_maturity",
-      "preissue_dividend_horizon": "old_redemption_including_conditional_one_gap_loan",
-      "q4_growth_override": null,
-      "rd_non_cash_assignment": "remaining_H1_RD_DA_scaled_by_revenue_capped_by_total_nonROU_DA",
-      "rd_resource_definition": "RD_resource_rate_excludes_cash_lease_rent_includes_assigned_non_cash_DA_ROU_and_capitalized_development",
-      "rd_rou_assignment": "all_H1_ROU_depreciation_assigned_inside_RD_DA_up_to_RD_DA",
-      "release_immediately": false,
-      "release_policy": "one_fixed_surplus_batch_after_old_debt_exit_six_semiannual_tranches_unpaid_rollforward",
-      "required_cash_rounding": "ceiling_to_fen",
-      "sales_admin_definition": "cash_nonlease_nonDA_functional_cost_rates",
-      "share_obligation_book_remaining": 0,
-      "share_obligation_book_remaining_basis": "remaining_2024_plan_SBC_schedule_not_recovered_zero_incremental_non_cash_amortization_NOT_zero_equity_claim",
-      "stock_allocation_rounding": "entity_to_fen_then_rest_exact_residual",
-      "tax_initial_queue": "normalized_2026_Q3_accrual_due_2026_12_31",
-      "terminal_anchor": "latest_annual_resource_budget_and_period_end_operating_stock",
-      "transaction_rounding": "half_even_to_fen",
-      "valuation_periodicity": "monthly_periodic_continuation_with_calendar_tax_queue_and_annual_growth"
+    "working_capital_funding_q3": [
+      638.64716908,
+      201.46120381,
+      555.22995167,
+      522.70589358
+    ],
+    "old_withholding_tax": 75.68906041
+  },
+  "budget": {
+    "segment_revenue_2026": [
+      3250,
+      630,
+      1300,
+      120
+    ],
+    "cash_reserve": 650,
+    "external_charging_equity": 0.185,
+    "da_rate": 0.022,
+    "base_distributions": [
+      0.45,
+      0.5,
+      0.58,
+      0.64,
+      0.7
+    ],
+    "notes": "期初为Q3现金等价物加交易金融资产，更新已披露的回购和归属现金，留6.50亿元作为经营和资金可达性缓冲；关税款不重复加入。流动和长端预收云服务属于履约资金，纳入营运资本，租赁现金成本在经营费用中承担。股份用估计流通股加2026已授予2250万和2024计划剩余约185万；未来激励转让收入及回购资金配对假设从严不给正贡献。用外部18.5%模拟充电边际经济权利，归属按正利润保守扣除。转债基础按现金还本，折现率为人民币税前持有人要求回报，企业所得税已在经营利润中计入。 母公司以2026半年报第93–102页母现金、理财、利润和9月分红及期后回购调整预算起点，估计可用现金4.30亿元及累计可分利润3.20亿元。现金留底2.00亿元包含尚未支付的旧递延税0.76亿元，属于集团6.50亿元总缓冲的一部分。未来母现金与利润按独立代理比例承接集团普通股现金与经营利润，法定盈余暂每期留10%。非母新增剩余现金到第五年按20%折损计入终值。",
+    "parent_cash_estimate": 430,
+    "parent_reserve": 200,
+    "parent_retained_profit": 320,
+    "statutory_reserve_rate": 0.1,
+    "parent_bond_accounting_y2": 35,
+    "terminal_nonparent_cash_haircut": 0.2,
+    "y2_cash_available_at_bond_maturity": 0.5,
+    "risk_free_reference": "12月4日财政部10年国债收益率约1.56%；对A股现金波动与流动性采用6个百分点风险溢价预算，剩余约3.0至4.4个百分点覆盖诊断生命周期、海外经营与母公司债务约束。"
+  },
+  "horizon_note": "四档均从同一现金和完全稀释股数出发，基准上下沿共享五笔普通股分配。结构受损和周期弱路径同步调整毛利、现金占用与融资预算，较乐观路径需要诊断软件留存改善及海外充电回款成熟。",
+  "return_model_note": "Y1—Y5为截至2027—2031年12月的年度代理期。基准同五笔税前现金分配，低高端分别使用12.0%和10.5%折现。终值由正常化归属盈利乘稳态倍数，加第五年末已扣息、偿债、资本开支及分配的剩余净现金。统一采用约6.89亿股激励完全稀释、可转债现金偿债口径；全转另作互斥压力测试。 派息以母实际可分利润和现金为预算约束，2028年未承诺的母公司周转融资按短缺量入模。",
+  "scenarios": {
+    "structural_bear": {
+      "growth": [
+        [
+          -0.02,
+          0.02,
+          -0.02,
+          0.0
+        ],
+        [
+          -0.03,
+          -0.02,
+          0.0,
+          0.0
+        ],
+        [
+          -0.01,
+          0.0,
+          0.01,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.02,
+          0.0
+        ],
+        [
+          0.01,
+          0.01,
+          0.02,
+          0.0
+        ]
+      ],
+      "gross_margins": [
+        [
+          0.5,
+          0.92,
+          0.35,
+          0.32
+        ],
+        [
+          0.49,
+          0.91,
+          0.33,
+          0.31
+        ],
+        [
+          0.485,
+          0.9,
+          0.33,
+          0.3
+        ],
+        [
+          0.48,
+          0.9,
+          0.33,
+          0.3
+        ],
+        [
+          0.48,
+          0.9,
+          0.33,
+          0.3
+        ]
+      ],
+      "expense_rates": [
+        0.394,
+        0.388,
+        0.378,
+        0.372,
+        0.367
+      ],
+      "risk_rates": [
+        0.015,
+        0.015,
+        0.014,
+        0.014,
+        0.014
+      ],
+      "tax_rate": 0.24,
+      "charging_net_margins": [
+        -0.04,
+        -0.05,
+        -0.035,
+        -0.02,
+        -0.01
+      ],
+      "capex_rates": [
+        0.035,
+        0.029,
+        0.027,
+        0.026,
+        0.025
+      ],
+      "nwc_rates": [
+        0.248,
+        0.262,
+        0.262,
+        0.257,
+        0.251
+      ],
+      "discount": 0.145,
+      "terminal_pe": 8.5,
+      "bridge_rate": 0.076,
+      "bridge_limit": 1400,
+      "transition_growth_start": 0.01,
+      "steady_growth": 0.01,
+      "steady_net_capex_rate": 0.004,
+      "distributions": [
+        0.05,
+        0.0,
+        0.05,
+        0.08,
+        0.12
+      ],
+      "parent_cash_capture": 0.55,
+      "parent_income_capture": 0.55
     },
-    "revision": 3,
-    "schema": "autel-new-reconstruction-tax-bridge-r3",
-    "source_fact_file": "PUBLIC-SOURCE-INDEX.md",
-    "source_map": "PUBLIC-SOURCE-INDEX.md",
-    "symbol": "CN:688208",
-    "task_id": "public-CN688208-2026Q3",
-    "tax_bridge": {
-      "budget_role": "conditional_base_not_adopted",
-      "corporate_tax_already_in_pack": true,
-      "enabled": true,
-      "financial_yield_tax_policy": "foreign_yield_after_normal_tax_also_separate_incremental_accrual_no_reserve_interest",
-      "foreign_initial_cash": "536129893.81",
-      "foreign_old_profit_pool": "504593736.06",
-      "foreign_remaining_requirement_fraction": "1",
-      "foreign_requirement_policy": "all_original_group_operating_requirement_after_preserved_mother_and_entity_requirements",
-      "foreign_rest_fraction": "0.50",
-      "identity": "EXPLICIT_GEOGRAPHY_INCREMENTAL_TAX_NO_CACHED_CORPORATE_TAX_RECLASSIFICATION",
-      "incremental_repatriation_tax_rate": "0.05",
-      "incremental_tax_already_in_pack": false,
-      "initial_foreign_new_RE": "0",
-      "initial_new_tax": "0",
-      "initial_position_source": "H1_total_foreign_cash_as_explicit_non_NCI_Q3_foreign_rest_proxy_not_disclosed_entity_split",
-      "legacy_60pct_rest_flow_enabled": false,
-      "legacy_events": {},
-      "mother_operating_buffer_fraction": "0.60",
-      "nci_entity_geography_policy": "conditional_domestic_Daotong_Hechuang_entity_proxy_offshore_energy_allocated_to_rest_not_proven_actual_legal_entity_split",
-      "new_profit_policy": "positive_new_normal_corporate_tax_after_profit_full_incremental_tax_accrual_no_loss_refund",
-      "new_profit_upstream_fraction": "0.25",
-      "old_parent_RE_unrecognized_hold": "75689060.41",
-      "old_payment_policy": "no_company_payment_date_full_cash_and_unrecognized_RE_hold_until_event",
-      "old_tax_initial": "75689060.41",
-      "other_cash_policy": "unlocated_no_upstream_no_support",
-      "upstream_policy": "quarter_end_pay_25pct_of_cumulative_positive_new_profit_target_once_with_unpaid_arrears_FIFO_tax_batches_cash_and_net_RE_capped"
+    "cyclical_bear": {
+      "growth": [
+        [
+          0.02,
+          0.07,
+          0.03,
+          0.03
+        ],
+        [
+          0.045,
+          0.085,
+          0.08,
+          0.03
+        ],
+        [
+          0.055,
+          0.105,
+          0.11,
+          0.035
+        ],
+        [
+          0.06,
+          0.1,
+          0.1,
+          0.035
+        ],
+        [
+          0.055,
+          0.09,
+          0.085,
+          0.03
+        ]
+      ],
+      "gross_margins": [
+        [
+          0.515,
+          0.95,
+          0.365,
+          0.35
+        ],
+        [
+          0.518,
+          0.95,
+          0.375,
+          0.35
+        ],
+        [
+          0.526,
+          0.95,
+          0.39,
+          0.36
+        ],
+        [
+          0.53,
+          0.95,
+          0.4,
+          0.36
+        ],
+        [
+          0.533,
+          0.95,
+          0.4,
+          0.37
+        ]
+      ],
+      "expense_rates": [
+        0.387,
+        0.377,
+        0.37,
+        0.365,
+        0.36
+      ],
+      "risk_rates": [
+        0.011,
+        0.01,
+        0.009,
+        0.008,
+        0.008
+      ],
+      "tax_rate": 0.22,
+      "charging_net_margins": [
+        0.01,
+        0.03,
+        0.05,
+        0.055,
+        0.065
+      ],
+      "capex_rates": [
+        0.034,
+        0.034,
+        0.037,
+        0.037,
+        0.036
+      ],
+      "nwc_rates": [
+        0.242,
+        0.245,
+        0.241,
+        0.235,
+        0.23
+      ],
+      "discount": 0.132,
+      "terminal_pe": 11.5,
+      "bridge_rate": 0.066,
+      "bridge_limit": 1400,
+      "transition_growth_start": 0.06,
+      "steady_growth": 0.025,
+      "steady_net_capex_rate": 0.009,
+      "distributions": [
+        0.19,
+        0.19,
+        0.3,
+        0.37,
+        0.43
+      ],
+      "parent_cash_capture": 0.62,
+      "parent_income_capture": 0.6
     },
-    "unit": "RMB_yuan_and_shares",
-    "y5": "2031-10-31"
+    "base_low": {
+      "growth": [
+        [
+          0.073,
+          0.13,
+          0.14,
+          0.05
+        ],
+        [
+          0.07,
+          0.125,
+          0.135,
+          0.05
+        ],
+        [
+          0.06,
+          0.12,
+          0.12,
+          0.05
+        ],
+        [
+          0.055,
+          0.11,
+          0.105,
+          0.045
+        ],
+        [
+          0.05,
+          0.1,
+          0.1,
+          0.04
+        ]
+      ],
+      "gross_margins": [
+        [
+          0.535,
+          0.96,
+          0.402,
+          0.39
+        ],
+        [
+          0.537,
+          0.96,
+          0.411,
+          0.39
+        ],
+        [
+          0.54,
+          0.96,
+          0.417,
+          0.4
+        ],
+        [
+          0.542,
+          0.96,
+          0.422,
+          0.4
+        ],
+        [
+          0.544,
+          0.96,
+          0.425,
+          0.4
+        ]
+      ],
+      "expense_rates": [
+        0.369,
+        0.364,
+        0.359,
+        0.355,
+        0.352
+      ],
+      "risk_rates": [
+        0.008,
+        0.007,
+        0.007,
+        0.006,
+        0.006
+      ],
+      "tax_rate": 0.205,
+      "charging_net_margins": [
+        0.05,
+        0.06,
+        0.07,
+        0.08,
+        0.085
+      ],
+      "capex_rates": [
+        0.04,
+        0.04,
+        0.038,
+        0.037,
+        0.036
+      ],
+      "nwc_rates": [
+        0.231,
+        0.23,
+        0.228,
+        0.225,
+        0.223
+      ],
+      "discount": 0.12,
+      "terminal_pe": 13.0,
+      "bridge_rate": 0.055,
+      "bridge_limit": 1400,
+      "transition_growth_start": 0.075,
+      "steady_growth": 0.033,
+      "steady_net_capex_rate": 0.011,
+      "parent_cash_capture": 0.68,
+      "parent_income_capture": 0.64
+    },
+    "base_high": {
+      "growth": [
+        [
+          0.092,
+          0.16,
+          0.19,
+          0.07
+        ],
+        [
+          0.087,
+          0.155,
+          0.17,
+          0.07
+        ],
+        [
+          0.077,
+          0.142,
+          0.15,
+          0.065
+        ],
+        [
+          0.065,
+          0.13,
+          0.13,
+          0.06
+        ],
+        [
+          0.06,
+          0.12,
+          0.115,
+          0.055
+        ]
+      ],
+      "gross_margins": [
+        [
+          0.547,
+          0.97,
+          0.424,
+          0.41
+        ],
+        [
+          0.549,
+          0.97,
+          0.431,
+          0.42
+        ],
+        [
+          0.55,
+          0.97,
+          0.437,
+          0.42
+        ],
+        [
+          0.552,
+          0.97,
+          0.44,
+          0.43
+        ],
+        [
+          0.554,
+          0.97,
+          0.443,
+          0.43
+        ]
+      ],
+      "expense_rates": [
+        0.366,
+        0.358,
+        0.352,
+        0.348,
+        0.345
+      ],
+      "risk_rates": [
+        0.006,
+        0.006,
+        0.005,
+        0.005,
+        0.005
+      ],
+      "tax_rate": 0.195,
+      "charging_net_margins": [
+        0.06,
+        0.075,
+        0.085,
+        0.095,
+        0.1
+      ],
+      "capex_rates": [
+        0.044,
+        0.043,
+        0.041,
+        0.04,
+        0.038
+      ],
+      "nwc_rates": [
+        0.224,
+        0.223,
+        0.22,
+        0.218,
+        0.215
+      ],
+      "discount": 0.105,
+      "terminal_pe": 15.5,
+      "bridge_rate": 0.05,
+      "bridge_limit": 1400,
+      "transition_growth_start": 0.085,
+      "steady_growth": 0.038,
+      "steady_net_capex_rate": 0.013,
+      "parent_cash_capture": 0.73,
+      "parent_income_capture": 0.69
+    },
+    "bull": {
+      "growth": [
+        [
+          0.12,
+          0.205,
+          0.25,
+          0.07
+        ],
+        [
+          0.11,
+          0.205,
+          0.23,
+          0.07
+        ],
+        [
+          0.1,
+          0.18,
+          0.2,
+          0.07
+        ],
+        [
+          0.09,
+          0.165,
+          0.17,
+          0.07
+        ],
+        [
+          0.08,
+          0.15,
+          0.15,
+          0.07
+        ]
+      ],
+      "gross_margins": [
+        [
+          0.555,
+          0.97,
+          0.436,
+          0.43
+        ],
+        [
+          0.558,
+          0.97,
+          0.449,
+          0.44
+        ],
+        [
+          0.561,
+          0.97,
+          0.454,
+          0.44
+        ],
+        [
+          0.565,
+          0.97,
+          0.458,
+          0.45
+        ],
+        [
+          0.57,
+          0.97,
+          0.46,
+          0.45
+        ]
+      ],
+      "expense_rates": [
+        0.362,
+        0.355,
+        0.35,
+        0.344,
+        0.34
+      ],
+      "risk_rates": [
+        0.005,
+        0.005,
+        0.0045,
+        0.0045,
+        0.004
+      ],
+      "tax_rate": 0.19,
+      "charging_net_margins": [
+        0.08,
+        0.095,
+        0.11,
+        0.12,
+        0.125
+      ],
+      "capex_rates": [
+        0.053,
+        0.05,
+        0.048,
+        0.046,
+        0.043
+      ],
+      "nwc_rates": [
+        0.225,
+        0.225,
+        0.222,
+        0.217,
+        0.212
+      ],
+      "discount": 0.1,
+      "terminal_pe": 17.5,
+      "bridge_rate": 0.047,
+      "bridge_limit": 1400,
+      "transition_growth_start": 0.103,
+      "steady_growth": 0.04,
+      "steady_net_capex_rate": 0.014,
+      "distributions": [
+        0.48,
+        0.58,
+        0.75,
+        0.91,
+        1.03
+      ],
+      "parent_cash_capture": 0.75,
+      "parent_income_capture": 0.71
+    }
   }
 }

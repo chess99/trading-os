@@ -1,32 +1,624 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:603871",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-28T11:00:00+00:00",
+  "information_cutoff": "2026-12-06T23:59:59+08:00",
   "value_range": {
-    "low": 5.79,
-    "high": 7.4,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 4.62,
+    "high": 5.7
   },
-  "valuation_note": "方法一分部经营→同主体税/投入→母子法律现金桥为核心，低高经营假设形成5.79—7.40元，基准6.56元。独立经济输入的经营资本回报辅助法4.58—5.66元，基准5.10元，约22%差异不平均，反映成熟资本回报26%与核心35.7%的实质分歧。未读取证券行情。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-28T11:00:00+00:00",
+    "model_as_of": "2026-12-06T23:59:59+08:00",
     "base_case_distributions_per_share": [
-      0.4,
-      0.4,
-      0.43,
+      0.39,
+      0.38,
+      0.37,
       0.46,
-      0.5
+      0.49
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 7.75,
-        "high": 9.51
+        "low": 5.722,
+        "high": 7.2347
       }
     }
   },
-  "return_model_note": "未来连续五个十二个月，已付2026-10-23中期分红不在其中；以同一基准Y5全部资产、债权、现金、储备及剩余合同状态冻结后再估低高终值。13.68008658亿完全稀释已发行股含未注销库存股，不计回购为持有人收入；无三年终值。贷款和优先按条件预算清偿，续作拒绝另列退出，未付债权保留。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 0.69,
+    "cyclical_bear": 3.61,
+    "base_low": 4.62,
+    "base_high": 5.7,
+    "bull": 8.43,
+    "horizon_note": "各档按同一完全稀释普通股口径、实缴资本和现金归属滚至第五年。周期弱恢复部分货流；结构情景永久压低贸易价差及卡萨利用率；乐观入账的迪洛洛收费同时扣足嘉友出资。"
+  },
+  "return_model_note": "未来五个十二个月采用同一基准母公司可分配利润、现金及上划预算，2026年10月已付中期红利在期初现金中扣除。第五年末由有限期道路收费、持续运贸现金、投资和剩余普通股现金独立估值。完全稀释采用13.68亿股，库存股及已过户员工持股均含在分母，净注销取零。",
+  "paths": {
+    "structural_bear": {
+      "current_value_per_share": 0.6917834,
+      "discount_rate": 0.155,
+      "distributions_per_share": [
+        0.08,
+        0.0,
+        0.0,
+        0.03,
+        0.05
+      ],
+      "terminal_value_per_share": 1.19491621,
+      "terminal_present_value_share": 0.84034456,
+      "terminal_components_hundred_million_cny": {
+        "trade": 5.6516129,
+        "asia": 6.23225806,
+        "africa_logistics": 0.73695,
+        "kasa": 2.74958276,
+        "sakania": 0.58995127,
+        "mokambo": 0.19024458,
+        "dilolo": 0.0,
+        "affiliate": 0.37056951,
+        "rail": 0.15359654,
+        "working_cash_surplus": 1.239932,
+        "senior_claims": -1.56814046
+      },
+      "y5_state": {
+        "parent_cash": 2.01985148,
+        "domestic_sub_cash": 5.42008052,
+        "offshore_cash": 5.0,
+        "parent_profit_capacity": 6.45682179,
+        "debt": 1.56814046,
+        "preferred": 0.0,
+        "offshore_lock": 5.0
+      },
+      "ordinary_accounting_profit_path_hundred_million_cny": [
+        4.62503609,
+        3.73222494,
+        3.37939904,
+        3.33579334,
+        3.41515794
+      ],
+      "growth_and_investment_hundred_million_cny": 13.08,
+      "offshore_funding_hundred_million_cny": 5.7600041,
+      "net_offshore_upstream_hundred_million_cny": 0.0,
+      "ending_solo_distributable_profit_budget_hundred_million_cny": 6.45682179
+    },
+    "cyclical_bear": {
+      "current_value_per_share": 3.61489242,
+      "discount_rate": 0.135,
+      "distributions_per_share": [
+        0.26,
+        0.13,
+        0.27,
+        0.39,
+        0.43
+      ],
+      "terminal_value_per_share": 4.96683989,
+      "terminal_present_value_share": 0.72946671,
+      "terminal_components_hundred_million_cny": {
+        "trade": 27.70672087,
+        "asia": 22.10067692,
+        "africa_logistics": 2.8401261,
+        "kasa": 7.35794226,
+        "sakania": 1.76994946,
+        "mokambo": 0.94032302,
+        "dilolo": 0.0,
+        "affiliate": 0.96925571,
+        "rail": 0.47541187,
+        "working_cash_surplus": 4.05453394,
+        "senior_claims": -0.26814046
+      },
+      "y5_state": {
+        "parent_cash": 2.35085342,
+        "domestic_sub_cash": 7.30368052,
+        "offshore_cash": 3.9,
+        "parent_profit_capacity": 3.70437576,
+        "debt": 0.26814046,
+        "preferred": 0.0,
+        "offshore_lock": 3.9
+      },
+      "ordinary_accounting_profit_path_hundred_million_cny": [
+        6.05302682,
+        7.21964952,
+        8.97591597,
+        10.09033687,
+        10.67250777
+      ],
+      "growth_and_investment_hundred_million_cny": 16.14,
+      "offshore_funding_hundred_million_cny": 3.2097015,
+      "net_offshore_upstream_hundred_million_cny": 1.30851168,
+      "ending_solo_distributable_profit_budget_hundred_million_cny": 3.70437576
+    },
+    "base_low": {
+      "current_value_per_share": 4.62332183,
+      "discount_rate": 0.126,
+      "distributions_per_share": [
+        0.39,
+        0.38,
+        0.37,
+        0.46,
+        0.49
+      ],
+      "terminal_value_per_share": 5.72196865,
+      "terminal_present_value_share": 0.68375324,
+      "terminal_components_hundred_million_cny": {
+        "trade": 31.32691588,
+        "asia": 24.168,
+        "africa_logistics": 3.64665263,
+        "kasa": 8.27976953,
+        "sakania": 2.22176115,
+        "mokambo": 1.34220948,
+        "dilolo": 0.0,
+        "affiliate": 1.2436084,
+        "rail": 0.74994231,
+        "working_cash_surplus": 5.51630761,
+        "senior_claims": -0.21814046
+      },
+      "y5_state": {
+        "parent_cash": 2.88770709,
+        "domestic_sub_cash": 7.62860052,
+        "offshore_cash": 3.5,
+        "parent_profit_capacity": 1.87668542,
+        "debt": 0.21814046,
+        "preferred": 0.0,
+        "offshore_lock": 3.5
+      },
+      "ordinary_accounting_profit_path_hundred_million_cny": [
+        9.4817305,
+        9.8805639,
+        10.42465425,
+        10.86539175,
+        11.23398385
+      ],
+      "growth_and_investment_hundred_million_cny": 17.27,
+      "offshore_funding_hundred_million_cny": 1.87672665,
+      "net_offshore_upstream_hundred_million_cny": 2.10022419,
+      "ending_solo_distributable_profit_budget_hundred_million_cny": 1.87668542
+    },
+    "base_high": {
+      "current_value_per_share": 5.70234403,
+      "discount_rate": 0.115,
+      "distributions_per_share": [
+        0.39,
+        0.38,
+        0.37,
+        0.46,
+        0.49
+      ],
+      "terminal_value_per_share": 7.23471882,
+      "terminal_present_value_share": 0.73619676,
+      "terminal_components_hundred_million_cny": {
+        "trade": 41.34914265,
+        "asia": 30.51450909,
+        "africa_logistics": 4.53211404,
+        "kasa": 10.3497571,
+        "sakania": 2.57988855,
+        "mokambo": 1.56468317,
+        "dilolo": 0.0,
+        "affiliate": 1.59731479,
+        "rail": 1.1860033,
+        "working_cash_surplus": 5.51630761,
+        "senior_claims": -0.21814046
+      },
+      "y5_state": {
+        "parent_cash": 2.88770709,
+        "domestic_sub_cash": 7.62860052,
+        "offshore_cash": 3.5,
+        "parent_profit_capacity": 1.87668542,
+        "debt": 0.21814046,
+        "preferred": 0.0,
+        "offshore_lock": 3.5
+      },
+      "ordinary_accounting_profit_path_hundred_million_cny": [
+        9.4817305,
+        9.8805639,
+        10.42465425,
+        10.86539175,
+        11.23398385
+      ],
+      "growth_and_investment_hundred_million_cny": 17.27,
+      "offshore_funding_hundred_million_cny": 1.87672665,
+      "net_offshore_upstream_hundred_million_cny": 2.10022419,
+      "ending_solo_distributable_profit_budget_hundred_million_cny": 1.87668542
+    },
+    "bull": {
+      "current_value_per_share": 8.42589066,
+      "discount_rate": 0.103,
+      "distributions_per_share": [
+        0.44,
+        0.16,
+        0.17,
+        0.4,
+        0.59
+      ],
+      "terminal_value_per_share": 11.65204729,
+      "terminal_present_value_share": 0.84704963,
+      "terminal_components_hundred_million_cny": {
+        "trade": 61.30183842,
+        "asia": 50.47296,
+        "africa_logistics": 8.02587792,
+        "kasa": 13.62408455,
+        "sakania": 3.87674051,
+        "mokambo": 2.7900525,
+        "dilolo": 5.22616835,
+        "affiliate": 2.15367487,
+        "rail": 2.14865844,
+        "working_cash_surplus": 9.85910069,
+        "senior_claims": -0.07814046
+      },
+      "y5_state": {
+        "parent_cash": 2.55958017,
+        "domestic_sub_cash": 12.29952052,
+        "offshore_cash": 3.3,
+        "parent_profit_capacity": 10.02235003,
+        "debt": 0.07814046,
+        "preferred": 0.0,
+        "offshore_lock": 3.3
+      },
+      "ordinary_accounting_profit_path_hundred_million_cny": [
+        11.45298311,
+        12.50400821,
+        13.56003736,
+        14.70321311,
+        16.04726611
+      ],
+      "growth_and_investment_hundred_million_cny": 32.27,
+      "offshore_funding_hundred_million_cny": 10.80398885,
+      "net_offshore_upstream_hundred_million_cny": 1.53648809,
+      "ending_solo_distributable_profit_budget_hundred_million_cny": 10.02235003
+    }
+  },
+  "base_years": [
+    {
+      "distribution_per_share": 0.39,
+      "ordinary_profit": 9.4817305,
+      "parent_cash": 2.99310433,
+      "domestic_sub_cash": 9.21480052,
+      "offshore_cash": 4.4838674,
+      "parent_profit_capacity": 0.79910367,
+      "domestic_upstream": 5.0,
+      "offshore_upstream_net": 0.704,
+      "overseas_funding": 0,
+      "domestic_operating_cash_after_reinvestment": 3.2123,
+      "offshore_operating_cash_after_reinvestment": -2.1816326,
+      "debt_paid": 0.85,
+      "preferred_paid": 0,
+      "interest_and_preferred_coupons": 0.2301619,
+      "segments": {
+        "trade": {
+          "net_profit": 4.2159,
+          "maintenance": 0.47,
+          "cash_before_growth": 4.1219,
+          "growth_cash": 0.1
+        },
+        "asia": {
+          "net_profit": 2.4464,
+          "maintenance": 1.166,
+          "cash_before_growth": 2.2704,
+          "growth_cash": 0.27
+        },
+        "africa_logistics": {
+          "net_profit": 0.4961552,
+          "maintenance": 0.35496,
+          "cash_before_growth": 0.4369952,
+          "growth_cash": 0.3
+        },
+        "kasa": {
+          "net_profit": 1.98288,
+          "maintenance": 0.7286625,
+          "cash_before_growth": 1.856655,
+          "growth_cash": 0.38
+        },
+        "sakania": {
+          "net_profit": 0.165564,
+          "maintenance": 0.09936,
+          "cash_before_growth": 0.150444,
+          "growth_cash": 1.32
+        },
+        "mokambo": {
+          "net_profit": 0.0049932,
+          "maintenance": 0.00522,
+          "cash_before_growth": 0.0042732,
+          "growth_cash": 1.05
+        },
+        "dilolo": {
+          "net_profit": -0.0,
+          "maintenance": 0.0,
+          "cash_before_growth": 0.0,
+          "growth_cash": 0.2
+        }
+      }
+    },
+    {
+      "distribution_per_share": 0.38,
+      "ordinary_profit": 9.8805639,
+      "parent_cash": 1.50386074,
+      "domestic_sub_cash": 8.96016052,
+      "offshore_cash": 3.5,
+      "parent_profit_capacity": 0.92870506,
+      "domestic_upstream": 5.4,
+      "offshore_upstream_net": 0.0,
+      "overseas_funding": 1.4508488,
+      "domestic_operating_cash_after_reinvestment": 5.86536,
+      "offshore_operating_cash_after_reinvestment": -2.3502162,
+      "debt_paid": 0.85,
+      "preferred_paid": 0,
+      "interest_and_preferred_coupons": 0.1944619,
+      "segments": {
+        "trade": {
+          "net_profit": 4.08096,
+          "maintenance": 0.48,
+          "cash_before_growth": 3.98496,
+          "growth_cash": 0.1
+        },
+        "asia": {
+          "net_profit": 2.5944,
+          "maintenance": 1.219,
+          "cash_before_growth": 2.4104,
+          "growth_cash": 0.3
+        },
+        "africa_logistics": {
+          "net_profit": 0.5508153,
+          "maintenance": 0.38556,
+          "cash_before_growth": 0.4865553,
+          "growth_cash": 0.35
+        },
+        "kasa": {
+          "net_profit": 2.047752,
+          "maintenance": 0.75565,
+          "cash_before_growth": 1.916852,
+          "growth_cash": 0.35
+        },
+        "sakania": {
+          "net_profit": 0.3127977,
+          "maintenance": 0.171396,
+          "cash_before_growth": 0.2867157,
+          "growth_cash": 0.78
+        },
+        "mokambo": {
+          "net_profit": 0.0883008,
+          "maintenance": 0.06264,
+          "cash_before_growth": 0.0796608,
+          "growth_cash": 1.35
+        },
+        "dilolo": {
+          "net_profit": -0.0,
+          "maintenance": 0.0,
+          "cash_before_growth": 0.0,
+          "growth_cash": 0.16
+        }
+      }
+    },
+    {
+      "distribution_per_share": 0.37,
+      "ordinary_profit": 10.42465425,
+      "parent_cash": 1.57208895,
+      "domestic_sub_cash": 8.73844052,
+      "offshore_cash": 3.5,
+      "parent_profit_capacity": 1.46123732,
+      "domestic_upstream": 5.6,
+      "offshore_upstream_net": 0.0,
+      "overseas_funding": 0.42587785,
+      "domestic_operating_cash_after_reinvestment": 6.15828,
+      "offshore_operating_cash_after_reinvestment": -0.34137785,
+      "debt_paid": 0.75,
+      "preferred_paid": 0,
+      "interest_and_preferred_coupons": 0.1587619,
+      "segments": {
+        "trade": {
+          "net_profit": 4.05132,
+          "maintenance": 0.49,
+          "cash_before_growth": 3.95332,
+          "growth_cash": 0.1
+        },
+        "asia": {
+          "net_profit": 2.79936,
+          "maintenance": 1.2879,
+          "cash_before_growth": 2.60496,
+          "growth_cash": 0.33
+        },
+        "africa_logistics": {
+          "net_profit": 0.607614,
+          "maintenance": 0.42228,
+          "cash_before_growth": 0.537234,
+          "growth_cash": 0.39
+        },
+        "kasa": {
+          "net_profit": 2.107575,
+          "maintenance": 0.7826375,
+          "cash_before_growth": 1.972,
+          "growth_cash": 0.3
+        },
+        "sakania": {
+          "net_profit": 0.43253595,
+          "maintenance": 0.212382,
+          "cash_before_growth": 0.40021695,
+          "growth_cash": 0.2
+        },
+        "mokambo": {
+          "net_profit": 0.1850112,
+          "maintenance": 0.11484,
+          "cash_before_growth": 0.1691712,
+          "growth_cash": 0.48
+        },
+        "dilolo": {
+          "net_profit": -0.0,
+          "maintenance": 0.0,
+          "cash_before_growth": 0.0,
+          "growth_cash": 0.1
+        }
+      }
+    },
+    {
+      "distribution_per_share": 0.46,
+      "ordinary_profit": 10.86539175,
+      "parent_cash": 2.25772692,
+      "domestic_sub_cash": 8.27984052,
+      "offshore_cash": 3.5,
+      "parent_profit_capacity": 1.8090275,
+      "domestic_upstream": 5.9,
+      "offshore_upstream_net": 0.80123969,
+      "overseas_funding": 0,
+      "domestic_operating_cash_after_reinvestment": 6.2614,
+      "offshore_operating_cash_after_reinvestment": 0.99499965,
+      "debt_paid": 0.5,
+      "preferred_paid": 0,
+      "interest_and_preferred_coupons": 0.1272619,
+      "segments": {
+        "trade": {
+          "net_profit": 4.017,
+          "maintenance": 0.5,
+          "cash_before_growth": 3.917,
+          "growth_cash": 0.1
+        },
+        "asia": {
+          "net_profit": 2.9784,
+          "maintenance": 1.3515,
+          "cash_before_growth": 2.7744,
+          "growth_cash": 0.38
+        },
+        "africa_logistics": {
+          "net_profit": 0.6651675,
+          "maintenance": 0.459,
+          "cash_before_growth": 0.5886675,
+          "growth_cash": 0.4
+        },
+        "kasa": {
+          "net_profit": 2.1565962,
+          "maintenance": 0.8042275,
+          "cash_before_growth": 2.0172812,
+          "growth_cash": 0.28
+        },
+        "sakania": {
+          "net_profit": 0.50822235,
+          "maintenance": 0.237222,
+          "cash_before_growth": 0.47212335,
+          "growth_cash": 0.1
+        },
+        "mokambo": {
+          "net_profit": 0.2672676,
+          "maintenance": 0.147465,
+          "cash_before_growth": 0.2469276,
+          "growth_cash": 0.1
+        },
+        "dilolo": {
+          "net_profit": -0.0,
+          "maintenance": 0.0,
+          "cash_before_growth": 0.0,
+          "growth_cash": 0.05
+        }
+      }
+    },
+    {
+      "distribution_per_share": 0.49,
+      "ordinary_profit": 11.23398385,
+      "parent_cash": 2.88770709,
+      "domestic_sub_cash": 7.62860052,
+      "offshore_cash": 3.5,
+      "parent_profit_capacity": 1.87668542,
+      "domestic_upstream": 6.2,
+      "offshore_upstream_net": 0.5949845,
+      "overseas_funding": 0,
+      "domestic_operating_cash_after_reinvestment": 6.40876,
+      "offshore_operating_cash_after_reinvestment": 2.06061875,
+      "debt_paid": 0.3,
+      "preferred_paid": 1.3,
+      "interest_and_preferred_coupons": 0.1062619,
+      "segments": {
+        "trade": {
+          "net_profit": 4.05756,
+          "maintenance": 0.51,
+          "cash_before_growth": 3.95556,
+          "growth_cash": 0.1
+        },
+        "asia": {
+          "net_profit": 3.0952,
+          "maintenance": 1.4045,
+          "cash_before_growth": 2.8832,
+          "growth_cash": 0.4
+        },
+        "africa_logistics": {
+          "net_profit": 0.7183809,
+          "maintenance": 0.49572,
+          "cash_before_growth": 0.6357609,
+          "growth_cash": 0.42
+        },
+        "kasa": {
+          "net_profit": 2.186064,
+          "maintenance": 0.82042,
+          "cash_before_growth": 2.043944,
+          "growth_cash": 0.25
+        },
+        "sakania": {
+          "net_profit": 0.55348965,
+          "maintenance": 0.252126,
+          "cash_before_growth": 0.51512265,
+          "growth_cash": 0
+        },
+        "mokambo": {
+          "net_profit": 0.3295512,
+          "maintenance": 0.17226,
+          "cash_before_growth": 0.3057912,
+          "growth_cash": 0
+        },
+        "dilolo": {
+          "net_profit": -0.0,
+          "maintenance": 0.0,
+          "cash_before_growth": 0.0,
+          "growth_cash": 0
+        }
+      }
+    }
+  ],
+  "secondary_method": {
+    "current_value_per_share": 4.46839855,
+    "discount_rate": 0.125,
+    "distributions_per_share": [
+      0.39,
+      0.38,
+      0.37,
+      0.46,
+      0.49
+    ],
+    "terminal_value_per_share": 5.41065876,
+    "terminal_present_value_share": 0.67194794,
+    "terminal_components_hundred_million_cny": {
+      "trade": 26.46825397,
+      "asia": 22.72,
+      "africa_logistics": 3.97596774,
+      "kasa": 9.34048632,
+      "sakania": 1.86308208,
+      "mokambo": 1.352323,
+      "dilolo": 0.0,
+      "affiliates_and_rail": 3.0,
+      "working_cash_surplus": 5.51630761,
+      "senior_claims": -0.21814046
+    },
+    "y5_state": {
+      "parent_cash": 2.88770709,
+      "domestic_sub_cash": 7.62860052,
+      "offshore_cash": 3.5,
+      "parent_profit_capacity": 1.87668542,
+      "debt": 0.21814046,
+      "preferred": 0.0,
+      "offshore_lock": 3.5
+    },
+    "ordinary_accounting_profit_path_hundred_million_cny": [
+      9.4817305,
+      9.8805639,
+      10.42465425,
+      10.86539175,
+      11.23398385
+    ],
+    "growth_and_investment_hundred_million_cny": 17.27,
+    "offshore_funding_hundred_million_cny": 1.87672665,
+    "net_offshore_upstream_hundred_million_cny": 2.10022419,
+    "ending_solo_distributable_profit_budget_hundred_million_cny": 1.87668542
+  },
+  "sensitivity_delta_per_share_vs_base_low": {
+    "normalized_trade_margin_add_one_point": 0.13540138,
+    "offshore_access_drop_15_points": -0.11997523,
+    "dilolo_initial_cash_without_sales": -0.27703512
+  },
+  "amount_unit": "CNY 亿元（100,000,000元），每股另注明"
 }

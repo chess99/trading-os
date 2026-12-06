@@ -1,15 +1,658 @@
 {
   "symbol": "CN:002714",
-  "information_cutoff": "2026-11-03T08:01:12+00:00",
-  "valuation_note": "主unit法低/基准/高原始值12.747441507895747/16.26887422024666/20.21113622533605元，核心展示12.7—20.2；capital辅助12.638420050968715元，不平均。信息版本为2026-11-03，实际预算/现金PV锚为2026-10-29T20:00:00+00:00，未做五天滚值。A0为展示条件，A1O/A2O完整保留；均为其他应付息、a_D=0、F0、wC=1的有限研究条件，不是实际分类或授信事实。主首年新增净融资0，辅助1.1663067064032635十亿元、集团现金12触底、母5高于3；原累计融资额度12及剩余61.7滚续均有成本且无银行承诺。主辅旧经营缓存复用后完整资本链更新；未桥接诊断明确历史。未使用证券行情。",
-  "return_model_note": "主unit A0前五年D为[0.000000,1.054140,1.647094,1.264783,0.736213]元；Y5展示20.09—22.50元，原值20.091613411651217/22.496388979647055来自同一新主base第6—240年现金按11%/10%折至Y5，非辅助尾值或当前区间复制。Nov3为模型信息版本，实际预算/现金PV锚仍Oct29，年度指数和付款预算不随metadata滚动。股数5.701357721十亿，库存不参与分配、公开市场回购不作持有人收现。母H1/集团9月错期代理，A0展示但A1O/A2O均属未识别实际分类下的研究条件；a_D=0、F0、wC=1，未确认替代融资或银行承诺。母RE先弥亏后法储，子股利到账与内部本金分开，H不造子利润；主完整Y5状态同源，非逐家法律认证。",
-  "financial_inputs": {
-    "display_condition": "A0",
-    "horizon": 240,
-    "rates": {
-      "core_low": 0.11,
-      "base": 0.105,
-      "core_high": 0.1
+  "report_period": "2026-Q3",
+  "cutoff": "2026-12-06T23:01:07+08:00",
+  "unit": "财务为人民币亿元，股数为股，商品猪销量为百万头，价格和成本为元/公斤，派息为元/股。",
+  "source_refs": {
+    "9月H股库存股": "https://static.cninfo.com.cn/finalpage/2026-10-09/1225596909.PDF",
+    "财务报表及更正": "https://static.cninfo.com.cn/finalpage/2026-12-04/1225706704.PDF",
+    "H1表42–45、51–55、131–143及152–153页": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485220.PDF",
+    "2025年报，14–15页经营数据及合并现金流量表": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225042507.PDF",
+    "10月完全成本，11月25日互动易回答转载": "https://finance.sina.com.cn/stock/bxjj/2026-11-25/doc-inizxtsh8617116.shtml",
+    "三季报交流，2–4页": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225646043.PDF",
+    "10月销售1页": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-11-06/8b145534-1598-4df1-b586-79a209955219.PDF",
+    "三季度转股1、5–6页": "https://static.cninfo.com.cn/finalpage/2026-10-10/1225599471.PDF",
+    "转债到期条款": "https://static.cninfo.com.cn/finalpage/2021-08-12/1210726900.PDF",
+    "11月A/H股本": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-12-02/2f40c07c-8bf3-4abf-a30a-51c776e38f9d.PDF",
+    "12月4日H股库存股": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-12-05/45e6c945-c870-452e-ad7b-6589537ddbac.PDF",
+    "11月SCP兑付": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-11-03/e95c661e-b99d-49d8-beef-9636ccaed61d.PDF"
+  },
+  "reported_equity_bridge": {
+    "cash_equivalents": 200.7045877616,
+    "monetary_assets": 228.8830819139,
+    "financial_assets_book": 22.4522097172,
+    "funded_debt": {
+      "short_term_loans": 499.5217831016,
+      "current_portion": 207.4593668626,
+      "long_term_loans": 36.3235281264,
+      "noncurrent_bonds": 19.9677500002,
+      "noncurrent_leases": 19.5844563775,
+      "noncurrent_payables": 1.9453631599,
+      "estimated_short_notes": 19.0
+    },
+    "november_scp_principal": 3.0,
+    "november_scp_principal_and_interest": 3.0414986301,
+    "convertible_face": 95.429472,
+    "convert_maturity_factor": 1.07,
+    "conversion_price": 43.32,
+    "h1_parent_undistributed_profit": 99.3534560896,
+    "q3_h_inventory_shares": 2051900,
+    "nov_a_issued": 5462773048,
+    "h_issued": 310223100,
+    "a_repurchase_shares": 69586523,
+    "dec_h_inventory_shares": 3828100,
+    "parent_equity": 775.1789205519,
+    "convertible_equity_component": 10.1713369505,
+    "nci": 0.1614876767
+  },
+  "operating_reference": {
+    "h1_2026_operating_cash": -22.236683827,
+    "through_q3_2026_operating_cash": 29.832920692,
+    "h1_2026_cash_paid_for_long_lived_assets": 65.209665154,
+    "through_q3_2026_cash_paid_for_long_lived_assets": 87.18405889,
+    "q3_company_saleable_hogs_m": 20.114,
+    "sep_company_fully_loaded_cost_ceiling_per_kg": 11.5,
+    "oct_company_fully_loaded_cost_per_kg": 11.4,
+    "reported_company_cash_cost_per_kg": 10.0,
+    "sep_company_sow_herd_m": 2.974,
+    "oct_company_selling_price_per_kg": 9.64,
+    "through_q3_processing_hogs_m": 25.83
+  },
+  "funding_assumptions": {
+    "eligible_financial_assets": 18.0,
+    "post_q3_h_buyback_cash": 0.62,
+    "q4_other_outflow_budget": 32,
+    "awards_reissue_allowance": 10000000,
+    "parent_available_profit_budget": 85,
+    "profit_upstream_rate": 0.3,
+    "finance_embedded_per_kg": 0.22,
+    "depreciation_fraction_of_cost": 0.13,
+    "cash_tax_on_positive_ebit": 0.035,
+    "other_senior_claims": {
+      "restricted_share_purchase_allowance": 7.0,
+      "minority_interests": 0.16
     }
-  }
+  },
+  "model_notes": {
+    "cutoff_basis": "财报基准日9月30日，已知SCP兑付与H股回购桥至截止日并预留Q4其余净现金流出，年末股东现金从2027年开始。",
+    "debt": "其他流动负债23.95亿元中按19亿元短票预留，Q3附注缺口承接H1类别，不另假设可提用公告授信。债务滚续按各情景单设，债务利息随存量和桥接资金计提，牧原转债末息含在107%兑付金额。",
+    "cost": "9月完全成本略低于11.5元、折旧约占13%，费用中约0.22元/公斤的估计利息先还原，集团现金融资成本按各年债务支付。税按免税生猪和应税屠宰混合保守估计。",
+    "minority": "少数股权账面已低于1亿元，以账面近似。库存股会计金额含限制性股票回购义务，以单独保守预算进入权益桥，防止股数权利与库存股账面金额重复扣减。",
+    "replacement": "每年可持续出栏产能采用1500元/头估算重置成本，结合2025在用资产、上半年折旧、公开存货和应付估计，加屠宰及其他固定资本180亿元和净营运资本215亿元。正常化税后回报取12.5%—15.5%，以2024和2025年有利年份财务、2023和2026逆风表现及维持更新预算约束，并按重置资本扣增量投入。"
+  },
+  "structural_recovery": {
+    "stress": {
+      "assets": {
+        "inventory": [
+          358.09,
+          0.61
+        ],
+        "other_current_operating_assets": [
+          39.35,
+          0.55
+        ],
+        "fixed_assets_and_construction": [
+          965.76,
+          0.43
+        ],
+        "productive_livestock": [
+          73.1,
+          0.48
+        ],
+        "other_long_assets": [
+          24.7,
+          0.5
+        ],
+        "previously_restricted_deposits": [
+          28.18,
+          0.5
+        ]
+      },
+      "operating_liabilities": 140,
+      "restructuring_cost": 15
+    },
+    "higher_asset_recovery": {
+      "assets": {
+        "inventory": [
+          358.09,
+          0.75
+        ],
+        "other_current_operating_assets": [
+          39.35,
+          0.65
+        ],
+        "fixed_assets_and_construction": [
+          965.76,
+          0.65
+        ],
+        "productive_livestock": [
+          73.1,
+          0.7
+        ],
+        "other_long_assets": [
+          24.7,
+          0.6
+        ],
+        "previously_restricted_deposits": [
+          28.18,
+          0.7
+        ]
+      },
+      "operating_liabilities": 140,
+      "restructuring_cost": 10
+    }
+  },
+  "common_base_dividend_budget": [
+    0,
+    6,
+    17,
+    25,
+    34
+  ],
+  "replacement_check": {
+    "replacement_rmb_per_head_capacity": 1500,
+    "processing_and_other_fixed_capital": 180,
+    "net_working_capital": 215,
+    "capital_charge": 0.102,
+    "growth": 0.01,
+    "normalized_return": {
+      "base_low": 0.125,
+      "base_high": 0.155
+    }
+  },
+  "paths": {
+    "structural_bear": {
+      "years": [
+        {
+          "heads_m": 73,
+          "kg_per_head": 125,
+          "price": 10.7,
+          "fully_loaded_cost": 12.05,
+          "processing_ebit": 1,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 125,
+          "growth_capex": 4,
+          "working_capital_increase": 7
+        },
+        {
+          "heads_m": 71,
+          "kg_per_head": 125,
+          "price": 11.55,
+          "fully_loaded_cost": 12.0,
+          "processing_ebit": 0,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 129,
+          "growth_capex": 3,
+          "working_capital_increase": 3
+        },
+        {
+          "heads_m": 70,
+          "kg_per_head": 125,
+          "price": 12.0,
+          "fully_loaded_cost": 11.9,
+          "processing_ebit": 0,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 135,
+          "growth_capex": 3,
+          "working_capital_increase": 1
+        },
+        {
+          "heads_m": 70,
+          "kg_per_head": 125,
+          "price": 12.45,
+          "fully_loaded_cost": 11.85,
+          "processing_ebit": 0,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 140,
+          "growth_capex": 4,
+          "working_capital_increase": 0
+        },
+        {
+          "heads_m": 71,
+          "kg_per_head": 125,
+          "price": 12.65,
+          "fully_loaded_cost": 11.8,
+          "processing_ebit": 1,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 145,
+          "growth_capex": 4,
+          "working_capital_increase": 1
+        }
+      ],
+      "terminal": {
+        "heads_m": 71,
+        "kg_per_head": 125,
+        "price": 12.8,
+        "fully_loaded_cost": 11.8,
+        "processing_ebit": 1,
+        "other_operating_cost": 5,
+        "processing_depreciation": 5,
+        "fixed_cash_tax": 2,
+        "maintenance": 148,
+        "growth_capex": 4,
+        "working_capital_increase": 1
+      },
+      "funding_rate": 0.05,
+      "rollover_first_year": 0.88,
+      "convert_replacement_first_year": 0.72,
+      "rollover_later": 0.87,
+      "maturing_fraction_later": 0.64,
+      "minimum_cash": 145,
+      "incremental_credit_cap": 68,
+      "target_debt_floor": 330,
+      "cash_sweep": 0.82,
+      "cost_of_equity": 0.145,
+      "terminal_wacc": 0.115,
+      "terminal_growth": 0.005,
+      "dividend_budget": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "cyclical_bear": {
+      "years": [
+        {
+          "heads_m": 73,
+          "kg_per_head": 125,
+          "price": 10.9,
+          "fully_loaded_cost": 11.75,
+          "processing_ebit": 1,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 120,
+          "growth_capex": 5,
+          "working_capital_increase": 4
+        },
+        {
+          "heads_m": 73,
+          "kg_per_head": 125,
+          "price": 11.7,
+          "fully_loaded_cost": 11.65,
+          "processing_ebit": 2,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 125,
+          "growth_capex": 7,
+          "working_capital_increase": 2
+        },
+        {
+          "heads_m": 74,
+          "kg_per_head": 125,
+          "price": 12.45,
+          "fully_loaded_cost": 11.45,
+          "processing_ebit": 3,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 136,
+          "growth_capex": 8,
+          "working_capital_increase": 3
+        },
+        {
+          "heads_m": 75,
+          "kg_per_head": 125,
+          "price": 13.05,
+          "fully_loaded_cost": 11.3,
+          "processing_ebit": 3,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 147,
+          "growth_capex": 8,
+          "working_capital_increase": 3
+        },
+        {
+          "heads_m": 75,
+          "kg_per_head": 125,
+          "price": 13.15,
+          "fully_loaded_cost": 11.25,
+          "processing_ebit": 4,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 153,
+          "growth_capex": 9,
+          "working_capital_increase": 3
+        }
+      ],
+      "terminal": {
+        "heads_m": 75,
+        "kg_per_head": 125,
+        "price": 13.15,
+        "fully_loaded_cost": 11.25,
+        "processing_ebit": 4,
+        "other_operating_cost": 5,
+        "processing_depreciation": 5,
+        "fixed_cash_tax": 2,
+        "maintenance": 155,
+        "growth_capex": 9,
+        "working_capital_increase": 3
+      },
+      "funding_rate": 0.039,
+      "rollover_first_year": 0.93,
+      "convert_replacement_first_year": 0.85,
+      "rollover_later": 0.93,
+      "maturing_fraction_later": 0.64,
+      "minimum_cash": 135,
+      "incremental_credit_cap": 60,
+      "target_debt_floor": 325,
+      "cash_sweep": 0.82,
+      "cost_of_equity": 0.125,
+      "terminal_wacc": 0.103,
+      "terminal_growth": 0.009,
+      "dividend_budget": [
+        0,
+        0,
+        0,
+        9,
+        21
+      ]
+    },
+    "base_low": {
+      "years": [
+        {
+          "heads_m": 74,
+          "kg_per_head": 125,
+          "price": 11.8,
+          "fully_loaded_cost": 11.45,
+          "processing_ebit": 2,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 123,
+          "growth_capex": 8,
+          "working_capital_increase": 5
+        },
+        {
+          "heads_m": 75,
+          "kg_per_head": 125,
+          "price": 13.05,
+          "fully_loaded_cost": 11.3,
+          "processing_ebit": 3,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 133,
+          "growth_capex": 12,
+          "working_capital_increase": 4
+        },
+        {
+          "heads_m": 76,
+          "kg_per_head": 125,
+          "price": 13.1,
+          "fully_loaded_cost": 11.25,
+          "processing_ebit": 3,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 142,
+          "growth_capex": 12,
+          "working_capital_increase": 3
+        },
+        {
+          "heads_m": 77,
+          "kg_per_head": 125,
+          "price": 13.2,
+          "fully_loaded_cost": 11.2,
+          "processing_ebit": 4,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 151,
+          "growth_capex": 13,
+          "working_capital_increase": 3
+        },
+        {
+          "heads_m": 77,
+          "kg_per_head": 125,
+          "price": 13.25,
+          "fully_loaded_cost": 11.2,
+          "processing_ebit": 5,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 156,
+          "growth_capex": 13,
+          "working_capital_increase": 3
+        }
+      ],
+      "terminal": {
+        "heads_m": 77,
+        "kg_per_head": 125,
+        "price": 13.2,
+        "fully_loaded_cost": 11.2,
+        "processing_ebit": 5,
+        "other_operating_cost": 5,
+        "processing_depreciation": 5,
+        "fixed_cash_tax": 2,
+        "maintenance": 158,
+        "growth_capex": 13,
+        "working_capital_increase": 3
+      },
+      "funding_rate": 0.033,
+      "rollover_first_year": 0.955,
+      "convert_replacement_first_year": 0.92,
+      "rollover_later": 0.95,
+      "maturing_fraction_later": 0.64,
+      "minimum_cash": 135,
+      "incremental_credit_cap": 42,
+      "target_debt_floor": 320,
+      "cash_sweep": 0.82,
+      "cost_of_equity": 0.115,
+      "terminal_wacc": 0.095,
+      "terminal_growth": 0.01
+    },
+    "base_high": {
+      "years": [
+        {
+          "heads_m": 75,
+          "kg_per_head": 125,
+          "price": 12.45,
+          "fully_loaded_cost": 11.4,
+          "processing_ebit": 3,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 129,
+          "growth_capex": 10,
+          "working_capital_increase": 6
+        },
+        {
+          "heads_m": 77,
+          "kg_per_head": 125,
+          "price": 14.15,
+          "fully_loaded_cost": 11.2,
+          "processing_ebit": 4,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 139,
+          "growth_capex": 14,
+          "working_capital_increase": 5
+        },
+        {
+          "heads_m": 78,
+          "kg_per_head": 125,
+          "price": 13.7,
+          "fully_loaded_cost": 11.15,
+          "processing_ebit": 5,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 149,
+          "growth_capex": 16,
+          "working_capital_increase": 4
+        },
+        {
+          "heads_m": 79,
+          "kg_per_head": 125,
+          "price": 13.65,
+          "fully_loaded_cost": 11.15,
+          "processing_ebit": 6,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 156,
+          "growth_capex": 16,
+          "working_capital_increase": 4
+        },
+        {
+          "heads_m": 79,
+          "kg_per_head": 125,
+          "price": 13.65,
+          "fully_loaded_cost": 11.15,
+          "processing_ebit": 7,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 163,
+          "growth_capex": 16,
+          "working_capital_increase": 4
+        }
+      ],
+      "terminal": {
+        "heads_m": 79,
+        "kg_per_head": 125,
+        "price": 13.65,
+        "fully_loaded_cost": 11.15,
+        "processing_ebit": 7,
+        "other_operating_cost": 5,
+        "processing_depreciation": 5,
+        "fixed_cash_tax": 2,
+        "maintenance": 166,
+        "growth_capex": 16,
+        "working_capital_increase": 4
+      },
+      "funding_rate": 0.029,
+      "rollover_first_year": 0.97,
+      "convert_replacement_first_year": 0.96,
+      "rollover_later": 0.97,
+      "maturing_fraction_later": 0.64,
+      "minimum_cash": 135,
+      "incremental_credit_cap": 42,
+      "target_debt_floor": 310,
+      "cash_sweep": 0.82,
+      "cost_of_equity": 0.115,
+      "terminal_wacc": 0.093,
+      "terminal_growth": 0.01
+    },
+    "bull": {
+      "years": [
+        {
+          "heads_m": 76,
+          "kg_per_head": 125,
+          "price": 13.35,
+          "fully_loaded_cost": 11.25,
+          "processing_ebit": 4,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 136,
+          "growth_capex": 14,
+          "working_capital_increase": 8
+        },
+        {
+          "heads_m": 78,
+          "kg_per_head": 125,
+          "price": 15.45,
+          "fully_loaded_cost": 11.05,
+          "processing_ebit": 7,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 145,
+          "growth_capex": 19,
+          "working_capital_increase": 7
+        },
+        {
+          "heads_m": 80,
+          "kg_per_head": 125,
+          "price": 14.25,
+          "fully_loaded_cost": 11.0,
+          "processing_ebit": 10,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 153,
+          "growth_capex": 20,
+          "working_capital_increase": 6
+        },
+        {
+          "heads_m": 81,
+          "kg_per_head": 125,
+          "price": 14.35,
+          "fully_loaded_cost": 10.95,
+          "processing_ebit": 12,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 162,
+          "growth_capex": 21,
+          "working_capital_increase": 6
+        },
+        {
+          "heads_m": 82,
+          "kg_per_head": 125,
+          "price": 14.35,
+          "fully_loaded_cost": 11.0,
+          "processing_ebit": 13,
+          "other_operating_cost": 5,
+          "processing_depreciation": 5,
+          "fixed_cash_tax": 2,
+          "maintenance": 170,
+          "growth_capex": 22,
+          "working_capital_increase": 6
+        }
+      ],
+      "terminal": {
+        "heads_m": 82,
+        "kg_per_head": 125,
+        "price": 14.25,
+        "fully_loaded_cost": 11.05,
+        "processing_ebit": 13,
+        "other_operating_cost": 5,
+        "processing_depreciation": 5,
+        "fixed_cash_tax": 2,
+        "maintenance": 174,
+        "growth_capex": 22,
+        "working_capital_increase": 5
+      },
+      "funding_rate": 0.027,
+      "rollover_first_year": 0.985,
+      "convert_replacement_first_year": 1.0,
+      "rollover_later": 0.98,
+      "maturing_fraction_later": 0.64,
+      "minimum_cash": 140,
+      "incremental_credit_cap": 34,
+      "target_debt_floor": 305,
+      "cash_sweep": 0.82,
+      "cost_of_equity": 0.106,
+      "terminal_wacc": 0.09,
+      "terminal_growth": 0.012,
+      "dividend_budget": [
+        15,
+        40,
+        60,
+        75,
+        85
+      ]
+    }
+  },
+  "scenario_note": "各情景沿用A/H统一人民币普通股分母。结构受损、周期偏弱、基准和偏乐观同时调整猪价成本、产量、屠宰、必要资本和债务滚续，基准两端采用同一五年普通股现金预算及各自第五年末权益。",
+  "return_model_note": "2027—2031年报期末现金分配按共同基准预算、滚续清偿、可用现金及母公司法定分配预算约束。第五年末权益按正常化经营现金流资本化，扣债务与优先义务并计入超最低运营资金余额。转债基准按107%现金兑付，另测全部转股；人民币A股长期持有人口径采用11.5%折现。"
 }

@@ -1,32 +1,759 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:688208",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-31T23:59:59+08:00",
   "value_range": {
-    "low": 17.87,
-    "high": 17.87,
+    "low": 16.12,
+    "high": 24.44,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T23:59:59+08:00",
+    "model_as_of": "2026-12-07T01:37:27+08:00",
     "base_case_distributions_per_share": [
-      0.5105754664222609,
-      0.36220527955373333,
-      0.5440467151846338,
-      0.7007996266113432,
-      0.8195363360577268
+      0.45,
+      0.5,
+      0.58,
+      0.64,
+      0.7
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 24.421191232363267,
-        "high": 24.421191232363267
+        "low": 24.856743,
+        "high": 36.804268
       }
     }
   },
-  "valuation_note": "主方法A的条件点等值表示，不是置信区间，也不表示零不确定性、确定公允价或最可能结果。要求研发资源17%至15%、管理8%至7%、增长与开发维护60%，rest境外50%/新增正利润毛上划25%/正常企业税后增量税5%，以及2028年一次未承诺906784233.31元、5.5%票息、1%费用、五年融资。2033母现金361143137.98元等于运营与旧税保留要求、额外余量零；延续经营现值6474479339.892738元超过经营现值一半。普通股权利依赖最终正常合法分配或资本回收，不假定即时控制全部现金。B及不同投入效率的独立15.50元只作辅助挑战，不拼区间。",
-  "return_model_note": "与当前A同一主条件及2031-10-31真实模型状态。D为实际模型5/31、9/30等支付归入各10/31周年窗口的每股现金；annual_common_equity_irr_v1按第1至5年末归并，为年度近似而非逐笔日期XIRR。Y5 A等值点已经扣此前五窗现金分配，并保留906784233.31元新债本金、动态旧L及新Q、实体优先权，分母668372741股；当前663142955股及库存股净交付权利同链。Y5 B21.689227467339268508686048899825026611579213235171仅辅助。没有使用现价或初始成本，没有计算IRR。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 3.01,
+    "cyclical_bear": 10.39,
+    "base_low": 16.12,
+    "base_high": 24.44,
+    "bull": 34.56,
+    "horizon_note": "四档均从同一现金和完全稀释股数出发，基准上下沿共享五笔普通股分配。结构受损和周期弱路径同步调整毛利、现金占用与融资预算，较乐观路径需要诊断软件留存改善及海外充电回款成熟。"
+  },
+  "return_model_note": "Y1—Y5为截至2027—2031年12月的年度代理期。基准同五笔税前现金分配，低高端分别使用12.0%和10.5%折现。终值由正常化归属盈利乘稳态倍数，加第五年末已扣息、偿债、资本开支及分配的剩余净现金。统一采用约6.89亿股激励完全稀释、可转债现金偿债口径；全转另作互斥压力测试。 派息以母实际可分利润和现金为预算约束，2028年未承诺的母公司周转融资按短缺量入模。",
+  "equity_bridge": {
+    "estimated_treasury_at_cutoff_m_shares": 5.994185,
+    "estimated_outstanding_at_cutoff_m_shares": 664.192226,
+    "diluted_m_shares": 688.542226,
+    "q3_cash_excluded_from_equivalents_m_cny": 127.695406,
+    "modeled_liquid_assets_m_cny": 1389.606782,
+    "operating_access_reserve_m_cny": 650,
+    "old_withholding_tax_set_aside_m_cny": 75.68906,
+    "opening_parent_available_cash_m_cny": 230,
+    "opening_parent_legal_reserves_m_cny": 320,
+    "opening_retained_cash_m_cny": 739.606782,
+    "opening_working_capital_m_cny": 1139.329639,
+    "all_conversion_delta_m_shares": 60.963221,
+    "bond_redemption_m_cny": 1471.5607
+  },
+  "scenario_details": {
+    "structural_bear": {
+      "discount_rate": 0.145,
+      "diluted_m_shares": 688.542226,
+      "distribution_per_share": [
+        0.05,
+        0.0,
+        0.05,
+        0.08,
+        0.12
+      ],
+      "value": 3.014651,
+      "crosscheck_value": 2.510318,
+      "terminal_access_discount_m_cny": 251.363748,
+      "terminal_available_net_cash_m_cny": 230.747693,
+      "terminal_per_share": 5.569774,
+      "crosscheck_terminal_per_share": 4.577242,
+      "terminal_pv_weight": 0.9388,
+      "year_1_to_5_income_increase_m_cny": 19.440822,
+      "year_1_to_5_reinvestment_m_cny": 103.507268,
+      "forecast": [
+        {
+          "revenue": 5221.6,
+          "gross_margin": 0.510953,
+          "owner_operating_income": 404.591776,
+          "minority_profit": 0.0,
+          "working_capital": 1294.9568,
+          "net_capex": 67.8808,
+          "reinvestment": 223.507961,
+          "common_cash_before_financing": 181.083815,
+          "segment_revenue": [
+            3185.0,
+            642.6,
+            1274.0,
+            120.0
+          ],
+          "distribution": 34.427111,
+          "bond_payment": 23.033124,
+          "financing_interest": 0.0,
+          "year_end_retained_cash": 863.230362,
+          "year_end_parent_retained_cash": 272.135863,
+          "year_end_parent_legal_reserves": 465.116006,
+          "year_end_bridge_debt": 0
+        },
+        {
+          "revenue": 5113.198,
+          "gross_margin": 0.497638,
+          "owner_operating_income": 367.765813,
+          "minority_profit": 0.0,
+          "working_capital": 1339.657876,
+          "net_capex": 35.792386,
+          "reinvestment": 80.493462,
+          "common_cash_before_financing": 287.272351,
+          "segment_revenue": [
+            3089.45,
+            629.748,
+            1274.0,
+            120.0
+          ],
+          "distribution": 0.0,
+          "bond_payment": 1471.5607,
+          "financing_interest": 0.0,
+          "year_end_retained_cash": 720.367057,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 615.660084,
+          "year_end_bridge_debt": 1041.425044
+        },
+        {
+          "revenue": 5095.0435,
+          "gross_margin": 0.492792,
+          "owner_operating_income": 390.290222,
+          "minority_profit": 0.0,
+          "working_capital": 1334.901397,
+          "net_capex": 25.475217,
+          "reinvestment": 20.718738,
+          "common_cash_before_financing": 369.571483,
+          "segment_revenue": [
+            3058.5555,
+            629.748,
+            1286.74,
+            120.0
+          ],
+          "distribution": 34.427111,
+          "bond_payment": 0,
+          "financing_interest": 79.148303,
+          "year_end_retained_cash": 886.674224,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 703.193159,
+          "year_end_bridge_debt": 951.736142
+        },
+        {
+          "revenue": 5120.7783,
+          "gross_margin": 0.488987,
+          "owner_operating_income": 400.805836,
+          "minority_profit": 0.0,
+          "working_capital": 1316.040023,
+          "net_capex": 20.483113,
+          "reinvestment": 1.621739,
+          "common_cash_before_financing": 399.184097,
+          "segment_revenue": [
+            3058.5555,
+            629.748,
+            1312.4748,
+            120.0
+          ],
+          "distribution": 55.083378,
+          "bond_payment": 0,
+          "financing_interest": 72.331947,
+          "year_end_retained_cash": 1066.307068,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 781.409918,
+          "year_end_bridge_debt": 859.600214
+        },
+        {
+          "revenue": 5183.910831,
+          "gross_margin": 0.488629,
+          "owner_operating_income": 424.032598,
+          "minority_profit": 0.0,
+          "working_capital": 1301.161619,
+          "net_capex": 15.551732,
+          "reinvestment": 0.673328,
+          "common_cash_before_financing": 423.35927,
+          "segment_revenue": [
+            3089.141055,
+            636.04548,
+            1338.724296,
+            120.0
+          ],
+          "distribution": 82.625067,
+          "bond_payment": 0,
+          "financing_interest": 65.329616,
+          "year_end_retained_cash": 1256.81874,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 849.884332,
+          "year_end_bridge_debt": 774.707299
+        }
+      ]
+    },
+    "cyclical_bear": {
+      "discount_rate": 0.132,
+      "diluted_m_shares": 688.542226,
+      "distribution_per_share": [
+        0.19,
+        0.19,
+        0.3,
+        0.37,
+        0.43
+      ],
+      "value": 10.394333,
+      "crosscheck_value": 8.569386,
+      "terminal_access_discount_m_cny": 325.106299,
+      "terminal_available_net_cash_m_cny": 654.168515,
+      "terminal_per_share": 17.500097,
+      "crosscheck_terminal_per_share": 14.107891,
+      "terminal_pv_weight": 0.905757,
+      "year_1_to_5_income_increase_m_cny": 439.706446,
+      "year_1_to_5_reinvestment_m_cny": 678.303551,
+      "forecast": [
+        {
+          "revenue": 5451.7,
+          "gross_margin": 0.528205,
+          "owner_operating_income": 551.196802,
+          "minority_profit": 2.47715,
+          "working_capital": 1319.3114,
+          "net_capex": 65.4204,
+          "reinvestment": 245.402161,
+          "common_cash_before_financing": 305.794641,
+          "segment_revenue": [
+            3315.0,
+            674.1,
+            1339.0,
+            123.6
+          ],
+          "distribution": 130.823023,
+          "bond_payment": 23.033124,
+          "financing_interest": 0.0,
+          "year_end_retained_cash": 891.545276,
+          "year_end_parent_retained_cash": 265.736531,
+          "year_end_parent_legal_reserves": 466.093439,
+          "year_end_bridge_debt": 0
+        },
+        {
+          "revenue": 5769.0015,
+          "gross_margin": 0.533216,
+          "owner_operating_income": 649.919981,
+          "minority_profit": 8.025966,
+          "working_capital": 1413.405368,
+          "net_capex": 69.228018,
+          "reinvestment": 163.321986,
+          "common_cash_before_financing": 486.597995,
+          "segment_revenue": [
+            3464.175,
+            731.3985,
+            1446.12,
+            127.308
+          ],
+          "distribution": 130.823023,
+          "bond_payment": 1471.5607,
+          "financing_interest": 0.0,
+          "year_end_retained_cash": 810.715984,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 654.727205,
+          "year_end_bridge_debt": 1034.956435
+        },
+        {
+          "revenue": 6199.856947,
+          "gross_margin": 0.542532,
+          "owner_operating_income": 775.974255,
+          "minority_profit": 14.848037,
+          "working_capital": 1494.165524,
+          "net_capex": 92.997854,
+          "reinvestment": 173.758011,
+          "common_cash_before_financing": 602.216244,
+          "segment_revenue": [
+            3654.704625,
+            808.195343,
+            1605.1932,
+            131.76378
+          ],
+          "distribution": 206.562668,
+          "bond_payment": 0,
+          "financing_interest": 68.307125,
+          "year_end_retained_cash": 1039.558157,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 805.714223,
+          "year_end_bridge_debt": 936.452156
+        },
+        {
+          "revenue": 6665.089812,
+          "gross_margin": 0.548103,
+          "owner_operating_income": 892.355405,
+          "minority_profit": 17.966125,
+          "working_capital": 1566.296106,
+          "net_capex": 99.976347,
+          "reinvestment": 172.106929,
+          "common_cash_before_financing": 720.248476,
+          "segment_revenue": [
+            3873.986902,
+            889.014877,
+            1765.71252,
+            136.375512
+          ],
+          "distribution": 254.760624,
+          "bond_payment": 0,
+          "financing_interest": 61.805842,
+          "year_end_retained_cash": 1313.252578,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 977.20026,
+          "year_end_bridge_debt": 806.464567
+        },
+        {
+          "revenue": 7112.34726,
+          "gross_margin": 0.55077,
+          "owner_operating_income": 990.903248,
+          "minority_profit": 23.037472,
+          "working_capital": 1635.83987,
+          "net_capex": 99.572862,
+          "reinvestment": 169.116626,
+          "common_cash_before_financing": 821.786622,
+          "segment_revenue": [
+            4087.056182,
+            969.026216,
+            1915.798084,
+            140.466778
+          ],
+          "distribution": 296.073157,
+          "bond_payment": 0,
+          "financing_interest": 53.226661,
+          "year_end_retained_cash": 1625.531494,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 1168.310861,
+          "year_end_bridge_debt": 646.25668
+        }
+      ]
+    },
+    "base_low": {
+      "discount_rate": 0.12,
+      "diluted_m_shares": 688.542226,
+      "distribution_per_share": [
+        0.45,
+        0.5,
+        0.58,
+        0.64,
+        0.7
+      ],
+      "value": 16.121529,
+      "crosscheck_value": 14.483452,
+      "terminal_access_discount_m_cny": 354.798972,
+      "terminal_available_net_cash_m_cny": 695.268802,
+      "terminal_per_share": 24.856743,
+      "crosscheck_terminal_per_share": 21.969892,
+      "terminal_pv_weight": 0.874879,
+      "year_1_to_5_income_increase_m_cny": 478.012976,
+      "year_1_to_5_reinvestment_m_cny": 870.171066,
+      "forecast": [
+        {
+          "revenue": 5807.15,
+          "gross_margin": 0.550013,
+          "owner_operating_income": 785.036904,
+          "minority_profit": 13.7085,
+          "working_capital": 1341.45165,
+          "net_capex": 104.5287,
+          "reinvestment": 306.650711,
+          "common_cash_before_financing": 478.386193,
+          "segment_revenue": [
+            3487.25,
+            711.9,
+            1482.0,
+            126.0
+          ],
+          "distribution": 309.844002,
+          "bond_payment": 23.033124,
+          "financing_interest": 0.0,
+          "year_end_retained_cash": 885.11585,
+          "year_end_parent_retained_cash": 222.425486,
+          "year_end_parent_legal_reserves": 441.607443,
+          "year_end_bridge_debt": 0
+        },
+        {
+          "revenue": 6346.615,
+          "gross_margin": 0.55392,
+          "owner_operating_income": 904.264066,
+          "minority_profit": 18.670977,
+          "working_capital": 1459.72145,
+          "net_capex": 114.23907,
+          "reinvestment": 232.50887,
+          "common_cash_before_financing": 671.755196,
+          "segment_revenue": [
+            3731.3575,
+            800.8875,
+            1682.07,
+            132.3
+          ],
+          "distribution": 344.271113,
+          "bond_payment": 1471.5607,
+          "financing_interest": 0.0,
+          "year_end_retained_cash": 877.652027,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 586.692432,
+          "year_end_bridge_debt": 1136.612794
+        },
+        {
+          "revenue": 6875.06635,
+          "gross_margin": 0.558264,
+          "owner_operating_income": 1026.457281,
+          "minority_profit": 24.396743,
+          "working_capital": 1567.515128,
+          "net_capex": 110.001062,
+          "reinvestment": 217.794739,
+          "common_cash_before_financing": 808.662542,
+          "segment_revenue": [
+            3955.23895,
+            896.994,
+            1883.9184,
+            138.915
+          ],
+          "distribution": 399.354491,
+          "bond_payment": 0,
+          "financing_interest": 62.513704,
+          "year_end_retained_cash": 1136.42404,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 722.315002,
+          "year_end_bridge_debt": 1048.59046
+        },
+        {
+          "revenue": 7395.336439,
+          "gross_margin": 0.561711,
+          "owner_operating_income": 1149.226384,
+          "minority_profit": 30.809602,
+          "working_capital": 1663.950699,
+          "net_capex": 110.930047,
+          "reinvestment": 207.365618,
+          "common_cash_before_financing": 941.860767,
+          "segment_revenue": [
+            4172.777092,
+            995.66334,
+            2081.729832,
+            145.166175
+          ],
+          "distribution": 440.667025,
+          "bond_payment": 0,
+          "financing_interest": 57.672475,
+          "year_end_retained_cash": 1437.819485,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 891.697147,
+          "year_end_bridge_debt": 906.464639
+        },
+        {
+          "revenue": 7917.521258,
+          "gross_margin": 0.564382,
+          "owner_operating_income": 1263.04988,
+          "minority_profit": 36.008722,
+          "working_capital": 1765.607241,
+          "net_capex": 110.845298,
+          "reinvestment": 212.501839,
+          "common_cash_before_financing": 1050.548041,
+          "segment_revenue": [
+            4381.415947,
+            1095.229674,
+            2289.902815,
+            150.972822
+          ],
+          "distribution": 481.979558,
+          "bond_payment": 0,
+          "financing_interest": 49.855555,
+          "year_end_retained_cash": 1773.994858,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 1092.36432,
+          "year_end_bridge_debt": 723.927084
+        }
+      ]
+    },
+    "base_high": {
+      "discount_rate": 0.105,
+      "diluted_m_shares": 688.542226,
+      "distribution_per_share": [
+        0.45,
+        0.5,
+        0.58,
+        0.64,
+        0.7
+      ],
+      "value": 24.440963,
+      "crosscheck_value": 23.834968,
+      "terminal_access_discount_m_cny": 355.415906,
+      "terminal_available_net_cash_m_cny": 1510.208975,
+      "terminal_per_share": 36.804268,
+      "crosscheck_terminal_per_share": 35.805924,
+      "terminal_pv_weight": 0.914047,
+      "year_1_to_5_income_increase_m_cny": 634.210612,
+      "year_1_to_5_reinvestment_m_cny": 1098.532146,
+      "forecast": [
+        {
+          "revenue": 5955.2,
+          "gross_margin": 0.564003,
+          "owner_operating_income": 903.278663,
+          "minority_profit": 17.1717,
+          "working_capital": 1333.9648,
+          "net_capex": 131.0144,
+          "reinvestment": 325.649561,
+          "common_cash_before_financing": 577.629102,
+          "segment_revenue": [
+            3549.0,
+            730.8,
+            1547.0,
+            128.4
+          ],
+          "distribution": 309.844002,
+          "bond_payment": 23.033124,
+          "financing_interest": 0.0,
+          "year_end_retained_cash": 984.358759,
+          "year_end_parent_retained_cash": 318.792119,
+          "year_end_parent_legal_reserves": 550.362236,
+          "year_end_bridge_debt": 0
+        },
+        {
+          "revenue": 6649.215,
+          "gross_margin": 0.567657,
+          "owner_operating_income": 1064.983625,
+          "minority_profit": 25.113611,
+          "working_capital": 1482.774945,
+          "net_capex": 139.633515,
+          "reinvestment": 288.44366,
+          "common_cash_before_financing": 776.539965,
+          "segment_revenue": [
+            3857.763,
+            844.074,
+            1809.99,
+            137.388
+          ],
+          "distribution": 344.271113,
+          "bond_payment": 1471.5607,
+          "financing_interest": 0.0,
+          "year_end_retained_cash": 875.23243,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 835.945954,
+          "year_end_bridge_debt": 930.16552
+        },
+        {
+          "revenue": 7346.549979,
+          "gross_margin": 0.570502,
+          "owner_operating_income": 1229.916109,
+          "minority_profit": 32.731407,
+          "working_capital": 1616.240995,
+          "net_capex": 139.58445,
+          "reinvestment": 273.0505,
+          "common_cash_before_financing": 956.865609,
+          "segment_revenue": [
+            4154.810751,
+            963.932508,
+            2081.4885,
+            146.31822
+          ],
+          "distribution": 399.354491,
+          "bond_payment": 0,
+          "financing_interest": 46.508276,
+          "year_end_retained_cash": 1133.586144,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 1158.511918,
+          "year_end_bridge_debt": 677.516392
+        },
+        {
+          "revenue": 8021.296502,
+          "gross_margin": 0.573561,
+          "owner_operating_income": 1382.857555,
+          "minority_profit": 41.337841,
+          "working_capital": 1748.642637,
+          "net_capex": 144.383337,
+          "reinvestment": 276.784979,
+          "common_cash_before_financing": 1106.072576,
+          "segment_revenue": [
+            4424.87345,
+            1089.243734,
+            2352.082005,
+            155.097313
+          ],
+          "distribution": 440.667025,
+          "bond_payment": 0,
+          "financing_interest": 33.87582,
+          "year_end_retained_cash": 1432.22574,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 1546.111198,
+          "year_end_bridge_debt": 344.626256
+        },
+        {
+          "revenue": 8696.51794,
+          "gross_margin": 0.57655,
+          "owner_operating_income": 1537.489275,
+          "minority_profit": 48.517572,
+          "working_capital": 1869.751357,
+          "net_capex": 139.144287,
+          "reinvestment": 260.253007,
+          "common_cash_before_financing": 1277.236268,
+          "segment_revenue": [
+            4690.365857,
+            1219.952982,
+            2622.571436,
+            163.627665
+          ],
+          "distribution": 481.979558,
+          "bond_payment": 0,
+          "financing_interest": 17.231313,
+          "year_end_retained_cash": 1865.624881,
+          "year_end_parent_retained_cash": 88.545349,
+          "year_end_parent_legal_reserves": 2003.404298,
+          "year_end_bridge_debt": 0.0
+        }
+      ]
+    },
+    "bull": {
+      "discount_rate": 0.1,
+      "diluted_m_shares": 688.542226,
+      "distribution_per_share": [
+        0.48,
+        0.58,
+        0.75,
+        0.91,
+        1.03
+      ],
+      "value": 34.562691,
+      "crosscheck_value": 34.551893,
+      "terminal_access_discount_m_cny": 364.134761,
+      "terminal_available_net_cash_m_cny": 1441.009476,
+      "terminal_per_share": 51.250311,
+      "crosscheck_terminal_per_share": 51.23292,
+      "terminal_pv_weight": 0.920716,
+      "year_1_to_5_income_increase_m_cny": 935.69958,
+      "year_1_to_5_reinvestment_m_cny": 1588.771379,
+      "forecast": [
+        {
+          "revenue": 6152.55,
+          "gross_margin": 0.572167,
+          "owner_operating_income": 998.414337,
+          "minority_profit": 24.05,
+          "working_capital": 1384.32375,
+          "net_capex": 190.72905,
+          "reinvestment": 435.723161,
+          "common_cash_before_financing": 562.691176,
+          "segment_revenue": [
+            3640.0,
+            759.15,
+            1625.0,
+            128.4
+          ],
+          "distribution": 330.500268,
+          "bond_payment": 23.033124,
+          "financing_interest": 0.0,
+          "year_end_retained_cash": 948.764565,
+          "year_end_parent_retained_cash": 298.484989,
+          "year_end_parent_legal_reserves": 606.756681,
+          "year_end_bridge_debt": 0
+        },
+        {
+          "revenue": 7091.31375,
+          "gross_margin": 0.578139,
+          "owner_operating_income": 1217.854649,
+          "minority_profit": 35.128031,
+          "working_capital": 1595.545594,
+          "net_capex": 198.556785,
+          "reinvestment": 409.778629,
+          "common_cash_before_financing": 808.07602,
+          "segment_revenue": [
+            4040.4,
+            914.77575,
+            1998.75,
+            137.388
+          ],
+          "distribution": 399.354491,
+          "bond_payment": 1471.5607,
+          "financing_interest": 0.0,
+          "year_end_retained_cash": 852.298581,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 954.11131,
+          "year_end_bridge_debt": 966.373187
+        },
+        {
+          "revenue": 8069.380545,
+          "gross_margin": 0.581703,
+          "owner_operating_income": 1436.23564,
+          "minority_profit": 48.809475,
+          "working_capital": 1791.402481,
+          "net_capex": 209.803894,
+          "reinvestment": 405.660781,
+          "common_cash_before_financing": 1030.574858,
+          "segment_revenue": [
+            4444.44,
+            1079.435385,
+            2398.5,
+            147.00516
+          ],
+          "distribution": 516.40667,
+          "bond_payment": 0,
+          "financing_interest": 45.41954,
+          "year_end_retained_cash": 1109.942296,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 1314.581629,
+          "year_end_bridge_debt": 755.268252
+        },
+        {
+          "revenue": 9065.522345,
+          "gross_margin": 0.586063,
+          "owner_operating_income": 1682.144081,
+          "minority_profit": 62.298639,
+          "working_capital": 1967.218349,
+          "net_capex": 217.572536,
+          "reinvestment": 393.388404,
+          "common_cash_before_financing": 1288.755677,
+          "segment_revenue": [
+            4844.4396,
+            1257.542224,
+            2806.245,
+            157.295521
+          ],
+          "distribution": 626.573426,
+          "bond_payment": 0,
+          "financing_interest": 35.497608,
+          "year_end_retained_cash": 1432.131215,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 1730.950424,
+          "year_end_bridge_debt": 450.772528
+        },
+        {
+          "revenue": 10073.656283,
+          "gross_margin": 0.59018,
+          "owner_operating_income": 1934.113916,
+          "minority_profit": 74.628578,
+          "working_capital": 2135.615132,
+          "net_capex": 211.546782,
+          "reinvestment": 379.943565,
+          "common_cash_before_financing": 1554.170351,
+          "segment_revenue": [
+            5231.994768,
+            1446.173557,
+            3227.18175,
+            168.306208
+          ],
+          "distribution": 709.198493,
+          "bond_payment": 0,
+          "financing_interest": 21.186309,
+          "year_end_retained_cash": 1820.673803,
+          "year_end_parent_retained_cash": 0.0,
+          "year_end_parent_legal_reserves": 2238.583046,
+          "year_end_bridge_debt": 15.529566
+        }
+      ]
+    }
+  },
+  "parent_funding_sensitivity": {
+    "base_low": {
+      "y2_july_bridge_if_half_fcf_and_half_distribution_m_cny": 1192.874004,
+      "y2_year_end_bridge_if_y1_and_y2_dividends_suspended_m_cny": 482.497679
+    },
+    "base_high": {
+      "y2_july_bridge_if_half_fcf_and_half_distribution_m_cny": 1041.46705,
+      "y2_year_end_bridge_if_y1_and_y2_dividends_suspended_m_cny": 276.050405
+    }
+  },
+  "all_conversion_sensitivity_cny_per_share": {
+    "base_low": 16.11,
+    "base_high": 23.78
+  },
+  "base_low_sensitivity_cny_per_share": {
+    "诊断软件第1至5年各少增3个百分点": 15.29,
+    "充电设备第1至5年毛利率各少5个百分点": 14.84,
+    "全部年份常态汇兑与跨境成本率加1个百分点": 15.22
+  }
 }

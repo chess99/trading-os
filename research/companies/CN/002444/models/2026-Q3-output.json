@@ -1,32 +1,881 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:002444",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-29T21:00:00+00:00",
   "value_range": {
-    "low": 14.93,
-    "high": 17.83,
+    "low": 17.87,
+    "high": 24.11,
     "currency": "CNY"
   },
-  "valuation_note": "渠道经营入口为主，产品经营入口为独立辅助，均进入同一普通股可得现金约束，不取平均。核心温和增长、正常毛利±0.3个百分点与9.5%—10.5%资本成本；34%基础分配及5%超额现金返还是经济预算非法律上限。2%/10%返还、结构损伤及联营低回报单列敏感，不冒充核心包络。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-29T21:00:00+00:00",
+    "model_as_of": "2026-12-07T03:32:22+08:00",
     "base_case_distributions_per_share": [
-      0.860989,
-      0.955405,
-      1.024509,
-      1.097139,
-      1.173127
+      0.699887,
+      0.800015,
+      0.900058,
+      1.000018,
+      1.100062
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 18.797697,
-        "high": 21.516396
+        "low": 25.27775,
+        "high": 34.298407
       }
     }
   },
-  "return_model_note": "五年从信息截止起算，0.30元已付股息不重复。每年现金受母现金及RE约束，第五年权益从完全相同基准状态继续全部后续现金，仅改变资本成本；现金、金融本金、贷款face备抵、投资成本、少数、税与股本全期保留。无需证券行情，不输出IRR。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 6.8,
+    "cyclical_bear": 14.28,
+    "base_low": 17.87,
+    "base_high": 24.11,
+    "bull": 34.04,
+    "horizon_note": "同一人民币普通股和期初权益桥。结构性失单与周期性补库延迟分别联动主业利润率、营运资本、扩产、融资和派息预算，基准两端共用五笔派息。"
+  },
+  "return_model_note": "五年派息共用同一预算，期初扣除已完成期后分红及交割支出，短债按首三年现金偿还。第五年末将第六至第十年主业现金折现并加收敛后的经营价值、可上划联营现金权益与净留存。基准低端和高端分别按11.5%和10.5%折现，普通股股本11.94478182亿股，税前股息。",
+  "opening_bridge": {
+    "eligible_cash": 69.7463181956,
+    "working_liquidity": 15.0,
+    "post_quarter_commitments": 9.178668722,
+    "opening_excess_cash": 45.0676494736,
+    "minority_financial_reserve": 0.5,
+    "opening_bank_debt": 34.3150039057
+  },
+  "cases": {
+    "structural_bear": {
+      "value": 6.7977452629845585,
+      "distributions": [
+        0.25115569670572685,
+        0.20092455736458148,
+        0.20092455736458148,
+        0.25115569670572685,
+        0.3013868360468723
+      ],
+      "terminal_equity_per_share": 11.248094293131087,
+      "terminal_pv_share": 0.8784858181363141,
+      "discount_rate": 0.135,
+      "equity_crosscheck": 7.459676147238174,
+      "terminal_operating_equity": 80.62385234893844,
+      "terminal_affiliate_equity": 8.8,
+      "y5_excess_cash": 44.93217987329952,
+      "operating": [
+        {
+          "revenue": 144.9,
+          "margin": 0.113,
+          "working_capital": 52.164,
+          "fixed_capital": 42.913199999999996,
+          "capex": 6.5,
+          "depreciation": 4.6368,
+          "working_capital_change": 1.76400000000001,
+          "net_fixed_investment": 1.8632,
+          "operating_liquidity_change": -1.4999999999999993,
+          "common_operating_profit": 12.770037,
+          "owner_cash": 10.64283699999999
+        },
+        {
+          "revenue": 140.553,
+          "margin": 0.103,
+          "working_capital": 50.599079999999994,
+          "fixed_capital": 44.215503999999996,
+          "capex": 5.8,
+          "depreciation": 4.497696,
+          "working_capital_change": -1.5649200000000079,
+          "net_fixed_investment": 1.3023039999999995,
+          "operating_liquidity_change": -0.40500000000000075,
+          "common_operating_profit": 11.24845659,
+          "owner_cash": 11.91607259000001
+        },
+        {
+          "revenue": 141.95853,
+          "margin": 0.103,
+          "working_capital": 49.6854855,
+          "fixed_capital": 44.972831039999996,
+          "capex": 5.3,
+          "depreciation": 4.54267296,
+          "working_capital_change": -0.913594499999995,
+          "net_fixed_investment": 0.7573270399999998,
+          "operating_liquidity_change": 0.13094999999999987,
+          "common_operating_profit": 11.360941155899999,
+          "owner_cash": 11.386258615899994
+        },
+        {
+          "revenue": 144.79770059999998,
+          "margin": 0.104,
+          "working_capital": 49.231218204,
+          "fixed_capital": 45.7393046208,
+          "capex": 5.4,
+          "depreciation": 4.6335264192,
+          "working_capital_change": -0.4542672959999976,
+          "net_fixed_investment": 0.7664735808000005,
+          "operating_liquidity_change": 0.2645189999999989,
+          "common_operating_profit": 11.705446116504,
+          "owner_cash": 11.128720831704
+        },
+        {
+          "revenue": 147.693654612,
+          "margin": 0.104,
+          "working_capital": 50.21584256808,
+          "fixed_capital": 46.513107673216,
+          "capex": 5.5,
+          "depreciation": 4.7261969475839996,
+          "working_capital_change": 0.9846243640799983,
+          "net_fixed_investment": 0.7738030524160004,
+          "operating_liquidity_change": 0.2698093800000004,
+          "common_operating_profit": 11.93955503883408,
+          "owner_cash": 9.911318242338082
+        }
+      ],
+      "capital": [
+        {
+          "debt_payment": 8,
+          "after_tax_interest": 1.4733091898170203,
+          "debt_end": 26.315003905700003,
+          "affiliate_cash": 0.1,
+          "other_spend": 1.2,
+          "shareholder_distribution": 3.0,
+          "excess_cash_end": 42.13717728378296,
+          "parent_own_cash": 1.4,
+          "parent_subsidiary_transfer": 2,
+          "parent_cash_headroom": 0.3999999999999999,
+          "parent_legal_profit": 73.17490697849999
+        },
+        {
+          "debt_payment": 10,
+          "after_tax_interest": 1.0359091898170203,
+          "debt_end": 16.315003905700003,
+          "affiliate_cash": 0.1,
+          "other_spend": 0.8,
+          "shareholder_distribution": 2.4,
+          "excess_cash_end": 39.91734068396596,
+          "parent_own_cash": 1.3,
+          "parent_subsidiary_transfer": 2,
+          "parent_cash_headroom": 1.2999999999999998,
+          "parent_legal_profit": 70.77490697849998
+        },
+        {
+          "debt_payment": 16.315003905700003,
+          "after_tax_interest": 0.3964545949085101,
+          "debt_end": 0.0,
+          "affiliate_cash": 0.1,
+          "other_spend": 0.7,
+          "shareholder_distribution": 2.4,
+          "excess_cash_end": 31.592140799257436,
+          "parent_own_cash": 1.3,
+          "parent_subsidiary_transfer": 2,
+          "parent_cash_headroom": 2.1999999999999997,
+          "parent_legal_profit": 68.37490697849998
+        },
+        {
+          "debt_payment": 0.0,
+          "after_tax_interest": 0.0,
+          "debt_end": 0.0,
+          "affiliate_cash": 0.1,
+          "other_spend": 0.7,
+          "shareholder_distribution": 3.0,
+          "excess_cash_end": 39.120861630961436,
+          "parent_own_cash": 1.5,
+          "parent_subsidiary_transfer": 2,
+          "parent_cash_headroom": 2.6999999999999993,
+          "parent_legal_profit": 65.37490697849998
+        },
+        {
+          "debt_payment": 0.0,
+          "after_tax_interest": 0.0,
+          "debt_end": 0.0,
+          "affiliate_cash": 0.1,
+          "other_spend": 0.6,
+          "shareholder_distribution": 3.6,
+          "excess_cash_end": 44.93217987329952,
+          "parent_own_cash": 1.6,
+          "parent_subsidiary_transfer": 2.4,
+          "parent_cash_headroom": 3.099999999999999,
+          "parent_legal_profit": 61.77490697849998
+        }
+      ],
+      "y6_y10_cash": [
+        9.506601584953655,
+        9.777054802290554,
+        10.038683853886091,
+        10.29036793693675,
+        10.531005484758118
+      ],
+      "terminal_steady_cash": 10.657377550575228,
+      "incremental_capital": 1.9120286212959912,
+      "incremental_profit": -0.8304819611659209
+    },
+    "cyclical_bear": {
+      "value": 14.280988822994898,
+      "distributions": [
+        0.5023113934114537,
+        0.5023113934114537,
+        0.6027736720937446,
+        0.7032359507760353,
+        0.8036982294583259
+      ],
+      "terminal_equity_per_share": 21.32443204787108,
+      "terminal_pv_share": 0.8472841465588996,
+      "discount_rate": 0.12,
+      "equity_crosscheck": 16.767916432559367,
+      "terminal_operating_equity": 193.07594210608897,
+      "terminal_affiliate_equity": 15.238095238095239,
+      "y5_excess_cash": 46.40165090305164,
+      "operating": [
+        {
+          "revenue": 161.80499999999998,
+          "margin": 0.136,
+          "working_capital": 56.63174999999999,
+          "fixed_capital": 44.37224,
+          "capex": 8.5,
+          "depreciation": 5.177759999999999,
+          "working_capital_change": 6.231749999999998,
+          "net_fixed_investment": 3.3222400000000007,
+          "operating_liquidity_change": 0.07499999999999798,
+          "common_operating_profit": 17.2743018,
+          "owner_cash": 7.645311800000003
+        },
+        {
+          "revenue": 164.23207499999995,
+          "margin": 0.14,
+          "working_capital": 56.66006587499998,
+          "fixed_capital": 46.5168136,
+          "capex": 7.4,
+          "depreciation": 5.255426399999998,
+          "working_capital_change": 0.028315874999989887,
+          "net_fixed_investment": 2.144573600000002,
+          "operating_liquidity_change": 0.22612499999999752,
+          "common_operating_profit": 18.06552825,
+          "owner_cash": 15.666513775000011
+        },
+        {
+          "revenue": 171.62251837499994,
+          "margin": 0.151,
+          "working_capital": 57.665166173999985,
+          "fixed_capital": 48.724893012,
+          "capex": 7.7,
+          "depreciation": 5.491920587999998,
+          "working_capital_change": 1.0051002990000057,
+          "net_fixed_investment": 2.208079412000002,
+          "operating_liquidity_change": 0.688550624999999,
+          "common_operating_profit": 20.407633659971243,
+          "owner_cash": 16.50590332397124
+        },
+        {
+          "revenue": 180.71851184887493,
+          "margin": 0.155,
+          "working_capital": 59.094953374582104,
+          "fixed_capital": 50.941900632836,
+          "capex": 8.0,
+          "depreciation": 5.782992379163998,
+          "working_capital_change": 1.429787200582119,
+          "net_fixed_investment": 2.217007620836002,
+          "operating_liquidity_change": 0.8474528081249985,
+          "common_operating_profit": 22.074766222340074,
+          "owner_cash": 17.580518592796956
+        },
+        {
+          "revenue": 188.85084488207428,
+          "margin": 0.157,
+          "working_capital": 60.43227036226377,
+          "fixed_capital": 53.09867359660962,
+          "capex": 8.2,
+          "depreciation": 6.043227036226377,
+          "working_capital_change": 1.3373169876816675,
+          "net_fixed_investment": 2.156772963773622,
+          "operating_liquidity_change": 0.7576707794906234,
+          "common_operating_profit": 23.374069071054333,
+          "owner_cash": 19.122308340108418
+        }
+      ],
+      "capital": [
+        {
+          "debt_payment": 11,
+          "after_tax_interest": 1.096987198689999,
+          "debt_end": 23.315003905700003,
+          "affiliate_cash": 0.2,
+          "other_spend": 0.8,
+          "shareholder_distribution": 6.0,
+          "excess_cash_end": 34.015974074910005,
+          "parent_own_cash": 2.3,
+          "parent_subsidiary_transfer": 4,
+          "parent_cash_headroom": 0.2999999999999998,
+          "parent_legal_profit": 70.17490697849999
+        },
+        {
+          "debt_payment": 12,
+          "after_tax_interest": 0.6591821986899992,
+          "debt_end": 11.315003905700003,
+          "affiliate_cash": 0.2,
+          "other_spend": 0.65,
+          "shareholder_distribution": 6.0,
+          "excess_cash_end": 30.573305651220025,
+          "parent_own_cash": 2.4,
+          "parent_subsidiary_transfer": 4,
+          "parent_cash_headroom": 0.7000000000000002,
+          "parent_legal_profit": 64.17490697849999
+        },
+        {
+          "debt_payment": 11.315003905700003,
+          "after_tax_interest": 0.21538109934499958,
+          "debt_end": 0.0,
+          "affiliate_cash": 0.25,
+          "other_spend": 0.55,
+          "shareholder_distribution": 7.2,
+          "excess_cash_end": 28.048823970146262,
+          "parent_own_cash": 2.7,
+          "parent_subsidiary_transfer": 5,
+          "parent_cash_headroom": 1.2000000000000002,
+          "parent_legal_profit": 56.97490697849999
+        },
+        {
+          "debt_payment": 0.0,
+          "after_tax_interest": 0.0,
+          "debt_end": 0.0,
+          "affiliate_cash": 0.3,
+          "other_spend": 0.5,
+          "shareholder_distribution": 8.4,
+          "excess_cash_end": 37.02934256294322,
+          "parent_own_cash": 3.0,
+          "parent_subsidiary_transfer": 6,
+          "parent_cash_headroom": 1.799999999999999,
+          "parent_legal_profit": 48.57490697849999
+        },
+        {
+          "debt_payment": 0.0,
+          "after_tax_interest": 0.0,
+          "debt_end": 0.0,
+          "affiliate_cash": 0.35,
+          "other_spend": 0.5,
+          "shareholder_distribution": 9.6,
+          "excess_cash_end": 46.40165090305164,
+          "parent_own_cash": 3.2,
+          "parent_subsidiary_transfer": 7,
+          "parent_cash_headroom": 2.3999999999999986,
+          "parent_legal_profit": 38.97490697849999
+        }
+      ],
+      "y6_y10_cash": [
+        17.56110634511007,
+        18.576499875772747,
+        19.553872993573847,
+        20.48089258841343,
+        21.345305105356207
+      ],
+      "terminal_steady_cash": 21.77221120746332,
+      "incremental_capital": 15.046753171489017,
+      "incremental_profit": 6.099767271054333
+    },
+    "base_low": {
+      "value": 17.87360398990517,
+      "distributions": [
+        0.6998872081532922,
+        0.8000146125733085,
+        0.9000582984277564,
+        1.0000182657166359,
+        1.1000619515710837
+      ],
+      "terminal_equity_per_share": 25.277749810801243,
+      "terminal_pv_share": 0.8206386035884071,
+      "discount_rate": 0.115,
+      "equity_crosscheck": 20.54876684512692,
+      "terminal_operating_equity": 240.95132086844887,
+      "terminal_affiliate_equity": 19.047619047619047,
+      "y5_excess_cash": 41.938266474499166,
+      "operating": [
+        {
+          "revenue": 170.66,
+          "margin": 0.152,
+          "working_capital": 54.78186,
+          "fixed_capital": 44.18888,
+          "capex": 8.6,
+          "depreciation": 5.46112,
+          "working_capital_change": 4.38186000000001,
+          "net_fixed_investment": 3.1388799999999994,
+          "operating_liquidity_change": 0.8999999999999997,
+          "common_operating_profit": 20.4314152,
+          "owner_cash": 12.010675199999989
+        },
+        {
+          "revenue": 180.72894,
+          "margin": 0.156,
+          "working_capital": 57.11034504,
+          "fixed_capital": 47.10555392,
+          "capex": 8.7,
+          "depreciation": 5.78332608,
+          "working_capital_change": 2.328485039999997,
+          "net_fixed_investment": 2.916673919999999,
+          "operating_liquidity_change": 0.9380999999999997,
+          "common_operating_profit": 22.222430462400002,
+          "owner_cash": 16.03917150240001
+        },
+        {
+          "revenue": 190.66903169999998,
+          "margin": 0.158,
+          "working_capital": 59.107399826999995,
+          "fixed_capital": 49.8041449056,
+          "capex": 8.8,
+          "depreciation": 6.1014090144,
+          "working_capital_change": 1.9970547869999962,
+          "net_fixed_investment": 2.698590985600001,
+          "operating_liquidity_change": 0.9260954999999983,
+          "common_operating_profit": 23.753547969186,
+          "owner_cash": 18.131806696586
+        },
+        {
+          "revenue": 200.20248328499997,
+          "margin": 0.161,
+          "working_capital": 61.26195988520999,
+          "fixed_capital": 52.297665440479996,
+          "capex": 8.9,
+          "depreciation": 6.406479465119999,
+          "working_capital_change": 2.154560058209995,
+          "net_fixed_investment": 2.493520534880001,
+          "operating_liquidity_change": 0.8882097749999994,
+          "common_operating_profit": 25.42771740202785,
+          "owner_cash": 19.891427033937852
+        },
+        {
+          "revenue": 209.21159503282496,
+          "margin": 0.163,
+          "working_capital": 63.80953648501161,
+          "fixed_capital": 54.602894399429594,
+          "capex": 9.0,
+          "depreciation": 6.694771041050399,
+          "working_capital_change": 2.547576599801623,
+          "net_fixed_investment": 2.305228958949601,
+          "operating_liquidity_change": 0.8393582373749989,
+          "common_operating_profit": 26.910887469072282,
+          "owner_cash": 21.21872367294606
+        }
+      ],
+      "capital": [
+        {
+          "debt_payment": 14,
+          "after_tax_interest": 0.9071312797082971,
+          "debt_end": 20.315003905700003,
+          "affiliate_cash": 0.2,
+          "other_spend": 0.55,
+          "shareholder_distribution": 8.36,
+          "excess_cash_end": 33.4611933938917,
+          "parent_own_cash": 3.0,
+          "parent_subsidiary_transfer": 5.8,
+          "parent_cash_headroom": 0.4400000000000013,
+          "parent_legal_profit": 67.81490697849999
+        },
+        {
+          "debt_payment": 14,
+          "after_tax_interest": 0.44219127970829714,
+          "debt_end": 6.315003905700003,
+          "affiliate_cash": 0.25,
+          "other_spend": 0.5,
+          "shareholder_distribution": 9.556,
+          "excess_cash_end": 25.252173616583413,
+          "parent_own_cash": 3.2,
+          "parent_subsidiary_transfer": 6.6,
+          "parent_cash_headroom": 0.6840000000000028,
+          "parent_legal_profit": 58.258906978499994
+        },
+        {
+          "debt_payment": 6.315003905700003,
+          "after_tax_interest": 0.10486063985414856,
+          "debt_end": 0.0,
+          "affiliate_cash": 0.3,
+          "other_spend": 0.45,
+          "shareholder_distribution": 10.751,
+          "excess_cash_end": 26.063115767615265,
+          "parent_own_cash": 3.4,
+          "parent_subsidiary_transfer": 7.6,
+          "parent_cash_headroom": 0.9330000000000034,
+          "parent_legal_profit": 47.507906978499996
+        },
+        {
+          "debt_payment": 0.0,
+          "after_tax_interest": 0.0,
+          "debt_end": 0.0,
+          "affiliate_cash": 0.35,
+          "other_spend": 0.45,
+          "shareholder_distribution": 11.945,
+          "excess_cash_end": 33.909542801553116,
+          "parent_own_cash": 3.7,
+          "parent_subsidiary_transfer": 8.5,
+          "parent_cash_headroom": 1.1880000000000024,
+          "parent_legal_profit": 35.562906978499996
+        },
+        {
+          "debt_payment": 0.0,
+          "after_tax_interest": 0.0,
+          "debt_end": 0.0,
+          "affiliate_cash": 0.4,
+          "other_spend": 0.45,
+          "shareholder_distribution": 13.14,
+          "excess_cash_end": 41.938266474499166,
+          "parent_own_cash": 4.0,
+          "parent_subsidiary_transfer": 9.5,
+          "parent_cash_headroom": 1.5480000000000018,
+          "parent_legal_profit": 22.422906978499995
+        }
+      ],
+      "y6_y10_cash": [
+        20.66670719039891,
+        21.669500625812812,
+        22.631415902375892,
+        23.5424430082809,
+        24.392708773509852
+      ],
+      "terminal_steady_cash": 24.978133784074082,
+      "incremental_capital": 23.033454396816204,
+      "incremental_profit": 6.479472269072282
+    },
+    "base_high": {
+      "value": 24.113283847158968,
+      "distributions": [
+        0.6998872081532922,
+        0.8000146125733085,
+        0.9000582984277564,
+        1.0000182657166359,
+        1.1000619515710837
+      ],
+      "terminal_equity_per_share": 34.29840658158204,
+      "terminal_pv_share": 0.8633883727884526,
+      "discount_rate": 0.105,
+      "equity_crosscheck": 26.802299826203843,
+      "terminal_operating_equity": 334.7431105060839,
+      "terminal_affiliate_equity": 25.0,
+      "y5_excess_cash": 49.9438728845656,
+      "operating": [
+        {
+          "revenue": 174.685,
+          "margin": 0.159,
+          "working_capital": 55.025775,
+          "fixed_capital": 44.760079999999995,
+          "capex": 9.3,
+          "depreciation": 5.58992,
+          "working_capital_change": 4.6257750000000115,
+          "net_fixed_investment": 3.7100800000000005,
+          "operating_liquidity_change": 1.2750000000000001,
+          "common_operating_profit": 21.903752150000003,
+          "owner_cash": 12.29289714999999
+        },
+        {
+          "revenue": 188.834485,
+          "margin": 0.164,
+          "working_capital": 58.349855865,
+          "fixed_capital": 48.31737647999999,
+          "capex": 9.6,
+          "depreciation": 6.04270352,
+          "working_capital_change": 3.324080864999999,
+          "net_fixed_investment": 3.5572964799999998,
+          "operating_liquidity_change": 1.3182749999999999,
+          "common_operating_profit": 24.4427357384,
+          "owner_cash": 16.2430833934
+        },
+        {
+          "revenue": 202.619402405,
+          "margin": 0.17,
+          "working_capital": 61.19105952630999,
+          "fixed_capital": 51.93355560303999,
+          "capex": 10.1,
+          "depreciation": 6.483820876959999,
+          "working_capital_change": 2.84120366130999,
+          "net_fixed_investment": 3.61617912304,
+          "operating_liquidity_change": 1.2843090749999988,
+          "common_operating_profit": 27.211785742991502,
+          "owner_cash": 19.470093883641514
+        },
+        {
+          "revenue": 215.99228296373,
+          "margin": 0.173,
+          "working_capital": 64.14970804022781,
+          "fixed_capital": 55.32180254820063,
+          "capex": 10.3,
+          "depreciation": 6.91175305483936,
+          "working_capital_change": 2.958648513917815,
+          "net_fixed_investment": 3.388246945160641,
+          "operating_liquidity_change": 1.2459205489500003,
+          "common_operating_profit": 29.532624849630803,
+          "owner_cash": 21.939808841602346
+        },
+        {
+          "revenue": 228.73582765859004,
+          "margin": 0.175,
+          "working_capital": 66.79086167630828,
+          "fixed_capital": 58.50225606312575,
+          "capex": 10.5,
+          "depreciation": 7.3195464850748815,
+          "working_capital_change": 2.6411536360804746,
+          "net_fixed_investment": 3.1804535149251185,
+          "operating_liquidity_change": 1.1872867728130478,
+          "common_operating_profit": 31.64560175656593,
+          "owner_cash": 24.636707832747287
+        }
+      ],
+      "capital": [
+        {
+          "debt_payment": 16,
+          "after_tax_interest": 0.767345513890212,
+          "debt_end": 18.315003905700003,
+          "affiliate_cash": 0.25,
+          "other_spend": 0.55,
+          "shareholder_distribution": 8.36,
+          "excess_cash_end": 31.933201109709778,
+          "parent_own_cash": 3.0,
+          "parent_subsidiary_transfer": 5.8,
+          "parent_cash_headroom": 0.4400000000000013,
+          "parent_legal_profit": 67.81490697849999
+        },
+        {
+          "debt_payment": 13,
+          "after_tax_interest": 0.3445255138902121,
+          "debt_end": 5.315003905700003,
+          "affiliate_cash": 0.3,
+          "other_spend": 0.45,
+          "shareholder_distribution": 9.556,
+          "excess_cash_end": 25.125758989219563,
+          "parent_own_cash": 3.2,
+          "parent_subsidiary_transfer": 6.6,
+          "parent_cash_headroom": 0.6840000000000028,
+          "parent_legal_profit": 58.258906978499994
+        },
+        {
+          "debt_payment": 5.315003905700003,
+          "after_tax_interest": 0.07749275694510604,
+          "debt_end": 0.0,
+          "affiliate_cash": 0.35,
+          "other_spend": 0.4,
+          "shareholder_distribution": 10.751,
+          "excess_cash_end": 28.40235621021597,
+          "parent_own_cash": 3.4,
+          "parent_subsidiary_transfer": 7.6,
+          "parent_cash_headroom": 0.9330000000000034,
+          "parent_legal_profit": 47.507906978499996
+        },
+        {
+          "debt_payment": 0.0,
+          "after_tax_interest": 0.0,
+          "debt_end": 0.0,
+          "affiliate_cash": 0.4,
+          "other_spend": 0.4,
+          "shareholder_distribution": 11.945,
+          "excess_cash_end": 38.39716505181831,
+          "parent_own_cash": 3.7,
+          "parent_subsidiary_transfer": 8.5,
+          "parent_cash_headroom": 1.1880000000000024,
+          "parent_legal_profit": 35.562906978499996
+        },
+        {
+          "debt_payment": 0.0,
+          "after_tax_interest": 0.0,
+          "debt_end": 0.0,
+          "affiliate_cash": 0.45,
+          "other_spend": 0.4,
+          "shareholder_distribution": 13.14,
+          "excess_cash_end": 49.9438728845656,
+          "parent_own_cash": 4.0,
+          "parent_subsidiary_transfer": 9.5,
+          "parent_cash_headroom": 1.5480000000000018,
+          "parent_legal_profit": 22.422906978499995
+        }
+      ],
+      "y6_y10_cash": [
+        23.596574007988686,
+        25.188555292996966,
+        26.726065238118156,
+        28.18549893126724,
+        29.54314472072236
+      ],
+      "terminal_steady_cash": 30.340809628181866,
+      "incremental_capital": 30.543054136197078,
+      "incremental_profit": 9.741849606565928
+    },
+    "bull": {
+      "value": 34.03966024360029,
+      "distributions": [
+        0.8036982294583259,
+        1.0046227868229074,
+        1.205547344187489,
+        1.4064719015520706,
+        1.6073964589166518
+      ],
+      "terminal_equity_per_share": 47.6941378748187,
+      "terminal_pv_share": 0.8699942061544487,
+      "discount_rate": 0.1,
+      "equity_crosscheck": 37.88115348389363,
+      "terminal_operating_equity": 493.1107169149781,
+      "terminal_affiliate_equity": 33.1578947368421,
+      "y5_excess_cash": 43.427459355887535,
+      "operating": [
+        {
+          "revenue": 179.515,
+          "margin": 0.171,
+          "working_capital": 55.649649999999994,
+          "fixed_capital": 46.00552,
+          "capex": 10.7,
+          "depreciation": 5.744479999999999,
+          "working_capital_change": 5.249650000000003,
+          "net_fixed_investment": 4.95552,
+          "operating_liquidity_change": 1.7249999999999985,
+          "common_operating_profit": 24.25427165,
+          "owner_cash": 12.32410165
+        },
+        {
+          "revenue": 199.26165,
+          "margin": 0.18,
+          "working_capital": 58.9814484,
+          "fixed_capital": 51.0291472,
+          "capex": 11.4,
+          "depreciation": 6.3763728,
+          "working_capital_change": 3.331798400000004,
+          "net_fixed_investment": 5.0236272,
+          "operating_liquidity_change": 1.8397500000000016,
+          "common_operating_profit": 28.374858960000005,
+          "owner_cash": 18.17968336
+        },
+        {
+          "revenue": 219.78559995,
+          "margin": 0.187,
+          "working_capital": 62.419110385799996,
+          "fixed_capital": 56.396008001599995,
+          "capex": 12.4,
+          "depreciation": 7.033139198400001,
+          "working_capital_change": 3.4376619857999984,
+          "net_fixed_investment": 5.3668608016,
+          "operating_liquidity_change": 1.91216925,
+          "common_operating_profit": 32.54365378459651,
+          "owner_cash": 21.82696174719651
+        },
+        {
+          "revenue": 239.1267327456,
+          "margin": 0.191,
+          "working_capital": 66.23810497053121,
+          "fixed_capital": 61.84395255374079,
+          "capex": 13.1,
+          "depreciation": 7.6520554478592,
+          "working_capital_change": 3.8189945847312146,
+          "net_fixed_investment": 5.447944552140799,
+          "operating_liquidity_change": 1.8019688940000003,
+          "common_operating_profit": 36.182265931736744,
+          "owner_cash": 25.113357900864727
+        },
+        {
+          "revenue": 257.06123770152,
+          "margin": 0.192,
+          "working_capital": 69.4065341794104,
+          "fixed_capital": 67.21799294729215,
+          "capex": 13.6,
+          "depreciation": 8.22595960644864,
+          "working_capital_change": 3.168429208879189,
+          "net_fixed_investment": 5.374040393551359,
+          "operating_liquidity_change": 1.6709166107999978,
+          "common_operating_profit": 39.104155479155224,
+          "owner_cash": 28.890769265924675
+        }
+      ],
+      "capital": [
+        {
+          "debt_payment": 18,
+          "after_tax_interest": 0.6766700543993611,
+          "debt_end": 16.315003905700003,
+          "affiliate_cash": 0.35,
+          "other_spend": 0.75,
+          "shareholder_distribution": 9.6,
+          "excess_cash_end": 28.715081069200643,
+          "parent_own_cash": 3.3,
+          "parent_subsidiary_transfer": 7,
+          "parent_cash_headroom": 0.7000000000000011,
+          "parent_legal_profit": 66.5749069785
+        },
+        {
+          "debt_payment": 12,
+          "after_tax_interest": 0.2757200543993611,
+          "debt_end": 4.315003905700003,
+          "affiliate_cash": 0.4,
+          "other_spend": 0.65,
+          "shareholder_distribution": 12,
+          "excess_cash_end": 22.369044374801284,
+          "parent_own_cash": 3.6,
+          "parent_subsidiary_transfer": 8.9,
+          "parent_cash_headroom": 1.200000000000001,
+          "parent_legal_profit": 54.574906978499996
+        },
+        {
+          "debt_payment": 4.315003905700003,
+          "after_tax_interest": 0.05767002719968055,
+          "debt_end": 0.0,
+          "affiliate_cash": 0.45,
+          "other_spend": 0.55,
+          "shareholder_distribution": 14.4,
+          "excess_cash_end": 25.323332189098124,
+          "parent_own_cash": 4.0,
+          "parent_subsidiary_transfer": 10.9,
+          "parent_cash_headroom": 1.700000000000001,
+          "parent_legal_profit": 40.1749069785
+        },
+        {
+          "debt_payment": 0.0,
+          "after_tax_interest": 0.0,
+          "debt_end": 0.0,
+          "affiliate_cash": 0.5,
+          "other_spend": 0.5,
+          "shareholder_distribution": 16.8,
+          "excess_cash_end": 33.636690089962855,
+          "parent_own_cash": 4.4,
+          "parent_subsidiary_transfer": 13,
+          "parent_cash_headroom": 2.3000000000000007,
+          "parent_legal_profit": 23.374906978499997
+        },
+        {
+          "debt_payment": 0.0,
+          "after_tax_interest": 0.0,
+          "debt_end": 0.0,
+          "affiliate_cash": 0.6,
+          "other_spend": 0.5,
+          "shareholder_distribution": 19.2,
+          "excess_cash_end": 43.427459355887535,
+          "parent_own_cash": 4.8,
+          "parent_subsidiary_transfer": 15,
+          "parent_cash_headroom": 2.900000000000002,
+          "parent_legal_profit": 4.1749069784999975
+        }
+      ],
+      "y6_y10_cash": [
+        29.025851409118335,
+        31.605917071028404,
+        34.13291293588826,
+        36.55704752934634,
+        38.82688350765427
+      ],
+      "terminal_steady_cash": 40.069343779899185,
+      "incremental_capital": 42.19416188150257,
+      "incremental_profit": 14.849883829155225
+    }
+  },
+  "sensitivity_delta_per_share": {
+    "base_low": {
+      "operating_margin_minus_one_point": -1.34,
+      "working_capital_plus_four_points": -0.62,
+      "year_one_capex_plus_two_yi": -0.1,
+      "discount_plus_one_point": -1.84,
+      "deposits_withheld": -0.39,
+      "both_purchase_payments_already_in_q3_cash": 0.27,
+      "low_return_cash_spend_three_yi_each_year": -0.73,
+      "parent_subsidiary_transfer_halved": -0.19,
+      "no_bank_debt_renewal": 0.04
+    },
+    "base_high": {
+      "operating_margin_minus_one_point": -1.73,
+      "working_capital_plus_four_points": -0.74,
+      "year_one_capex_plus_two_yi": -0.1,
+      "discount_plus_one_point": -2.88,
+      "deposits_withheld": -0.41,
+      "both_purchase_payments_already_in_q3_cash": 0.28,
+      "low_return_cash_spend_three_yi_each_year": -0.76,
+      "parent_subsidiary_transfer_halved": -0.18,
+      "no_bank_debt_renewal": 0.04
+    }
+  },
+  "case_refinancing_stress_cash_end_y1": {
+    "base_low": 13.48352012804584,
+    "base_high": 13.885229960954877
+  }
 }

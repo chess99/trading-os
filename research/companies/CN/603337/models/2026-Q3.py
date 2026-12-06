@@ -1,28 +1,234 @@
-"""Recompute the adopted company model from readable current inputs."""
-from pathlib import Path
+"""杰克科技普通股现金分配、第五年权益与经营终态，金额以亿元表示。"""
+import argparse
+from copy import deepcopy
 import json
-import sys
+from math import floor, isclose
+from pathlib import Path
 
-sys.dont_write_bytecode = True
-sys.stdout.reconfigure(encoding="utf-8")
+
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "2026-Q3"
-sys.path.insert(0, str(SOURCE))
-import model
 
 
-data = json.loads((SOURCE / "inputs.json").read_text(encoding="utf-8"))
-# The adopted principal correction removes the old retention-only haircut;
-# operating budgets and actual distributions stay unchanged.
-for scenario in data["scenarios"]:
-    for endpoint in scenario["endpoints"]:
-        endpoint["financial_retention_haircut"] = 0.0
-result = model.evaluate(data, include_crosscheck=False)
-base = result["scenarios"][0]
-values = base["valuations"]
-value_range = {"low": round(min(x["pv_of_actual_assumed_payment_dates_and_tv5"] / result["bridge"]["shares"] for x in values), 1), "high": round(max(x["pv_of_actual_assumed_payment_dates_and_tv5"] / result["bridge"]["shares"] for x in values), 1), "currency": "CNY"}
-return_model = {"schema_version": 1, "method": "annual_common_equity_irr_v1", "currency": "CNY", "model_as_of": data["as_of"] + "T00:00:00+00:00", "base_case_distributions_per_share": [x["cash_per_share"] for x in values[0]["annual_holder_distributions"]], "base_case_terminal_equity_value_range_per_share": {"year_5": {"low": min(x["tv5_per_share"] for x in values), "high": max(x["tv5_per_share"] for x in values)}}}
+def present_value(cash_flows, discount_rate):
+    return sum(cash / (1 + discount_rate) ** year
+               for year, cash in enumerate(cash_flows, start=1))
 
-PUBLICATION = {'symbol': 'CN:603337', 'report_period': '2026-Q3', 'valuation_note': '主采用为基准经营现金、分配预算与第五周年剩余普通股权益的折现路径：折现率12%/10%，长期增长1.5%/2%，ROIC淡化至10%/12%。已扣受限/经营缓冲/债务/NCI并计并购后，缺乏独立于低收益和等待的本金毁损证据，主法与辅法均不另扣金融本金。主低/高端持有现值每股为10.367425607364101971440511433433003506098452128933/14.155276725543417929541655087287348230621234777750元，一位小数10.4—14.2元；资产参照11.653028517159071339542435812779469653605213631996—15.259382781711734元，独立正常化辅法13.210122355932241693569110738641754778440870894196—15.535871884771189130936079488088782497356690734864元。低、高端资产与持有路径差592.19/508.59百万元，来自40%普通现金和余款1.2%净收益预算的时间/配置条件，未付本金仍在周年权益，不再叠加15%或10%额外扣减，也不把FCFF当法律分派上界或机械取低。历史回购反对永久低效留存的唯一推论，但未同步计现金及股数前不给免费回购收益。基准2031盈利约7亿元，约10亿元为条件上行；压力表保留的端点另有明示本金损失假设，不是相对新核心的单因素结果；五年替换费不等于永久通胀压力，25%分派端未完整重算。', 'return_model_note': '未来五个周年为2027—2031年11月1日；经营财政年2027—2031，另桥接2026Q4，终值在2031-11-01而非财政年末。未来6/11及10/9支付是假设，全年40%普通股利润目标中中期15%，末期补足，并受母利润、持续10%公积提取、上划及现金预算约束；FY2025现金23.87%与含回购40.45%不同。母报表430.73387542百万元为总盈余公积，未逐项证明法定分类；模型不因达到资本一半停提。总股本476388091减库存15752434，基准完全稀释经济股数460635657，假设无新增授予/回购/权益融资，现有已授股份已在内；未授160万另列稀释。第五周年经营价值4444.989977132972/6594.656048396934百万元，加已扣D后金融余额2423.316667972733百万元（均不另扣金融本金损失），除上述股数；2031余下经营现金仍在未来经营价值，不重计全年现金。终值含2032—2036资本回报与增长淡化及后续稳态，不含特别分红或资本自动回收。2026旧0.45/0.30、公开回购及未分配FCFF均非未来D。经营流量采用财政年末/月度短段近似，支付日采用month/day分数年，不等同ACT/365.25；相同状态下两端总现值差约0.181/0.160百万元，不影响核心一位小数。母两年不上划且结票路径负现金，相关D/TV/PV为null，不作为基准模型。'}
-PUBLICATION.update(value_range=value_range, return_model=return_model)
-print(json.dumps(PUBLICATION, ensure_ascii=False, allow_nan=False, indent=2))
+
+def equity_present_value(distributions, terminal, discount_rate):
+    return present_value(distributions, discount_rate) + terminal / (1 + discount_rate) ** len(distributions)
+
+
+def opening_bridge(facts):
+    ordinary = facts["issued_shares"] - facts["treasury_shares"]
+    shares = (ordinary + facts["ungranted_reserved_shares"]) / 100_000_000
+    debt = sum(facts["debt_accounts"].values())
+    surplus_cash = (sum(facts["eligible_financial_assets"].values())
+                    - facts["operating_cash_reserve"] - facts["q3_dividend_cash_payable"]
+                    - facts["minority_financial_reserve"])
+    net_operating_capital = (sum(facts["operating_assets"].values())
+                             - sum(facts["operating_liabilities"].values())
+                             - facts["minority_book"] + facts["minority_financial_reserve"])
+    # 注销已经在库存股账户中的股份，发行股与库存股同时下降。
+    cancellation = facts["pending_treasury_cancellation_shares"]
+    assert facts["issued_shares"] - cancellation - (facts["treasury_shares"] - cancellation) == ordinary
+    assert isclose(facts["parent_book"] + facts["minority_book"], facts["total_book"], abs_tol=1e-8)
+    return {"actual_ordinary_shares": ordinary, "fully_diluted_shares_100m": shares,
+            "debt": debt, "surplus_cash": surplus_cash,
+            "operating_invested_capital": net_operating_capital,
+            "recognized_financial_assets": sum(facts["eligible_financial_assets"].values())}
+
+
+def continue_operations(year_five, assumptions):
+    """显性过渡五年，再按照维持终态增速所需的资本留存资本化。"""
+    earnings = year_five["parent_nopat"]
+    previous_growth = year_five["parent_nopat_growth"]
+    stable_growth = assumptions["steady_growth"]
+    rate = assumptions["steady_operating_discount_rate"]
+    incremental_return = assumptions["steady_incremental_return"]
+    assert rate > stable_growth >= 0
+    assert incremental_return > stable_growth
+    flows = []
+    for year in range(1, 6):
+        growth = previous_growth + (stable_growth - previous_growth) * year / 5
+        investment = max(0, earnings * growth) / incremental_return
+        earnings *= 1 + growth
+        flows.append(earnings - investment)
+    continuing_cash = earnings * (1 + stable_growth) - earnings * stable_growth / incremental_return
+    terminal_value = continuing_cash / (rate - stable_growth)
+    y5_operation_value = equity_present_value(flows, terminal_value, rate)
+    return y5_operation_value, terminal_value / (1 + rate) ** 5
+
+
+def project(start, facts, assumptions, distributions=None):
+    shares = start["fully_diluted_shares_100m"]
+    core = facts["normalized_2026_other_revenue"]
+    systems = facts["normalized_2026_systems_revenue"]
+    prior_nopat = (core + systems) * facts["normalized_2026_ebit_margin"] * (1 - assumptions["tax"])
+    prior_nopat -= facts["normalized_2026_minority_nopat"]
+    cash = start["surplus_cash"]
+    debt = start["debt"]
+    net_operating_capital = start["operating_invested_capital"]
+    years = []
+    margins = [gross - expenses - research - other for gross, expenses, research, other in
+               zip(assumptions["gross_margin"], assumptions["selling_and_admin_ratio"],
+                   assumptions["research_ratio"], assumptions["other_operating_cost_ratio"], strict=True)]
+    inputs = zip(assumptions["other_growth"], assumptions["systems_growth"], margins,
+                 assumptions["cash_capex"], assumptions["working_capital_investment"],
+                 assumptions["principal_payments"], assumptions["acquisition_payments"], strict=True)
+    for index, (other_growth, systems_growth, margin, capex, working_capital, principal, acquisition) in enumerate(inputs):
+        core *= 1 + other_growth
+        systems *= 1 + systems_growth
+        revenue = core + systems
+        minority = assumptions["minority_nopat_share_of_revenue"] * revenue
+        nopat = revenue * margin * (1 - assumptions["tax"]) - minority
+        amortization = assumptions["depreciation_rate"] * revenue
+        after_tax_financing = ((debt - principal / 2) * assumptions["borrowing_rate"]
+                               * (1 - assumptions["tax"]))
+        cash_income = cash * assumptions["net_cash_yield"]
+        fcfe = nopat + amortization - capex - working_capital - after_tax_financing + cash_income
+        fcfe -= principal + acquisition
+        if distributions is None:
+            payout = min(max(0, fcfe), max(0, nopat - after_tax_financing) * assumptions["payout_ratio"])
+            distribution = floor(payout / shares * 100) / 100
+        else:
+            distribution = distributions[index]
+        cash_close = cash + fcfe - distribution * shares
+        net_operating_capital += capex + working_capital - amortization + acquisition
+        assert isclose(cash_close + distribution * shares - cash, fcfe, abs_tol=1e-10)
+        assert debt >= principal and cash_close >= 0
+        debt -= principal
+        years.append({
+            "other_revenue": core, "systems_revenue": systems, "revenue": revenue, "operating_margin": margin,
+            "parent_nopat": nopat, "parent_nopat_growth": nopat / prior_nopat - 1,
+            "depreciation": amortization, "cash_capex": capex, "working_capital_investment": working_capital,
+            "debt_outstanding": debt, "principal_payment": principal, "acquisition_payment": acquisition,
+            "after_tax_financing_cost": after_tax_financing, "cash_income": cash_income,
+            "parent_normalized_profit": nopat - after_tax_financing + cash_income,
+            "parent_fcfe_before_dividends": fcfe, "distribution": distribution, "surplus_cash": cash_close,
+            "net_operating_capital": net_operating_capital,
+        })
+        prior_nopat = nopat
+        cash = cash_close
+
+    assert len(years) == 5
+    y5 = years[-1]
+    operating_value, distant_value = continue_operations(y5, assumptions)
+    equity_bridge = y5["surplus_cash"] - y5["debt_outstanding"]
+    end_equity_value = (operating_value + equity_bridge) / shares
+    # 以Y5税后经营利润乘营业资产倍数，再用相同桥接得到普通股权益。
+    matrix_end_equity_value = (y5["parent_nopat"] * assumptions["operating_nopat_multiple"] + equity_bridge) / shares
+    cash = [year["distribution"] for year in years]
+    rate = assumptions["equity_discount_rate"]
+    current_value = equity_present_value(cash, end_equity_value, rate)
+    terminal_pv = end_equity_value / (1 + rate) ** 5
+    incremental_investment = y5["net_operating_capital"] - years[0]["net_operating_capital"]
+    incremental_nopat = y5["parent_nopat"] - years[0]["parent_nopat"]
+    return {
+        "years": years, "distributions": cash, "discount_rate": rate, "current_value": current_value,
+        "year_5_equity": end_equity_value, "year_5_operating_value": operating_value,
+        "year_5_cash_debt_bridge": equity_bridge, "year_5_pv_share": terminal_pv / current_value,
+        "distant_pv_share": distant_value / shares / (1 + rate) ** 5 / current_value,
+        "matrix_current_value": equity_present_value(cash, matrix_end_equity_value, rate),
+        "year_1_to_5_incremental_investment": incremental_investment,
+        "year_1_to_5_incremental_nopat": incremental_nopat,
+        "year_1_to_5_incremental_return": (incremental_nopat / incremental_investment
+                                           if incremental_investment > 0 else None),
+    }
+
+
+def parent_payment_capacity(start, facts, parent_path, distributions, stress_payment=0):
+    cash = facts["assumed_distributable_parent_open_cash"] - stress_payment
+    retained_earnings = facts["historical_h1_parent_retained_earnings"]
+    for earnings, received, per_share in zip(parent_path["qualified_parent_earnings"],
+                                             parent_path["cash_upstream"], distributions, strict=True):
+        payout = per_share * start["fully_diluted_shares_100m"]
+        cash += received - payout
+        retained_earnings += earnings * (1 - parent_path["statutory_reserve_rate"]) - payout
+        if cash < facts["parent_cash_buffer"] or retained_earnings < 0:
+            return {"meets_cash_and_profit_constraints": False, "cash_on_first_breach": cash}
+    return {"meets_cash_and_profit_constraints": True, "closing_cash": cash,
+            "closing_retained_earnings": retained_earnings}
+
+
+def solve(inputs):
+    facts = inputs["facts"]
+    assumptions = inputs["paths"]
+    start = opening_bridge(facts)
+    base_cash = inputs["base_cash_distributions_per_share"]
+    paths = {name: project(start, facts, assumptions[name], base_cash if name.startswith("base_") else None)
+             for name in ("structural_bear", "cyclical_bear", "base_low", "base_high", "bull")}
+    anchors = {key: round(value["current_value"], 2) for key, value in paths.items()}
+    assert list(anchors.values()) == sorted(anchors.values())
+    assert min(anchors.values()) > 0
+    low, high = paths["base_low"], paths["base_high"]
+    assert low["distributions"] == high["distributions"] == base_cash
+    assert all(year["parent_fcfe_before_dividends"] >= year["distribution"] * start["fully_diluted_shares_100m"]
+               for path in (low, high) for year in path["years"])
+    value_range = {"low": anchors["base_low"], "high": anchors["base_high"], "currency": "CNY"}
+    terminal = {label: round(path["year_5_equity"], 4) for label, path in (("low", low), ("high", high))}
+    for label, path in (("low", low), ("high", high)):
+        assert round(equity_present_value(base_cash, terminal[label], path["discount_rate"]), 2) == value_range[label]
+    return_model = {
+        "schema_version": 1, "method": "annual_common_equity_irr_v1", "currency": "CNY",
+        "model_as_of": inputs["information_cutoff"],
+        "base_case_distributions_per_share": base_cash,
+        "base_case_terminal_equity_value_range_per_share": {"year_5": terminal},
+    }
+    sensitivity = {}
+    for label in ("base_low", "base_high"):
+        base_assumptions = assumptions[label]
+        trial = deepcopy(base_assumptions)
+        trial["research_ratio"] = [ratio + 0.01 for ratio in trial["research_ratio"]]
+        high_dividend_adjustment = facts["half_year_announced_dividend_total"] - facts["q3_dividend_cash_payable"]
+        sensitivity[label] = {
+            "operating_margin_minus_1pp": project(start, facts, trial, base_cash)["current_value"],
+            "extra_100m_cny_acquisition_payment_in_y1": project(
+                start, facts, {**base_assumptions,
+                               "acquisition_payments": [base_assumptions["acquisition_payments"][0] + 1,
+                                                        *base_assumptions["acquisition_payments"][1:]]}, base_cash
+            )["current_value"],
+            "one_point_higher_equity_discount": equity_present_value(
+                base_cash, paths[label]["year_5_equity"], base_assumptions["equity_discount_rate"] + .01
+            ),
+            "quarter_end_all_interim_dividend_cash_still_unpaid": project(
+                {**start, "surplus_cash": start["surplus_cash"] - high_dividend_adjustment},
+                facts, base_assumptions, base_cash
+            )["current_value"],
+            "extra_200m_cny_unverified_q4_operating_cash_drain": project(
+                {**start, "surplus_cash": start["surplus_cash"] - 2},
+                facts, base_assumptions, base_cash
+            )["current_value"],
+        }
+    parent_capacity = parent_payment_capacity(start, facts, inputs["parent_path"], base_cash)
+    assert parent_capacity["meets_cash_and_profit_constraints"]
+    return {
+        "symbol": inputs["symbol"], "report_period": inputs["report_period"],
+        "value_range": value_range, "return_model": return_model,
+        "scenarios": {"currency": "CNY", **anchors, "horizon_note": inputs["horizon_note"]},
+        "return_model_note": inputs["return_model_note"],
+        "opening_bridge": start, "paths": paths, "sensitivity": sensitivity,
+        "parent_payment_capacity": parent_capacity,
+        "parent_incremental_bill_settlement_stress": parent_payment_capacity(
+            start, facts, inputs["parent_path"], base_cash,
+            stress_payment=inputs["parent_path"]["first_year_incremental_bill_settlement_stress"],
+        ),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, default=HERE / "2026-Q3-input.json")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    # 单年回报手算：第1年股息1元，期末普通股10元，折现10%，现值10元。
+    assert isclose(equity_present_value([1], 10, .10), 10)
+    result = solve(json.loads(args.input.read_text()))
+    payload = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+    if args.output:
+        args.output.write_text(payload)
+    else:
+        print(payload, end="")
+
+
+if __name__ == "__main__":
+    main()

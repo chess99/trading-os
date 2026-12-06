@@ -1,32 +1,734 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:688050",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-28T00:06:00+00:00",
   "value_range": {
-    "low": 12.0,
-    "high": 17.0,
+    "low": 21.18,
+    "high": 28.81,
     "currency": "CNY"
   },
-  "valuation_note": "核心主法为五年实收普通股股利及独立第五年权益价值折现，辅法为同经营/资本路径十年FCFF和权益桥；核心端点12.0490/16.9929，非悲观乐观包络。经营收益6%转3.5%再2%增长，非现金增量回报13%—15%，WACC9.5%—10.5%、股权成本11%—12%。不使用现价或市场倍数。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-28T00:06:00+00:00",
+    "model_as_of": "2026-12-07T01:43:48+08:00",
     "base_case_distributions_per_share": [
-      0.310177,
-      0.361874,
-      0.41357,
-      0.465266,
-      0.516962
+      0.32,
+      0.34,
+      0.4,
+      0.46,
+      0.54
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 18.681144,
-        "high": 26.125283
+        "low": 33.1884,
+        "high": 43.9488
       }
     }
   },
-  "return_model_note": "未来股利总额60/70/80/90/100百万元，除完全稀释193.437735百万股（现库存股未来交付的保守摊薄预算，非目前有分红权）。TV5独立重算第6—10年经营及终局2%增长，扣融资/少数，加入已分配后资金；非母超额资金分第6—10年回收，第1年母公司存单本息到账，风险股权/基金80%第8年回收折至TV5。母公司法定公积首年仅补0.01728百万元达注册资本50%；所有重大情景现金约束后内生调低分红，均可行。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 4.17,
+    "cyclical_bear": 16.04,
+    "base_low": 21.18,
+    "base_high": 28.81,
+    "bull": 41.22,
+    "horizon_note": "主方法将第五年正常化归属经营利润及净金融资产与实际现金分配折现。情景同时改变晶体量价、业务利润、占款、扩产、筹资成本及分配能力。"
+  },
+  "return_model_note": "前五年现金分配统一采用每股0.32、0.34、0.40、0.46、0.54元。基准上下端使用相同完全稀释股数，分别将各自第五年末普通股价值及上述分配按11.0%、10.0%折现。终值按经营利润乘数，加上逐年付息、还本、再投资及现金分配后的净金融资产，母公司可直接动用的现金以外部分按分五年上划折现，扣除未偿净债；库存股以未来用于激励的上限计入稀释，净注销回购为零。",
+  "lens_project_capex_included_in_gross_investment": [
+    60.0,
+    80.0,
+    34.594,
+    0,
+    0
+  ],
+  "cross_check_operating_dcf": {
+    "base_low": 20.24,
+    "base_high": 28.46
+  },
+  "prior_basis_on_current_bridge_price_per_share": {
+    "former_earnings_start": 16.06,
+    "updated_earnings_start": 19.52,
+    "full_current_operating_path_under_prior_dcf_tail": 19.77
+  },
+  "opening_common_equity_bridge": {
+    "issued_shares": 193.437735,
+    "outstanding_shares": 193.294935,
+    "treasury_return_reserved_shares": 0.1428,
+    "fully_diluted_shares": 193.437735,
+    "gross_financial_and_finance_like_obligations": 1222.104844,
+    "available_cash": 470.0,
+    "net_financial_obligations": 752.104844,
+    "minority_equity_excluded_from_valued_operations": 264.339715,
+    "excluded_nonoperating_investments_recovery": 0
+  },
+  "scenario_details": {
+    "structural_bear": {
+      "cash_per_share": [
+        0,
+        0,
+        0,
+        0,
+        0.08
+      ],
+      "year5_equity_per_share": 7.606548713901804,
+      "present_equity_per_share": 4.171950688013987,
+      "terminal_pv_weight": 0.9895922080276012,
+      "year5_parent_releasable_cash": 42.52990434871185,
+      "year5_delayed_cash_economic_value": 434.1291059422784,
+      "attributable_incremental_roic_y1_to_y5": -1.0622867754465524,
+      "years": [
+        {
+          "revenue": 1849.86,
+          "iol_million_units": 1.51,
+          "iol_invoice_per_unit": 359.04,
+          "segment_revenue": [
+            542.6,
+            318.78,
+            594.38,
+            227.7,
+            166.4
+          ],
+          "parent_nopat": 309.89,
+          "parent_after_funding_profit": 250.01,
+          "operating_capital": 2764.92,
+          "net_investment": 194.92,
+          "working_capital": 1109.92,
+          "fcff": 114.97,
+          "net_after_tax_funding_cost": 59.88,
+          "new_debt_for_cash_floor": 0,
+          "debt": 1057.1,
+          "excess_cash": 400.79,
+          "parent_cash": 313.97
+        },
+        {
+          "revenue": 1864.49,
+          "iol_million_units": 1.47,
+          "iol_invoice_per_unit": 344.68,
+          "segment_revenue": [
+            507.87,
+            322.61,
+            625.29,
+            235.67,
+            173.06
+          ],
+          "parent_nopat": 271.84,
+          "parent_after_funding_profit": 219.97,
+          "operating_capital": 2858.69,
+          "net_investment": 93.78,
+          "working_capital": 1118.69,
+          "fcff": 178.06,
+          "net_after_tax_funding_cost": 51.87,
+          "new_debt_for_cash_floor": 0,
+          "debt": 927.1,
+          "excess_cash": 396.98,
+          "parent_cash": 243.69
+        },
+        {
+          "revenue": 1883.54,
+          "iol_million_units": 1.44,
+          "iol_invoice_per_unit": 330.89,
+          "segment_revenue": [
+            475.37,
+            326.48,
+            657.8,
+            243.92,
+            179.98
+          ],
+          "parent_nopat": 235.56,
+          "parent_after_funding_profit": 190.66,
+          "operating_capital": 2896.29,
+          "net_investment": 37.6,
+          "working_capital": 1111.29,
+          "fcff": 197.97,
+          "net_after_tax_funding_cost": 44.9,
+          "new_debt_for_cash_floor": 0,
+          "debt": 847.1,
+          "excess_cash": 470.04,
+          "parent_cash": 208.79
+        },
+        {
+          "revenue": 1906.98,
+          "iol_million_units": 1.4,
+          "iol_invoice_per_unit": 317.66,
+          "segment_revenue": [
+            444.95,
+            330.39,
+            692.01,
+            252.46,
+            187.18
+          ],
+          "parent_nopat": 200.8,
+          "parent_after_funding_profit": 161.16,
+          "operating_capital": 2899.98,
+          "net_investment": 3.69,
+          "working_capital": 1086.98,
+          "fcff": 197.11,
+          "net_after_tax_funding_cost": 39.63,
+          "new_debt_for_cash_floor": 0,
+          "debt": 797.1,
+          "excess_cash": 577.52,
+          "parent_cash": 191.59
+        },
+        {
+          "revenue": 1934.78,
+          "iol_million_units": 1.37,
+          "iol_invoice_per_unit": 304.95,
+          "segment_revenue": [
+            416.47,
+            334.36,
+            727.99,
+            261.29,
+            194.66
+          ],
+          "parent_nopat": 167.32,
+          "parent_after_funding_profit": 131.78,
+          "operating_capital": 2899.13,
+          "net_investment": -0.85,
+          "working_capital": 1064.13,
+          "fcff": 168.17,
+          "net_after_tax_funding_cost": 35.54,
+          "new_debt_for_cash_floor": 0,
+          "debt": 762.1,
+          "excess_cash": 659.68,
+          "parent_cash": 162.53
+        }
+      ]
+    },
+    "cyclical_bear": {
+      "cash_per_share": [
+        0.2,
+        0.19,
+        0.26,
+        0.32,
+        0.38
+      ],
+      "year5_equity_per_share": 25.7659639414298,
+      "present_equity_per_share": 16.038545559884014,
+      "terminal_pv_weight": 0.9406013350884814,
+      "year5_parent_releasable_cash": 165.2852240136861,
+      "year5_delayed_cash_economic_value": 489.1547416681897,
+      "attributable_incremental_roic_y1_to_y5": 0.12732493709777193,
+      "years": [
+        {
+          "revenue": 1912.98,
+          "iol_million_units": 1.49,
+          "iol_invoice_per_unit": 374.75,
+          "segment_revenue": [
+            559.66,
+            327.6,
+            617.54,
+            236.5,
+            171.68
+          ],
+          "parent_nopat": 358.13,
+          "parent_after_funding_profit": 308.03,
+          "operating_capital": 2746.4,
+          "net_investment": 176.4,
+          "working_capital": 1090.4,
+          "fcff": 181.73,
+          "net_after_tax_funding_cost": 50.11,
+          "new_debt_for_cash_floor": 0,
+          "debt": 1057.1,
+          "excess_cash": 438.64,
+          "parent_cash": 326.02
+        },
+        {
+          "revenue": 2035.04,
+          "iol_million_units": 1.55,
+          "iol_invoice_per_unit": 375.5,
+          "segment_revenue": [
+            580.91,
+            340.7,
+            674.98,
+            254.24,
+            184.21
+          ],
+          "parent_nopat": 367.24,
+          "parent_after_funding_profit": 324.31,
+          "operating_capital": 2834.57,
+          "net_investment": 88.17,
+          "working_capital": 1078.57,
+          "fcff": 279.07,
+          "net_after_tax_funding_cost": 42.92,
+          "new_debt_for_cash_floor": 0,
+          "debt": 912.1,
+          "excess_cash": 493.02,
+          "parent_cash": 278.21
+        },
+        {
+          "revenue": 2178.51,
+          "iol_million_units": 1.64,
+          "iol_invoice_per_unit": 376.25,
+          "segment_revenue": [
+            615.47,
+            354.33,
+            737.75,
+            273.31,
+            197.66
+          ],
+          "parent_nopat": 381.72,
+          "parent_after_funding_profit": 346.17,
+          "operating_capital": 2913.26,
+          "net_investment": 78.68,
+          "working_capital": 1089.26,
+          "fcff": 303.04,
+          "net_after_tax_funding_cost": 35.55,
+          "new_debt_for_cash_floor": 0,
+          "debt": 792.1,
+          "excess_cash": 590.22,
+          "parent_cash": 260.78
+        },
+        {
+          "revenue": 2325.77,
+          "iol_million_units": 1.71,
+          "iol_invoice_per_unit": 377.0,
+          "segment_revenue": [
+            645.01,
+            368.51,
+            806.36,
+            293.8,
+            212.09
+          ],
+          "parent_nopat": 393.83,
+          "parent_after_funding_profit": 365.07,
+          "operating_capital": 2988.37,
+          "net_investment": 75.11,
+          "working_capital": 1116.37,
+          "fcff": 318.72,
+          "net_after_tax_funding_cost": 28.76,
+          "new_debt_for_cash_floor": 0,
+          "debt": 692.1,
+          "excess_cash": 718.27,
+          "parent_cash": 264.48
+        },
+        {
+          "revenue": 2477.09,
+          "iol_million_units": 1.77,
+          "iol_invoice_per_unit": 377.75,
+          "segment_revenue": [
+            669.09,
+            383.25,
+            881.35,
+            315.84,
+            227.57
+          ],
+          "parent_nopat": 403.41,
+          "parent_after_funding_profit": 380.91,
+          "operating_capital": 3102.01,
+          "net_investment": 113.63,
+          "working_capital": 1189.01,
+          "fcff": 289.78,
+          "net_after_tax_funding_cost": 22.5,
+          "new_debt_for_cash_floor": 0,
+          "debt": 612.1,
+          "excess_cash": 832.04,
+          "parent_cash": 285.29
+        }
+      ]
+    },
+    "base_low": {
+      "cash_per_share": [
+        0.32,
+        0.34,
+        0.4,
+        0.46,
+        0.54
+      ],
+      "year5_equity_per_share": 33.18839946188745,
+      "present_equity_per_share": 21.175896170165025,
+      "terminal_pv_weight": 0.9300999390308952,
+      "year5_parent_releasable_cash": 335.65767673274377,
+      "year5_delayed_cash_economic_value": 268.01062457054644,
+      "attributable_incremental_roic_y1_to_y5": 0.1493907532737951,
+      "years": [
+        {
+          "revenue": 1997.54,
+          "iol_million_units": 1.61,
+          "iol_invoice_per_unit": 376.24,
+          "segment_revenue": [
+            604.76,
+            334.53,
+            636.75,
+            243.1,
+            178.4
+          ],
+          "parent_nopat": 395.64,
+          "parent_after_funding_profit": 351.64,
+          "operating_capital": 2726.7,
+          "net_investment": 156.7,
+          "working_capital": 1058.7,
+          "fcff": 238.94,
+          "net_after_tax_funding_cost": 44.0,
+          "new_debt_for_cash_floor": 0,
+          "debt": 1057.1,
+          "excess_cash": 478.74,
+          "parent_cash": 346.87
+        },
+        {
+          "revenue": 2171.33,
+          "iol_million_units": 1.67,
+          "iol_invoice_per_unit": 378.5,
+          "segment_revenue": [
+            630.89,
+            355.27,
+            717.62,
+            268.63,
+            198.92
+          ],
+          "parent_nopat": 419.3,
+          "parent_after_funding_profit": 382.18,
+          "operating_capital": 2887.38,
+          "net_investment": 160.68,
+          "working_capital": 1107.38,
+          "fcff": 258.62,
+          "net_after_tax_funding_cost": 37.12,
+          "new_debt_for_cash_floor": 0,
+          "debt": 912.1,
+          "excess_cash": 489.47,
+          "parent_cash": 323.34
+        },
+        {
+          "revenue": 2362.84,
+          "iol_million_units": 1.73,
+          "iol_invoice_per_unit": 380.77,
+          "segment_revenue": [
+            658.16,
+            377.3,
+            808.76,
+            296.83,
+            221.79
+          ],
+          "parent_nopat": 445.09,
+          "parent_after_funding_profit": 414.05,
+          "operating_capital": 3059.31,
+          "net_investment": 171.93,
+          "working_capital": 1157.79,
+          "fcff": 273.15,
+          "net_after_tax_funding_cost": 31.03,
+          "new_debt_for_cash_floor": 0,
+          "debt": 792.1,
+          "excess_cash": 534.22,
+          "parent_cash": 338.54
+        },
+        {
+          "revenue": 2574.07,
+          "iol_million_units": 1.79,
+          "iol_invoice_per_unit": 383.06,
+          "segment_revenue": [
+            686.61,
+            400.69,
+            911.47,
+            328.0,
+            247.3
+          ],
+          "parent_nopat": 473.28,
+          "parent_after_funding_profit": 447.75,
+          "operating_capital": 3247.25,
+          "net_investment": 187.94,
+          "working_capital": 1209.81,
+          "fcff": 285.34,
+          "net_after_tax_funding_cost": 25.53,
+          "new_debt_for_cash_floor": 0,
+          "debt": 692.1,
+          "excess_cash": 605.04,
+          "parent_cash": 384.19
+        },
+        {
+          "revenue": 2807.23,
+          "iol_million_units": 1.86,
+          "iol_invoice_per_unit": 385.36,
+          "segment_revenue": [
+            716.29,
+            425.53,
+            1027.23,
+            362.44,
+            275.74
+          ],
+          "parent_nopat": 504.18,
+          "parent_after_funding_profit": 483.67,
+          "operating_capital": 3453.28,
+          "net_investment": 206.02,
+          "working_capital": 1263.25,
+          "fcff": 298.16,
+          "net_after_tax_funding_cost": 20.51,
+          "new_debt_for_cash_floor": 0,
+          "debt": 612.1,
+          "excess_cash": 698.24,
+          "parent_cash": 455.66
+        }
+      ]
+    },
+    "base_high": {
+      "cash_per_share": [
+        0.32,
+        0.34,
+        0.4,
+        0.46,
+        0.54
+      ],
+      "year5_equity_per_share": 43.94878720979048,
+      "present_equity_per_share": 28.810649551875162,
+      "terminal_pv_weight": 0.9471754203949305,
+      "year5_parent_releasable_cash": 571.4425339761472,
+      "year5_delayed_cash_economic_value": 114.45513442470728,
+      "attributable_incremental_roic_y1_to_y5": 0.18,
+      "years": [
+        {
+          "revenue": 2027.33,
+          "iol_million_units": 1.63,
+          "iol_invoice_per_unit": 378.49,
+          "segment_revenue": [
+            617.75,
+            337.68,
+            646.92,
+            245.3,
+            179.68
+          ],
+          "parent_nopat": 416.68,
+          "parent_after_funding_profit": 377.57,
+          "operating_capital": 2730.21,
+          "net_investment": 160.21,
+          "working_capital": 1054.21,
+          "fcff": 256.46,
+          "net_after_tax_funding_cost": 39.11,
+          "new_debt_for_cash_floor": 0,
+          "debt": 1057.1,
+          "excess_cash": 501.15,
+          "parent_cash": 373.35
+        },
+        {
+          "revenue": 2236.31,
+          "iol_million_units": 1.72,
+          "iol_invoice_per_unit": 383.03,
+          "segment_revenue": [
+            658.3,
+            361.99,
+            740.73,
+            273.51,
+            201.78
+          ],
+          "parent_nopat": 453.98,
+          "parent_after_funding_profit": 421.38,
+          "operating_capital": 2937.44,
+          "net_investment": 207.23,
+          "working_capital": 1118.15,
+          "fcff": 246.75,
+          "net_after_tax_funding_cost": 32.6,
+          "new_debt_for_cash_floor": 0,
+          "debt": 912.1,
+          "excess_cash": 504.54,
+          "parent_cash": 385.27
+        },
+        {
+          "revenue": 2469.26,
+          "iol_million_units": 1.81,
+          "iol_invoice_per_unit": 387.63,
+          "segment_revenue": [
+            701.5,
+            388.06,
+            848.13,
+            304.96,
+            226.6
+          ],
+          "parent_nopat": 495.48,
+          "parent_after_funding_profit": 468.29,
+          "operating_capital": 3167.99,
+          "net_investment": 230.55,
+          "working_capital": 1172.9,
+          "fcff": 264.93,
+          "net_after_tax_funding_cost": 27.19,
+          "new_debt_for_cash_floor": 0,
+          "debt": 792.1,
+          "excess_cash": 544.9,
+          "parent_cash": 445.96
+        },
+        {
+          "revenue": 2729.16,
+          "iol_million_units": 1.91,
+          "iol_invoice_per_unit": 392.28,
+          "segment_revenue": [
+            747.55,
+            416.0,
+            971.11,
+            340.03,
+            254.47
+          ],
+          "parent_nopat": 541.76,
+          "parent_after_funding_profit": 519.53,
+          "operating_capital": 3425.1,
+          "net_investment": 257.11,
+          "working_capital": 1228.12,
+          "fcff": 284.65,
+          "net_after_tax_funding_cost": 22.22,
+          "new_debt_for_cash_floor": 0,
+          "debt": 692.1,
+          "excess_cash": 618.34,
+          "parent_cash": 548.9
+        },
+        {
+          "revenue": 3019.4,
+          "iol_million_units": 2.01,
+          "iol_invoice_per_unit": 396.99,
+          "segment_revenue": [
+            796.61,
+            445.95,
+            1111.93,
+            379.14,
+            285.77
+          ],
+          "parent_nopat": 593.49,
+          "parent_after_funding_profit": 575.92,
+          "operating_capital": 3712.5,
+          "net_investment": 287.4,
+          "working_capital": 1298.34,
+          "fcff": 306.09,
+          "net_after_tax_funding_cost": 17.57,
+          "new_debt_for_cash_floor": 0,
+          "debt": 612.1,
+          "excess_cash": 722.41,
+          "parent_cash": 691.44
+        }
+      ]
+    },
+    "bull": {
+      "cash_per_share": [
+        0.35,
+        0.42,
+        0.49,
+        0.6,
+        0.74
+      ],
+      "year5_equity_per_share": 61.8516907899362,
+      "present_equity_per_share": 41.22044787923311,
+      "terminal_pv_weight": 0.953165410752877,
+      "year5_parent_releasable_cash": 592.207459696207,
+      "year5_delayed_cash_economic_value": 0.0,
+      "attributable_incremental_roic_y1_to_y5": 0.23,
+      "years": [
+        {
+          "revenue": 2080.96,
+          "iol_million_units": 1.67,
+          "iol_invoice_per_unit": 382.23,
+          "segment_revenue": [
+            637.48,
+            343.35,
+            663.88,
+            253.22,
+            183.04
+          ],
+          "parent_nopat": 441.44,
+          "parent_after_funding_profit": 404.77,
+          "operating_capital": 2823.72,
+          "net_investment": 253.72,
+          "working_capital": 1123.72,
+          "fcff": 187.71,
+          "net_after_tax_funding_cost": 36.66,
+          "new_debt_for_cash_floor": 0,
+          "debt": 1057.1,
+          "excess_cash": 429.05,
+          "parent_cash": 394.91
+        },
+        {
+          "revenue": 2356.18,
+          "iol_million_units": 1.79,
+          "iol_invoice_per_unit": 390.64,
+          "segment_revenue": [
+            701.02,
+            374.25,
+            780.05,
+            291.46,
+            209.4
+          ],
+          "parent_nopat": 502.39,
+          "parent_after_funding_profit": 470.96,
+          "operating_capital": 3088.72,
+          "net_investment": 265.0,
+          "working_capital": 1154.53,
+          "fcff": 237.39,
+          "net_after_tax_funding_cost": 31.42,
+          "new_debt_for_cash_floor": 0,
+          "debt": 912.1,
+          "excess_cash": 408.77,
+          "parent_cash": 434.04
+        },
+        {
+          "revenue": 2670.4,
+          "iol_million_units": 1.93,
+          "iol_invoice_per_unit": 399.23,
+          "segment_revenue": [
+            770.89,
+            407.93,
+            916.56,
+            335.47,
+            239.55
+          ],
+          "parent_nopat": 572.82,
+          "parent_after_funding_profit": 546.21,
+          "operating_capital": 3394.97,
+          "net_investment": 306.25,
+          "working_capital": 1241.74,
+          "fcff": 266.57,
+          "net_after_tax_funding_cost": 26.61,
+          "new_debt_for_cash_floor": 0,
+          "debt": 792.1,
+          "excess_cash": 433.94,
+          "parent_cash": 539.64
+        },
+        {
+          "revenue": 3029.5,
+          "iol_million_units": 2.08,
+          "iol_invoice_per_unit": 408.01,
+          "segment_revenue": [
+            847.73,
+            444.65,
+            1076.96,
+            386.12,
+            274.05
+          ],
+          "parent_nopat": 654.39,
+          "parent_after_funding_profit": 632.31,
+          "operating_capital": 3749.6,
+          "net_investment": 354.63,
+          "working_capital": 1302.69,
+          "fcff": 299.76,
+          "net_after_tax_funding_cost": 22.08,
+          "new_debt_for_cash_floor": 0,
+          "debt": 692.1,
+          "excess_cash": 495.56,
+          "parent_cash": 701.94
+        },
+        {
+          "revenue": 3440.25,
+          "iol_million_units": 2.24,
+          "iol_invoice_per_unit": 416.99,
+          "segment_revenue": [
+            932.22,
+            484.67,
+            1265.43,
+            444.43,
+            313.51
+          ],
+          "parent_nopat": 749.02,
+          "parent_after_funding_profit": 731.24,
+          "operating_capital": 4161.05,
+          "net_investment": 411.45,
+          "working_capital": 1410.5,
+          "fcff": 337.57,
+          "net_after_tax_funding_cost": 17.78,
+          "new_debt_for_cash_floor": 0,
+          "debt": 612.1,
+          "excess_cash": 592.21,
+          "parent_cash": 921.65
+        }
+      ]
+    }
+  },
+  "base_low_sensitivity_cny_per_share": {
+    "iol_annual_invoice_growth_minus_2pp": -1.07,
+    "lens_y5_margin_minus_3pp": -0.96,
+    "working_capital_rates_plus_5pp": -0.26,
+    "y1_and_y2_net_capex_plus_100m_in_total": -0.24,
+    "exit_multiple_minus_2x": -3.09
+  }
 }

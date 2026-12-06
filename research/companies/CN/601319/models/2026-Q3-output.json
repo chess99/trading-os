@@ -1,32 +1,231 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:601319",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-31T23:59:59+08:00",
   "value_range": {
-    "low": 8.6,
-    "high": 9.83,
+    "low": 5.75,
+    "high": 7.68,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T23:59:59+08:00",
+    "model_as_of": "2026-12-07T02:05:00+08:00",
     "base_case_distributions_per_share": [
-      0.23996664866210488,
-      0.22166866939058066,
-      0.23040264227866333,
-      0.2398094250832639,
-      0.2497405870632857
+      0.25,
+      0.27,
+      0.29,
+      0.31,
+      0.33
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 13.33,
-        "high": 14.04
+        "low": 8.03795209,
+        "high": 10.8817844
       }
     }
   },
-  "valuation_note": "方法一为五年普通股分配及经济SOTP终值折现，作为主方法；方法二为当前完整分部资本、财险剩余收益及寿健ANAV/VIF/有限新业务价值，中央辅助锚约10.75元。核心只采用central未完成增资经营base的八个定价角点：股东ke9.5%—11.5%，原精算风险率与整体+100bp的原件净VIF/NBV锚，以及对应7.5%—8.5%或8.5%—9.5%内部展开率；全ANAV2.5%为聚合利润分解代理，2%/3%仅诊断。核心正常COR96.8%，财险正常税后投资及其他贡献220亿元，寿险/健康普通利润70/50亿元，首五年业务增长3%/3%/4%、成熟2%。未来NBV已净获取/资本成本并于第15年失去超额优势；不把CSM或金融资产另加一遍。原永久低分配现金诊断3.11—3.18元不是核心下界或第二个独立主价值；两主辅方法共享假设，不取平均，差额兼含实际资金成本与时点/风险计量。当前及终值范围按复算原值四舍五入至分。",
-  "return_model_note": "基准为既有A股普通股持续持有人税前现金，首个滚动年度2026-11-01至2027-10-31，随后逐年滚动，Y5为2031-10-31末。442.23990583亿股不变，150亿元发行尚未完成；不混入完成分支。D1包含已批准、11月6日支付的旧0.11元，当前估值按截止后第6天单列折现；其余现金按年度末近似，年度归集不代表全部现金都在年底到账。旧股利已在Q3 B/RE中扣，支付只冲现金/应付；截止前已付0.145不计D1。前五年沿分部利润、资本、母RE与实际到账约束，子体宣派80%当期收现/20%次期，母新宣派60%当期支付/40%次期。Y5从同base B5及ANAV、剩余VIF、1—5年新cohort未实现部分、6—14年未来NBV和财险6—15年剩余优势形成，已分现金不留终值；期末已宣派未付请求权按下一期支付现值一次计入。母债本金已净入资本，前五年利息已扣，后续仅考虑经济负债相对账面差；少数与中间持股穿透一次。没有独立三年终值或现价IRR。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 2.41,
+    "cyclical_bear": 4.69,
+    "base_low": 5.75,
+    "base_high": 7.68,
+    "bull": 11.34,
+    "horizon_note": "各情景沿用已发行A/H普通股和同一权益桥，分车险与非车险调整承保、投资回报、各子公司留存及母公司支付能力。基准两个端点共享五年现金，价值差异来自正常化盈利、第五年权益及资本成本。财政部拟增发的价款和股本单独同步测试。"
+  },
+  "return_model_note": "以集团A/H共442.24亿股、已确认并于11月派付的中期股息后的归母普通股权益为起点。五年分配受子公司留存、实际向上划款、母公司法定可分配利润及现金约束。第五年末权益以持续承保和投资回报、稳态资本留存折算，采用同一组五笔税前普通股分配和各端独立终值。拟增发同步加入募资和新增股数作情景检验。",
+  "starting_common_book_per_share": 7.5970756046866175,
+  "current_justified_pb_cross_check": {
+    "low": 7.38,
+    "high": 8.79
+  },
+  "sensitivities": {
+    "base_low": {
+      "pc_cor_plus_1pp": 5.26,
+      "pc_investment_yield_minus_50bp": 5.4,
+      "subsidiary_payout_caps_minus_35pct": 5.56,
+      "terminal_income_realization_minus_15pct": 4.55,
+      "conditional_placement": 5.4
+    },
+    "base_high": {
+      "pc_cor_plus_1pp": 7.08,
+      "pc_investment_yield_minus_50bp": 7.25,
+      "subsidiary_payout_caps_minus_35pct": 7.61,
+      "terminal_income_realization_minus_15pct": 6.05,
+      "conditional_placement": 7.22
+    }
+  },
+  "case_summary": {
+    "structural_bear": {
+      "discount_rate": 0.128,
+      "stable_growth": 0.025,
+      "shares_million": 44223.990583,
+      "gross_cash_per_share": [
+        0.12,
+        0.12,
+        0.13,
+        0.14,
+        0.15
+      ],
+      "initial_common_income_million": 23832,
+      "year_5_common_income_million": 27239,
+      "year_5_common_book_per_share": 9.354,
+      "terminal_roe": 0.06412,
+      "stable_distributable_share_of_earnings": 0.6101,
+      "year_5_terminal_per_share": 3.5526,
+      "terminal_pv_share": 0.8088,
+      "parent_statutory_profit_year_5": 10999,
+      "upstream_million_by_year": [
+        5623,
+        5752,
+        6022,
+        6164,
+        6479
+      ],
+      "parent_net_cash_million_by_year": [
+        6623,
+        6752,
+        7022,
+        7164,
+        7479
+      ]
+    },
+    "cyclical_bear": {
+      "discount_rate": 0.119,
+      "stable_growth": 0.035,
+      "shares_million": 44223.990583,
+      "gross_cash_per_share": [
+        0.16350374,
+        0.19,
+        0.22,
+        0.25,
+        0.28
+      ],
+      "initial_common_income_million": 24558,
+      "year_5_common_income_million": 42838,
+      "year_5_common_book_per_share": 10.131,
+      "terminal_roe": 0.09203,
+      "stable_distributable_share_of_earnings": 0.61969,
+      "year_5_terminal_per_share": 6.8784,
+      "terminal_pv_share": 0.8351,
+      "parent_statutory_profit_year_5": 11168,
+      "upstream_million_by_year": [
+        5631,
+        8032,
+        10150,
+        11250,
+        12257
+      ],
+      "parent_net_cash_million_by_year": [
+        7231,
+        9782,
+        12050,
+        13350,
+        14607
+      ]
+    },
+    "base_low": {
+      "discount_rate": 0.113,
+      "stable_growth": 0.039,
+      "shares_million": 44223.990583,
+      "gross_cash_per_share": [
+        0.25,
+        0.27,
+        0.29,
+        0.31,
+        0.33
+      ],
+      "initial_common_income_million": 36389,
+      "year_5_common_income_million": 44445,
+      "year_5_common_book_per_share": 10.719,
+      "terminal_roe": 0.09449,
+      "stable_distributable_share_of_earnings": 0.58725,
+      "year_5_terminal_per_share": 8.038,
+      "terminal_pv_share": 0.8179,
+      "parent_statutory_profit_year_5": 16044,
+      "upstream_million_by_year": [
+        12234,
+        12902,
+        13462,
+        14155,
+        14710
+      ],
+      "parent_net_cash_million_by_year": [
+        14234,
+        15102,
+        15862,
+        16755,
+        17510
+      ]
+    },
+    "base_high": {
+      "discount_rate": 0.105,
+      "stable_growth": 0.04,
+      "shares_million": 44223.990583,
+      "gross_cash_per_share": [
+        0.25,
+        0.27,
+        0.29,
+        0.31,
+        0.33
+      ],
+      "initial_common_income_million": 40377,
+      "year_5_common_income_million": 49700,
+      "year_5_common_book_per_share": 11.244,
+      "terminal_roe": 0.1029,
+      "stable_distributable_share_of_earnings": 0.61129,
+      "year_5_terminal_per_share": 10.8818,
+      "terminal_pv_share": 0.8605,
+      "parent_statutory_profit_year_5": 23488,
+      "upstream_million_by_year": [
+        13684,
+        14437,
+        15157,
+        15911,
+        16544
+      ],
+      "parent_net_cash_million_by_year": [
+        15684,
+        16637,
+        17557,
+        18511,
+        19344
+      ]
+    },
+    "bull": {
+      "discount_rate": 0.101,
+      "stable_growth": 0.042,
+      "shares_million": 44223.990583,
+      "gross_cash_per_share": [
+        0.31,
+        0.35,
+        0.4,
+        0.45,
+        0.5
+      ],
+      "initial_common_income_million": 46003,
+      "year_5_common_income_million": 60629,
+      "year_5_common_book_per_share": 11.605,
+      "terminal_roe": 0.1231,
+      "stable_distributable_share_of_earnings": 0.65881,
+      "year_5_terminal_per_share": 15.9513,
+      "terminal_pv_share": 0.8691,
+      "parent_statutory_profit_year_5": 23893,
+      "upstream_million_by_year": [
+        17596,
+        18910,
+        20254,
+        21695,
+        23047
+      ],
+      "parent_net_cash_million_by_year": [
+        19996,
+        21530,
+        23094,
+        24755,
+        26327
+      ]
+    }
+  }
 }

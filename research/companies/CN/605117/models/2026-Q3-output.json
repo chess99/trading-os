@@ -1,34 +1,988 @@
 {
   "symbol": "CN:605117",
   "report_period": "2026-Q3",
-  "valuation_note": "主法为经营现金DCF加同日可归属净金融桥，base67.4493400720127元；辅法按90%正常化规模、独立毛利、2.5%增长及同一资本义务得43.815075171801986元，低35.04%，不平均。主法七年后接三年有限过渡，成熟增长3%、新增容量/资本2.2x，维护与库存/采购信用持续支付，隐含成熟回报24.7553%而非实证项目ROI。核心下端采用量增倍率85%、毛利−1点、转嫁25%、折现10.5%、成熟回报18%；上端110%、毛利+0.5点、转嫁75%、折现9%、成熟回报25%，对应原全精度53.864252608212475—75.89990948134691元。核心是采纳的继续扩张路径，不包含全部结构风险；结构竞争主法33.38625093905745元。无时点市场价格或可靠错价结论。",
-  "return_model_note": "五个持有年度现金分配来自同base经营、65%派现目标和母体可分利润/现金预算，年度末依次2027—2031年10月31日；不含2026-10-14已付1.60元或公开市场回购。第三、第五年终值分别从当年分配后独立经营/金融状态生成剩余经营DCF及金融桥，第三年未由第五年折算。完全权利1273.295010百万股与期权现金及库存股未来重授配对，未假设未知H股。低/高终值条件为折现10.5%/9%、成熟增长2.5%/3%、成熟回报18%/25%；低端隐含容量资本1.730x属1.8—2.6常规范围外额外成本压力。D已从终值金融余额扣除，终值非未来市场价格承诺；两套等待预算不进入核心。",
   "value_range": {
-    "low": 53.864,
-    "high": 75.9,
-    "currency": "CNY"
+    "currency": "CNY",
+    "low": 54.16,
+    "high": 84.8
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 12.62,
+    "cyclical_bear": 35.95,
+    "base_low": 54.16,
+    "base_high": 84.8,
+    "bull": 126.61,
+    "horizon_note": "结构性不利采用长期降价与付款能力收缩，周期性弱采用两年去库存后回补，基准保留安装渠道与分产品扩张，较乐观需工商储订单和售后兑现。五条路径均配对维护资本、扩产、采购信用、母体上划和普通股终值。"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T23:59:59+08:00",
+    "model_as_of": "2026-12-07T02:33:00+08:00",
     "base_case_distributions_per_share": [
-      3.112347562746437,
-      3.2837052628897188,
-      3.4224630383439494,
-      3.636799278838902,
-      3.7085635746994727
+      2.87,
+      3.33,
+      3.57,
+      3.72,
+      3.77
     ],
     "base_case_terminal_equity_value_range_per_share": {
-      "year_3": {
-        "low": 64.50186818530533,
-        "high": 81.44465266978891
-      },
       "year_5": {
-        "low": 69.44703760572052,
-        "high": 87.79912362139042
+        "low": 68.93941311973255,
+        "high": 112.88067953405059
       }
+    }
+  },
+  "return_model_note": "每年采用基准两端均可支付的同五笔税前普通股现金，由合并可用现金、母公司可分利润及实际可上划现金共同约束。已付2026年中期股利等期后事项仅在初始桥扣一次。两端分别按各自股权折现率折现五笔股利及第五年末终值。终值含第六至十年过渡、需要维护和增量资本的成熟现金及第五年分配后净金融余额。员工用途回购不计作注销或分红，期权股数与行权款配对。",
+  "ordinary_equity_bridge": {
+    "gross_eligible_financial_assets": 144.61419999999998,
+    "current_outstanding_shares": 12.70412912,
+    "fully_diluted_shares": 12.7329501,
+    "option_proceeds": 0.00485175,
+    "deductions": {
+      "bank_borrowing_and_leases": 14.3442,
+      "trading_financial_liabilities": 1.1257,
+      "restricted_deposits_inferred": 21.5,
+      "operating_liquidity": 6.0,
+      "noncontrolling_interest": 0.1521,
+      "oct14_dividend_remaining_at_q3": 8.09570344,
+      "repurchase_completed_nov04": 1.999796
+    },
+    "opening_ordinary_financial_cash": 91.40155230999999
+  },
+  "liquidity_20_days_100m_cny": {
+    "mean": 9.26182655,
+    "median": 8.889078,
+    "min": 4.538196,
+    "max": 15.870261
+  },
+  "base_low_sensitivities_per_share": {
+    "battery_gross_margin_down_2pp": 51.42,
+    "supplier_days_down_20": 53.53,
+    "capacity_turnover_at_2_2": 53.09,
+    "discount_rate_up_1pp": 48.46
+  },
+  "cases": {
+    "structural_bear": {
+      "discount_rate": 0.133,
+      "opening_attributable_cash": 91.40155230999999,
+      "holder_annual": [
+        {
+          "year": 1,
+          "revenue": 223.74030000000002,
+          "gross_margin": 0.2615098397561816,
+          "operating_equity_profit": 30.873535896,
+          "depreciation": 4.2510657,
+          "maintenance_capex": 5.8172478000000005,
+          "project_floor": 12,
+          "growth_capex": 12,
+          "working_capital": 26.19304100942466,
+          "working_capital_delta": 54.04144100942466,
+          "ordinary_operating_cash": -36.73408721342466,
+          "cash_distributed": 13.8930911532,
+          "common_cash_retained": 42.05399567571533,
+          "parent_cash_post_payment": 5.354824307519998,
+          "parent_legal_profit_post_payment": 4.820032761448001,
+          "parent_payment_limit": 18.497915460719998,
+          "parent_statutory_reserve_transfer": 1.7247915460719998,
+          "upstream_to_parent": 17.59791546072
+        },
+        {
+          "year": 2,
+          "revenue": 205.56220065500003,
+          "gross_margin": 0.26694619794972146,
+          "operating_equity_profit": 29.303879692404806,
+          "depreciation": 3.9056818124450006,
+          "maintenance_capex": 5.344617217030001,
+          "project_floor": 9,
+          "growth_capex": 9,
+          "working_capital": 24.149317479984504,
+          "working_capital_delta": -2.0437235294401574,
+          "ordinary_operating_cash": 20.908667817259968,
+          "cash_distributed": 13.186745861582162,
+          "common_cash_retained": 50.36467357085315,
+          "parent_cash_post_payment": 8.521289870608571,
+          "parent_legal_profit_post_payment": 7.891289870608576,
+          "parent_payment_limit": 20.958035732190734,
+          "parent_statutory_reserve_transfer": 0.09520845392800026,
+          "upstream_to_parent": 16.703211424670737
+        },
+        {
+          "year": 3,
+          "revenue": 194.8596205862185,
+          "gross_margin": 0.2555751015296741,
+          "operating_equity_profit": 25.916930735417186,
+          "depreciation": 3.7023327911381516,
+          "maintenance_capex": 5.066350135241681,
+          "project_floor": 4,
+          "growth_capex": 4,
+          "working_capital": 20.480380040078412,
+          "working_capital_delta": -3.6689374399060917,
+          "ordinary_operating_cash": 24.221850831219747,
+          "cash_distributed": 11.662618830937733,
+          "common_cash_retained": 63.62901100112711,
+          "parent_cash_post_payment": 11.28132155885863,
+          "parent_legal_profit_post_payment": 10.651321558858639,
+          "parent_payment_limit": 22.193940389796364,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 14.772650519187794
+        },
+        {
+          "year": 4,
+          "revenue": 186.2536771277956,
+          "gross_margin": 0.2444806582863548,
+          "operating_equity_profit": 23.036553789866083,
+          "depreciation": 3.5388198654281164,
+          "maintenance_capex": 4.8425956053226855,
+          "project_floor": 1,
+          "growth_capex": 1,
+          "working_capital": 19.441128031741734,
+          "working_capital_delta": -1.0392520083366783,
+          "ordinary_operating_cash": 21.772030058308193,
+          "cash_distributed": 10.366449205439737,
+          "common_cash_retained": 75.92539800801134,
+          "parent_cash_post_payment": 13.695708013642557,
+          "parent_legal_profit_post_payment": 13.065708013642569,
+          "parent_payment_limit": 23.312157219082295,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 13.130835660223667
+        },
+        {
+          "year": 5,
+          "revenue": 178.79408997097792,
+          "gross_margin": 0.2341180169219411,
+          "operating_equity_profit": 20.557589667520034,
+          "depreciation": 3.3970877094485803,
+          "maintenance_capex": 4.648646339245426,
+          "project_floor": 0,
+          "growth_capex": 0,
+          "working_capital": 18.541686212218465,
+          "working_capital_delta": -0.8994418195232683,
+          "ordinary_operating_cash": 20.205472857246455,
+          "cash_distributed": 9.250915350384016,
+          "common_cash_retained": 87.94291108698593,
+          "parent_cash_post_payment": 15.812618773744958,
+          "parent_legal_profit_post_payment": 15.182618773744974,
+          "parent_payment_limit": 24.313534124128974,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 11.717826110486419
+        }
+      ],
+      "dps": [
+        1.0911132961402243,
+        1.0356394832319467,
+        0.9159400405517755,
+        0.8141435507109808,
+        0.7265335431090723
+      ],
+      "year5_operating_value": 134.14204069548114,
+      "year5_net_finance": 87.94291108698593,
+      "year5_terminal": 17.441751521704862,
+      "current_primary": 12.624778528381414,
+      "secondary_at_y5_multiple": 8.0,
+      "current_secondary": 13.900135189465615,
+      "y5_total_terminal_pv_weight": 0.739974540428514,
+      "y10_perpetuity_pv_weight": 0.23592035035219544,
+      "year1_product": {
+        "household_inverter": {
+          "revenue": 51.4096,
+          "gross_profit": 19.9469248
+        },
+        "commercial_inverter": {
+          "revenue": 23.782000000000007,
+          "gross_profit": 7.848060000000003
+        },
+        "other_inverters": {
+          "revenue": 19.6742,
+          "gross_profit": 6.610531199999999
+        },
+        "household_battery": {
+          "revenue": 76.75200000000001,
+          "gross_profit": 13.968864000000004
+        },
+        "commercial_battery": {
+          "revenue": 36.855,
+          "gross_profit": 6.04422
+        },
+        "other": {
+          "revenue": 15.2675,
+          "gross_profit": 4.09169
+        }
+      },
+      "year5_product": {
+        "household_inverter": {
+          "revenue": 37.0918310218467,
+          "gross_profit": 12.611222547427879
+        },
+        "commercial_inverter": {
+          "revenue": 20.51166527114666,
+          "gross_profit": 5.948382928632531
+        },
+        "other_inverters": {
+          "revenue": 14.87704839617973,
+          "gross_profit": 4.165573550930325
+        },
+        "household_battery": {
+          "revenue": 58.316714738755216,
+          "gross_profit": 9.913841505588387
+        },
+        "commercial_battery": {
+          "revenue": 32.59278692403553,
+          "gross_profit": 5.214845907845684
+        },
+        "other": {
+          "revenue": 15.404043619014086,
+          "gross_profit": 4.0050513409436626
+        }
+      },
+      "year6_10_op_equity_cash": [
+        19.129363244129383,
+        18.408864579988872,
+        17.901483042128305,
+        17.537912045063614,
+        17.103443909401967
+      ],
+      "year11_op_equity_cash": 15.599091866055286,
+      "year11_wc_delta": 0.26747675951951067,
+      "y1_y5_incremental_capital": 11.706932321173745,
+      "y1_y5_incremental_profit": -10.315946228479966
+    },
+    "cyclical_bear": {
+      "discount_rate": 0.116,
+      "opening_attributable_cash": 91.40155230999999,
+      "holder_annual": [
+        {
+          "year": 1,
+          "revenue": 247.59038999999999,
+          "gross_margin": 0.2937565810611632,
+          "operating_equity_profit": 41.28706623480001,
+          "depreciation": 4.70421741,
+          "maintenance_capex": 6.4373501399999995,
+          "project_floor": 14,
+          "growth_capex": 14,
+          "working_capital": 12.049601760211772,
+          "working_capital_delta": 39.89800176021177,
+          "ordinary_operating_cash": -14.344068255411763,
+          "cash_distributed": 23.533627753836004,
+          "common_cash_retained": 54.80347803309222,
+          "parent_cash_post_payment": 5.3658359611319995,
+          "parent_legal_profit_post_payment": 4.7358359611320004,
+          "parent_payment_limit": 28.149463714968004,
+          "parent_statutory_reserve_transfer": 1.82,
+          "upstream_to_parent": 27.249463714968005
+        },
+        {
+          "year": 2,
+          "revenue": 262.4846342596,
+          "gross_margin": 0.3059841271314195,
+          "operating_equity_profit": 46.466779886672214,
+          "depreciation": 4.9872080509323995,
+          "maintenance_capex": 6.824600490749599,
+          "project_floor": 10,
+          "growth_capex": 10.0,
+          "working_capital": 13.201732089963361,
+          "working_capital_delta": 1.1521303297515892,
+          "ordinary_operating_cash": 33.477257117103434,
+          "cash_distributed": 26.48606453540316,
+          "common_cash_retained": 62.56191930725578,
+          "parent_cash_post_payment": 9.197846150932499,
+          "parent_legal_profit_post_payment": 8.567846150932503,
+          "parent_payment_limit": 34.93391068633566,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 30.668074725203663
+        },
+        {
+          "year": 3,
+          "revenue": 296.503620418915,
+          "gross_margin": 0.3041549748128625,
+          "operating_equity_profit": 52.03347337485441,
+          "depreciation": 5.633568787959384,
+          "maintenance_capex": 7.709094130891789,
+          "project_floor": 7,
+          "growth_capex": 11.936486371689465,
+          "working_capital": -0.09477350218570813,
+          "working_capital_delta": -13.29650559214907,
+          "ordinary_operating_cash": 51.3179672523816,
+          "cash_distributed": 29.65907982366701,
+          "common_cash_retained": 85.09667360627193,
+          "parent_cash_post_payment": 13.5308587546694,
+          "parent_legal_profit_post_payment": 12.900858754669404,
+          "parent_payment_limit": 42.43993857833641,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 34.34209242740391
+        },
+        {
+          "year": 4,
+          "revenue": 316.29140301263794,
+          "gross_margin": 0.30268011768942377,
+          "operating_equity_profit": 55.114187792924255,
+          "depreciation": 6.009536657240121,
+          "maintenance_capex": 8.223576478328587,
+          "project_floor": 3,
+          "growth_capex": 6.9430816118326195,
+          "working_capital": -0.18043657996740947,
+          "working_capital_delta": -0.08566307778170135,
+          "ordinary_operating_cash": 46.04272943778487,
+          "cash_distributed": 31.415087041966824,
+          "common_cash_retained": 100.91566943257779,
+          "parent_cash_post_payment": 18.141135656032585,
+          "parent_legal_profit_post_payment": 17.511135656032582,
+          "parent_payment_limit": 48.80622269799941,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 36.37536394333001
+        },
+        {
+          "year": 5,
+          "revenue": 324.3483396374377,
+          "gross_margin": 0.3017582357375027,
+          "operating_equity_profit": 56.26695032504545,
+          "depreciation": 6.162618453111316,
+          "maintenance_capex": 8.43305683057338,
+          "project_floor": 0,
+          "growth_capex": 2.8269953069472744,
+          "working_capital": -0.2358876545457047,
+          "working_capital_delta": -0.055451074578295234,
+          "ordinary_operating_cash": 51.224967715214405,
+          "cash_distributed": 32.0721616852759,
+          "common_cash_retained": 121.48129483457238,
+          "parent_cash_post_payment": 22.855161185286683,
+          "parent_legal_profit_post_payment": 22.22516118528668,
+          "parent_payment_limit": 54.177322870562584,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 37.13618721453
+        }
+      ],
+      "dps": [
+        1.848246287703272,
+        2.0801200293247954,
+        2.329317211701553,
+        2.4672276884181636,
+        2.5188319622234205
+      ],
+      "year5_operating_value": 493.5332008293908,
+      "year5_net_finance": 121.48129483457238,
+      "year5_terminal": 48.3010214313149,
+      "current_primary": 35.94977586952622,
+      "secondary_at_y5_multiple": 10.0,
+      "current_secondary": 39.08635420612591,
+      "y5_total_terminal_pv_weight": 0.7761383711505624,
+      "y10_perpetuity_pv_weight": 0.3803184889303729,
+      "year1_product": {
+        "household_inverter": {
+          "revenue": 58.2168,
+          "gross_profit": 25.673608800000004
+        },
+        "commercial_inverter": {
+          "revenue": 25.673749999999995,
+          "gross_profit": 9.67900375
+        },
+        "other_inverters": {
+          "revenue": 20.7552,
+          "gross_profit": 7.305830399999999
+        },
+        "household_battery": {
+          "revenue": 87.22749999999999,
+          "gross_profit": 18.14332
+        },
+        "commercial_battery": {
+          "revenue": 40.25000000000001,
+          "gross_profit": 7.784350000000002
+        },
+        "other": {
+          "revenue": 15.46714,
+          "gross_profit": 4.14519352
+        }
+      },
+      "year5_product": {
+        "household_inverter": {
+          "revenue": 76.67313852549677,
+          "gross_profit": 32.58608387333612
+        },
+        "commercial_inverter": {
+          "revenue": 37.131673148200115,
+          "gross_profit": 13.553060699093042
+        },
+        "other_inverters": {
+          "revenue": 21.413885362044507,
+          "gross_profit": 7.708998730336022
+        },
+        "household_battery": {
+          "revenue": 108.42503201455125,
+          "gross_profit": 25.47988252341954
+        },
+        "commercial_battery": {
+          "revenue": 64.11689067002422,
+          "gross_profit": 14.233949728745378
+        },
+        "other": {
+          "revenue": 16.587719917120808,
+          "gross_profit": 4.31280717845141
+        }
+      },
+      "year6_10_op_equity_cash": [
+        51.739909341958324,
+        52.222893612338574,
+        52.8126759957628,
+        53.51265200259927,
+        54.32147297837805
+      ],
+      "year11_op_equity_cash": 49.039096789338046,
+      "year11_wc_delta": -0.02972520395497824,
+      "y1_y5_incremental_capital": 27.81846985701202,
+      "y1_y5_incremental_profit": 14.979884090245442
+    },
+    "base_low": {
+      "discount_rate": 0.107,
+      "opening_attributable_cash": 91.40155230999999,
+      "holder_annual": [
+        {
+          "year": 1,
+          "revenue": 288.57382,
+          "gross_margin": 0.322672381160564,
+          "operating_equity_profit": 56.3425378216,
+          "depreciation": 5.48290258,
+          "maintenance_capex": 7.2143455,
+          "project_floor": 15,
+          "growth_capex": 15,
+          "working_capital": -3.5571992581258183,
+          "working_capital_delta": 24.291200741874185,
+          "ordinary_operating_cash": 15.319894159725813,
+          "cash_distributed": 36.543566787,
+          "common_cash_retained": 71.45750141506579,
+          "parent_cash_post_payment": 8.490187335631994,
+          "parent_legal_profit_post_payment": 7.860187335631991,
+          "parent_payment_limit": 44.283754122632,
+          "parent_statutory_reserve_transfer": 1.82,
+          "upstream_to_parent": 43.383754122632
+        },
+        {
+          "year": 2,
+          "revenue": 327.4675659588,
+          "gross_margin": 0.3278978988331754,
+          "operating_equity_profit": 65.37373702400298,
+          "depreciation": 6.2218837532172,
+          "maintenance_capex": 8.18668914897,
+          "project_floor": 11,
+          "growth_capex": 12.546369664129022,
+          "working_capital": -3.7003896857158214,
+          "working_capital_delta": -0.1431904275900031,
+          "ordinary_operating_cash": 51.005752391711155,
+          "cash_distributed": 42.400723833,
+          "common_cash_retained": 81.06293499358787,
+          "parent_cash_post_payment": 16.07724101111429,
+          "parent_legal_profit_post_payment": 15.447241011114286,
+          "parent_payment_limit": 57.72796484411429,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 50.3377775084823
+        },
+        {
+          "year": 3,
+          "revenue": 357.5038686217955,
+          "gross_margin": 0.3232198026147354,
+          "operating_equity_profit": 69.96516383241837,
+          "depreciation": 6.792573503814115,
+          "maintenance_capex": 8.937596715544888,
+          "project_floor": 8,
+          "growth_capex": 9.689129891288879,
+          "working_capital": 0.8182235892816241,
+          "working_capital_delta": 4.5186132749974455,
+          "ordinary_operating_cash": 53.612397454401275,
+          "cash_distributed": 45.456631857,
+          "common_cash_retained": 90.3535816808994,
+          "parent_cash_post_payment": 24.14378530507644,
+          "parent_legal_profit_post_payment": 23.513785305076432,
+          "parent_payment_limit": 68.85041716207644,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 53.873176150962145
+        },
+        {
+          "year": 4,
+          "revenue": 379.05517235308014,
+          "gross_margin": 0.31920868959644066,
+          "operating_equity_profit": 72.90569001096345,
+          "depreciation": 7.202048274708522,
+          "maintenance_capex": 9.476379308827003,
+          "project_floor": 4,
+          "growth_capex": 6.95203346170472,
+          "working_capital": 0.6075334343206347,
+          "working_capital_delta": -0.21069015496098942,
+          "ordinary_operating_cash": 63.890015670101235,
+          "cash_distributed": 47.366574372,
+          "common_cash_retained": 108.14197312253322,
+          "parent_cash_post_payment": 32.56459224151831,
+          "parent_legal_profit_post_payment": 31.93459224151829,
+          "parent_payment_limit": 79.18116661351831,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 56.13738130844186
+        },
+        {
+          "year": 5,
+          "revenue": 390.4273238578032,
+          "gross_margin": 0.3158440608547077,
+          "operating_equity_profit": 73.98949605772161,
+          "depreciation": 7.41811915329826,
+          "maintenance_capex": 9.76068309644508,
+          "project_floor": 0,
+          "growth_capex": 3.668435969265495,
+          "working_capital": 0.4011092855287792,
+          "working_capital_delta": -0.20642414879185544,
+          "ordinary_operating_cash": 68.18492029410115,
+          "cash_distributed": 48.003221877,
+          "common_cash_retained": 129.83765916334983,
+          "parent_cash_post_payment": 41.183282328963955,
+          "parent_legal_profit_post_payment": 40.55328232896393,
+          "parent_payment_limit": 88.43650420596396,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 56.97191196444564
+        }
+      ],
+      "dps": [
+        2.87,
+        3.33,
+        3.57,
+        3.72,
+        3.77
+      ],
+      "year5_operating_value": 747.96444801349,
+      "year5_net_finance": 129.83765916334983,
+      "year5_terminal": 68.93941311973255,
+      "current_primary": 54.15610490653854,
+      "secondary_at_y5_multiple": 10.5,
+      "current_secondary": 55.522606488452965,
+      "y5_total_terminal_pv_weight": 0.7657412743491657,
+      "y10_perpetuity_pv_weight": 0.4238501746093066,
+      "year1_product": {
+        "household_inverter": {
+          "revenue": 71.93279999999999,
+          "gross_profit": 33.88034879999999
+        },
+        "commercial_inverter": {
+          "revenue": 29.915499999999998,
+          "gross_profit": 12.145693
+        },
+        "other_inverters": {
+          "revenue": 23.526699999999998,
+          "gross_profit": 8.281398399999999
+        },
+        "household_battery": {
+          "revenue": 101.20440000000002,
+          "gross_profit": 24.208092480000012
+        },
+        "commercial_battery": {
+          "revenue": 46.22099999999999,
+          "gross_profit": 10.371992399999998
+        },
+        "other": {
+          "revenue": 15.773420000000002,
+          "gross_profit": 4.227276560000001
+        }
+      },
+      "year5_product": {
+        "household_inverter": {
+          "revenue": 89.3765518784422,
+          "gross_profit": 40.666331104691196
+        },
+        "commercial_inverter": {
+          "revenue": 45.89656178495358,
+          "gross_profit": 17.8996590961319
+        },
+        "other_inverters": {
+          "revenue": 24.56021198216509,
+          "gross_profit": 8.841676313579432
+        },
+        "household_battery": {
+          "revenue": 138.21600192323604,
+          "gross_profit": 34.00113647311606
+        },
+        "commercial_battery": {
+          "revenue": 75.46180667055631,
+          "gross_profit": 17.507139147569067
+        },
+        "other": {
+          "revenue": 16.916189618449938,
+          "gross_profit": 4.398209300796984
+        }
+      },
+      "year6_10_op_equity_cash": [
+        68.88530319605243,
+        69.61596416905033,
+        70.45090504195558,
+        71.39363228370642,
+        72.44305144970289
+      ],
+      "year11_op_equity_cash": 66.23368000422286,
+      "year11_wc_delta": -0.03034483351285644,
+      "y1_y5_incremental_capital": 45.541001114791584,
+      "y1_y5_incremental_profit": 17.646958236121613
+    },
+    "base_high": {
+      "discount_rate": 0.095,
+      "opening_attributable_cash": 91.40155230999999,
+      "holder_annual": [
+        {
+          "year": 1,
+          "revenue": 305.7761,
+          "gross_margin": 0.3341175004717505,
+          "operating_equity_profit": 63.154598306240004,
+          "depreciation": 5.809745899999999,
+          "maintenance_capex": 7.644402499999999,
+          "project_floor": 18,
+          "growth_capex": 19.773781249999995,
+          "working_capital": -11.948579181461836,
+          "working_capital_delta": 15.899820818538165,
+          "ordinary_operating_cash": 25.646339637701836,
+          "cash_distributed": 36.543566787,
+          "common_cash_retained": 81.78394689304181,
+          "parent_cash_post_payment": 16.2616578410544,
+          "parent_legal_profit_post_payment": 15.631657841054398,
+          "parent_payment_limit": 52.055224628054404,
+          "parent_statutory_reserve_transfer": 1.82,
+          "upstream_to_parent": 51.155224628054405
+        },
+        {
+          "year": 2,
+          "revenue": 362.127222654,
+          "gross_margin": 0.33898329287103096,
+          "operating_equity_profit": 76.27339609062041,
+          "depreciation": 6.880417230426,
+          "maintenance_capex": 9.05318056635,
+          "project_floor": 14,
+          "growth_capex": 17.609725829374998,
+          "working_capital": -13.74934616113726,
+          "working_capital_delta": -1.8007669796754229,
+          "ordinary_operating_cash": 58.29167390499685,
+          "cash_distributed": 42.400723833,
+          "common_cash_retained": 98.81987222154126,
+          "parent_cash_post_payment": 35.292384841456936,
+          "parent_legal_profit_post_payment": 34.66238484145694,
+          "parent_payment_limit": 76.94310867445694,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 61.78145083340254
+        },
+        {
+          "year": 3,
+          "revenue": 411.6912525710096,
+          "gross_margin": 0.33474396207424156,
+          "operating_equity_profit": 85.24681963045549,
+          "depreciation": 7.822133798849182,
+          "maintenance_capex": 10.29228131427524,
+          "project_floor": 9,
+          "growth_capex": 15.48875934906551,
+          "working_capital": -8.593471671089455,
+          "working_capital_delta": 5.155874490047804,
+          "ordinary_operating_cash": 62.1320382759161,
+          "cash_distributed": 45.456631857,
+          "common_cash_retained": 116.87875685155893,
+          "parent_cash_post_payment": 58.5356768851259,
+          "parent_legal_profit_post_payment": 57.90567688512591,
+          "parent_payment_limit": 103.2423087421259,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 69.04992390066896
+        },
+        {
+          "year": 4,
+          "revenue": 448.94261270283823,
+          "gross_margin": 0.33139410798798596,
+          "operating_equity_profit": 91.69700035300609,
+          "depreciation": 8.529909641353926,
+          "maintenance_capex": 11.223565317570955,
+          "project_floor": 5,
+          "growth_capex": 11.641050041196443,
+          "working_capital": -9.666463161932812,
+          "working_capital_delta": -1.072991490843357,
+          "ordinary_operating_cash": 78.43528612643595,
+          "cash_distributed": 47.366574372,
+          "common_cash_retained": 149.5837712019167,
+          "parent_cash_post_payment": 85.09367279906084,
+          "parent_legal_profit_post_payment": 84.46367279906084,
+          "parent_payment_limit": 131.71024717106084,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 74.27457028593494
+        },
+        {
+          "year": 5,
+          "revenue": 474.1738915768305,
+          "gross_margin": 0.32868044152702064,
+          "operating_equity_profit": 95.76964575333427,
+          "depreciation": 9.009303939959779,
+          "maintenance_capex": 11.854347289420762,
+          "project_floor": 0,
+          "growth_capex": 7.884774648122583,
+          "working_capital": -10.462500563562758,
+          "working_capital_delta": -0.7960374016299454,
+          "ordinary_operating_cash": 85.83586515738065,
+          "cash_distributed": 48.003221877,
+          "common_cash_retained": 189.5105872791242,
+          "parent_cash_post_payment": 114.3138639822616,
+          "parent_legal_profit_post_payment": 113.68386398226163,
+          "parent_payment_limit": 161.5670858592616,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 77.57341306020076
+        }
+      ],
+      "dps": [
+        2.87,
+        3.33,
+        3.57,
+        3.72,
+        3.77
+      ],
+      "year5_operating_value": 1247.7934724820332,
+      "year5_net_finance": 189.5105872791242,
+      "year5_terminal": 112.88067953405059,
+      "current_primary": 84.80464052222156,
+      "secondary_at_y5_multiple": 12.0,
+      "current_secondary": 79.8877444324795,
+      "y5_total_terminal_pv_weight": 0.8455307407034635,
+      "y10_perpetuity_pv_weight": 0.5253060159013022,
+      "year1_product": {
+        "household_inverter": {
+          "revenue": 76.22032,
+          "gross_profit": 36.905878944
+        },
+        "commercial_inverter": {
+          "revenue": 31.8096,
+          "gross_profit": 13.3918416
+        },
+        "other_inverters": {
+          "revenue": 24.16932,
+          "gross_profit": 8.50760064
+        },
+        "household_battery": {
+          "revenue": 107.93906,
+          "gross_profit": 27.438109052000005
+        },
+        "commercial_battery": {
+          "revenue": 49.679,
+          "gross_profit": 11.644757600000002
+        },
+        "other": {
+          "revenue": 15.958800000000002,
+          "gross_profit": 4.276958400000001
+        }
+      },
+      "year5_product": {
+        "household_inverter": {
+          "revenue": 105.11215568387796,
+          "gross_profit": 49.297601015738756
+        },
+        "commercial_inverter": {
+          "revenue": 57.62553711443586,
+          "gross_profit": 23.107840382888778
+        },
+        "other_inverters": {
+          "revenue": 26.83045725598481,
+          "gross_profit": 9.658964612154533
+        },
+        "household_battery": {
+          "revenue": 171.63059447887935,
+          "gross_profit": 45.65373813138191
+        },
+        "commercial_battery": {
+          "revenue": 95.38448688118278,
+          "gross_profit": 23.559968259652145
+        },
+        "other": {
+          "revenue": 17.590660162469725,
+          "gross_profit": 4.573571642242128
+        }
+      },
+      "year6_10_op_equity_cash": [
+        87.94975744117531,
+        90.15365854365581,
+        92.62018392805027,
+        95.35072206618509,
+        98.323283921549
+      ],
+      "year11_op_equity_cash": 92.77824570505365,
+      "year11_wc_delta": -0.43854667230231037,
+      "y1_y5_incremental_capital": 64.29199836268668,
+      "y1_y5_incremental_profit": 32.61504744709427
+    },
+    "bull": {
+      "discount_rate": 0.092,
+      "opening_attributable_cash": 91.40155230999999,
+      "holder_annual": [
+        {
+          "year": 1,
+          "revenue": 332.35168500000003,
+          "gross_margin": 0.35161470045503157,
+          "operating_equity_profit": 73.80744858348001,
+          "depreciation": 6.314682015000001,
+          "maintenance_capex": 8.308792125,
+          "project_floor": 23,
+          "growth_capex": 28.984414516129043,
+          "working_capital": -17.723345807156896,
+          "working_capital_delta": 10.125054192843105,
+          "ordinary_operating_cash": 32.70386976450787,
+          "cash_distributed": 50.9271395226012,
+          "common_cash_retained": 74.45790428424667,
+          "parent_cash_post_payment": 11.244968315852404,
+          "parent_legal_profit_post_payment": 10.614968315852401,
+          "parent_payment_limit": 61.422107838453606,
+          "parent_statutory_reserve_transfer": 1.82,
+          "upstream_to_parent": 60.52210783845361
+        },
+        {
+          "year": 2,
+          "revenue": 418.44547850755,
+          "gross_margin": 0.35375901978734375,
+          "operating_equity_profit": 93.68055967643933,
+          "depreciation": 7.9504640916434495,
+          "maintenance_capex": 10.46113696268875,
+          "project_floor": 17,
+          "growth_capex": 27.772191454048368,
+          "working_capital": -22.100092937492143,
+          "working_capital_delta": -4.3767471303352465,
+          "ordinary_operating_cash": 67.77444248168091,
+          "cash_distributed": 64.63958617674314,
+          "common_cash_retained": 78.63517124916388,
+          "parent_cash_post_payment": 23.073441073789525,
+          "parent_legal_profit_post_payment": 22.44344107378953,
+          "parent_payment_limit": 86.96302725053266,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 76.81805893468025
+        },
+        {
+          "year": 3,
+          "revenue": 495.6880281422434,
+          "gross_margin": 0.34931096575188997,
+          "operating_equity_profit": 109.12136290823074,
+          "depreciation": 9.418072534702624,
+          "maintenance_capex": 12.392200703556085,
+          "project_floor": 12,
+          "growth_capex": 24.916951495062396,
+          "working_capital": -15.239960190423755,
+          "working_capital_delta": 6.860132747068388,
+          "ordinary_operating_cash": 74.37015049724648,
+          "cash_distributed": 75.2937404066792,
+          "common_cash_retained": 78.81247373721945,
+          "parent_cash_post_payment": 36.90921825185953,
+          "parent_legal_profit_post_payment": 36.27921825185953,
+          "parent_payment_limit": 111.45295865853873,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 89.4795175847492
+        },
+        {
+          "year": 4,
+          "revenue": 563.2006248624457,
+          "gross_margin": 0.3454113795910052,
+          "operating_equity_profit": 122.13881825909297,
+          "depreciation": 10.700811872386469,
+          "maintenance_capex": 14.080015621561143,
+          "project_floor": 6,
+          "growth_capex": 21.778257006516863,
+          "working_capital": -17.762302269239775,
+          "working_capital_delta": -2.5223420788160205,
+          "ordinary_operating_cash": 99.50369958221746,
+          "cash_distributed": 84.27578459877414,
+          "common_cash_retained": 95.14376335298384,
+          "parent_cash_post_payment": 52.43726462554163,
+          "parent_legal_profit_post_payment": 51.807264625541634,
+          "parent_payment_limit": 135.96304922431577,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 100.15383097245623
+        },
+        {
+          "year": 5,
+          "revenue": 612.2074771263651,
+          "gross_margin": 0.3423504433435818,
+          "operating_equity_profit": 131.19261709465206,
+          "depreciation": 11.631942065400937,
+          "maintenance_capex": 15.305186928159127,
+          "project_floor": 2,
+          "growth_capex": 15.80866202061917,
+          "working_capital": -19.6889981813558,
+          "working_capital_delta": -1.926695912116024,
+          "ordinary_operating_cash": 113.63740612339075,
+          "cash_distributed": 90.52290579530992,
+          "common_cash_retained": 119.59027636800644,
+          "parent_cash_post_payment": 69.14230484784639,
+          "parent_legal_profit_post_payment": 68.51230484784642,
+          "parent_payment_limit": 158.9152106431563,
+          "parent_statutory_reserve_transfer": 0.0,
+          "upstream_to_parent": 107.57794601761469
+        }
+      ],
+      "dps": [
+        3.9996339514910377,
+        5.076560079878357,
+        5.913298946069003,
+        6.618716317656356,
+        7.109342696262504
+      ],
+      "year5_operating_value": 1954.7129007064796,
+      "year5_net_finance": 119.59027636800644,
+      "year5_terminal": 162.90829389761655,
+      "current_primary": 126.60718360020505,
+      "secondary_at_y5_multiple": 13.5,
+      "current_secondary": 117.32051002818687,
+      "y5_total_terminal_pv_weight": 0.828650994012727,
+      "y10_perpetuity_pv_weight": 0.5816341692598367,
+      "year1_product": {
+        "household_inverter": {
+          "revenue": 81.43811500000001,
+          "gross_profit": 40.67019463100001
+        },
+        "commercial_inverter": {
+          "revenue": 35.17668,
+          "gross_profit": 15.6536226
+        },
+        "other_inverters": {
+          "revenue": 24.94281,
+          "gross_profit": 8.77986912
+        },
+        "household_battery": {
+          "revenue": 118.12428,
+          "gross_profit": 32.744050416
+        },
+        "commercial_battery": {
+          "revenue": 56.525,
+          "gross_profit": 14.685195000000002
+        },
+        "other": {
+          "revenue": 16.1448,
+          "gross_profit": 4.326806400000001
+        }
+      },
+      "year5_product": {
+        "household_inverter": {
+          "revenue": 127.0826350291007,
+          "gross_profit": 62.14340852923024
+        },
+        "commercial_inverter": {
+          "revenue": 80.29636405720368,
+          "gross_profit": 34.12595472431156
+        },
+        "other_inverters": {
+          "revenue": 29.50047938535914,
+          "gross_profit": 10.620172578729289
+        },
+        "household_battery": {
+          "revenue": 222.0249902063665,
+          "gross_profit": 62.166997257782626
+        },
+        "commercial_battery": {
+          "revenue": 134.83718516919336,
+          "gross_profit": 35.731854069836245
+        },
+        "other": {
+          "revenue": 18.465823279141752,
+          "gross_profit": 4.801114052576856
+        }
+      },
+      "year6_10_op_equity_cash": [
+        118.33076980171155,
+        123.43986757214878,
+        129.26431051281352,
+        135.81518096725213,
+        142.99806390135404
+      ],
+      "year11_op_equity_cash": 135.64847985373314,
+      "year11_wc_delta": -0.9411199884921899,
+      "y1_y5_incremental_capital": 100.84765925387953,
+      "y1_y5_incremental_profit": 57.385168511172054
     }
   }
 }

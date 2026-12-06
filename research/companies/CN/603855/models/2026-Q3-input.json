@@ -1,0 +1,331 @@
+{
+  "symbol": "CN:603855",
+  "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-07T04:12:00+08:00",
+  "units": "人民币亿元、股数按字段为股；每股分配为人民币元",
+  "source_facts": {
+    "q3": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225636389.PDF 第5、8、12—17页",
+    "h1": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225510001.PDF 第8—9、77—81、108、114—117、128页",
+    "fy": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225226753.PDF 第5—6、12—13、61—62、72—73、145页",
+    "cancel": "https://static.cninfo.com.cn/finalpage/2026-10-20/1225610851.PDF",
+    "treasury": "https://static.cninfo.com.cn/finalpage/2026-07-09/1225415546.PDF",
+    "incentive": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225636338.PDF 第6—8页",
+    "mena": "https://epaper.cs.com.cn/zgzqb/html/2026-12/02/nw.D110000zgzqb_20261202_5-A14.htm"
+  },
+  "issuer_q3": {
+    "q3_issued_shares": 337511000,
+    "oct_canceled_restricted_shares": 66240,
+    "oct_cancel_cash": 0.0056304,
+    "related_nonoperating_payable_reserve": 0.19999,
+    "treasury_shares": 4310023,
+    "possible_treasury_reissue": 4310023,
+    "parent_cash_equivalents": 5.0867277667,
+    "parent_trading_securities": 0.0359158978,
+    "parent_short_debt": 2.9016997216,
+    "parent_retained_earnings": 8.5407963252
+  },
+  "opening_sales_buckets": {
+    "domestic_core": 20.0,
+    "foreign_sales": 7.6,
+    "other": 3.0
+  },
+  "parent_cash_floor": 2.0,
+  "recoverable_nonoperating_assets_y5": 0.5,
+  "effective_tax": 0.15,
+  "maintenance_rate": 0.022,
+  "common_payout": [
+    0.79,
+    0.83,
+    0.89,
+    0.96,
+    1.03
+  ],
+  "return_model_note": "两端使用同一组普通股每股现金分配，分别用11.5%和10.5%折现各自第五年末权益。分配受母公司资金和累计未分配利润约束。终值计入扣除增长投入、少数权益和上划摩擦后的第六年现金及第五年余额，采用3.374亿股完全稀释分母。",
+  "horizon_note": "四档均从同一普通股权益桥出发。基准两端共用五笔现金分配，盈利、付款和外部融资约束随情景联动；结构性受损不假设自动反弹。",
+  "assumption_basis": {
+    "sales": "2026全年30.6亿元为模型起点，三桶为建模拆分。国外确认按财报地区口径；其他含照明等，新能源EPC保留低量，未单独为高压新品或SCS订阅给收入。仅较乐观情景把新品与成套放量纳入综合增速。",
+    "margin": "税前经营利润率已含正常损失、销售网络成本和持续研发，不含资金运作收益，奖励基金独立扣除。",
+    "capital": "按正增量销售匹配固定投入和营运资本，下降时不自动收回应收或出售设备；维护资本替代折旧。存量应收与服务商付款错配在前五年额外扣除，永续阶段不重复扣存量。",
+    "parent": "母公司现金等价物排除保证金等差额，以期初现金清偿已存短债并留运营现金。预测融资成本为后续循环票据和项目融资净成本。开端不计子公司的现金和租赁权价值，合并层扣少数利润和母公司暂不可用现金。0.5亿元金融资产预期仅在第五年实现，金融资产收益未计入经营利润。",
+    "bonus_share": "用扣非归母利润的情景成本估计激励基金，已知ROE门槛、分档机制及15%上限；实际板块预算未知；含现金和等价应计现金成本，基准保留回购库存股全量重发的稀释余量。",
+    "payout_and_terminal": "基准固定分配受各端现金与母公司利润上限检验。第六年按稳态净利和必要资本生成可分配现金，此后按增长率永续；期间留存的可用现金在Y5计入一次；盈利倍数辅助锚独立采用第六年普通股利润。"
+  },
+  "cases": {
+    "structural_bear": {
+      "growth": {
+        "domestic_core": [
+          -0.11,
+          -0.06,
+          -0.03,
+          0,
+          0.0
+        ],
+        "foreign_sales": [
+          0.01,
+          -0.04,
+          -0.04,
+          0.01,
+          0.01
+        ],
+        "other": [
+          -0.12,
+          -0.05,
+          0.0,
+          0,
+          0
+        ]
+      },
+      "margin": [
+        0.129,
+        0.116,
+        0.108,
+        0.104,
+        0.105
+      ],
+      "minority_take": 0.01,
+      "bonus_share": 0.015,
+      "fixed_capital_per_increment": 0.15,
+      "working_capital_per_increment": 0.32,
+      "financing_rate": 0.007,
+      "cash_not_accessible": 0.1,
+      "legacy_cash": [
+        0.8,
+        0.65,
+        0.4,
+        0.25,
+        0.12
+      ],
+      "parent_earnings_share": 0.76,
+      "payout_ratio": 0.63,
+      "discount_rate": 0.135,
+      "terminal_growth": 0.005,
+      "terminal_pe": 7
+    },
+    "cyclical_bear": {
+      "growth": {
+        "domestic_core": [
+          -0.06,
+          0.0,
+          0.045,
+          0.04,
+          0.035
+        ],
+        "foreign_sales": [
+          0.035,
+          0.055,
+          0.065,
+          0.06,
+          0.05
+        ],
+        "other": [
+          -0.08,
+          0.0,
+          0.03,
+          0.025,
+          0.025
+        ]
+      },
+      "margin": [
+        0.139,
+        0.141,
+        0.147,
+        0.15,
+        0.15
+      ],
+      "minority_take": 0.009,
+      "bonus_share": 0.03,
+      "fixed_capital_per_increment": 0.19,
+      "working_capital_per_increment": 0.29,
+      "financing_rate": 0.005,
+      "cash_not_accessible": 0.075,
+      "legacy_cash": [
+        0.65,
+        0.46,
+        0.22,
+        0.1,
+        0.04
+      ],
+      "parent_earnings_share": 0.79,
+      "payout_ratio": 0.73,
+      "discount_rate": 0.1225,
+      "terminal_growth": 0.015,
+      "terminal_pe": 9
+    },
+    "base_low": {
+      "growth": {
+        "domestic_core": [
+          0.04,
+          0.04,
+          0.04,
+          0.036,
+          0.034
+        ],
+        "foreign_sales": [
+          0.1,
+          0.09,
+          0.08,
+          0.074,
+          0.066
+        ],
+        "other": [
+          0.02,
+          0.02,
+          0.025,
+          0.025,
+          0.025
+        ]
+      },
+      "margin": [
+        0.165,
+        0.166,
+        0.17,
+        0.171,
+        0.172
+      ],
+      "minority_take": 0.0085,
+      "bonus_share": 0.055,
+      "fixed_capital_per_increment": 0.145,
+      "working_capital_per_increment": 0.22,
+      "financing_rate": 0.0035,
+      "cash_not_accessible": 0.055,
+      "legacy_cash": [
+        0.37,
+        0.22,
+        0.1,
+        0.06,
+        0.03
+      ],
+      "parent_earnings_share": 0.82,
+      "payout_ratio": 0.84,
+      "discount_rate": 0.115,
+      "terminal_growth": 0.02,
+      "terminal_pe": 10
+    },
+    "base_high": {
+      "growth": {
+        "domestic_core": [
+          0.053,
+          0.055,
+          0.052,
+          0.046,
+          0.041
+        ],
+        "foreign_sales": [
+          0.13,
+          0.125,
+          0.11,
+          0.091,
+          0.078
+        ],
+        "other": [
+          0.024,
+          0.023,
+          0.03,
+          0.03,
+          0.03
+        ]
+      },
+      "margin": [
+        0.17,
+        0.174,
+        0.177,
+        0.179,
+        0.18
+      ],
+      "minority_take": 0.009,
+      "bonus_share": 0.06,
+      "fixed_capital_per_increment": 0.15,
+      "working_capital_per_increment": 0.2,
+      "financing_rate": 0.003,
+      "cash_not_accessible": 0.05,
+      "legacy_cash": [
+        0.28,
+        0.15,
+        0.08,
+        0.04,
+        0.02
+      ],
+      "parent_earnings_share": 0.84,
+      "payout_ratio": 0.87,
+      "discount_rate": 0.105,
+      "terminal_growth": 0.025,
+      "terminal_pe": 12
+    },
+    "bull": {
+      "growth": {
+        "domestic_core": [
+          0.071,
+          0.079,
+          0.072,
+          0.065,
+          0.055
+        ],
+        "foreign_sales": [
+          0.16,
+          0.17,
+          0.15,
+          0.13,
+          0.1
+        ],
+        "other": [
+          0.03,
+          0.04,
+          0.045,
+          0.035,
+          0.03
+        ]
+      },
+      "margin": [
+        0.174,
+        0.181,
+        0.189,
+        0.193,
+        0.196
+      ],
+      "minority_take": 0.0105,
+      "bonus_share": 0.075,
+      "fixed_capital_per_increment": 0.205,
+      "working_capital_per_increment": 0.21,
+      "financing_rate": 0.0033,
+      "cash_not_accessible": 0.05,
+      "legacy_cash": [
+        0.22,
+        0.1,
+        0.05,
+        0.03,
+        0.02
+      ],
+      "parent_earnings_share": 0.86,
+      "payout_ratio": 0.85,
+      "discount_rate": 0.1,
+      "terminal_growth": 0.03,
+      "terminal_pe": 13
+    }
+  },
+  "liquidity_evidence": {
+    "source": "https://q.stock.sohu.com/hisHq?code=zs_000001,cn_603855&start=20261101&end=20261204&stat=0&order=D&period=d&rt=json",
+    "unit": "人民币万元",
+    "session_amount": {
+      "2026-11-09": 5566.49,
+      "2026-11-10": 6168.91,
+      "2026-11-11": 4420.03,
+      "2026-11-12": 4415.5,
+      "2026-11-13": 5839.79,
+      "2026-11-16": 3744.3,
+      "2026-11-17": 4319.44,
+      "2026-11-18": 3505.48,
+      "2026-11-19": 4173.67,
+      "2026-11-20": 6676.21,
+      "2026-11-23": 5698.04,
+      "2026-11-24": 5426.54,
+      "2026-11-25": 3137.13,
+      "2026-11-26": 2888.94,
+      "2026-11-27": 4394.67,
+      "2026-11-30": 6277.83,
+      "2026-12-01": 9317.73,
+      "2026-12-02": 4430.21,
+      "2026-12-03": 4538.0,
+      "2026-12-04": 3842.84
+    }
+  }
+}

@@ -1,30 +1,309 @@
 {
   "symbol": "CN:600570",
   "report_period": "2026-Q3",
-  "valuation_note": "当前普通股核心价值7.1—9.8元，主法为软件现金DCF、Ant股东现金DCF及净金融资产桥；两端对应折现率、Ant Y6或Y11开始释放、投资实现及少数/期权参数。辅助正常化盈利资本化约9.6—12.3元，不机械平均。",
-  "return_model_note": "五年为截止后连续十二个月。已付2026中期0.05元不重复进入未来D；主路径未来股数约19.026463亿股，现有已成就期权余量执行及待批注销均配对现金，当前合理价值含概率性非主批次权利估计，而持有人基准是其余批次不执行的指定条件，不是概率加权股数；同经营有/无当前权利扣减、无新增及全部条件执行的成套桥已分别列示，不因期满自动消除索偿，也不虚构现金赎回。旧较紧注销数仅为未核数量敏感。Y5终值来自当期后续软件经营、Ant资本/分配状态及分配后金融现金，减剩余少数；不复制当前价值，不列三年终值。分配须母现金与法定利润可行，基准依赖首年2亿元长存单提前动用、理财兑现及指定主期权认购款；赎回条款和完整母现金滚动尚未核实，因此这不是无条件分配预测。母缓冲不足与真正预算负现金分别列示，不可行压力路径不采用原分红/终值。",
   "value_range": {
-    "low": 7.1,
-    "high": 9.8,
+    "low": 7.45,
+    "high": 10.61,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T00:37:38.529021+00:00",
+    "model_as_of": "2026-12-07T01:23:03+08:00",
     "base_case_distributions_per_share": [
+      0.2,
       0.22,
       0.24,
-      0.26,
-      0.28,
-      0.3
+      0.27,
+      0.31
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 9.2,
-        "high": 12.3
+        "low": 10.7724,
+        "high": 15.2349
       }
+    }
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 1.62,
+    "cyclical_bear": 4.67,
+    "base_low": 7.45,
+    "base_high": 10.61,
+    "bull": 16.36,
+    "horizon_note": "区分核心系统外包及运维份额结构性流失、预算和验收延后、存量迁移及维护回款稳步改善、以及可付费AI及数据复用放大。各情景同步调整经营利润、资本需求、可分配现金和资产实现。"
+  },
+  "return_model_note": "2027—2031年普通股现金分红据母公司流动性及经营现金预算估计，基准两端共用五笔分红。第五年末权益含后五年经营过渡、稳态经营、可实现投资权益及折减后的保留现金，已扣各类债务、已付中期股息及期后拟出资；全情景采用19.22亿股。",
+  "fully_diluted_shares_100m": 19.22,
+  "normalized_history": {
+    "2024": {
+      "core_pretax_operating_proxy": 7.2168337066,
+      "core_margin": 0.10966040306444418,
+      "cash_after_capex_and_minority_dividends": 4.1209236483
+    },
+    "2025": {
+      "core_pretax_operating_proxy": 7.574985021700001,
+      "core_margin": 0.13098872734557226,
+      "cash_after_capex_and_minority_dividends": 8.049797147300001
+    },
+    "2025_9m": {
+      "core_pretax_operating_proxy": 1.1198155544999997,
+      "core_margin": 0.03208732373169945,
+      "cash_after_capex_and_minority_dividends": -9.0490289666
+    },
+    "2026_h1": {
+      "core_pretax_operating_proxy": -0.6313549683,
+      "core_margin": -0.02945051165709465
+    },
+    "2026_9m": {
+      "core_pretax_operating_proxy": 0.4753059168000001,
+      "core_margin": 0.014436653382492028,
+      "cash_after_capex_and_minority_dividends": -8.9228159391
+    },
+    "ttm_to_q3": {
+      "core_pretax_operating_proxy": 6.930475384000002,
+      "cash_after_capex_and_minority_dividends": 8.176010174800002,
+      "core_margin": 0.12408234252582122
+    }
+  },
+  "scenario_diagnostics": {
+    "structural_bear": {
+      "value_today": 1.623398385101004,
+      "year_five_equity_per_share": 2.8706494505609625,
+      "discount_rate": 0.131,
+      "year_five_operating_value": 21.2932132954967,
+      "year_five_nonoperating_with_retention": 33.880669144285,
+      "terminal_share_of_present_value": 0.9555249413759793,
+      "perpetuity_share_of_present_value": 0.23093901123627264,
+      "cross_check_value_today": 1.8585192136957902,
+      "capital_bridge": {
+        "recoverable_cash_like": 38.26090517848,
+        "financing_claims": 5.812996999,
+        "existing_capital_claims": 1.958072,
+        "ant_y5": 8.001441,
+        "available_cash_net": 7.5415179764800016,
+        "year_five_stakes": 17.001441,
+        "other_financial_value": 7.7549806678049995,
+        "year_five_nonoperating_equity": 32.297939644285
+      },
+      "year_one_nopat": 3.73491,
+      "year_five_nopat": 2.9656124999999998,
+      "year_one_owner_cash": 0.13491000000000009,
+      "year_five_owner_cash": 1.6156124999999997,
+      "total_year_1_to_5_owner_cash": 4.944282500000001,
+      "year_1_to_5_owner_cash": [
+        0.13491000000000009,
+        0.4953100000000008,
+        1.1405000000000003,
+        1.5579500000000002,
+        1.6156124999999997
+      ],
+      "mother_liquidity": {
+        "headroom_opening": 0.24119812139400132,
+        "headroom_first_year": 0.3572207213940014,
+        "headroom_min": 0.24119812139400132,
+        "first_two_years_required_mobilizable_deposits": 4.458801878605999
+      },
+      "retained_cash": 2.637882500000001,
+      "realizable_retained_cash": 1.5827295000000003,
+      "year_one_economic_capital": 58.77,
+      "year_five_economic_capital": 61.774375000000006,
+      "year_one_economic_profit": 3.0850200000000014,
+      "year_five_economic_profit": 2.7742668750000012,
+      "incremental_economic_roic_year_1_to_5": -0.10343353442895772
+    },
+    "cyclical_bear": {
+      "value_today": 4.6697234542929325,
+      "year_five_equity_per_share": 7.006076810554045,
+      "discount_rate": 0.112,
+      "year_five_operating_value": 81.54698438005876,
+      "year_five_nonoperating_with_retention": 53.109811918789994,
+      "terminal_share_of_present_value": 0.882388412155603,
+      "perpetuity_share_of_present_value": 0.3851489435101094,
+      "cross_check_value_today": 5.399790020210273,
+      "capital_bridge": {
+        "recoverable_cash_like": 39.30934680964,
+        "financing_claims": 5.812996999,
+        "existing_capital_claims": 1.958072,
+        "ant_y5": 14.004509999999998,
+        "available_cash_net": 11.589959607639997,
+        "year_five_stakes": 28.504509999999996,
+        "other_financial_value": 11.07854381115,
+        "year_five_nonoperating_equity": 51.17301341878999
+      },
+      "year_one_nopat": 4.720275,
+      "year_five_nopat": 8.1081,
+      "year_one_owner_cash": 1.7702749999999998,
+      "year_five_owner_cash": 5.5581,
+      "total_year_1_to_5_owner_cash": 17.950655,
+      "year_1_to_5_owner_cash": [
+        1.7702749999999998,
+        2.6863600000000005,
+        3.4292,
+        4.5067200000000005,
+        5.5581
+      ],
+      "mother_liquidity": {
+        "headroom_opening": 0.8911981213939999,
+        "headroom_first_year": 0.8583318713939998,
+        "headroom_min": 0.8538698713940005,
+        "first_two_years_required_mobilizable_deposits": 4.391668128606
+      },
+      "retained_cash": 2.766855000000003,
+      "realizable_retained_cash": 1.936798500000002,
+      "year_one_economic_capital": 59.095,
+      "year_five_economic_capital": 75.1946875,
+      "year_one_economic_profit": 4.837725,
+      "year_five_economic_profit": 10.096903124999999,
+      "incremental_economic_roic_year_1_to_5": 0.3266633669131776
+    },
+    "base_low": {
+      "value_today": 7.447162476981203,
+      "year_five_equity_per_share": 10.772396150512055,
+      "discount_rate": 0.105,
+      "year_five_operating_value": 142.52392288512667,
+      "year_five_nonoperating_with_retention": 64.52153112771501,
+      "terminal_share_of_present_value": 0.8780315000904708,
+      "perpetuity_share_of_present_value": 0.45214296864908937,
+      "cross_check_value_today": 8.439827640475643,
+      "capital_bridge": {
+        "recoverable_cash_like": 39.83356762522,
+        "financing_claims": 5.812996999,
+        "existing_capital_claims": 1.958072,
+        "ant_y5": 17.0628,
+        "available_cash_net": 13.614180423219999,
+        "year_five_stakes": 34.562799999999996,
+        "other_financial_value": 14.402106954495,
+        "year_five_nonoperating_equity": 62.579087377715
+      },
+      "year_one_nopat": 6.040125000000001,
+      "year_five_nopat": 11.59704,
+      "year_one_owner_cash": 3.0401250000000006,
+      "year_five_owner_cash": 7.64704,
+      "total_year_1_to_5_owner_cash": 26.422725000000003,
+      "year_1_to_5_owner_cash": [
+        3.0401250000000006,
+        4.220386000000001,
+        5.215184000000001,
+        6.29999,
+        7.64704
+      ],
+      "mother_liquidity": {
+        "headroom_opening": 2.431140782294001,
+        "headroom_first_year": 1.1712470322940018,
+        "headroom_min": 0.35028153229400427,
+        "first_two_years_required_mobilizable_deposits": 5.959767528605997
+      },
+      "retained_cash": 2.5899250000000045,
+      "realizable_retained_cash": 1.9424437500000034,
+      "year_one_economic_capital": 59.92,
+      "year_five_economic_capital": 83.50812499999999,
+      "year_one_economic_profit": 6.793605000000002,
+      "year_five_economic_profit": 14.129285624999998,
+      "incremental_economic_roic_year_1_to_5": 0.3109904083092657
+    },
+    "base_high": {
+      "value_today": 10.611289189101257,
+      "year_five_equity_per_share": 15.234909220116306,
+      "discount_rate": 0.095,
+      "year_five_operating_value": 210.17365170290037,
+      "year_five_nonoperating_with_retention": 82.64130350773502,
+      "terminal_share_of_present_value": 0.9120132004898504,
+      "perpetuity_share_of_present_value": 0.5075450175212055,
+      "cross_check_value_today": 12.027827115171537,
+      "capital_bridge": {
+        "recoverable_cash_like": 40.095678033009996,
+        "financing_claims": 5.812996999,
+        "existing_capital_claims": 1.958072,
+        "ant_y5": 22.03704,
+        "available_cash_net": 15.376290831009996,
+        "year_five_stakes": 42.537040000000005,
+        "other_financial_value": 16.617815716725,
+        "year_five_nonoperating_equity": 74.531146547735
+      },
+      "year_one_nopat": 6.894342000000001,
+      "year_five_nopat": 14.057425200000003,
+      "year_one_owner_cash": 3.844342000000001,
+      "year_five_owner_cash": 9.907425200000002,
+      "total_year_1_to_5_owner_cash": 33.97049620000001,
+      "year_1_to_5_owner_cash": [
+        3.844342000000001,
+        5.3567438,
+        6.756305200000001,
+        8.105680000000001,
+        9.907425200000002
+      ],
+      "mother_liquidity": {
+        "headroom_opening": 2.531140782294001,
+        "headroom_first_year": 1.9932749022940022,
+        "headroom_min": 1.9932749022940022,
+        "first_two_years_required_mobilizable_deposits": 4.496667758605998
+      },
+      "retained_cash": 10.137696200000008,
+      "realizable_retained_cash": 8.110156960000007,
+      "year_one_economic_capital": 60.730000000000004,
+      "year_five_economic_capital": 87.103125,
+      "year_one_economic_profit": 8.300838,
+      "year_five_economic_profit": 17.05198495,
+      "incremental_economic_roic_year_1_to_5": 0.3318206299025997
+    },
+    "bull": {
+      "value_today": 16.356759181422436,
+      "year_five_equity_per_share": 22.920048426867083,
+      "discount_rate": 0.09,
+      "year_five_operating_value": 345.9691219559903,
+      "year_five_nonoperating_with_retention": 94.554208808395,
+      "terminal_share_of_present_value": 0.9107219029682803,
+      "perpetuity_share_of_present_value": 0.5680252580515338,
+      "cross_check_value_today": 18.818284207465737,
+      "capital_bridge": {
+        "recoverable_cash_like": 40.18304816894,
+        "financing_claims": 5.812996999,
+        "existing_capital_claims": 1.958072,
+        "ant_y5": 27.010050900000003,
+        "available_cash_net": 15.963660966939997,
+        "year_five_stakes": 52.0100509,
+        "other_financial_value": 18.833524478955,
+        "year_five_nonoperating_equity": 86.80723634589499
+      },
+      "year_one_nopat": 7.9545375,
+      "year_five_nopat": 19.941057500000003,
+      "year_one_owner_cash": 3.8545374999999993,
+      "year_five_owner_cash": 15.391057500000002,
+      "total_year_1_to_5_owner_cash": 46.78528525000001,
+      "year_1_to_5_owner_cash": [
+        3.8545374999999993,
+        6.378272250000001,
+        9.015980000000003,
+        12.145438,
+        15.391057500000002
+      ],
+      "mother_liquidity": {
+        "headroom_opening": 2.8311407822940016,
+        "headroom_first_year": 1.9561884072940012,
+        "headroom_min": 1.9561884072940012,
+        "first_two_years_required_mobilizable_deposits": 4.5337542536059985
+      },
+      "retained_cash": 9.11408525000001,
+      "realizable_retained_cash": 7.746972462500008,
+      "year_one_economic_capital": 63.17,
+      "year_five_economic_capital": 100.581875,
+      "year_one_economic_profit": 10.53871,
+      "year_five_economic_profit": 25.00681421875,
+      "incremental_economic_roic_year_1_to_5": 0.386724916052724
+    }
+  },
+  "sensitivity": {
+    "low": {
+      "two_point_operating_margin_decline": 6.792495624445408,
+      "no_ant_stake_realization": 6.908290590197339,
+      "only_2_renminbi_100m_long_deposit_mobilized_mother_headroom": -4.139661128605997
+    },
+    "high": {
+      "two_point_operating_margin_decline": 9.7447573809732,
+      "no_ant_stake_realization": 9.88295737490131,
+      "only_2_renminbi_100m_long_deposit_mobilized_mother_headroom": -2.4966677586059998
     }
   }
 }

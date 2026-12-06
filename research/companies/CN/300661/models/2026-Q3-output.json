@@ -1,32 +1,416 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:300661",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-10-30T03:54:00+00:00",
   "value_range": {
-    "low": 30.51,
-    "high": 35.83,
+    "low": 27.86,
+    "high": 33.76,
     "currency": "CNY"
   },
-  "valuation_note": "核心产品入口Y1原有收入6300百万元，信号链与电源毛利逐步略降，研发长期22%、损耗2.5%、净营运资本25%、净固定资本18%，成熟增长2%；采用9%—10%研究资本成本折现实际普通股分配，核心30.51—35.83元。独立数量/单位成本/人力入口同桥得37.25元（9.5%），不平均。周期31.51、供应冲击24.17、额外兑现46.83为独立情景，非核心包络。结构性固定预算Y13融资缺口使该条件路径value及terminal为null，并非公司必然破产或清算值为零。",
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-30T03:54:00+00:00",
+    "model_as_of": "2026-12-07T02:06:00+08:00",
     "base_case_distributions_per_share": [
-      0.334542,
-      0.393538,
-      0.478192,
-      0.581613,
-      0.700462
+      0.38941,
+      0.474754,
+      0.559722,
+      0.639619,
+      0.714785
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 46.21,
-        "high": 52.25
+        "low": 43.18,
+        "high": 49.88
       }
     }
   },
-  "return_model_note": "以9月最后精确登记687.150701百万A+H普通股、零库存为基准近似；Q3提示期后变动但未给可核精确全体数，查CNinfo及HKEX截止前公告未找到新登记明细，另从起点增加0.8百万股且不增加现金的生产诊断，不将EPS除法当登记事实；持续劳动报酬现金等价不加回，存量24.993541百万期权另作行权现金与股数同时变化的反例。五年实际每股现金0.334542/0.393538/0.478192/0.581613/0.700462，公司分配、投资者税前；Y5剩余权益46.21—52.25为Y6以后年度分配在Y5时点的折现，不含已收现金。母子逐年现金、RE先弥亏再储备、内部本金、成本basis、外部税与债务、IPO用途、少数及股份保持联动；未知法人额度为经济预算，非法律认证。长期480年全状态并以240/960年实际延展检验，无末年现金释放。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 3.81,
+    "cyclical_bear": 18.15,
+    "base_low": 27.86,
+    "base_high": 33.76,
+    "bull": 63.53,
+    "horizon_note": "四条路径覆盖未来十年增长和资金安排，再过渡至稳态。结构性不利包含永久降价、库存损失和现金上划变慢，周期性弱走两年去库后恢复，基准按同一经营路径使用两端折现率。"
+  },
+  "return_model_note": "人民币普通股税前现金。五年分配按母公司留存及最低资金预算约束。Y5 两端为 Y6–Y10 分配与随后稳态分配在 Y5 的折现，分别按 10.8% 和 9.5% 折回资料时点，两端使用同一组五年现金。起点按 11 月末 6.883 亿股 A+H 和三季报资金结构；持续股份报酬按现金等价计入，既有期权全行权另做股数和实收款的双向复核。收购、少数归属、贷款还本及非经常股权回收逐年进入现金预算。",
+  "method_details": {
+    "base_discount_rates_for_value_low_high": [
+      0.108,
+      0.095
+    ],
+    "terminal_present_value_share": [
+      0.928117,
+      0.938541
+    ],
+    "base_opening_liquidity": 7655.943032,
+    "base_shares_mn": 688.273091,
+    "base_key_years": [
+      {
+        "year": 1,
+        "legacy_sales": 7348.25,
+        "target_sales": 340,
+        "gross_margin_legacy": 0.51118,
+        "legacy_nopat": 1068.129863,
+        "owner_operating_earnings": 1081.879803,
+        "owner_earnings_after_financing": 1165.307348,
+        "operating_free_cash": 309.457952,
+        "working_capital": 1763.58,
+        "fixed_capital": 1322.685,
+        "gross_capex": 471.433,
+        "financing_interest_after_tax": 19.755657,
+        "minimum_liquidity": 3033.677374,
+        "closing_cash": 6619.346172,
+        "acquisition_loan": 320.0,
+        "parent_retained_room": 3594.222095,
+        "distribution_per_share": 0.38941,
+        "deal_payment": 832.698626,
+        "private_asset_proceeds": 0.0,
+        "target_ordinary_free_cash": -6.994536
+      },
+      {
+        "year": 2,
+        "legacy_sales": 8641.542,
+        "target_sales": 385.9,
+        "gross_margin_legacy": 0.5124,
+        "legacy_nopat": 1326.234734,
+        "owner_operating_earnings": 1341.388998,
+        "owner_earnings_after_financing": 1420.696645,
+        "operating_free_cash": 793.145374,
+        "working_capital": 2073.97008,
+        "fixed_capital": 1555.47756,
+        "gross_capex": 440.189568,
+        "financing_interest_after_tax": 9.3632,
+        "minimum_liquidity": 2302.053374,
+        "closing_cash": 6900.038965,
+        "acquisition_loan": 240.0,
+        "parent_retained_room": 4332.984351,
+        "distribution_per_share": 0.474754,
+        "deal_payment": 0.0,
+        "private_asset_proceeds": 0.0,
+        "target_ordinary_free_cash": 23.055594
+      },
+      {
+        "year": 5,
+        "legacy_sales": 12464.94905,
+        "target_sales": 564.238041,
+        "gross_margin_legacy": 0.5121,
+        "legacy_nopat": 2008.452311,
+        "owner_operating_earnings": 2030.86513,
+        "owner_earnings_after_financing": 2138.987721,
+        "operating_free_cash": 1504.653893,
+        "working_capital": 2991.587772,
+        "fixed_capital": 2243.690829,
+        "gross_capex": 521.506517,
+        "financing_interest_after_tax": 1.3376,
+        "minimum_liquidity": 1308.81965,
+        "closing_cash": 9435.10871,
+        "acquisition_loan": 0.0,
+        "parent_retained_room": 7312.903437,
+        "distribution_per_share": 0.714785,
+        "deal_payment": 0.0,
+        "private_asset_proceeds": 330.0,
+        "target_ordinary_free_cash": 33.710399
+      },
+      {
+        "year": 10,
+        "legacy_sales": 16852.152619,
+        "target_sales": 762.829077,
+        "gross_margin_legacy": 0.5121,
+        "legacy_nopat": 2715.353647,
+        "owner_operating_earnings": 2745.654954,
+        "owner_earnings_after_financing": 2797.019194,
+        "operating_free_cash": 2509.541407,
+        "working_capital": 4044.516628,
+        "fixed_capital": 3033.387471,
+        "gross_capex": 501.355619,
+        "financing_interest_after_tax": 0.0,
+        "minimum_liquidity": 1769.476025,
+        "closing_cash": 4132.015547,
+        "acquisition_loan": 0.0,
+        "parent_retained_room": 0.0,
+        "distribution_per_share": 3.047866,
+        "deal_payment": 0.0,
+        "private_asset_proceeds": 0.0,
+        "target_ordinary_free_cash": 45.575219
+      }
+    ],
+    "base_legacy_incremental_capital": {
+      "year_1_to_5_nopat_increase": 940.322448,
+      "year_1_to_5_working_and_fixed_capital_increase": 2149.013601,
+      "incremental_return": 0.43756
+    },
+    "projected_scenario_paths": {
+      "structural_bear": [
+        {
+          "year": 1,
+          "legacy_sales": 5950.0,
+          "gross_margin_legacy": 0.4669,
+          "owner_operating_earnings": 430.3754,
+          "distribution_per_share": 0.08404
+        },
+        {
+          "year": 5,
+          "legacy_sales": 5894.338196,
+          "gross_margin_legacy": 0.4335,
+          "owner_operating_earnings": 296.547088,
+          "distribution_per_share": 0.059725
+        }
+      ],
+      "cyclical_bear": [
+        {
+          "year": 1,
+          "legacy_sales": 6069.0,
+          "gross_margin_legacy": 0.48572,
+          "owner_operating_earnings": 571.539578,
+          "distribution_per_share": 0.174438
+        },
+        {
+          "year": 5,
+          "legacy_sales": 10238.538946,
+          "gross_margin_legacy": 0.50841,
+          "owner_operating_earnings": 1581.512807,
+          "distribution_per_share": 0.437999
+        }
+      ],
+      "base": [
+        {
+          "year": 1,
+          "legacy_sales": 7348.25,
+          "gross_margin_legacy": 0.51118,
+          "owner_operating_earnings": 1081.879803,
+          "distribution_per_share": 0.38941
+        },
+        {
+          "year": 5,
+          "legacy_sales": 12464.94905,
+          "gross_margin_legacy": 0.5121,
+          "owner_operating_earnings": 2030.86513,
+          "distribution_per_share": 0.714785
+        }
+      ],
+      "bull": [
+        {
+          "year": 1,
+          "legacy_sales": 7980.0,
+          "gross_margin_legacy": 0.52498,
+          "owner_operating_earnings": 1329.640654,
+          "distribution_per_share": 0.514877
+        },
+        {
+          "year": 5,
+          "legacy_sales": 17041.139218,
+          "gross_margin_legacy": 0.53665,
+          "owner_operating_earnings": 3384.702178,
+          "distribution_per_share": 1.271896
+        }
+      ]
+    },
+    "matrix_terminal_bridge_y5": 5688.402342,
+    "normalized_earnings_matrix": [
+      {
+        "revenue": 11726.268382,
+        "profit_margin": 0.13087,
+        "multiple": 14,
+        "year5_per_share": 39.480127,
+        "current_value": 26.386528
+      },
+      {
+        "revenue": 11726.268382,
+        "profit_margin": 0.13087,
+        "multiple": 16,
+        "year5_per_share": 43.939467,
+        "current_value": 29.136625
+      },
+      {
+        "revenue": 11726.268382,
+        "profit_margin": 0.13087,
+        "multiple": 18,
+        "year5_per_share": 48.398807,
+        "current_value": 31.886723
+      },
+      {
+        "revenue": 11726.268382,
+        "profit_margin": 0.15587,
+        "multiple": 14,
+        "year5_per_share": 45.443158,
+        "current_value": 30.063959
+      },
+      {
+        "revenue": 11726.268382,
+        "profit_margin": 0.15587,
+        "multiple": 16,
+        "year5_per_share": 50.75436,
+        "current_value": 33.339404
+      },
+      {
+        "revenue": 11726.268382,
+        "profit_margin": 0.15587,
+        "multiple": 18,
+        "year5_per_share": 56.065562,
+        "current_value": 36.614849
+      },
+      {
+        "revenue": 11726.268382,
+        "profit_margin": 0.18087,
+        "multiple": 14,
+        "year5_per_share": 51.406189,
+        "current_value": 33.74139
+      },
+      {
+        "revenue": 11726.268382,
+        "profit_margin": 0.18087,
+        "multiple": 16,
+        "year5_per_share": 57.569253,
+        "current_value": 37.542183
+      },
+      {
+        "revenue": 11726.268382,
+        "profit_margin": 0.18087,
+        "multiple": 18,
+        "year5_per_share": 63.732316,
+        "current_value": 41.342975
+      },
+      {
+        "revenue": 13029.187091,
+        "profit_margin": 0.13087,
+        "multiple": 14,
+        "year5_per_share": 42.948503,
+        "current_value": 28.525492
+      },
+      {
+        "revenue": 13029.187091,
+        "profit_margin": 0.13087,
+        "multiple": 16,
+        "year5_per_share": 47.903325,
+        "current_value": 31.581156
+      },
+      {
+        "revenue": 13029.187091,
+        "profit_margin": 0.13087,
+        "multiple": 18,
+        "year5_per_share": 52.858147,
+        "current_value": 34.63682
+      },
+      {
+        "revenue": 13029.187091,
+        "profit_margin": 0.15587,
+        "multiple": 14,
+        "year5_per_share": 49.574093,
+        "current_value": 32.611527
+      },
+      {
+        "revenue": 13029.187091,
+        "profit_margin": 0.15587,
+        "multiple": 16,
+        "year5_per_share": 55.475428,
+        "current_value": 36.25091
+      },
+      {
+        "revenue": 13029.187091,
+        "profit_margin": 0.15587,
+        "multiple": 18,
+        "year5_per_share": 61.376763,
+        "current_value": 39.890294
+      },
+      {
+        "revenue": 13029.187091,
+        "profit_margin": 0.18087,
+        "multiple": 14,
+        "year5_per_share": 56.199683,
+        "current_value": 36.697562
+      },
+      {
+        "revenue": 13029.187091,
+        "profit_margin": 0.18087,
+        "multiple": 16,
+        "year5_per_share": 63.047531,
+        "current_value": 40.920664
+      },
+      {
+        "revenue": 13029.187091,
+        "profit_margin": 0.18087,
+        "multiple": 18,
+        "year5_per_share": 69.895379,
+        "current_value": 45.143767
+      },
+      {
+        "revenue": 14332.105801,
+        "profit_margin": 0.13087,
+        "multiple": 14,
+        "year5_per_share": 46.416878,
+        "current_value": 30.664457
+      },
+      {
+        "revenue": 14332.105801,
+        "profit_margin": 0.13087,
+        "multiple": 16,
+        "year5_per_share": 51.867183,
+        "current_value": 34.025687
+      },
+      {
+        "revenue": 14332.105801,
+        "profit_margin": 0.13087,
+        "multiple": 18,
+        "year5_per_share": 57.317488,
+        "current_value": 37.386918
+      },
+      {
+        "revenue": 14332.105801,
+        "profit_margin": 0.15587,
+        "multiple": 14,
+        "year5_per_share": 53.705028,
+        "current_value": 35.159095
+      },
+      {
+        "revenue": 14332.105801,
+        "profit_margin": 0.15587,
+        "multiple": 16,
+        "year5_per_share": 60.196496,
+        "current_value": 39.162417
+      },
+      {
+        "revenue": 14332.105801,
+        "profit_margin": 0.15587,
+        "multiple": 18,
+        "year5_per_share": 66.687965,
+        "current_value": 43.165738
+      },
+      {
+        "revenue": 14332.105801,
+        "profit_margin": 0.18087,
+        "multiple": 14,
+        "year5_per_share": 60.993177,
+        "current_value": 39.653734
+      },
+      {
+        "revenue": 14332.105801,
+        "profit_margin": 0.18087,
+        "multiple": 16,
+        "year5_per_share": 68.52581,
+        "current_value": 44.299146
+      },
+      {
+        "revenue": 14332.105801,
+        "profit_margin": 0.18087,
+        "multiple": 18,
+        "year5_per_share": 76.058443,
+        "current_value": 48.944559
+      }
+    ],
+    "diagnostics": {
+      "mid_rate": 0.1015,
+      "base_mid_value": 30.55245,
+      "gross_margin_minus_2_points": 27.507337,
+      "parent_access_58pct": 24.479245,
+      "no_yutai_recovery": 30.520467,
+      "sensylink_acquired_cash_present_value": 411.820312,
+      "sensylink_price_present_value": 755.967886,
+      "fully_exercised_with_proceeds": 29.709559,
+      "share_only_dilution_sensitivity": 29.519926,
+      "fully_exercised_shares_mn": 712.144242,
+      "full_exercise_adjusted_opening_cash_mn": 9016.598639
+    }
+  }
 }

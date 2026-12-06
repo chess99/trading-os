@@ -1,32 +1,617 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:002557",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-03T00:00:00+00:00",
   "value_range": {
-    "low": 11.986494109909412,
-    "high": 13.67829619326294,
+    "low": 12.23,
+    "high": 18.34,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-11-03T00:00:00+00:00",
+    "model_as_of": "2026-12-07T01:55:28+08:00",
     "base_case_distributions_per_share": [
-      0.7542118033538698,
-      0.8001075893055453,
-      0.8487824154103923,
-      0.8890507150451059,
-      0.9293190146798197
+      0.72,
+      0.76,
+      0.8,
+      0.84,
+      0.88
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 14.595019165528468,
-        "high": 16.47757487845327
+        "low": 15.1845,
+        "high": 23.955
       }
     }
   },
-  "valuation_note": "主法同一基准实际付款链约11.99—13.68元，辅助约17.45—19.73元不平均。新增对价47,376,153.98元和真实2,509,100股同步，余款1,146,782.02元；旧库存9,382,517股保持的条件独列。Y2按20元受让与未转让Y4注销互斥，实际股数不按预算价倒推。 信息版本2026-11-03 00UTC；model_as_of为本次信息版本；经营预测/PV计时锚仍为2026-10-26T07:51:00+00:00，不按信息版本日期重新生成现金或改变年度期数。当前接口采用未舍入own源值，不把两位展示送回现金或IRR。数值表示误差：保存配对≤1e-12元/股；若经正确舍入binary64再预留1e-12，每个D及TV5腿合计≤2e-12，IRR应按同向现金端点求根包络并计求解残差，非固定收益率误差。全尾部最低约−1e-5元为扣floor/locked/payable后的数值余量，不是实际负银行现金；不提升strict_feasible，不认证法人法定可分利润。",
-  "return_model_note": "五年D显示约0.75/0.80/0.85/0.89/0.93；TV5约14.60—16.48来自同一Y2受让基准。未转让Y4注销为另一路径，不混其D或TV5。注册505,855,092元与已发行505,856,969股分离，受让不是新发行。 信息版本2026-11-03 00UTC；model_as_of为本次信息版本；经营预测/PV计时锚仍为2026-10-26T07:51:00+00:00，不按信息版本日期重新生成现金或改变年度期数。当前接口采用未舍入own源值，不把两位展示送回现金或IRR。数值表示误差：保存配对≤1e-12元/股；若经正确舍入binary64再预留1e-12，每个D及TV5腿合计≤2e-12，IRR应按同向现金端点求根包络并计求解残差，非固定收益率误差。全尾部最低约−1e-5元为扣floor/locked/payable后的数值余量，不是实际负银行现金；不提升strict_feasible，不认证法人法定可分利润。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 2.82,
+    "cyclical_bear": 7.66,
+    "base_low": 12.23,
+    "base_high": 18.34,
+    "bull": 27.2,
+    "horizon_note": "以同一季末资产桥、转债兑付、库存股及期权上限为起点，结构受损、周期偏弱和向上兑现分别传导到销量、毛利、渠道费用、周转、资本开支及母公司支付能力；基准两端使用同五期普通股现金和各自独立终值。"
+  },
+  "return_model_note": "以2027—2031年每股0.72、0.76、0.80、0.84、0.88元税前现金分配和各自第五年权益为低、高端共同复算口径，折现率分别为10.4%和9.4%。按期后股本、员工用途库存股最终重新流通及剩余155.6万份期权上限使用约5.074亿股；转债已现金兑付，模型净现金扣除实际兑付额、剩余金融负债、专项资金、采购周转储备和已执行回购。未实现的回购按零净注销，金融收益和净现金本金不重复计价。",
+  "cash_bridge": {
+    "q3_before_redemption_financial_liquidity": 50.813,
+    "october_bond_cash_use": 15.407,
+    "opening_common_surplus": 11.6863,
+    "actual_stock_excluding_treasury_100m": 4.93827452,
+    "fully_diluted_stock_100m": 5.07412969
+  },
+  "valuation_bridge_by_scenario": {
+    "structural_bear": {
+      "present_value": 2.82,
+      "crosscheck_value": 3.02,
+      "terminal_equity_per_share": 4.5636,
+      "terminal_present_value_share": 0.8795,
+      "equity_discount_rate": 0.13,
+      "terminal_reinvestment": 0.18,
+      "operating_terminal_value": 15.107,
+      "realizable_terminal_surplus": 8.049,
+      "incremental_return_on_capital_year_1_to_5": 0.411,
+      "annual_cash_and_earnings": [
+        {
+          "revenue": 72.545,
+          "revenue_by_product": {
+            "sunflower": 40.455,
+            "nuts": 23.0,
+            "other": 9.09
+          },
+          "gross_margin": 0.2188,
+          "operating_earnings_after_tax": 1.6562,
+          "maintenance_capex": 1.7411,
+          "total_capex": 2.4211,
+          "incremental_capex_unrestricted": 0.33,
+          "working_capital": 14.8717,
+          "seasonal_cash_floor": 7.9751,
+          "invested_capital": 38.5769,
+          "cash_available": -0.0081,
+          "distribution_per_share": 0.0,
+          "surplus_end": 11.6782,
+          "parent_cash_budget_end": 7.1946
+        },
+        {
+          "revenue": 71.2477,
+          "revenue_by_product": {
+            "sunflower": 38.8368,
+            "nuts": 23.23,
+            "other": 9.1809
+          },
+          "gross_margin": 0.2138,
+          "operating_earnings_after_tax": 1.2933,
+          "maintenance_capex": 1.7099,
+          "total_capex": 2.0799,
+          "incremental_capex_unrestricted": 0.22,
+          "working_capital": 15.3183,
+          "seasonal_cash_floor": 7.8325,
+          "invested_capital": 39.2508,
+          "cash_available": 0.7693,
+          "distribution_per_share": 0.07,
+          "surplus_end": 12.0923,
+          "parent_cash_budget_end": 7.3548
+        },
+        {
+          "revenue": 70.8869,
+          "revenue_by_product": {
+            "sunflower": 38.0601,
+            "nuts": 23.4623,
+            "other": 9.3645
+          },
+          "gross_margin": 0.2158,
+          "operating_earnings_after_tax": 1.3839,
+          "maintenance_capex": 1.7013,
+          "total_capex": 1.8813,
+          "incremental_capex_unrestricted": 0.13,
+          "working_capital": 15.2407,
+          "seasonal_cash_floor": 7.7929,
+          "invested_capital": 39.3135,
+          "cash_available": 1.3712,
+          "distribution_per_share": 0.12,
+          "surplus_end": 12.8546,
+          "parent_cash_budget_end": 7.6646
+        },
+        {
+          "revenue": 71.5434,
+          "revenue_by_product": {
+            "sunflower": 38.0601,
+            "nuts": 23.9315,
+            "other": 9.5518
+          },
+          "gross_margin": 0.2199,
+          "operating_earnings_after_tax": 1.6661,
+          "maintenance_capex": 1.717,
+          "total_capex": 1.8493,
+          "incremental_capex_unrestricted": 0.1322,
+          "working_capital": 15.0241,
+          "seasonal_cash_floor": 7.865,
+          "invested_capital": 39.3014,
+          "cash_available": 1.6783,
+          "distribution_per_share": 0.16,
+          "surplus_end": 13.721,
+          "parent_cash_budget_end": 7.9772
+        },
+        {
+          "revenue": 72.5937,
+          "revenue_by_product": {
+            "sunflower": 38.4407,
+            "nuts": 24.4102,
+            "other": 9.7428
+          },
+          "gross_margin": 0.2248,
+          "operating_earnings_after_tax": 2.0068,
+          "maintenance_capex": 1.7422,
+          "total_capex": 1.8978,
+          "incremental_capex_unrestricted": 0.1555,
+          "working_capital": 14.8817,
+          "seasonal_cash_floor": 7.9805,
+          "invested_capital": 39.43,
+          "cash_available": 1.8782,
+          "distribution_per_share": 0.19,
+          "surplus_end": 14.6352,
+          "parent_cash_budget_end": 8.2715
+        }
+      ]
+    },
+    "cyclical_bear": {
+      "present_value": 7.66,
+      "crosscheck_value": 8.47,
+      "terminal_equity_per_share": 11.3062,
+      "terminal_present_value_share": 0.8598,
+      "equity_discount_rate": 0.114,
+      "terminal_reinvestment": 0.777,
+      "operating_terminal_value": 45.606,
+      "realizable_terminal_surplus": 11.764,
+      "incremental_return_on_capital_year_1_to_5": 0.4479,
+      "annual_cash_and_earnings": [
+        {
+          "revenue": 75.82,
+          "revenue_by_product": {
+            "sunflower": 42.63,
+            "nuts": 23.92,
+            "other": 9.27
+          },
+          "gross_margin": 0.2327,
+          "operating_earnings_after_tax": 2.7063,
+          "maintenance_capex": 1.8197,
+          "total_capex": 2.6713,
+          "incremental_capex_unrestricted": 0.4016,
+          "working_capital": 15.164,
+          "seasonal_cash_floor": 8.3352,
+          "invested_capital": 39.4008,
+          "cash_available": 0.318,
+          "distribution_per_share": 0.03,
+          "surplus_end": 11.8521,
+          "parent_cash_budget_end": 7.2927
+        },
+        {
+          "revenue": 77.8131,
+          "revenue_by_product": {
+            "sunflower": 43.0563,
+            "nuts": 25.116,
+            "other": 9.6408
+          },
+          "gross_margin": 0.2365,
+          "operating_earnings_after_tax": 2.9965,
+          "maintenance_capex": 1.8675,
+          "total_capex": 2.6466,
+          "incremental_capex_unrestricted": 0.5391,
+          "working_capital": 15.1736,
+          "seasonal_cash_floor": 8.5543,
+          "invested_capital": 40.4085,
+          "cash_available": 2.2288,
+          "distribution_per_share": 0.26,
+          "surplus_end": 12.7616,
+          "parent_cash_budget_end": 7.6895
+        },
+        {
+          "revenue": 81.3449,
+          "revenue_by_product": {
+            "sunflower": 44.348,
+            "nuts": 26.8741,
+            "other": 10.1228
+          },
+          "gross_margin": 0.2515,
+          "operating_earnings_after_tax": 4.1741,
+          "maintenance_capex": 1.9523,
+          "total_capex": 2.7714,
+          "incremental_capex_unrestricted": 0.6791,
+          "working_capital": 15.4555,
+          "seasonal_cash_floor": 8.9426,
+          "invested_capital": 41.8979,
+          "cash_available": 2.8247,
+          "distribution_per_share": 0.36,
+          "surplus_end": 13.7597,
+          "parent_cash_budget_end": 8.0379
+        },
+        {
+          "revenue": 84.6927,
+          "revenue_by_product": {
+            "sunflower": 45.6784,
+            "nuts": 28.4866,
+            "other": 10.5278
+          },
+          "gross_margin": 0.2554,
+          "operating_earnings_after_tax": 4.656,
+          "maintenance_capex": 2.0326,
+          "total_capex": 2.7078,
+          "incremental_capex_unrestricted": 0.5952,
+          "working_capital": 15.6682,
+          "seasonal_cash_floor": 9.3106,
+          "invested_capital": 43.1538,
+          "cash_available": 3.4801,
+          "distribution_per_share": 0.45,
+          "surplus_end": 14.9564,
+          "parent_cash_budget_end": 8.4342
+        },
+        {
+          "revenue": 87.6801,
+          "revenue_by_product": {
+            "sunflower": 46.8204,
+            "nuts": 29.9109,
+            "other": 10.9489
+          },
+          "gross_margin": 0.2584,
+          "operating_earnings_after_tax": 5.0139,
+          "maintenance_capex": 2.1043,
+          "total_capex": 2.6227,
+          "incremental_capex_unrestricted": 0.4884,
+          "working_capital": 16.2208,
+          "seasonal_cash_floor": 9.639,
+          "invested_capital": 44.5533,
+          "cash_available": 3.6444,
+          "distribution_per_share": 0.49,
+          "surplus_end": 16.1145,
+          "parent_cash_budget_end": 8.7541
+        }
+      ]
+    },
+    "base_low": {
+      "present_value": 12.23,
+      "crosscheck_value": 12.81,
+      "terminal_equity_per_share": 15.1845,
+      "terminal_present_value_share": 0.757,
+      "equity_discount_rate": 0.104,
+      "terminal_reinvestment": 1.046,
+      "operating_terminal_value": 68.649,
+      "realizable_terminal_surplus": 8.4,
+      "incremental_return_on_capital_year_1_to_5": 0.1722,
+      "annual_cash_and_earnings": [
+        {
+          "revenue": 79.415,
+          "revenue_by_product": {
+            "sunflower": 44.805,
+            "nuts": 25.07,
+            "other": 9.54
+          },
+          "gross_margin": 0.2626,
+          "operating_earnings_after_tax": 5.0045,
+          "maintenance_capex": 1.906,
+          "total_capex": 3.2541,
+          "incremental_capex_unrestricted": 0.8981,
+          "working_capital": 14.3741,
+          "seasonal_cash_floor": 8.7304,
+          "invested_capital": 39.5026,
+          "cash_available": 2.5144,
+          "distribution_per_share": 0.72,
+          "surplus_end": 10.5473,
+          "parent_cash_budget_end": 5.8599
+        },
+        {
+          "revenue": 83.2417,
+          "revenue_by_product": {
+            "sunflower": 46.1491,
+            "nuts": 27.0756,
+            "other": 10.017
+          },
+          "gross_margin": 0.2634,
+          "operating_earnings_after_tax": 5.3516,
+          "maintenance_capex": 1.9978,
+          "total_capex": 3.0735,
+          "incremental_capex_unrestricted": 0.8357,
+          "working_capital": 15.3165,
+          "seasonal_cash_floor": 9.1511,
+          "invested_capital": 41.9414,
+          "cash_available": 3.1528,
+          "distribution_per_share": 0.76,
+          "surplus_end": 9.8438,
+          "parent_cash_budget_end": 4.9041
+        },
+        {
+          "revenue": 86.9301,
+          "revenue_by_product": {
+            "sunflower": 47.4413,
+            "nuts": 28.9709,
+            "other": 10.5179
+          },
+          "gross_margin": 0.2654,
+          "operating_earnings_after_tax": 5.7828,
+          "maintenance_capex": 2.0863,
+          "total_capex": 2.9727,
+          "incremental_capex_unrestricted": 0.7464,
+          "working_capital": 16.169,
+          "seasonal_cash_floor": 9.5566,
+          "invested_capital": 44.0858,
+          "cash_available": 3.7784,
+          "distribution_per_share": 0.8,
+          "surplus_end": 9.5629,
+          "parent_cash_budget_end": 4.3209
+        },
+        {
+          "revenue": 90.2751,
+          "revenue_by_product": {
+            "sunflower": 48.6274,
+            "nuts": 30.7091,
+            "other": 10.9386
+          },
+          "gross_margin": 0.2659,
+          "operating_earnings_after_tax": 6.1014,
+          "maintenance_capex": 2.1666,
+          "total_capex": 2.8849,
+          "incremental_capex_unrestricted": 0.6383,
+          "working_capital": 16.9717,
+          "seasonal_cash_floor": 9.9243,
+          "invested_capital": 45.9745,
+          "cash_available": 4.2926,
+          "distribution_per_share": 0.84,
+          "surplus_end": 9.5932,
+          "parent_cash_budget_end": 4.0078
+        },
+        {
+          "revenue": 93.2206,
+          "revenue_by_product": {
+            "sunflower": 49.5999,
+            "nuts": 32.2446,
+            "other": 11.3761
+          },
+          "gross_margin": 0.2662,
+          "operating_earnings_after_tax": 6.3847,
+          "maintenance_capex": 2.2373,
+          "total_capex": 2.8097,
+          "incremental_capex_unrestricted": 0.5424,
+          "working_capital": 17.6187,
+          "seasonal_cash_floor": 10.2481,
+          "invested_capital": 47.5177,
+          "cash_available": 4.8716,
+          "distribution_per_share": 0.88,
+          "surplus_end": 9.9995,
+          "parent_cash_budget_end": 4.0244
+        }
+      ]
+    },
+    "base_high": {
+      "present_value": 18.34,
+      "crosscheck_value": 19.14,
+      "terminal_equity_per_share": 23.955,
+      "terminal_present_value_share": 0.8336,
+      "equity_discount_rate": 0.094,
+      "terminal_reinvestment": 1.266,
+      "operating_terminal_value": 107.58,
+      "realizable_terminal_surplus": 13.971,
+      "incremental_return_on_capital_year_1_to_5": 0.1993,
+      "annual_cash_and_earnings": [
+        {
+          "revenue": 80.765,
+          "revenue_by_product": {
+            "sunflower": 45.24,
+            "nuts": 25.76,
+            "other": 9.765
+          },
+          "gross_margin": 0.2752,
+          "operating_earnings_after_tax": 6.1084,
+          "maintenance_capex": 1.9384,
+          "total_capex": 3.5581,
+          "incremental_capex_unrestricted": 1.1698,
+          "working_capital": 14.2954,
+          "seasonal_cash_floor": 8.8788,
+          "invested_capital": 39.844,
+          "cash_available": 3.2769,
+          "distribution_per_share": 0.72,
+          "surplus_end": 11.3099,
+          "parent_cash_budget_end": 6.6269
+        },
+        {
+          "revenue": 85.883,
+          "revenue_by_product": {
+            "sunflower": 47.0496,
+            "nuts": 28.336,
+            "other": 10.4974
+          },
+          "gross_margin": 0.2771,
+          "operating_earnings_after_tax": 6.6804,
+          "maintenance_capex": 2.0612,
+          "total_capex": 3.3789,
+          "incremental_capex_unrestricted": 1.0777,
+          "working_capital": 15.3731,
+          "seasonal_cash_floor": 9.4414,
+          "invested_capital": 42.8019,
+          "cash_available": 3.9625,
+          "distribution_per_share": 0.76,
+          "surplus_end": 11.416,
+          "parent_cash_budget_end": 6.4953
+        },
+        {
+          "revenue": 90.7623,
+          "revenue_by_product": {
+            "sunflower": 48.6963,
+            "nuts": 30.8862,
+            "other": 11.1797
+          },
+          "gross_margin": 0.2788,
+          "operating_earnings_after_tax": 7.3036,
+          "maintenance_capex": 2.1783,
+          "total_capex": 3.3102,
+          "incremental_capex_unrestricted": 0.9919,
+          "working_capital": 16.3372,
+          "seasonal_cash_floor": 9.9778,
+          "invested_capital": 45.4344,
+          "cash_available": 4.8112,
+          "distribution_per_share": 0.8,
+          "surplus_end": 12.1678,
+          "parent_cash_budget_end": 6.9585
+        },
+        {
+          "revenue": 95.309,
+          "revenue_by_product": {
+            "sunflower": 50.1572,
+            "nuts": 33.3571,
+            "other": 11.7946
+          },
+          "gross_margin": 0.2793,
+          "operating_earnings_after_tax": 7.7717,
+          "maintenance_capex": 2.2874,
+          "total_capex": 3.2494,
+          "incremental_capex_unrestricted": 0.882,
+          "working_capital": 17.2509,
+          "seasonal_cash_floor": 10.4777,
+          "invested_capital": 47.8099,
+          "cash_available": 5.4762,
+          "distribution_per_share": 0.84,
+          "surplus_end": 13.3818,
+          "parent_cash_budget_end": 7.8439
+        },
+        {
+          "revenue": 99.7384,
+          "revenue_by_product": {
+            "sunflower": 51.6619,
+            "nuts": 35.6921,
+            "other": 12.3843
+          },
+          "gross_margin": 0.2784,
+          "operating_earnings_after_tax": 8.1387,
+          "maintenance_capex": 2.3937,
+          "total_capex": 3.2281,
+          "incremental_capex_unrestricted": 0.8044,
+          "working_capital": 18.1524,
+          "seasonal_cash_floor": 10.9646,
+          "invested_capital": 50.0328,
+          "cash_available": 5.9459,
+          "distribution_per_share": 0.88,
+          "surplus_end": 14.8624,
+          "parent_cash_budget_end": 8.9677
+        }
+      ]
+    },
+    "bull": {
+      "present_value": 27.2,
+      "crosscheck_value": 28.51,
+      "terminal_equity_per_share": 36.379,
+      "terminal_present_value_share": 0.8692,
+      "equity_discount_rate": 0.09,
+      "terminal_reinvestment": 1.749,
+      "operating_terminal_value": 167.748,
+      "realizable_terminal_surplus": 16.844,
+      "incremental_return_on_capital_year_1_to_5": 0.253,
+      "annual_cash_and_earnings": [
+        {
+          "revenue": 82.16,
+          "revenue_by_product": {
+            "sunflower": 45.675,
+            "nuts": 26.45,
+            "other": 10.035
+          },
+          "gross_margin": 0.2901,
+          "operating_earnings_after_tax": 7.2726,
+          "maintenance_capex": 1.9718,
+          "total_capex": 4.1406,
+          "incremental_capex_unrestricted": 1.7188,
+          "working_capital": 14.5423,
+          "seasonal_cash_floor": 9.0322,
+          "invested_capital": 40.7933,
+          "cash_available": 3.4918,
+          "distribution_per_share": 0.67,
+          "surplus_end": 11.7785,
+          "parent_cash_budget_end": 7.1525
+        },
+        {
+          "revenue": 89.4148,
+          "revenue_by_product": {
+            "sunflower": 47.9588,
+            "nuts": 30.4175,
+            "other": 11.0385
+          },
+          "gross_margin": 0.2953,
+          "operating_earnings_after_tax": 8.4626,
+          "maintenance_capex": 2.146,
+          "total_capex": 4.3618,
+          "incremental_capex_unrestricted": 1.7659,
+          "working_capital": 15.737,
+          "seasonal_cash_floor": 9.8297,
+          "invested_capital": 45.0014,
+          "cash_available": 4.7045,
+          "distribution_per_share": 0.83,
+          "surplus_end": 12.2715,
+          "parent_cash_budget_end": 7.4573
+        },
+        {
+          "revenue": 96.4727,
+          "revenue_by_product": {
+            "sunflower": 50.0689,
+            "nuts": 34.3718,
+            "other": 12.032
+          },
+          "gross_margin": 0.2968,
+          "operating_earnings_after_tax": 9.4587,
+          "maintenance_capex": 2.3153,
+          "total_capex": 4.2958,
+          "incremental_capex_unrestricted": 1.6404,
+          "working_capital": 16.8827,
+          "seasonal_cash_floor": 10.6056,
+          "invested_capital": 48.9034,
+          "cash_available": 5.8967,
+          "distribution_per_share": 0.95,
+          "surplus_end": 13.3477,
+          "parent_cash_budget_end": 8.2977
+        },
+        {
+          "revenue": 103.3907,
+          "revenue_by_product": {
+            "sunflower": 52.0717,
+            "nuts": 38.3245,
+            "other": 12.9945
+          },
+          "gross_margin": 0.298,
+          "operating_earnings_after_tax": 10.3777,
+          "maintenance_capex": 2.4814,
+          "total_capex": 4.2866,
+          "incremental_capex_unrestricted": 1.5453,
+          "working_capital": 17.99,
+          "seasonal_cash_floor": 11.3661,
+          "invested_capital": 52.5765,
+          "cash_available": 6.9647,
+          "distribution_per_share": 1.07,
+          "surplus_end": 14.8831,
+          "parent_cash_budget_end": 9.5544
+        },
+        {
+          "revenue": 109.9553,
+          "revenue_by_product": {
+            "sunflower": 53.8942,
+            "nuts": 42.157,
+            "other": 13.9041
+          },
+          "gross_margin": 0.2981,
+          "operating_earnings_after_tax": 11.1225,
+          "maintenance_capex": 2.6389,
+          "total_capex": 4.2106,
+          "incremental_capex_unrestricted": 1.4116,
+          "working_capital": 19.1322,
+          "seasonal_cash_floor": 12.0878,
+          "invested_capital": 56.012,
+          "cash_available": 7.847,
+          "distribution_per_share": 1.16,
+          "surplus_end": 16.8441,
+          "parent_cash_budget_end": 11.2016
+        }
+      ]
+    }
+  },
+  "sensitivity": {
+    "base_low_seed_gross_margin_minus_2pp_value": 10.89,
+    "base_low_selling_rate_plus_0_5pp_and_working_capital_plus_2pp_value": 11.42,
+    "base_low_discount_rate_plus_1pp_value": 10.87
+  }
 }

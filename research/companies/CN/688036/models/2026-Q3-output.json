@@ -1,30 +1,245 @@
 {
   "symbol": "CN:688036",
   "report_period": "2026-Q3",
-  "valuation_note": "主方法为八年经营DCF加额外净金融资产、减金融债务及NCI，基准中点35.5114元；核心两端仅同base经营状态采用经营折现11.5%/g1.5%与10.0%/g2.5%，终端资本同步增长。辅助正常化经营收益资本化中心31.9744元，Y3 NOPAT26亿元、10—13倍，并处理爬坡及一次资本回收；资本变动集中Y3折现是明示近似。结构弱12.0934元、较好61.1391元为完整替代路径，不拼核心范围。基准末期约33%、较好约56%的ROIC主要来自低净营运资本及供应商/应计融资，非新增投资实证。未采集当前交易价或输出IRR。",
-  "return_model_note": "Y1为2026-11-01至2027-10-31，五项为2027—2031年10月31日年度近似支付的实际普通股分红预算，支付意愿40%升至60%，经过集团资金、母现金、母RE及毛额往来清偿约束。Y5范围41.35881780502276—48.87084895579969元来自同base Y5状态后的Y6—Y8及稳态经营DCF，加分红后额外现金/金融资产、减债务/NCI；不复制当前价值。完全稀释分母为已完成H发行后1,237,832,845股，未验证超配不计入。净募资原币为估计29亿港元，base FX0.91、半收半待收为条件预算；已付D已从Y5现金扣除，必要现金及保证金不另加作冗余资产。不提交未经独立研究的三年终值或现价IRR。",
   "value_range": {
-    "low": 32.04,
-    "high": 38.18,
+    "low": 28.58,
+    "high": 41.29,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-10-31T23:59:59+08:00",
+    "model_as_of": "2026-12-07T03:23:47+08:00",
     "base_case_distributions_per_share": [
-      0.48104023386539985,
-      0.8277383956717765,
-      1.1410147410761067,
-      1.442221512941673,
-      1.594813376963674
+      1.23,
+      1.49,
+      1.81,
+      2.06,
+      2.24
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 41.35881780502276,
-        "high": 48.87084895579969
+        "low": 40.039,
+        "high": 59.6573
       }
     }
+  },
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 5.23,
+    "cyclical_bear": 18.65,
+    "base_low": 28.58,
+    "base_high": 41.29,
+    "bull": 64.42,
+    "horizon_note": "全部情景以同一发行人普通股股数计算。结构受损和周期逆风联动地区销量、成本、资金占用与上划能力，基准两端使用同组五笔普通股现金。"
+  },
+  "return_model_note": "按A/H合计12.443亿股预算第1—5年普通股现金分配。两端共用同组现金，由各自经营现金、投资及留存资金独立形成期末普通股权益。A股口径为人民币税前，H股港股通股息适用20%个人所得税。",
+  "opening_bridge": {
+    "issued_ordinary_shares": 1244333445,
+    "diluted_ordinary_shares": 1244333445,
+    "financial_debt_100m": 52.9585,
+    "h_net_proceeds_100m": 27.4779,
+    "working_capital_100m": 83.5029,
+    "common_liquidity_before_reserves_100m": 84.4213,
+    "parent_legal_unallocated_profit_anchor_100m": 62.8436,
+    "parent_excess_cash_anchor_100m": 35.9225
+  },
+  "scenario_details": {
+    "structural_bear": {
+      "annual_common_profit_100m": [
+        13.48,
+        11.4,
+        11.6,
+        13.0,
+        15.125
+      ],
+      "annual_cash_before_dividends_100m": [
+        8.6829,
+        12.6,
+        12.4,
+        12.0,
+        13.025
+      ],
+      "distributions_per_share": [
+        0.23,
+        0.2,
+        0.2,
+        0.22,
+        0.26
+      ],
+      "opening_excess_cash_100m": 15.4213,
+      "year_5_excess_cash_100m": 60.3171,
+      "year_5_reachable_excess_cash_100m": 40.114,
+      "year_5_parent_legal_reserve_100m": 65.1827,
+      "year_5_parent_excess_cash_100m": 17.7605,
+      "year_1_to_5_incremental_operating_capital_100m": 1.1,
+      "year_1_to_5_incremental_operating_profit_100m": 1.645,
+      "year_6_reinvestment_100m": 4.7201,
+      "year_6_normalized_fcfe_100m": 10.4805,
+      "discount_rate": 0.15,
+      "terminal_growth": 0.005,
+      "year_5_equity_per_share": 9.0324,
+      "terminal_pv_share_of_value": 0.8589,
+      "pv_per_share": 5.23,
+      "multiple_terminal_pv_per_share": 6.27
+    },
+    "cyclical_bear": {
+      "annual_common_profit_100m": [
+        19.49,
+        24.999,
+        32.248,
+        38.18,
+        41.745
+      ],
+      "annual_cash_before_dividends_100m": [
+        16.0929,
+        26.099,
+        33.248,
+        31.28,
+        32.445
+      ],
+      "distributions_per_share": [
+        0.54,
+        0.7,
+        0.9,
+        1.07,
+        1.17
+      ],
+      "opening_excess_cash_100m": 22.4213,
+      "year_5_excess_cash_100m": 107.0844,
+      "year_5_reachable_excess_cash_100m": 85.9187,
+      "year_5_parent_legal_reserve_100m": 77.2731,
+      "year_5_parent_excess_cash_100m": 36.8508,
+      "year_1_to_5_incremental_operating_capital_100m": 12.6,
+      "year_1_to_5_incremental_operating_profit_100m": 22.255,
+      "year_6_reinvestment_100m": 8.7197,
+      "year_6_normalized_fcfe_100m": 33.6932,
+      "discount_rate": 0.135,
+      "terminal_growth": 0.016,
+      "year_5_equity_per_share": 29.6588,
+      "terminal_pv_share_of_value": 0.8444,
+      "pv_per_share": 18.65,
+      "multiple_terminal_pv_per_share": 23.49
+    },
+    "base_low": {
+      "annual_common_profit_100m": [
+        28.04,
+        33.81,
+        41.1,
+        46.77,
+        50.768
+      ],
+      "annual_cash_before_dividends_100m": [
+        32.2429,
+        34.31,
+        35.3,
+        34.77,
+        38.768
+      ],
+      "distributions_per_share": [
+        1.23,
+        1.49,
+        1.81,
+        2.06,
+        2.24
+      ],
+      "opening_excess_cash_100m": 31.4213,
+      "year_5_excess_cash_100m": 96.9376,
+      "year_5_reachable_excess_cash_100m": 87.1102,
+      "year_5_parent_legal_reserve_100m": 69.252,
+      "year_5_parent_excess_cash_100m": 37.8297,
+      "year_1_to_5_incremental_operating_capital_100m": 25.3,
+      "year_1_to_5_incremental_operating_profit_100m": 22.728,
+      "year_6_reinvestment_100m": 10.5684,
+      "year_6_normalized_fcfe_100m": 41.3165,
+      "discount_rate": 0.1225,
+      "terminal_growth": 0.022,
+      "year_5_equity_per_share": 40.039,
+      "terminal_pv_share_of_value": 0.7861,
+      "pv_per_share": 28.58,
+      "multiple_terminal_pv_per_share": 35.22
+    },
+    "base_high": {
+      "annual_common_profit_100m": [
+        34.816,
+        43.176,
+        51.188,
+        58.12,
+        63.47
+      ],
+      "annual_cash_before_dividends_100m": [
+        40.3189,
+        39.676,
+        38.188,
+        41.92,
+        48.07
+      ],
+      "distributions_per_share": [
+        1.23,
+        1.49,
+        1.81,
+        2.06,
+        2.24
+      ],
+      "opening_excess_cash_100m": 36.4213,
+      "year_5_excess_cash_100m": 134.7196,
+      "year_5_reachable_excess_cash_100m": 126.8557,
+      "year_5_parent_legal_reserve_100m": 128.5079,
+      "year_5_parent_excess_cash_100m": 101.5868,
+      "year_1_to_5_incremental_operating_capital_100m": 40.1,
+      "year_1_to_5_incremental_operating_profit_100m": 28.654,
+      "year_6_reinvestment_100m": 12.8996,
+      "year_6_normalized_fcfe_100m": 52.3158,
+      "discount_rate": 0.1125,
+      "terminal_growth": 0.0275,
+      "year_5_equity_per_share": 59.6573,
+      "terminal_pv_share_of_value": 0.8478,
+      "pv_per_share": 41.29,
+      "multiple_terminal_pv_per_share": 51.18
+    },
+    "bull": {
+      "annual_common_profit_100m": [
+        43.809,
+        55.75,
+        68.66,
+        78.38,
+        86.0
+      ],
+      "annual_cash_before_dividends_100m": [
+        50.6119,
+        41.95,
+        45.86,
+        57.48,
+        65.8
+      ],
+      "distributions_per_share": [
+        2.11,
+        2.68,
+        3.31,
+        3.77,
+        4.14
+      ],
+      "opening_excess_cash_100m": 39.4213,
+      "year_5_excess_cash_100m": 101.9055,
+      "year_5_reachable_excess_cash_100m": 98.7812,
+      "year_5_parent_legal_reserve_100m": 133.031,
+      "year_5_parent_excess_cash_100m": 101.9055,
+      "year_1_to_5_incremental_operating_capital_100m": 64.7,
+      "year_1_to_5_incremental_operating_profit_100m": 42.191,
+      "year_6_reinvestment_100m": 17.4486,
+      "year_6_normalized_fcfe_100m": 71.3464,
+      "discount_rate": 0.105,
+      "terminal_growth": 0.0325,
+      "year_5_equity_per_share": 87.024,
+      "terminal_pv_share_of_value": 0.82,
+      "pv_per_share": 64.42,
+      "multiple_terminal_pv_per_share": 79.35
+    }
+  },
+  "base_low_sensitivity_per_share": {
+    "additional_one_point_persistent_margin_pressure": 22.96,
+    "persistent_working_capital_15_above_base": 27.86,
+    "incremental_royalty_fx_cost_3_annual": 26.47
   }
 }

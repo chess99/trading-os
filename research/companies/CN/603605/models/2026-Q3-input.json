@@ -1,1376 +1,1114 @@
 {
   "symbol": "CN:603605",
-  "information_cutoff": "2026-11-03T00:00:00+00:00",
-  "valuation_note": "主法当前基准43.713724元，辅助39.001724元；核心经营区间37.482179—51.610846元，非同base holder区间。原经营缓存与Nov1 PV锚不变。",
-  "return_model_note": "Nov3为信息版本，原现金/PV锚2026-11-01，Y5为2031-11-01。base D5与真实同base holder Y5端点采用canonical原数值；条件注销、Y3无偿回授和Y2转股不是已发生事实。分配受母现金与法律RE约束，未知费用未确认为零。",
-  "financial_inputs": {
-    "cases": {
-      "company-base.raw.json": {
-        "parameters": {
-          "discount_rate": 0.1,
-          "steady_growth": 0.015,
-          "terminal_sales_drift": 0.005,
-          "admin": [
-            0.047,
-            0.046,
-            0.045,
-            0.045,
-            0.045
-          ],
-          "research": [
-            0.02,
-            0.02,
-            0.02,
-            0.02,
-            0.02
-          ],
-          "sales_taxes": [
-            0.008,
-            0.008,
-            0.008,
-            0.008,
-            0.008
-          ],
-          "brands": {
-            "main": {
-              "annual_reference_sales": 7200,
-              "ownership": 1.0,
-              "growth": [
-                -0.02,
-                0,
-                0.02,
-                0.02,
-                0.02
-              ],
-              "gross": [
-                0.735,
-                0.74,
-                0.74,
-                0.74,
-                0.74
-              ],
-              "selling": [
-                0.53,
-                0.52,
-                0.515,
-                0.515,
-                0.515
-              ],
-              "cash_tax": [
-                0.22,
-                0.22,
-                0.22,
-                0.22,
-                0.22
-              ],
-              "terminal_tax": 0.22
-            },
-            "timage": {
-              "annual_reference_sales": 1100,
-              "ownership": 0.7136,
-              "growth": [
-                0,
-                0.03,
-                0.05,
-                0.05,
-                0.03
-              ],
-              "gross": [
-                0.75,
-                0.75,
-                0.75,
-                0.75,
-                0.75
-              ],
-              "selling": [
-                0.49,
-                0.485,
-                0.48,
-                0.48,
-                0.48
-              ],
-              "cash_tax": [
-                0.25,
-                0.25,
-                0.25,
-                0.25,
-                0.25
-              ],
-              "terminal_tax": 0.25
-            },
-            "other_old": {
-              "annual_reference_sales": 2250,
-              "ownership": 0.98,
-              "growth": [
-                0.18,
-                0.16,
-                0.14,
-                0.12,
-                0.1
-              ],
-              "gross": [
-                0.71,
-                0.715,
-                0.72,
-                0.72,
-                0.72
-              ],
-              "selling": [
-                0.525,
-                0.52,
-                0.515,
-                0.51,
-                0.51
-              ],
-              "cash_tax": [
-                0.25,
-                0.25,
-                0.25,
-                0.25,
-                0.25
-              ],
-              "terminal_tax": 0.25
-            },
-            "flower": {
-              "annual_reference_sales": 1800,
-              "ownership": 0.51,
-              "growth": [
-                0.1,
-                0.1,
-                0.08,
-                0.06,
-                0.05
-              ],
-              "gross": [
-                0.71,
-                0.715,
-                0.72,
-                0.72,
-                0.72
-              ],
-              "selling": [
-                0.49,
-                0.48,
-                0.475,
-                0.475,
-                0.475
-              ],
-              "cash_tax": [
-                0.22,
-                0.22,
-                0.22,
-                0.23,
-                0.24
-              ],
-              "terminal_tax": 0.25,
-              "terminal_tax_switch_year": 6
-            }
-          },
-          "capital": {
-            "opening_common_nwc": 210,
-            "opening_operating_cash": 600,
-            "opening_old_fraction": 0.92,
-            "nwc_ratio": [
-              0.035,
-              0.032,
-              0.028,
-              0.025,
-              0.025
-            ],
-            "operating_cash_ratio": 0.055,
-            "depreciation_ratio": 0.015,
-            "maintenance_ratio": 0.018,
-            "incremental_fixed_capital_per_sales": 0.12,
-            "factory_cash": [
-              350,
-              350,
-              200,
-              0,
-              0
-            ],
-            "factory_in_service_year": 3,
-            "factory_total_cost": 1091.39,
-            "factory_depreciation_rate": 0.05,
-            "factory_maintenance_rate": 0.05,
-            "ppa_fair_uplift": 211.50882,
-            "ppa_life_years": 10,
-            "ppa_deferred_tax_rate": 0.25,
-            "ppa_opening_remaining_years": 9.67,
-            "other_incremental_fixed_capital_per_sales": 0.05,
-            "flower_incremental_fixed_capital_per_sales": 0.03
-          },
-          "finance": {
-            "reported_cash": 3009.13392593,
-            "reported_trading_assets": 1657.3737655,
-            "paid_october_dividend": 462.9399128,
-            "minority_liquid_assets_estimate": 300,
-            "noncash_investments_book": 380.9532427,
-            "noncash_recovery_fraction": 0.8,
-            "noncash_annual_return": 0,
-            "after_tax_cash_yield": 0.015,
-            "bond_mode": "repay",
-            "bond_face": 750.713,
-            "bond_opening_book": 831.8114099,
-            "bond_coupon_y1": 13.512834,
-            "bond_redemption_y2": 863.31995,
-            "bond_book_charge_y1": 36,
-            "bond_conversion_price": 93.1,
-            "parent_tax_rate": 0.2,
-            "conditional_new_loan_limit": 0,
-            "conditional_new_loan_rate": 0.06
-          },
-          "parent": {
-            "opening_excess_cash": 1500,
-            "opening_legal_retained": 3000,
-            "opening_statutory_reserve": 198.4115825,
-            "own_old_profit_and_cash_share": 0.75,
-            "opening_subsidiary_common_legal_retained": 0,
-            "upstream_fraction": [
-              0,
-              0.25,
-              0.35,
-              0.45,
-              0.5
-            ],
-            "cash_settlement_delay": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "payout_fraction": [
-              0.55,
-              0.55,
-              0.6,
-              0.6,
-              0.6
-            ],
-            "distribution_target_addition": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ]
-          },
-          "shares": {
-            "issued": 395.976172,
-            "treasury_cancel_proposed": 1.629725,
-            "treasury_incentive": 2.251287,
-            "cancellation_year_budget": 1,
-            "incentive_release_year_budget": 3,
-            "incentive_cash_proceeds": 0
-          }
-        },
-        "meta": {
-          "symbol": "CN:603605",
-          "name": "珀莱雅",
-          "report_period": "2026-Q3",
-          "information_cutoff": "2026-11-03T00:00:00Z",
-          "model_as_of": "2026-11-03T00:00:00Z",
-          "valuation_date": "2026-11-01",
-          "year_5_date": "2031-11-01",
-          "unit": "CNY million; million shares",
-          "status": "CASH_BRIDGE_FIXED_OPERATING_CACHE"
-        },
-        "bridge_paid_cash": 11.187081
-      },
-      "company-core_high.raw.json": {
-        "parameters": {
-          "discount_rate": 0.095,
-          "steady_growth": 0.02,
-          "terminal_sales_drift": 0.005,
-          "admin": [
-            0.047,
-            0.046,
-            0.045,
-            0.045,
-            0.045
-          ],
-          "research": [
-            0.02,
-            0.02,
-            0.02,
-            0.02,
-            0.02
-          ],
-          "sales_taxes": [
-            0.008,
-            0.008,
-            0.008,
-            0.008,
-            0.008
-          ],
-          "brands": {
-            "main": {
-              "annual_reference_sales": 7200,
-              "ownership": 1.0,
-              "growth": [
-                -0.01,
-                0.01,
-                0.03,
-                0.03,
-                0.03
-              ],
-              "gross": [
-                0.735,
-                0.74,
-                0.74,
-                0.74,
-                0.74
-              ],
-              "selling": [
-                0.525,
-                0.515,
-                0.51,
-                0.51,
-                0.51
-              ],
-              "cash_tax": [
-                0.22,
-                0.22,
-                0.22,
-                0.22,
-                0.22
-              ],
-              "terminal_tax": 0.22
-            },
-            "timage": {
-              "annual_reference_sales": 1100,
-              "ownership": 0.7136,
-              "growth": [
-                0,
-                0.03,
-                0.05,
-                0.05,
-                0.03
-              ],
-              "gross": [
-                0.75,
-                0.75,
-                0.75,
-                0.75,
-                0.75
-              ],
-              "selling": [
-                0.49,
-                0.485,
-                0.48,
-                0.48,
-                0.48
-              ],
-              "cash_tax": [
-                0.25,
-                0.25,
-                0.25,
-                0.25,
-                0.25
-              ],
-              "terminal_tax": 0.25
-            },
-            "other_old": {
-              "annual_reference_sales": 2250,
-              "ownership": 0.98,
-              "growth": [
-                0.18,
-                0.16,
-                0.14,
-                0.12,
-                0.1
-              ],
-              "gross": [
-                0.71,
-                0.715,
-                0.72,
-                0.72,
-                0.72
-              ],
-              "selling": [
-                0.525,
-                0.52,
-                0.515,
-                0.51,
-                0.51
-              ],
-              "cash_tax": [
-                0.25,
-                0.25,
-                0.25,
-                0.25,
-                0.25
-              ],
-              "terminal_tax": 0.25
-            },
-            "flower": {
-              "annual_reference_sales": 2100,
-              "ownership": 0.51,
-              "growth": [
-                0.1,
-                0.1,
-                0.08,
-                0.06,
-                0.05
-              ],
-              "gross": [
-                0.71,
-                0.715,
-                0.72,
-                0.72,
-                0.72
-              ],
-              "selling": [
-                0.49,
-                0.48,
-                0.475,
-                0.475,
-                0.475
-              ],
-              "cash_tax": [
-                0.22,
-                0.22,
-                0.22,
-                0.23,
-                0.24
-              ],
-              "terminal_tax": 0.25,
-              "terminal_tax_switch_year": 6
-            }
-          },
-          "capital": {
-            "opening_common_nwc": 210,
-            "opening_operating_cash": 600,
-            "opening_old_fraction": 0.92,
-            "nwc_ratio": [
-              0.035,
-              0.032,
-              0.028,
-              0.025,
-              0.025
-            ],
-            "operating_cash_ratio": 0.055,
-            "depreciation_ratio": 0.015,
-            "maintenance_ratio": 0.018,
-            "incremental_fixed_capital_per_sales": 0.12,
-            "factory_cash": [
-              325,
-              325,
-              200,
-              0,
-              0
-            ],
-            "factory_in_service_year": 3,
-            "factory_total_cost": 1091.39,
-            "factory_depreciation_rate": 0.05,
-            "factory_maintenance_rate": 0.05,
-            "ppa_fair_uplift": 211.50882,
-            "ppa_life_years": 10,
-            "ppa_deferred_tax_rate": 0.25,
-            "ppa_opening_remaining_years": 9.67,
-            "other_incremental_fixed_capital_per_sales": 0.05,
-            "flower_incremental_fixed_capital_per_sales": 0.03
-          },
-          "finance": {
-            "reported_cash": 3009.13392593,
-            "reported_trading_assets": 1657.3737655,
-            "paid_october_dividend": 462.9399128,
-            "minority_liquid_assets_estimate": 250,
-            "noncash_investments_book": 380.9532427,
-            "noncash_recovery_fraction": 0.9,
-            "noncash_annual_return": 0,
-            "after_tax_cash_yield": 0.015,
-            "bond_mode": "repay",
-            "bond_face": 750.713,
-            "bond_opening_book": 831.8114099,
-            "bond_coupon_y1": 13.512834,
-            "bond_redemption_y2": 863.31995,
-            "bond_book_charge_y1": 36,
-            "bond_conversion_price": 93.1,
-            "parent_tax_rate": 0.2,
-            "conditional_new_loan_limit": 0,
-            "conditional_new_loan_rate": 0.06
-          },
-          "parent": {
-            "opening_excess_cash": 1500,
-            "opening_legal_retained": 3000,
-            "opening_statutory_reserve": 198.4115825,
-            "own_old_profit_and_cash_share": 0.75,
-            "opening_subsidiary_common_legal_retained": 0,
-            "upstream_fraction": [
-              0,
-              0.25,
-              0.35,
-              0.45,
-              0.5
-            ],
-            "cash_settlement_delay": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "payout_fraction": [
-              0.55,
-              0.55,
-              0.6,
-              0.6,
-              0.6
-            ],
-            "distribution_target_addition": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ]
-          },
-          "shares": {
-            "issued": 395.976172,
-            "treasury_cancel_proposed": 1.629725,
-            "treasury_incentive": 2.251287,
-            "cancellation_year_budget": 1,
-            "incentive_release_year_budget": 3,
-            "incentive_cash_proceeds": 0
-          }
-        },
-        "meta": {
-          "symbol": "CN:603605",
-          "name": "珀莱雅",
-          "report_period": "2026-Q3",
-          "information_cutoff": "2026-11-03T00:00:00Z",
-          "model_as_of": "2026-11-03T00:00:00Z",
-          "valuation_date": "2026-11-01",
-          "year_5_date": "2031-11-01",
-          "unit": "CNY million; million shares",
-          "status": "CASH_BRIDGE_FIXED_OPERATING_CACHE"
-        },
-        "bridge_paid_cash": 11.187081
-      },
-      "company-core_low.raw.json": {
-        "parameters": {
-          "discount_rate": 0.105,
-          "steady_growth": 0.01,
-          "terminal_sales_drift": 0.005,
-          "admin": [
-            0.047,
-            0.046,
-            0.045,
-            0.045,
-            0.045
-          ],
-          "research": [
-            0.02,
-            0.02,
-            0.02,
-            0.02,
-            0.02
-          ],
-          "sales_taxes": [
-            0.008,
-            0.008,
-            0.008,
-            0.008,
-            0.008
-          ],
-          "brands": {
-            "main": {
-              "annual_reference_sales": 7200,
-              "ownership": 1.0,
-              "growth": [
-                -0.03,
-                -0.01,
-                0.01,
-                0.01,
-                0.01
-              ],
-              "gross": [
-                0.735,
-                0.74,
-                0.74,
-                0.74,
-                0.74
-              ],
-              "selling": [
-                0.535,
-                0.525,
-                0.52,
-                0.52,
-                0.52
-              ],
-              "cash_tax": [
-                0.22,
-                0.22,
-                0.22,
-                0.22,
-                0.22
-              ],
-              "terminal_tax": 0.22
-            },
-            "timage": {
-              "annual_reference_sales": 1100,
-              "ownership": 0.7136,
-              "growth": [
-                0,
-                0.03,
-                0.05,
-                0.05,
-                0.03
-              ],
-              "gross": [
-                0.75,
-                0.75,
-                0.75,
-                0.75,
-                0.75
-              ],
-              "selling": [
-                0.49,
-                0.485,
-                0.48,
-                0.48,
-                0.48
-              ],
-              "cash_tax": [
-                0.25,
-                0.25,
-                0.25,
-                0.25,
-                0.25
-              ],
-              "terminal_tax": 0.25
-            },
-            "other_old": {
-              "annual_reference_sales": 2250,
-              "ownership": 0.98,
-              "growth": [
-                0.18,
-                0.16,
-                0.14,
-                0.12,
-                0.1
-              ],
-              "gross": [
-                0.71,
-                0.715,
-                0.72,
-                0.72,
-                0.72
-              ],
-              "selling": [
-                0.525,
-                0.52,
-                0.515,
-                0.51,
-                0.51
-              ],
-              "cash_tax": [
-                0.25,
-                0.25,
-                0.25,
-                0.25,
-                0.25
-              ],
-              "terminal_tax": 0.25
-            },
-            "flower": {
-              "annual_reference_sales": 1500,
-              "ownership": 0.51,
-              "growth": [
-                0.1,
-                0.1,
-                0.08,
-                0.06,
-                0.05
-              ],
-              "gross": [
-                0.71,
-                0.715,
-                0.72,
-                0.72,
-                0.72
-              ],
-              "selling": [
-                0.49,
-                0.48,
-                0.475,
-                0.475,
-                0.475
-              ],
-              "cash_tax": [
-                0.22,
-                0.22,
-                0.22,
-                0.23,
-                0.24
-              ],
-              "terminal_tax": 0.25,
-              "terminal_tax_switch_year": 6
-            }
-          },
-          "capital": {
-            "opening_common_nwc": 210,
-            "opening_operating_cash": 600,
-            "opening_old_fraction": 0.92,
-            "nwc_ratio": [
-              0.035,
-              0.032,
-              0.028,
-              0.025,
-              0.025
-            ],
-            "operating_cash_ratio": 0.055,
-            "depreciation_ratio": 0.015,
-            "maintenance_ratio": 0.018,
-            "incremental_fixed_capital_per_sales": 0.12,
-            "factory_cash": [
-              375,
-              375,
-              200,
-              0,
-              0
-            ],
-            "factory_in_service_year": 3,
-            "factory_total_cost": 1091.39,
-            "factory_depreciation_rate": 0.05,
-            "factory_maintenance_rate": 0.05,
-            "ppa_fair_uplift": 211.50882,
-            "ppa_life_years": 10,
-            "ppa_deferred_tax_rate": 0.25,
-            "ppa_opening_remaining_years": 9.67,
-            "other_incremental_fixed_capital_per_sales": 0.05,
-            "flower_incremental_fixed_capital_per_sales": 0.03
-          },
-          "finance": {
-            "reported_cash": 3009.13392593,
-            "reported_trading_assets": 1657.3737655,
-            "paid_october_dividend": 462.9399128,
-            "minority_liquid_assets_estimate": 350,
-            "noncash_investments_book": 380.9532427,
-            "noncash_recovery_fraction": 0.7,
-            "noncash_annual_return": 0,
-            "after_tax_cash_yield": 0.015,
-            "bond_mode": "repay",
-            "bond_face": 750.713,
-            "bond_opening_book": 831.8114099,
-            "bond_coupon_y1": 13.512834,
-            "bond_redemption_y2": 863.31995,
-            "bond_book_charge_y1": 36,
-            "bond_conversion_price": 93.1,
-            "parent_tax_rate": 0.2,
-            "conditional_new_loan_limit": 0,
-            "conditional_new_loan_rate": 0.06
-          },
-          "parent": {
-            "opening_excess_cash": 1500,
-            "opening_legal_retained": 3000,
-            "opening_statutory_reserve": 198.4115825,
-            "own_old_profit_and_cash_share": 0.75,
-            "opening_subsidiary_common_legal_retained": 0,
-            "upstream_fraction": [
-              0,
-              0.25,
-              0.35,
-              0.45,
-              0.5
-            ],
-            "cash_settlement_delay": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "payout_fraction": [
-              0.55,
-              0.55,
-              0.6,
-              0.6,
-              0.6
-            ],
-            "distribution_target_addition": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ]
-          },
-          "shares": {
-            "issued": 395.976172,
-            "treasury_cancel_proposed": 1.629725,
-            "treasury_incentive": 2.251287,
-            "cancellation_year_budget": 1,
-            "incentive_release_year_budget": 3,
-            "incentive_cash_proceeds": 0
-          }
-        },
-        "meta": {
-          "symbol": "CN:603605",
-          "name": "珀莱雅",
-          "report_period": "2026-Q3",
-          "information_cutoff": "2026-11-03T00:00:00Z",
-          "model_as_of": "2026-11-03T00:00:00Z",
-          "valuation_date": "2026-11-01",
-          "year_5_date": "2031-11-01",
-          "unit": "CNY million; million shares",
-          "status": "CASH_BRIDGE_FIXED_OPERATING_CACHE"
-        },
-        "bridge_paid_cash": 11.187081
-      },
-      "company-holder_terminal_high.raw.json": {
-        "parameters": {
-          "discount_rate": 0.095,
-          "steady_growth": 0.02,
-          "terminal_sales_drift": 0.0025,
-          "admin": [
-            0.047,
-            0.046,
-            0.045,
-            0.045,
-            0.045
-          ],
-          "research": [
-            0.02,
-            0.02,
-            0.02,
-            0.02,
-            0.02
-          ],
-          "sales_taxes": [
-            0.008,
-            0.008,
-            0.008,
-            0.008,
-            0.008
-          ],
-          "brands": {
-            "main": {
-              "annual_reference_sales": 7200,
-              "ownership": 1.0,
-              "growth": [
-                -0.02,
-                0,
-                0.02,
-                0.02,
-                0.02
-              ],
-              "gross": [
-                0.735,
-                0.74,
-                0.74,
-                0.74,
-                0.74
-              ],
-              "selling": [
-                0.53,
-                0.52,
-                0.515,
-                0.515,
-                0.515
-              ],
-              "cash_tax": [
-                0.22,
-                0.22,
-                0.22,
-                0.22,
-                0.22
-              ],
-              "terminal_tax": 0.22
-            },
-            "timage": {
-              "annual_reference_sales": 1100,
-              "ownership": 0.7136,
-              "growth": [
-                0,
-                0.03,
-                0.05,
-                0.05,
-                0.03
-              ],
-              "gross": [
-                0.75,
-                0.75,
-                0.75,
-                0.75,
-                0.75
-              ],
-              "selling": [
-                0.49,
-                0.485,
-                0.48,
-                0.48,
-                0.48
-              ],
-              "cash_tax": [
-                0.25,
-                0.25,
-                0.25,
-                0.25,
-                0.25
-              ],
-              "terminal_tax": 0.25
-            },
-            "other_old": {
-              "annual_reference_sales": 2250,
-              "ownership": 0.98,
-              "growth": [
-                0.18,
-                0.16,
-                0.14,
-                0.12,
-                0.1
-              ],
-              "gross": [
-                0.71,
-                0.715,
-                0.72,
-                0.72,
-                0.72
-              ],
-              "selling": [
-                0.525,
-                0.52,
-                0.515,
-                0.51,
-                0.51
-              ],
-              "cash_tax": [
-                0.25,
-                0.25,
-                0.25,
-                0.25,
-                0.25
-              ],
-              "terminal_tax": 0.25
-            },
-            "flower": {
-              "annual_reference_sales": 1800,
-              "ownership": 0.51,
-              "growth": [
-                0.1,
-                0.1,
-                0.08,
-                0.06,
-                0.05
-              ],
-              "gross": [
-                0.71,
-                0.715,
-                0.72,
-                0.72,
-                0.72
-              ],
-              "selling": [
-                0.49,
-                0.48,
-                0.475,
-                0.475,
-                0.475
-              ],
-              "cash_tax": [
-                0.22,
-                0.22,
-                0.22,
-                0.23,
-                0.24
-              ],
-              "terminal_tax": 0.25,
-              "terminal_tax_switch_year": 6
-            }
-          },
-          "capital": {
-            "opening_common_nwc": 210,
-            "opening_operating_cash": 600,
-            "opening_old_fraction": 0.92,
-            "nwc_ratio": [
-              0.035,
-              0.032,
-              0.028,
-              0.025,
-              0.025
-            ],
-            "operating_cash_ratio": 0.055,
-            "depreciation_ratio": 0.015,
-            "maintenance_ratio": 0.018,
-            "incremental_fixed_capital_per_sales": 0.12,
-            "factory_cash": [
-              350,
-              350,
-              200,
-              0,
-              0
-            ],
-            "factory_in_service_year": 3,
-            "factory_total_cost": 1091.39,
-            "factory_depreciation_rate": 0.05,
-            "factory_maintenance_rate": 0.05,
-            "ppa_fair_uplift": 211.50882,
-            "ppa_life_years": 10,
-            "ppa_deferred_tax_rate": 0.25,
-            "ppa_opening_remaining_years": 9.67,
-            "other_incremental_fixed_capital_per_sales": 0.05,
-            "flower_incremental_fixed_capital_per_sales": 0.03
-          },
-          "finance": {
-            "reported_cash": 3009.13392593,
-            "reported_trading_assets": 1657.3737655,
-            "paid_october_dividend": 462.9399128,
-            "minority_liquid_assets_estimate": 300,
-            "noncash_investments_book": 380.9532427,
-            "noncash_recovery_fraction": 0.8,
-            "noncash_annual_return": 0,
-            "after_tax_cash_yield": 0.015,
-            "bond_mode": "repay",
-            "bond_face": 750.713,
-            "bond_opening_book": 831.8114099,
-            "bond_coupon_y1": 13.512834,
-            "bond_redemption_y2": 863.31995,
-            "bond_book_charge_y1": 36,
-            "bond_conversion_price": 93.1,
-            "parent_tax_rate": 0.2,
-            "conditional_new_loan_limit": 0,
-            "conditional_new_loan_rate": 0.06
-          },
-          "parent": {
-            "opening_excess_cash": 1500,
-            "opening_legal_retained": 3000,
-            "opening_statutory_reserve": 198.4115825,
-            "own_old_profit_and_cash_share": 0.75,
-            "opening_subsidiary_common_legal_retained": 0,
-            "upstream_fraction": [
-              0,
-              0.25,
-              0.35,
-              0.45,
-              0.5
-            ],
-            "cash_settlement_delay": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "payout_fraction": [
-              0.55,
-              0.55,
-              0.6,
-              0.6,
-              0.6
-            ],
-            "distribution_target_addition": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ]
-          },
-          "shares": {
-            "issued": 395.976172,
-            "treasury_cancel_proposed": 1.629725,
-            "treasury_incentive": 2.251287,
-            "cancellation_year_budget": 1,
-            "incentive_release_year_budget": 3,
-            "incentive_cash_proceeds": 0
-          }
-        },
-        "meta": {
-          "symbol": "CN:603605",
-          "name": "珀莱雅",
-          "report_period": "2026-Q3",
-          "information_cutoff": "2026-11-03T00:00:00Z",
-          "model_as_of": "2026-11-03T00:00:00Z",
-          "valuation_date": "2026-11-01",
-          "year_5_date": "2031-11-01",
-          "unit": "CNY million; million shares",
-          "status": "CASH_BRIDGE_FIXED_OPERATING_CACHE"
-        },
-        "bridge_paid_cash": 11.187081
-      },
-      "company-holder_terminal_low.raw.json": {
-        "parameters": {
-          "discount_rate": 0.105,
-          "steady_growth": 0.01,
-          "terminal_sales_drift": 0.0075,
-          "admin": [
-            0.047,
-            0.046,
-            0.045,
-            0.045,
-            0.045
-          ],
-          "research": [
-            0.02,
-            0.02,
-            0.02,
-            0.02,
-            0.02
-          ],
-          "sales_taxes": [
-            0.008,
-            0.008,
-            0.008,
-            0.008,
-            0.008
-          ],
-          "brands": {
-            "main": {
-              "annual_reference_sales": 7200,
-              "ownership": 1.0,
-              "growth": [
-                -0.02,
-                0,
-                0.02,
-                0.02,
-                0.02
-              ],
-              "gross": [
-                0.735,
-                0.74,
-                0.74,
-                0.74,
-                0.74
-              ],
-              "selling": [
-                0.53,
-                0.52,
-                0.515,
-                0.515,
-                0.515
-              ],
-              "cash_tax": [
-                0.22,
-                0.22,
-                0.22,
-                0.22,
-                0.22
-              ],
-              "terminal_tax": 0.22
-            },
-            "timage": {
-              "annual_reference_sales": 1100,
-              "ownership": 0.7136,
-              "growth": [
-                0,
-                0.03,
-                0.05,
-                0.05,
-                0.03
-              ],
-              "gross": [
-                0.75,
-                0.75,
-                0.75,
-                0.75,
-                0.75
-              ],
-              "selling": [
-                0.49,
-                0.485,
-                0.48,
-                0.48,
-                0.48
-              ],
-              "cash_tax": [
-                0.25,
-                0.25,
-                0.25,
-                0.25,
-                0.25
-              ],
-              "terminal_tax": 0.25
-            },
-            "other_old": {
-              "annual_reference_sales": 2250,
-              "ownership": 0.98,
-              "growth": [
-                0.18,
-                0.16,
-                0.14,
-                0.12,
-                0.1
-              ],
-              "gross": [
-                0.71,
-                0.715,
-                0.72,
-                0.72,
-                0.72
-              ],
-              "selling": [
-                0.525,
-                0.52,
-                0.515,
-                0.51,
-                0.51
-              ],
-              "cash_tax": [
-                0.25,
-                0.25,
-                0.25,
-                0.25,
-                0.25
-              ],
-              "terminal_tax": 0.25
-            },
-            "flower": {
-              "annual_reference_sales": 1800,
-              "ownership": 0.51,
-              "growth": [
-                0.1,
-                0.1,
-                0.08,
-                0.06,
-                0.05
-              ],
-              "gross": [
-                0.71,
-                0.715,
-                0.72,
-                0.72,
-                0.72
-              ],
-              "selling": [
-                0.49,
-                0.48,
-                0.475,
-                0.475,
-                0.475
-              ],
-              "cash_tax": [
-                0.22,
-                0.22,
-                0.22,
-                0.23,
-                0.24
-              ],
-              "terminal_tax": 0.25,
-              "terminal_tax_switch_year": 6
-            }
-          },
-          "capital": {
-            "opening_common_nwc": 210,
-            "opening_operating_cash": 600,
-            "opening_old_fraction": 0.92,
-            "nwc_ratio": [
-              0.035,
-              0.032,
-              0.028,
-              0.025,
-              0.025
-            ],
-            "operating_cash_ratio": 0.055,
-            "depreciation_ratio": 0.015,
-            "maintenance_ratio": 0.018,
-            "incremental_fixed_capital_per_sales": 0.12,
-            "factory_cash": [
-              350,
-              350,
-              200,
-              0,
-              0
-            ],
-            "factory_in_service_year": 3,
-            "factory_total_cost": 1091.39,
-            "factory_depreciation_rate": 0.05,
-            "factory_maintenance_rate": 0.05,
-            "ppa_fair_uplift": 211.50882,
-            "ppa_life_years": 10,
-            "ppa_deferred_tax_rate": 0.25,
-            "ppa_opening_remaining_years": 9.67,
-            "other_incremental_fixed_capital_per_sales": 0.05,
-            "flower_incremental_fixed_capital_per_sales": 0.03
-          },
-          "finance": {
-            "reported_cash": 3009.13392593,
-            "reported_trading_assets": 1657.3737655,
-            "paid_october_dividend": 462.9399128,
-            "minority_liquid_assets_estimate": 300,
-            "noncash_investments_book": 380.9532427,
-            "noncash_recovery_fraction": 0.8,
-            "noncash_annual_return": 0,
-            "after_tax_cash_yield": 0.015,
-            "bond_mode": "repay",
-            "bond_face": 750.713,
-            "bond_opening_book": 831.8114099,
-            "bond_coupon_y1": 13.512834,
-            "bond_redemption_y2": 863.31995,
-            "bond_book_charge_y1": 36,
-            "bond_conversion_price": 93.1,
-            "parent_tax_rate": 0.2,
-            "conditional_new_loan_limit": 0,
-            "conditional_new_loan_rate": 0.06
-          },
-          "parent": {
-            "opening_excess_cash": 1500,
-            "opening_legal_retained": 3000,
-            "opening_statutory_reserve": 198.4115825,
-            "own_old_profit_and_cash_share": 0.75,
-            "opening_subsidiary_common_legal_retained": 0,
-            "upstream_fraction": [
-              0,
-              0.25,
-              0.35,
-              0.45,
-              0.5
-            ],
-            "cash_settlement_delay": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "payout_fraction": [
-              0.55,
-              0.55,
-              0.6,
-              0.6,
-              0.6
-            ],
-            "distribution_target_addition": [
-              0,
-              0,
-              0,
-              0,
-              0
-            ]
-          },
-          "shares": {
-            "issued": 395.976172,
-            "treasury_cancel_proposed": 1.629725,
-            "treasury_incentive": 2.251287,
-            "cancellation_year_budget": 1,
-            "incentive_release_year_budget": 3,
-            "incentive_cash_proceeds": 0
-          }
-        },
-        "meta": {
-          "symbol": "CN:603605",
-          "name": "珀莱雅",
-          "report_period": "2026-Q3",
-          "information_cutoff": "2026-11-03T00:00:00Z",
-          "model_as_of": "2026-11-03T00:00:00Z",
-          "valuation_date": "2026-11-01",
-          "year_5_date": "2031-11-01",
-          "unit": "CNY million; million shares",
-          "status": "CASH_BRIDGE_FIXED_OPERATING_CACHE"
-        },
-        "bridge_paid_cash": 11.187081
-      }
+  "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-06T23:59:59+08:00",
+  "unit": "金额亿元人民币，股数为股，每股金额为人民币元，比例为小数。Y1—Y5 对应 2027—2031 年。",
+  "equity_bridge": {
+    "issuer_extracts": "三季报第6—13页、第2页、10月12日中期权益分派公告第2页、11月26日回购完成公告第1—3页、10月9日转股报告、12月2日付息公告、募集说明书赎回条款、半年报第67—68页和第169—176页。",
+    "cash": 30.0913392593,
+    "marketable_instruments": 16.573737655,
+    "interim_eligible_shares": 392321960,
+    "interim_dividend_per_share": 1.18,
+    "repurchase_total": 1.499525189,
+    "repurchase_already_in_q3": 1.287952939,
+    "convertible_face": 7.50713,
+    "coupon_2026": 0.018,
+    "redemption_multiple": 1.15,
+    "convertible_strike": 93.1,
+    "lease_as_debt": 0.2377571098,
+    "illiquid_cash_haircut": 0.5,
+    "business_minimum_cash": 10.0,
+    "minority_existing_cash": 3.1,
+    "fund_reserve": 1.0,
+    "parent_opening_cash_budget": 14.0,
+    "parent_h1_retained_profit": 35.9398000428,
+    "issued_shares": 395976182,
+    "treasury_shares": 4091012,
+    "older_treasury_pending_cancellation": 1629725,
+    "reissuable_treasury": 2461287,
+    "notes": "流动资产余额取三季末并桥接已公告现金动作。定存与现金等价物有口径差，0.5亿元保守覆盖抵押及提取摩擦。1亿元基金出资全额预留至披露支付。剔除少数股东对期初存量现金的估计主张约3.1亿元，包含花知晓购买日4.00亿元×49%及彩棠等约1.1亿元。经营现金储备及母公司可动用预算均为估计。"
+  },
+  "operating_base": {
+    "notes": "存量品牌以2026年全年估计净销售作为基座。花知晓取全口径21亿元，2025年17.26亿元、2026年Q1 6.75亿元（上交所工作函回复），与集团2026年下半年才并表的报表口径分开。其他品牌与集团分配率是估计。模型中的平台和品牌费用已经费用化，额外投资另列。",
+    "brand_revenue": {
+      "proya": 71.0,
+      "color": 10.1,
+      "or": 9.2,
+      "other": 13.0,
+      "flower": 21.0
     },
-    "event": {
-      "old_paid_yuan": "128795293.90",
-      "new_paid_yuan": "139982374.90",
-      "old_incentive_shares": 2024487,
-      "new_incentive_shares": 2251287,
-      "pending_cancellation_shares": 1629725,
-      "issued_shares": 395976172,
-      "unused_max_cap_yuan": "10017625.10",
-      "unused_cap_is_mandatory": false,
-      "cutoff": "2026-11-03T00:00:00Z"
+    "cash_ownership": {
+      "proya": 1.0,
+      "color": 0.7136,
+      "or": 0.85,
+      "other": 0.9,
+      "flower": 0.51
+    },
+    "depreciation_ratio": 0.015,
+    "parent_legal_recognition": 0.9,
+    "starting_common_working_capital": 2.1,
+    "method2_basis": "Y5剔除资金收益的归属经营净利，按13.0—14.5倍资本化；对应稳态前约3.1%—3.3%的名义增长、近90%分配前现金转化与相同股权成本的简化校验。"
+  },
+  "base_distributions_per_share": [
+    1.6,
+    1.7,
+    1.85,
+    2.0,
+    2.2
+  ],
+  "return_model_note": "每股按3.943亿完全稀释股数，以2027—2031年相同五笔母公司现金股利及各自第5年末股权价值折现。期末股权价值由第6—10年及稳态经营现金现值与第5年可归属留存现金组成。期初已扣10月股息、追加回购、可转债兑付和基金出资预算；五年内另支付浙江智能工厂余款。预测股利受母公司现金及法定留存约束。",
+  "horizon_note": "2027—2031年持有人分配与第5年普通股权益，期限后经五年收敛进入稳态；结构、周期、基准与乐观分别联动扣退款净销售、营销、资本占用和可分配现金；基准两端使用同五笔每股现金股利。",
+  "daily_turnover_cny_100m": [
+    [
+      "2026-11-09",
+      2.058041
+    ],
+    [
+      "2026-11-10",
+      2.156528
+    ],
+    [
+      "2026-11-11",
+      1.844309
+    ],
+    [
+      "2026-11-12",
+      2.105459
+    ],
+    [
+      "2026-11-13",
+      1.241659
+    ],
+    [
+      "2026-11-16",
+      1.879545
+    ],
+    [
+      "2026-11-17",
+      1.710151
+    ],
+    [
+      "2026-11-18",
+      2.456032
+    ],
+    [
+      "2026-11-19",
+      1.293805
+    ],
+    [
+      "2026-11-20",
+      1.848366
+    ],
+    [
+      "2026-11-23",
+      1.437456
+    ],
+    [
+      "2026-11-24",
+      1.653691
+    ],
+    [
+      "2026-11-25",
+      1.346638
+    ],
+    [
+      "2026-11-26",
+      1.929878
+    ],
+    [
+      "2026-11-27",
+      2.597095
+    ],
+    [
+      "2026-11-30",
+      2.088801
+    ],
+    [
+      "2026-12-01",
+      1.473307
+    ],
+    [
+      "2026-12-02",
+      1.253569
+    ],
+    [
+      "2026-12-03",
+      1.017596
+    ],
+    [
+      "2026-12-04",
+      1.370153
+    ]
+  ],
+  "turnover_source": "https://q.stock.sohu.com/hisHq?code=zs_000001,cn_688008,cn_300627,cn_300529,cn_600085,cn_603605,cn_002714,cn_300910,cn_600309&start=20261010&end=20261204&stat=0&order=D&period=d&rt=json",
+  "paths": {
+    "structural_bear": {
+      "discount_rate": 0.125,
+      "g": 0.005,
+      "normalized_pe": 8.5,
+      "cash_recovery": 0.75,
+      "tax": 0.2,
+      "shared_operating_ratio": 0.043,
+      "subsidiary_upstream": 0.28,
+      "payout": 0.32,
+      "nwc_ratio": [
+        0.055,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "capex_ratio": [
+        0.025,
+        0.022,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "additional_investment_budget": [
+        0.65,
+        0.65,
+        0.55,
+        0.5,
+        0.45
+      ],
+      "tail_investment_ratio": 0.005,
+      "brands": {
+        "proya": {
+          "growth": [
+            -0.11,
+            -0.08,
+            -0.045,
+            -0.025,
+            -0.01
+          ],
+          "gross": [
+            0.715,
+            0.71225,
+            0.7095,
+            0.70675,
+            0.704
+          ],
+          "channel_and_brand_spend": [
+            0.525,
+            0.5275,
+            0.53,
+            0.5325,
+            0.535
+          ],
+          "other_direct_operating": [
+            0.069,
+            0.069,
+            0.069,
+            0.069,
+            0.069
+          ]
+        },
+        "color": {
+          "growth": [
+            -0.1,
+            -0.06,
+            -0.04,
+            -0.02,
+            0.0
+          ],
+          "gross": [
+            0.715,
+            0.7125,
+            0.71,
+            0.7075,
+            0.705
+          ],
+          "channel_and_brand_spend": [
+            0.52,
+            0.5225,
+            0.525,
+            0.5275,
+            0.53
+          ],
+          "other_direct_operating": [
+            0.085,
+            0.085,
+            0.085,
+            0.085,
+            0.085
+          ]
+        },
+        "or": {
+          "growth": [
+            0.08,
+            0.03,
+            0.02,
+            0.015,
+            0.01
+          ],
+          "gross": [
+            0.69,
+            0.6875,
+            0.685,
+            0.6825,
+            0.68
+          ],
+          "channel_and_brand_spend": [
+            0.52,
+            0.52,
+            0.52,
+            0.52,
+            0.52
+          ],
+          "other_direct_operating": [
+            0.08,
+            0.08,
+            0.08,
+            0.08,
+            0.08
+          ]
+        },
+        "other": {
+          "growth": [
+            0.06,
+            0.025,
+            0.015,
+            0.01,
+            0.005
+          ],
+          "gross": [
+            0.67,
+            0.6675,
+            0.665,
+            0.6625,
+            0.66
+          ],
+          "channel_and_brand_spend": [
+            0.52,
+            0.52,
+            0.52,
+            0.52,
+            0.52
+          ],
+          "other_direct_operating": [
+            0.087,
+            0.087,
+            0.087,
+            0.087,
+            0.087
+          ]
+        },
+        "flower": {
+          "growth": [
+            0.02,
+            0.005,
+            0.005,
+            0.005,
+            0.005
+          ],
+          "gross": [
+            0.63,
+            0.63,
+            0.63,
+            0.63,
+            0.63
+          ],
+          "channel_and_brand_spend": [
+            0.49,
+            0.4925,
+            0.495,
+            0.4975,
+            0.5
+          ],
+          "other_direct_operating": [
+            0.092,
+            0.092,
+            0.092,
+            0.092,
+            0.092
+          ]
+        }
+      },
+      "factory_cash": [
+        2.4,
+        3.0,
+        3.0,
+        1.1,
+        0
+      ]
+    },
+    "cyclical_bear": {
+      "discount_rate": 0.109,
+      "g": 0.016,
+      "normalized_pe": 12,
+      "cash_recovery": 0.9,
+      "tax": 0.2,
+      "shared_operating_ratio": 0.035,
+      "subsidiary_upstream": 0.42,
+      "payout": 0.49,
+      "nwc_ratio": [
+        0.046,
+        0.05,
+        0.045,
+        0.041,
+        0.036
+      ],
+      "capex_ratio": [
+        0.023,
+        0.021,
+        0.019,
+        0.019,
+        0.019
+      ],
+      "additional_investment_budget": [
+        0.7,
+        0.63,
+        0.52,
+        0.48,
+        0.43
+      ],
+      "tail_investment_ratio": 0.004,
+      "brands": {
+        "proya": {
+          "growth": [
+            -0.06,
+            -0.02,
+            0.018,
+            0.028,
+            0.034
+          ],
+          "gross": [
+            0.727,
+            0.731,
+            0.735,
+            0.739,
+            0.743
+          ],
+          "channel_and_brand_spend": [
+            0.516,
+            0.51025,
+            0.5045,
+            0.49875,
+            0.493
+          ],
+          "other_direct_operating": [
+            0.067,
+            0.067,
+            0.067,
+            0.067,
+            0.067
+          ]
+        },
+        "color": {
+          "growth": [
+            -0.05,
+            0.02,
+            0.04,
+            0.04,
+            0.035
+          ],
+          "gross": [
+            0.735,
+            0.73675,
+            0.7385,
+            0.74025,
+            0.742
+          ],
+          "channel_and_brand_spend": [
+            0.514,
+            0.51025,
+            0.5065,
+            0.50275,
+            0.499
+          ],
+          "other_direct_operating": [
+            0.081,
+            0.081,
+            0.081,
+            0.081,
+            0.081
+          ]
+        },
+        "or": {
+          "growth": [
+            0.13,
+            0.1,
+            0.085,
+            0.07,
+            0.055
+          ],
+          "gross": [
+            0.696,
+            0.699,
+            0.702,
+            0.705,
+            0.708
+          ],
+          "channel_and_brand_spend": [
+            0.49,
+            0.48875,
+            0.4875,
+            0.48625,
+            0.485
+          ],
+          "other_direct_operating": [
+            0.074,
+            0.074,
+            0.074,
+            0.074,
+            0.074
+          ]
+        },
+        "other": {
+          "growth": [
+            0.1,
+            0.07,
+            0.06,
+            0.05,
+            0.038
+          ],
+          "gross": [
+            0.682,
+            0.68575,
+            0.6895,
+            0.69325,
+            0.697
+          ],
+          "channel_and_brand_spend": [
+            0.502,
+            0.5015,
+            0.501,
+            0.5005,
+            0.5
+          ],
+          "other_direct_operating": [
+            0.084,
+            0.084,
+            0.084,
+            0.084,
+            0.084
+          ]
+        },
+        "flower": {
+          "growth": [
+            0.09,
+            0.08,
+            0.07,
+            0.06,
+            0.045
+          ],
+          "gross": [
+            0.646,
+            0.6495,
+            0.653,
+            0.6565,
+            0.66
+          ],
+          "channel_and_brand_spend": [
+            0.466,
+            0.46425,
+            0.4625,
+            0.46075,
+            0.459
+          ],
+          "other_direct_operating": [
+            0.087,
+            0.087,
+            0.087,
+            0.087,
+            0.087
+          ]
+        }
+      },
+      "factory_cash": [
+        2.7,
+        3.0,
+        2.7,
+        0.6,
+        0
+      ]
+    },
+    "base_low": {
+      "discount_rate": 0.101,
+      "g": 0.019,
+      "normalized_pe": 13.0,
+      "cash_recovery": 0.95,
+      "tax": 0.2,
+      "shared_operating_ratio": 0.029,
+      "subsidiary_upstream": 0.56,
+      "payout": 0.55,
+      "nwc_ratio": [
+        0.034,
+        0.034,
+        0.033,
+        0.032,
+        0.032
+      ],
+      "capex_ratio": [
+        0.023,
+        0.022,
+        0.021,
+        0.02,
+        0.02
+      ],
+      "additional_investment_budget": [
+        0.72,
+        0.72,
+        0.65,
+        0.6,
+        0.55
+      ],
+      "tail_investment_ratio": 0.004,
+      "brands": {
+        "proya": {
+          "growth": [
+            -0.02,
+            0.02,
+            0.034,
+            0.035,
+            0.037
+          ],
+          "gross": [
+            0.739,
+            0.74175,
+            0.7445,
+            0.74725,
+            0.75
+          ],
+          "channel_and_brand_spend": [
+            0.495,
+            0.49125,
+            0.4875,
+            0.48375,
+            0.48
+          ],
+          "other_direct_operating": [
+            0.067,
+            0.067,
+            0.067,
+            0.067,
+            0.067
+          ]
+        },
+        "color": {
+          "growth": [
+            0.0,
+            0.04,
+            0.057,
+            0.055,
+            0.05
+          ],
+          "gross": [
+            0.745,
+            0.74775,
+            0.7505,
+            0.75325,
+            0.756
+          ],
+          "channel_and_brand_spend": [
+            0.5,
+            0.49675,
+            0.4935,
+            0.49025,
+            0.487
+          ],
+          "other_direct_operating": [
+            0.079,
+            0.079,
+            0.079,
+            0.079,
+            0.079
+          ]
+        },
+        "or": {
+          "growth": [
+            0.17,
+            0.14,
+            0.11,
+            0.09,
+            0.07
+          ],
+          "gross": [
+            0.71,
+            0.7135,
+            0.717,
+            0.7205,
+            0.724
+          ],
+          "channel_and_brand_spend": [
+            0.484,
+            0.48225,
+            0.4805,
+            0.47875,
+            0.477
+          ],
+          "other_direct_operating": [
+            0.075,
+            0.075,
+            0.075,
+            0.075,
+            0.075
+          ]
+        },
+        "other": {
+          "growth": [
+            0.13,
+            0.1,
+            0.08,
+            0.07,
+            0.058
+          ],
+          "gross": [
+            0.689,
+            0.69275,
+            0.6965,
+            0.70025,
+            0.704
+          ],
+          "channel_and_brand_spend": [
+            0.499,
+            0.49625,
+            0.4935,
+            0.49075,
+            0.488
+          ],
+          "other_direct_operating": [
+            0.083,
+            0.083,
+            0.083,
+            0.083,
+            0.083
+          ]
+        },
+        "flower": {
+          "growth": [
+            0.12,
+            0.12,
+            0.1,
+            0.09,
+            0.075
+          ],
+          "gross": [
+            0.651,
+            0.65525,
+            0.6595,
+            0.66375,
+            0.668
+          ],
+          "channel_and_brand_spend": [
+            0.458,
+            0.45625,
+            0.4545,
+            0.45275,
+            0.451
+          ],
+          "other_direct_operating": [
+            0.085,
+            0.085,
+            0.085,
+            0.085,
+            0.085
+          ]
+        }
+      },
+      "factory_cash": [
+        3.1,
+        3.2,
+        2.5,
+        0.2,
+        0
+      ]
+    },
+    "base_high": {
+      "discount_rate": 0.095,
+      "g": 0.022,
+      "normalized_pe": 14.5,
+      "cash_recovery": 0.98,
+      "tax": 0.2,
+      "shared_operating_ratio": 0.028,
+      "subsidiary_upstream": 0.62,
+      "payout": 0.55,
+      "nwc_ratio": [
+        0.031,
+        0.032,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "capex_ratio": [
+        0.024,
+        0.024,
+        0.022,
+        0.022,
+        0.021
+      ],
+      "additional_investment_budget": [
+        0.95,
+        0.85,
+        0.76,
+        0.7,
+        0.65
+      ],
+      "tail_investment_ratio": 0.0045,
+      "brands": {
+        "proya": {
+          "growth": [
+            0.0,
+            0.037,
+            0.047,
+            0.044,
+            0.041
+          ],
+          "gross": [
+            0.743,
+            0.7455,
+            0.748,
+            0.7505,
+            0.753
+          ],
+          "channel_and_brand_spend": [
+            0.495,
+            0.48875,
+            0.4825,
+            0.47625,
+            0.47
+          ],
+          "other_direct_operating": [
+            0.067,
+            0.067,
+            0.067,
+            0.067,
+            0.067
+          ]
+        },
+        "color": {
+          "growth": [
+            0.025,
+            0.057,
+            0.064,
+            0.064,
+            0.056
+          ],
+          "gross": [
+            0.748,
+            0.751,
+            0.754,
+            0.757,
+            0.76
+          ],
+          "channel_and_brand_spend": [
+            0.5,
+            0.495,
+            0.49,
+            0.485,
+            0.48
+          ],
+          "other_direct_operating": [
+            0.077,
+            0.077,
+            0.077,
+            0.077,
+            0.077
+          ]
+        },
+        "or": {
+          "growth": [
+            0.2,
+            0.16,
+            0.13,
+            0.105,
+            0.085
+          ],
+          "gross": [
+            0.712,
+            0.7165,
+            0.721,
+            0.7255,
+            0.73
+          ],
+          "channel_and_brand_spend": [
+            0.483,
+            0.4795,
+            0.476,
+            0.4725,
+            0.469
+          ],
+          "other_direct_operating": [
+            0.073,
+            0.073,
+            0.073,
+            0.073,
+            0.073
+          ]
+        },
+        "other": {
+          "growth": [
+            0.15,
+            0.12,
+            0.095,
+            0.08,
+            0.067
+          ],
+          "gross": [
+            0.693,
+            0.698,
+            0.703,
+            0.708,
+            0.713
+          ],
+          "channel_and_brand_spend": [
+            0.497,
+            0.49325,
+            0.4895,
+            0.48575,
+            0.482
+          ],
+          "other_direct_operating": [
+            0.081,
+            0.081,
+            0.081,
+            0.081,
+            0.081
+          ]
+        },
+        "flower": {
+          "growth": [
+            0.17,
+            0.14,
+            0.12,
+            0.11,
+            0.09
+          ],
+          "gross": [
+            0.653,
+            0.6585,
+            0.664,
+            0.6695,
+            0.675
+          ],
+          "channel_and_brand_spend": [
+            0.454,
+            0.45125,
+            0.4485,
+            0.44575,
+            0.443
+          ],
+          "other_direct_operating": [
+            0.084,
+            0.084,
+            0.084,
+            0.084,
+            0.084
+          ]
+        }
+      },
+      "factory_cash": [
+        3.3,
+        3.1,
+        2.2,
+        0,
+        0
+      ]
+    },
+    "bull": {
+      "discount_rate": 0.089,
+      "g": 0.027,
+      "normalized_pe": 18.5,
+      "cash_recovery": 1.0,
+      "tax": 0.2,
+      "shared_operating_ratio": 0.027,
+      "subsidiary_upstream": 0.68,
+      "payout": 0.55,
+      "nwc_ratio": [
+        0.034,
+        0.035,
+        0.035,
+        0.035,
+        0.035
+      ],
+      "capex_ratio": [
+        0.028,
+        0.028,
+        0.027,
+        0.025,
+        0.024
+      ],
+      "additional_investment_budget": [
+        1.25,
+        1.25,
+        1.15,
+        1.05,
+        0.9
+      ],
+      "tail_investment_ratio": 0.0055,
+      "brands": {
+        "proya": {
+          "growth": [
+            0.025,
+            0.065,
+            0.076,
+            0.068,
+            0.057
+          ],
+          "gross": [
+            0.752,
+            0.75525,
+            0.7585,
+            0.76175,
+            0.765
+          ],
+          "channel_and_brand_spend": [
+            0.482,
+            0.474,
+            0.466,
+            0.458,
+            0.45
+          ],
+          "other_direct_operating": [
+            0.066,
+            0.066,
+            0.066,
+            0.066,
+            0.066
+          ]
+        },
+        "color": {
+          "growth": [
+            0.07,
+            0.09,
+            0.09,
+            0.079,
+            0.062
+          ],
+          "gross": [
+            0.75,
+            0.75525,
+            0.7605,
+            0.76575,
+            0.771
+          ],
+          "channel_and_brand_spend": [
+            0.49,
+            0.484,
+            0.478,
+            0.472,
+            0.466
+          ],
+          "other_direct_operating": [
+            0.076,
+            0.076,
+            0.076,
+            0.076,
+            0.076
+          ]
+        },
+        "or": {
+          "growth": [
+            0.25,
+            0.2,
+            0.17,
+            0.15,
+            0.105
+          ],
+          "gross": [
+            0.719,
+            0.72475,
+            0.7305,
+            0.73625,
+            0.742
+          ],
+          "channel_and_brand_spend": [
+            0.478,
+            0.472,
+            0.466,
+            0.46,
+            0.454
+          ],
+          "other_direct_operating": [
+            0.072,
+            0.072,
+            0.072,
+            0.072,
+            0.072
+          ]
+        },
+        "other": {
+          "growth": [
+            0.19,
+            0.15,
+            0.12,
+            0.1,
+            0.075
+          ],
+          "gross": [
+            0.7,
+            0.7055,
+            0.711,
+            0.7165,
+            0.722
+          ],
+          "channel_and_brand_spend": [
+            0.485,
+            0.48025,
+            0.4755,
+            0.47075,
+            0.466
+          ],
+          "other_direct_operating": [
+            0.08,
+            0.08,
+            0.08,
+            0.08,
+            0.08
+          ]
+        },
+        "flower": {
+          "growth": [
+            0.25,
+            0.22,
+            0.18,
+            0.15,
+            0.112
+          ],
+          "gross": [
+            0.665,
+            0.6705,
+            0.676,
+            0.6815,
+            0.687
+          ],
+          "channel_and_brand_spend": [
+            0.446,
+            0.4425,
+            0.439,
+            0.4355,
+            0.432
+          ],
+          "other_direct_operating": [
+            0.081,
+            0.081,
+            0.081,
+            0.081,
+            0.081
+          ]
+        }
+      },
+      "factory_cash": [
+        3.8,
+        3.1,
+        1.5,
+        0,
+        0
+      ]
     }
+  },
+  "sources": {
+    "2026_Q3_report": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225640965.PDF",
+    "2026_H1_report": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225496527.PDF",
+    "2025_FY_report": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225138279.PDF",
+    "flower_exchange_reply": "https://paper.cnstock.com/html/2026-06/13/content_2231240.htm",
+    "q3_sales_and_price": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225640956.PDF",
+    "repurchase_completion": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12723068&stockid=603605",
+    "cancel_older_treasury_shares": "https://static.cninfo.com.cn/finalpage/2026-11-21/1225682236.PDF",
+    "coupon": "https://epaper.cs.com.cn/zgzqb/html/2026-12/02/nw.D110000zgzqb_20261202_7-B048.htm",
+    "bond_redemption_terms": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=7698214&stockid=603605",
+    "fund_registration": "https://epaper.cs.com.cn/zgzqb/html/2026-11/18/nw.D110000zgzqb_20261118_5-A07.htm",
+    "hk_application_business_history": "https://www1.hkexnews.hk/app/sehk/2026/108491/documents/sehk26043004089.pdf"
   }
 }

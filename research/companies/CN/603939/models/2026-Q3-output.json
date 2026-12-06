@@ -1,32 +1,358 @@
 {
-  "schema": "trading_os_research_result_v1",
   "symbol": "CN:603939",
   "report_period": "2026-Q3",
-  "information_cutoff": "2026-11-03T10:15:00+00:00",
   "value_range": {
-    "low": 15.520166165619013,
-    "high": 21.785674652317756,
+    "low": 17.25,
+    "high": 26.3,
     "currency": "CNY"
   },
   "return_model": {
     "schema_version": 1,
     "method": "annual_common_equity_irr_v1",
     "currency": "CNY",
-    "model_as_of": "2026-11-03T10:15:00+00:00",
+    "model_as_of": "2026-12-07T01:26:20+08:00",
     "base_case_distributions_per_share": [
-      0.8487509215237247,
-      0.8855339764361417,
-      0.9644780059911593,
-      0.9923106705098211,
-      1.0429494541353415
+      0.72,
+      0.76,
+      0.81,
+      0.86,
+      0.92
     ],
     "base_case_terminal_equity_value_range_per_share": {
       "year_5": {
-        "low": 20.402099999869723,
-        "high": 26.48596689142554
+        "low": 23.8166,
+        "high": 36.1792
       }
     }
   },
-  "valuation_note": "原经营与折现率/价格预算锚为2026-10-29T12:00:00+00:00，无新行情或经营预测。当前完整接口：{\"main_low\":15.520166165619013,\"main_high\":21.785674652317756,\"main_base\":18.33289229692047,\"aux_low\":16.48896125397468,\"aux_high\":22.415630766336037,\"aux_RI_low\":16.48896125399718,\"aux_RI_high\":22.415630766794706,\"D\":[0.8487509215237247,0.8855339764361417,0.9644780059911593,0.9923106705098211,1.0429494541353415],\"Y5_low\":20.402099999869723,\"Y5_high\":26.48596689142554}。不平均主辅或跨海天条件拼值；未选旧诊断保留历史。",
-  "return_model_note": "当前现金/权利事件截止2026-11-03T10:15:00+00:00；原经营与周年预算起点2026-10-29T12:00:00+00:00不变。五笔D及Y5直接绑定同组完整base前五年状态，既有已付D不重复计入。新增显示差13,228,300元约±100元、519,300股；费用/账面差独列；最低200m未来余款80,014,600；受限本金/收益、母普通子少数、Y3退款与Y4CB现金赎回仍为条件。 全精度取完整作者结果，独立账式用于逐项核对；原经营预算与未选历史诊断保持其原时点。"
+  "scenarios": {
+    "currency": "CNY",
+    "structural_bear": 5.93,
+    "cyclical_bear": 13.32,
+    "base_low": 17.25,
+    "base_high": 26.3,
+    "bull": 36.74,
+    "horizon_note": "按同一完全稀释股数折现。结构受损下药品利润空间和供应商信用永久缩小，周期偏弱路径在三年后修复，基准和乐观路径为加密网点明确保留投资和周转预算。"
+  },
+  "return_model_note": "基准两端共同采用未来五年每股现金分红预算，按10.8%与9.3%分别折现各自的第五年普通股终值。终值含第六至十年门店现金、稳态必要投入及可上划余款，承接母公司法定分配能力，以约12.724亿完全稀释股计算，已实施分配和回购现金不作为持有人未来分红。",
+  "share_and_cash_bridge": {
+    "cash_excluded_from_cash_equivalents_billion": 1.243496,
+    "deployable_before_operating_reserve_billion": 7.030356,
+    "treasury_shares_billion": 0.000712,
+    "shares_excluding_treasury_billion": 1.214718,
+    "conversion_shares_billion": 0.057715,
+    "fully_diluted_common_shares_billion": 1.272432,
+    "post_q3_repurchases_billion": 0.0876,
+    "buyback_authorized_floor_remaining_billion": 0.015978
+  },
+  "paths": {
+    "structural_bear": {
+      "value_per_share": 5.928626,
+      "year_5_equity_per_share": 7.951483,
+      "year_5_operating_equity_billion": 7.541459,
+      "year_5_realisable_excess_billion": 2.576264,
+      "pv_share_of_year_5_equity": 0.740973,
+      "pv_share_of_perpetuity": 0.325148,
+      "opening_parent_excess_billion": 2.907106,
+      "combined_retained_cash_billion": 1.777011,
+      "distribution_per_share": [
+        0.42,
+        0.43,
+        0.43,
+        0.44,
+        0.45
+      ],
+      "available_cash_billion": [
+        1.021379,
+        0.958355,
+        0.880593,
+        0.845481,
+        0.832381
+      ],
+      "discount_rate": 0.126,
+      "long_run_growth": 0.012,
+      "year_11_owner_cash_billion": 0.916134,
+      "unconverted_bond_sensitivity_per_share": 5.69645,
+      "selected_years_billion": {
+        "1": {
+          "revenue": 25.3935,
+          "parent_operating_profit": 1.539608,
+          "cash_rent": 1.371249,
+          "maintenance": 0.248856,
+          "growth_investment": 0.0,
+          "acquisitions": 0.03809,
+          "working_capital": 0.22,
+          "parent_available_cash": 1.021379
+        },
+        "2": {
+          "revenue": 25.088778,
+          "parent_operating_profit": 1.375492,
+          "cash_rent": 1.354794,
+          "maintenance": 0.24587,
+          "growth_investment": 0.0,
+          "acquisitions": 0.037633,
+          "working_capital": 0.12,
+          "parent_available_cash": 0.958355
+        },
+        "5": {
+          "revenue": 25.84836,
+          "parent_operating_profit": 1.21707,
+          "cash_rent": 1.395811,
+          "maintenance": 0.253314,
+          "growth_investment": 0.057299,
+          "acquisitions": 0.038773,
+          "working_capital": 0.053479,
+          "parent_available_cash": 0.832381
+        }
+      }
+    },
+    "cyclical_bear": {
+      "value_per_share": 13.32239,
+      "year_5_equity_per_share": 18.762757,
+      "year_5_operating_equity_billion": 19.680239,
+      "year_5_realisable_excess_billion": 4.194096,
+      "pv_share_of_year_5_equity": 0.817222,
+      "pv_share_of_perpetuity": 0.44078,
+      "opening_parent_excess_billion": 3.326713,
+      "combined_retained_cash_billion": 2.841076,
+      "distribution_per_share": [
+        0.6,
+        0.63,
+        0.67,
+        0.72,
+        0.76
+      ],
+      "available_cash_billion": [
+        1.276317,
+        1.301532,
+        1.421934,
+        1.530931,
+        1.611183
+      ],
+      "discount_rate": 0.115,
+      "long_run_growth": 0.021,
+      "year_11_owner_cash_billion": 2.086006,
+      "unconverted_bond_sensitivity_per_share": 13.288091,
+      "selected_years_billion": {
+        "1": {
+          "revenue": 26.03475,
+          "parent_operating_profit": 1.666745,
+          "cash_rent": 1.34079,
+          "maintenance": 0.24733,
+          "growth_investment": 0.053865,
+          "acquisitions": 0.039052,
+          "working_capital": 0.158475,
+          "parent_available_cash": 1.276317
+        },
+        "2": {
+          "revenue": 26.685619,
+          "parent_operating_profit": 1.726026,
+          "cash_rent": 1.374309,
+          "maintenance": 0.253513,
+          "growth_investment": 0.091122,
+          "acquisitions": 0.040028,
+          "working_capital": 0.155087,
+          "parent_available_cash": 1.301532
+        },
+        "5": {
+          "revenue": 30.686161,
+          "parent_operating_profit": 2.167057,
+          "cash_rent": 1.580337,
+          "maintenance": 0.291519,
+          "growth_investment": 0.200674,
+          "acquisitions": 0.046029,
+          "working_capital": 0.143339,
+          "parent_available_cash": 1.611183
+        }
+      }
+    },
+    "base_low": {
+      "value_per_share": 17.247897,
+      "year_5_equity_per_share": 23.816582,
+      "year_5_operating_equity_billion": 25.283622,
+      "year_5_realisable_excess_billion": 5.021364,
+      "pv_share_of_year_5_equity": 0.826884,
+      "pv_share_of_perpetuity": 0.466392,
+      "opening_parent_excess_billion": 3.587017,
+      "combined_retained_cash_billion": 3.387101,
+      "distribution_per_share": [
+        0.72,
+        0.76,
+        0.81,
+        0.86,
+        0.92
+      ],
+      "available_cash_billion": [
+        1.464915,
+        1.593677,
+        1.717076,
+        1.830523,
+        1.959709
+      ],
+      "discount_rate": 0.108,
+      "long_run_growth": 0.023,
+      "year_11_owner_cash_billion": 2.426264,
+      "unconverted_bond_sensitivity_per_share": 17.338255,
+      "selected_years_billion": {
+        "1": {
+          "revenue": 26.9838,
+          "parent_operating_profit": 1.945262,
+          "cash_rent": 1.34919,
+          "maintenance": 0.242854,
+          "growth_investment": 0.186732,
+          "acquisitions": 0.053968,
+          "working_capital": 0.176704,
+          "parent_available_cash": 1.464915
+        },
+        "2": {
+          "revenue": 28.386958,
+          "parent_operating_profit": 2.065364,
+          "cash_rent": 1.419348,
+          "maintenance": 0.255483,
+          "growth_investment": 0.196442,
+          "acquisitions": 0.056774,
+          "working_capital": 0.142253,
+          "parent_available_cash": 1.593677
+        },
+        "5": {
+          "revenue": 32.955222,
+          "parent_operating_profit": 2.463732,
+          "cash_rent": 1.647761,
+          "maintenance": 0.296597,
+          "growth_investment": 0.211316,
+          "acquisitions": 0.06591,
+          "working_capital": 0.120752,
+          "parent_available_cash": 1.959709
+        }
+      },
+      "normal_profit_multiple_value_per_share": 20.190259
+    },
+    "base_high": {
+      "value_per_share": 26.300676,
+      "year_5_equity_per_share": 36.179216,
+      "year_5_operating_equity_billion": 39.233974,
+      "year_5_realisable_excess_billion": 6.801625,
+      "pv_share_of_year_5_equity": 0.881843,
+      "pv_share_of_perpetuity": 0.558261,
+      "opening_parent_excess_billion": 3.80732,
+      "combined_retained_cash_billion": 4.694712,
+      "distribution_per_share": [
+        0.72,
+        0.76,
+        0.81,
+        0.86,
+        0.92
+      ],
+      "available_cash_billion": [
+        1.62831,
+        1.805942,
+        1.983315,
+        2.150592,
+        2.305351
+      ],
+      "discount_rate": 0.093,
+      "long_run_growth": 0.029,
+      "year_11_owner_cash_billion": 2.909511,
+      "unconverted_bond_sensitivity_per_share": 26.683003,
+      "selected_years_billion": {
+        "1": {
+          "revenue": 27.31725,
+          "parent_operating_profit": 2.065184,
+          "cash_rent": 1.338545,
+          "maintenance": 0.232197,
+          "growth_investment": 0.216742,
+          "acquisitions": 0.060098,
+          "working_capital": 0.175044,
+          "parent_available_cash": 1.62831
+        },
+        "2": {
+          "revenue": 28.983602,
+          "parent_operating_profit": 2.230288,
+          "cash_rent": 1.420197,
+          "maintenance": 0.246361,
+          "growth_investment": 0.216626,
+          "acquisitions": 0.063764,
+          "working_capital": 0.149976,
+          "parent_available_cash": 1.805942
+        },
+        "5": {
+          "revenue": 34.097927,
+          "parent_operating_profit": 2.738916,
+          "cash_rent": 1.670798,
+          "maintenance": 0.289832,
+          "growth_investment": 0.219108,
+          "acquisitions": 0.075015,
+          "working_capital": 0.126409,
+          "parent_available_cash": 2.305351
+        }
+      },
+      "normal_profit_multiple_value_per_share": 29.026453
+    },
+    "bull": {
+      "value_per_share": 36.740997,
+      "year_5_equity_per_share": 50.346727,
+      "year_5_operating_equity_billion": 56.158396,
+      "year_5_realisable_excess_billion": 7.904401,
+      "pv_share_of_year_5_equity": 0.898826,
+      "pv_share_of_perpetuity": 0.612526,
+      "opening_parent_excess_billion": 3.986124,
+      "combined_retained_cash_billion": 4.796544,
+      "distribution_per_share": [
+        0.77,
+        0.86,
+        0.96,
+        1.07,
+        1.18
+      ],
+      "available_cash_billion": [
+        1.688818,
+        1.930462,
+        2.184163,
+        2.450234,
+        2.701439
+      ],
+      "discount_rate": 0.088,
+      "long_run_growth": 0.033,
+      "year_11_owner_cash_billion": 3.660683,
+      "unconverted_bond_sensitivity_per_share": 37.488336,
+      "selected_years_billion": {
+        "1": {
+          "revenue": 27.83025,
+          "parent_operating_profit": 2.203321,
+          "cash_rent": 1.335852,
+          "maintenance": 0.230991,
+          "growth_investment": 0.305235,
+          "acquisitions": 0.083491,
+          "working_capital": 0.216222,
+          "parent_available_cash": 1.688818
+        },
+        "2": {
+          "revenue": 30.195821,
+          "parent_operating_profit": 2.473038,
+          "cash_rent": 1.449399,
+          "maintenance": 0.250625,
+          "growth_investment": 0.33118,
+          "acquisitions": 0.090587,
+          "working_capital": 0.212901,
+          "parent_available_cash": 1.930462
+        },
+        "5": {
+          "revenue": 37.093405,
+          "parent_operating_profit": 3.24048,
+          "cash_rent": 1.780483,
+          "maintenance": 0.307875,
+          "growth_investment": 0.312366,
+          "acquisitions": 0.11128,
+          "working_capital": 0.200806,
+          "parent_available_cash": 2.701439
+        }
+      }
+    }
+  },
+  "base_low_sensitivity": {
+    "rent_up_0.50pp": 16.25,
+    "discount_up_1pp": 15.34,
+    "long_run_margin_down_1pp": 16.23,
+    "cash_access_down_6pp": 16.27
+  }
 }

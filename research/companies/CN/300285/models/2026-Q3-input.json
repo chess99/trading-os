@@ -1,24 +1,889 @@
 {
   "symbol": "CN:300285",
-  "information_cutoff": "2026-10-26T22:00:00+00:00",
-  "valuation_note": "当前基准十年现金与主辅四条尾期完整复算，主方法6.9958252467–8.3939504298元，显示7.00–8.39。94%经营归属、100%已计债务与全额母回购分开；18条其他场景仅历史资本状态，资金不可行不伪零值。",
-  "return_model_note": "资本补证截至2026-11-02，保留2026-10-26时点与2027–2031年10月26日分配。新回购50,598,357元全额从母与普通股集团资金同笔映射，不再乘94%经营归属；登记997,048,299股不注销，外部股从986,720,799起，原条件库存股交付各2,880,300股/同期认购现金保持。D为实际分配，Y5包含年6起分配与尾期资本，不重复加已付分红、债务或现金；未配历史诊断不升格。",
-  "financial_inputs": {
-    "event": {
-      "deduction": "Full listed-parent payment in parent/common group cash; not multiplied by 0.94 operating weight",
-      "external_shares_after": "986720799",
-      "external_shares_before": "988021599",
-      "fees": "Source excludes transaction fees",
-      "future_award_policy": "Original conditional inventory delivery and contemporaneous cash receipts unchanged",
-      "paid_transaction_oct31": "150689976.24",
-      "paid_transaction_q3": "100091619.24",
-      "post_q3_cash": "50598357.00",
-      "registered_shares_unchanged": "997048299",
-      "source_ids": [
-        "1225598509",
-        "1225652050"
-      ],
-      "treasury_increment": "1300800"
+  "report_period": "2026-Q3",
+  "information_cutoff": "2026-12-07T03:52:00+08:00",
+  "currency": "CNY",
+  "units": "企业金额为人民币亿元；证券股数原始记录为股，计算股数为亿股；现金流与估值终值为元/股；比例用小数",
+  "opening": {
+    "cash_equivalent_q3": 4.3144809091,
+    "official_cash_q3": 5.0737776801,
+    "incremental_post_q3_buyback": 0.9985177626,
+    "operating_cash_floor": 3.0,
+    "financial_debt_q3_components": {
+      "short_term": 4.69,
+      "long_term": 6.8863658383,
+      "current_noncurrent": 0.7590335346,
+      "long_term_leases": 0.5204482356
+    },
+    "parent_retained_profit_h1": 29.5686677813,
+    "shares_issued": 997048299,
+    "q3_treasury_shares": 9026700,
+    "additional_treasury_shares": 2595158,
+    "treasury_potentially_reissued": 11621858,
+    "share_awards_total_in_treasury_assumption": 5760600,
+    "fully_diluted_shares_100m": 9.97048299,
+    "financial_debt_q3": 12.8558476085
+  },
+  "estimated_2026_revenue": {
+    "electronics": 8.6,
+    "catalysis": 10.5,
+    "dental_ex_sdi": 11.2,
+    "sdi": 2.8,
+    "other": 20.0
+  },
+  "estimated_2026_reported_owner_profit": [
+    7.15,
+    7.55
+  ],
+  "pipeline": {
+    "mlcc": {
+      "capacity_t": 5000,
+      "budget_excluding_group_working_capital": 6.0,
+      "external_unit_value_cny": 110000
+    },
+    "zirconia": {
+      "capacity_t": 3000,
+      "budget_excluding_group_working_capital": 5.4,
+      "external_unit_value_cny": 180000
+    },
+    "sphere": {
+      "capacity_t": 5000,
+      "budget_excluding_group_working_capital": 5.0,
+      "external_unit_value_cny": 45000
     }
+  },
+  "convertible_sensitivity": {
+    "principal": 10.0,
+    "illustrative_conversion_price": 39.24,
+    "coupon": 0.02,
+    "issue_fee": 0.1,
+    "issue_year": 1,
+    "conversion_year": 4,
+    "project_earmarks": {
+      "zirconia": 4.0,
+      "sphere": 3.0
+    }
+  },
+  "operating_tax_rate": 0.15,
+  "repayment_share": 0.85,
+  "return_model_note": "以期后回购后现金及合并有息债务为起点，扣除少数股权经济份额、维持与扩张资本、营运占用及融资利息；两端采用同五笔普通股现金，分别按11.5%和10.5%折现各自第五年普通股终值。库存股按潜在全部回流计股，未发行可转债独立测算。",
+  "scenario_note": "结构性路径计入份额与价格常态回撤、缩建及融资偏紧；周期性弱路径延后项目爬坡而保留认证地位；上下沿共用普通股分配及期初权益桥，乐观路径计入更高利用率及与之配套的营运资本。",
+  "paths": {
+    "structural_bear": {
+      "label": "结构性不利",
+      "year_1_sdi_full_revenue": 4.5,
+      "organic_growth": {
+        "electronics": [
+          -0.03,
+          0,
+          0.01,
+          0.02,
+          0.026
+        ],
+        "catalysis": [
+          -0.04,
+          -0.025,
+          -0.01,
+          0,
+          0.01
+        ],
+        "dental_ex_sdi": [
+          -0.05,
+          -0.01,
+          0.025,
+          0.025,
+          0.026
+        ],
+        "sdi": [
+          0,
+          -0.025,
+          0,
+          0.02,
+          0.02
+        ],
+        "other": [
+          0.015,
+          0.015,
+          0.025,
+          0.03,
+          0.03
+        ]
+      },
+      "base_segment_operating_margin": {
+        "electronics": 0.164,
+        "catalysis": 0.164,
+        "dental_ex_sdi": 0.19,
+        "sdi": 0.061,
+        "other": 0.058
+      },
+      "mix_margin_uplift": [
+        -0.022,
+        -0.017,
+        -0.014,
+        -0.01,
+        -0.006
+      ],
+      "project_utilization": {
+        "mlcc": [
+          0,
+          0,
+          0.05,
+          0.15,
+          0.23
+        ],
+        "zirconia": [
+          0,
+          0,
+          0.055,
+          0.15,
+          0.21
+        ],
+        "sphere": [
+          0,
+          0,
+          0,
+          0.065,
+          0.12
+        ]
+      },
+      "project_ebit_margin": [
+        0,
+        0,
+        0.015,
+        0.065,
+        0.09
+      ],
+      "project_spend_fraction": {
+        "mlcc": [
+          0.3,
+          0.25,
+          0.1,
+          0,
+          0
+        ],
+        "zirconia": [
+          0.2,
+          0.22,
+          0.12,
+          0,
+          0
+        ],
+        "sphere": [
+          0.24,
+          0.2,
+          0,
+          0,
+          0
+        ]
+      },
+      "maintenance_above_depreciation": [
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.45
+      ],
+      "other_growth_capex": [
+        0.6,
+        0.65,
+        0.65,
+        0.65,
+        0.65
+      ],
+      "additional_working_capital": [
+        1.25,
+        0.7,
+        0.35,
+        0.2,
+        0
+      ],
+      "marginal_working_capital": 0.32,
+      "minority_nopat": [
+        0.35,
+        0.36,
+        0.37,
+        0.38,
+        0.39
+      ],
+      "bank_borrowing_cost": 0.068,
+      "parent_profit_access": 0.48,
+      "parent_cash_access": 0.35,
+      "maximum_financial_debt": 26,
+      "distribution_per_share": [
+        0,
+        0,
+        0.025,
+        0.035,
+        0.05
+      ],
+      "terminal_operating_earnings_multiple": 10,
+      "equity_discount_rate": 0.145,
+      "after_y5_growth": [
+        0.025,
+        0.023,
+        0.021,
+        0.018,
+        0.016
+      ],
+      "after_y5_cost_of_capital": 0.119,
+      "after_y5_incremental_return": 0.09
+    },
+    "cyclical_bear": {
+      "label": "周期性弱",
+      "year_1_sdi_full_revenue": 4.9,
+      "organic_growth": {
+        "electronics": [
+          0.045,
+          0.065,
+          0.11,
+          0.1,
+          0.085
+        ],
+        "catalysis": [
+          0.0,
+          0.02,
+          0.055,
+          0.06,
+          0.05
+        ],
+        "dental_ex_sdi": [
+          0.035,
+          0.045,
+          0.07,
+          0.07,
+          0.06
+        ],
+        "sdi": [
+          0,
+          0.02,
+          0.036,
+          0.04,
+          0.04
+        ],
+        "other": [
+          0.035,
+          0.05,
+          0.07,
+          0.07,
+          0.06
+        ]
+      },
+      "base_segment_operating_margin": {
+        "electronics": 0.209,
+        "catalysis": 0.21,
+        "dental_ex_sdi": 0.235,
+        "sdi": 0.09,
+        "other": 0.076
+      },
+      "mix_margin_uplift": [
+        -0.018,
+        -0.009,
+        0.002,
+        0.007,
+        0.01
+      ],
+      "project_utilization": {
+        "mlcc": [
+          0,
+          0,
+          0,
+          0.17,
+          0.36
+        ],
+        "zirconia": [
+          0,
+          0,
+          0.13,
+          0.3,
+          0.46
+        ],
+        "sphere": [
+          0,
+          0,
+          0.08,
+          0.2,
+          0.32
+        ]
+      },
+      "project_ebit_margin": [
+        0,
+        0,
+        0.065,
+        0.13,
+        0.19
+      ],
+      "project_spend_fraction": {
+        "mlcc": [
+          0.35,
+          0.38,
+          0.22,
+          0.05,
+          0
+        ],
+        "zirconia": [
+          0.23,
+          0.38,
+          0.3,
+          0.09,
+          0
+        ],
+        "sphere": [
+          0.24,
+          0.36,
+          0.3,
+          0.1,
+          0
+        ]
+      },
+      "maintenance_above_depreciation": [
+        0.2,
+        0.3,
+        0.3,
+        0.4,
+        0.4
+      ],
+      "other_growth_capex": [
+        1.05,
+        1.15,
+        1.2,
+        1.2,
+        1.1
+      ],
+      "additional_working_capital": [
+        0.9,
+        0.65,
+        0.3,
+        0.1,
+        0
+      ],
+      "marginal_working_capital": 0.29,
+      "minority_nopat": [
+        0.44,
+        0.46,
+        0.5,
+        0.55,
+        0.6
+      ],
+      "bank_borrowing_cost": 0.058,
+      "parent_profit_access": 0.54,
+      "parent_cash_access": 0.42,
+      "maximum_financial_debt": 26,
+      "distribution_per_share": [
+        0.07,
+        0.075,
+        0.11,
+        0.14,
+        0.17
+      ],
+      "terminal_operating_earnings_multiple": 14,
+      "equity_discount_rate": 0.125,
+      "after_y5_growth": [
+        0.06,
+        0.05,
+        0.04,
+        0.035,
+        0.025
+      ],
+      "after_y5_cost_of_capital": 0.103,
+      "after_y5_incremental_return": 0.112
+    },
+    "base_low": {
+      "label": "基准下沿",
+      "year_1_sdi_full_revenue": 5.1,
+      "organic_growth": {
+        "electronics": [
+          0.13,
+          0.11,
+          0.1,
+          0.09,
+          0.08
+        ],
+        "catalysis": [
+          0.06,
+          0.06,
+          0.05,
+          0.05,
+          0.045
+        ],
+        "dental_ex_sdi": [
+          0.09,
+          0.08,
+          0.08,
+          0.07,
+          0.06
+        ],
+        "sdi": [
+          0,
+          0.035,
+          0.04,
+          0.04,
+          0.04
+        ],
+        "other": [
+          0.09,
+          0.08,
+          0.075,
+          0.07,
+          0.06
+        ]
+      },
+      "base_segment_operating_margin": {
+        "electronics": 0.23,
+        "catalysis": 0.23,
+        "dental_ex_sdi": 0.26,
+        "sdi": 0.105,
+        "other": 0.09
+      },
+      "mix_margin_uplift": [
+        0,
+        0.002,
+        0.004,
+        0.006,
+        0.007
+      ],
+      "project_utilization": {
+        "mlcc": [
+          0,
+          0,
+          0.2,
+          0.4,
+          0.55
+        ],
+        "zirconia": [
+          0,
+          0.1,
+          0.27,
+          0.45,
+          0.55
+        ],
+        "sphere": [
+          0,
+          0.1,
+          0.2,
+          0.35,
+          0.45
+        ]
+      },
+      "project_ebit_margin": [
+        0,
+        0.09,
+        0.16,
+        0.2,
+        0.22
+      ],
+      "project_spend_fraction": {
+        "mlcc": [
+          0.48,
+          0.42,
+          0.1,
+          0,
+          0
+        ],
+        "zirconia": [
+          0.3,
+          0.48,
+          0.22,
+          0,
+          0
+        ],
+        "sphere": [
+          0.32,
+          0.45,
+          0.23,
+          0,
+          0
+        ]
+      },
+      "maintenance_above_depreciation": [
+        0.2,
+        0.3,
+        0.3,
+        0.4,
+        0.4
+      ],
+      "other_growth_capex": [
+        1.5,
+        1.4,
+        1.2,
+        1.1,
+        1.0
+      ],
+      "additional_working_capital": [
+        0.6,
+        0.45,
+        0.25,
+        0.1,
+        0
+      ],
+      "marginal_working_capital": 0.25,
+      "minority_nopat": [
+        0.49,
+        0.53,
+        0.57,
+        0.61,
+        0.65
+      ],
+      "bank_borrowing_cost": 0.05,
+      "parent_profit_access": 0.59,
+      "parent_cash_access": 0.47,
+      "maximum_financial_debt": 26,
+      "distribution_per_share": [
+        0.12,
+        0.13,
+        0.16,
+        0.2,
+        0.24
+      ],
+      "terminal_operating_earnings_multiple": 16,
+      "equity_discount_rate": 0.115,
+      "after_y5_growth": [
+        0.07,
+        0.06,
+        0.05,
+        0.04,
+        0.03
+      ],
+      "after_y5_cost_of_capital": 0.093,
+      "after_y5_incremental_return": 0.135
+    },
+    "base_high": {
+      "label": "基准上沿",
+      "year_1_sdi_full_revenue": 5.35,
+      "organic_growth": {
+        "electronics": [
+          0.17,
+          0.145,
+          0.125,
+          0.105,
+          0.095
+        ],
+        "catalysis": [
+          0.08,
+          0.07,
+          0.06,
+          0.055,
+          0.05
+        ],
+        "dental_ex_sdi": [
+          0.11,
+          0.1,
+          0.085,
+          0.075,
+          0.07
+        ],
+        "sdi": [
+          0,
+          0.045,
+          0.05,
+          0.05,
+          0.045
+        ],
+        "other": [
+          0.115,
+          0.1,
+          0.09,
+          0.08,
+          0.07
+        ]
+      },
+      "base_segment_operating_margin": {
+        "electronics": 0.245,
+        "catalysis": 0.24,
+        "dental_ex_sdi": 0.275,
+        "sdi": 0.12,
+        "other": 0.097
+      },
+      "mix_margin_uplift": [
+        0.002,
+        0.005,
+        0.008,
+        0.01,
+        0.011
+      ],
+      "project_utilization": {
+        "mlcc": [
+          0,
+          0,
+          0.3,
+          0.57,
+          0.72
+        ],
+        "zirconia": [
+          0,
+          0.15,
+          0.38,
+          0.58,
+          0.7
+        ],
+        "sphere": [
+          0,
+          0.13,
+          0.3,
+          0.48,
+          0.6
+        ]
+      },
+      "project_ebit_margin": [
+        0,
+        0.1,
+        0.18,
+        0.23,
+        0.245
+      ],
+      "project_spend_fraction": {
+        "mlcc": [
+          0.48,
+          0.42,
+          0.1,
+          0,
+          0
+        ],
+        "zirconia": [
+          0.3,
+          0.48,
+          0.22,
+          0,
+          0
+        ],
+        "sphere": [
+          0.32,
+          0.45,
+          0.23,
+          0,
+          0
+        ]
+      },
+      "maintenance_above_depreciation": [
+        0.2,
+        0.3,
+        0.3,
+        0.4,
+        0.4
+      ],
+      "other_growth_capex": [
+        1.65,
+        1.6,
+        1.45,
+        1.35,
+        1.25
+      ],
+      "additional_working_capital": [
+        0.4,
+        0.3,
+        0.15,
+        0.1,
+        0
+      ],
+      "marginal_working_capital": 0.235,
+      "minority_nopat": [
+        0.52,
+        0.56,
+        0.61,
+        0.66,
+        0.71
+      ],
+      "bank_borrowing_cost": 0.043,
+      "parent_profit_access": 0.63,
+      "parent_cash_access": 0.5,
+      "maximum_financial_debt": 26,
+      "distribution_per_share": [
+        0.12,
+        0.13,
+        0.16,
+        0.2,
+        0.24
+      ],
+      "terminal_operating_earnings_multiple": 19,
+      "equity_discount_rate": 0.105,
+      "after_y5_growth": [
+        0.09,
+        0.08,
+        0.065,
+        0.05,
+        0.035
+      ],
+      "after_y5_cost_of_capital": 0.085,
+      "after_y5_incremental_return": 0.16
+    },
+    "bull": {
+      "label": "较乐观",
+      "year_1_sdi_full_revenue": 5.6,
+      "organic_growth": {
+        "electronics": [
+          0.21,
+          0.18,
+          0.16,
+          0.14,
+          0.12
+        ],
+        "catalysis": [
+          0.11,
+          0.095,
+          0.085,
+          0.075,
+          0.07
+        ],
+        "dental_ex_sdi": [
+          0.15,
+          0.13,
+          0.11,
+          0.1,
+          0.09
+        ],
+        "sdi": [
+          0,
+          0.08,
+          0.075,
+          0.07,
+          0.06
+        ],
+        "other": [
+          0.15,
+          0.125,
+          0.11,
+          0.1,
+          0.085
+        ]
+      },
+      "base_segment_operating_margin": {
+        "electronics": 0.26,
+        "catalysis": 0.25,
+        "dental_ex_sdi": 0.29,
+        "sdi": 0.14,
+        "other": 0.116
+      },
+      "mix_margin_uplift": [
+        0.004,
+        0.01,
+        0.014,
+        0.018,
+        0.019
+      ],
+      "project_utilization": {
+        "mlcc": [
+          0,
+          0,
+          0.4,
+          0.72,
+          0.9
+        ],
+        "zirconia": [
+          0,
+          0.2,
+          0.48,
+          0.72,
+          0.9
+        ],
+        "sphere": [
+          0,
+          0.18,
+          0.42,
+          0.64,
+          0.82
+        ]
+      },
+      "project_ebit_margin": [
+        0,
+        0.12,
+        0.21,
+        0.255,
+        0.275
+      ],
+      "project_spend_fraction": {
+        "mlcc": [
+          0.52,
+          0.44,
+          0.04,
+          0,
+          0
+        ],
+        "zirconia": [
+          0.39,
+          0.45,
+          0.16,
+          0,
+          0
+        ],
+        "sphere": [
+          0.38,
+          0.46,
+          0.16,
+          0,
+          0
+        ]
+      },
+      "maintenance_above_depreciation": [
+        0.2,
+        0.3,
+        0.3,
+        0.4,
+        0.4
+      ],
+      "other_growth_capex": [
+        2.05,
+        2.05,
+        1.95,
+        1.7,
+        1.6
+      ],
+      "additional_working_capital": [
+        0.5,
+        0.35,
+        0.2,
+        0.12,
+        0
+      ],
+      "marginal_working_capital": 0.24,
+      "minority_nopat": [
+        0.55,
+        0.62,
+        0.69,
+        0.76,
+        0.83
+      ],
+      "bank_borrowing_cost": 0.038,
+      "parent_profit_access": 0.68,
+      "parent_cash_access": 0.54,
+      "maximum_financial_debt": 27,
+      "distribution_per_share": [
+        0.14,
+        0.18,
+        0.24,
+        0.3,
+        0.38
+      ],
+      "terminal_operating_earnings_multiple": 22,
+      "equity_discount_rate": 0.1,
+      "after_y5_growth": [
+        0.11,
+        0.095,
+        0.08,
+        0.06,
+        0.04
+      ],
+      "after_y5_cost_of_capital": 0.08,
+      "after_y5_incremental_return": 0.19
+    }
+  },
+  "evidence": {
+    "Q3": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225624951.PDF",
+    "H1": "https://static.cninfo.com.cn/finalpage/2026-08-06/1225459777.PDF",
+    "FY25": "https://static.cninfo.com.cn/finalpage/2026-04-21/1225126921.PDF",
+    "review": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225627462.PDF",
+    "ox_price": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-07-20/21c9e063-29b1-4e26-b623-1b6a2bdd9212.PDF",
+    "mlcc_capex": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-11-20/049ca160-56f9-4b14-b5cf-d87f92dcde50.PDF",
+    "convertible_projects": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-11-24/a67cd082-8748-4f38-a189-055dea0a0a85.PDF",
+    "dilution": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-11-24/8a969bf6-f732-4f29-9649-2338a75f28db.PDF",
+    "buyback": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-11-05/4a782738-99ae-4864-9907-3a17063d3768.PDF",
+    "sdi_expert": "https://www.sdi.com.au/wp-content/uploads/2026/05/Project-Smile-ASX-Announcement-Scheme-Booklet-registered-with-ASIC1302752761.2.pdf",
+    "related_funding": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-08-06/72fd7ab4-1936-4ef6-897b-ce74208ec6ee.PDF"
+  },
+  "parameter_basis": {
+    "estimated_2026_revenue": "分析估计，不是三季报分部披露。H1 p27 外部收入、FY25 p30-31 量价及 p11 FY25 四季收入、Q3 p2 累计 40.79 亿元、SDI 报告与 7 月交割范围。",
+    "opening": "Q3 p5,7-9,12-13，11月5日回购完成 p2-4，2026H1 p67-68、p132 库存股，10月19日限制性股票公告 p1-2。按调整后的可动用现金保留不进终值的 3 亿元经营底仓；只扣11月完成公告无费累计成交额与9月底同轮无费成交额之差；所有集团金融负债由母股现金桥审慎消化。回购后股本以全部库存潜在回流口径测算，未加归属认购款。",
+    "pipeline": "11月20日公告及11月24日可行性分析中的三个项目投资额。外销单位产值属预估，齿科数反映内部消化及价格回落，三个项目账期资金在营运资本行测算，另列3亿元补流未再扣。",
+    "margins": "经营利润率系研究假设，含折旧与常态研发、不含融资、异常汇兑或收购初期费用；收入先分别增长再追加项目外销或替代进口的净增价值。少数份额优先用H1及Q3少数损益和持股结构约束。",
+    "cash": "维持投入由折旧全额抵扣后超额数表示，其他增长资本独立于公告项目。追加库存与增量周转资金单列。留存优先还债，未分配余额进第五年权益桥，零/负现金时先用保留底仓之外的资金，随后对经营/投资缺口补银行借款。采用现金等价物扣期后已公告现金变动做近似期初桥，季报后的常规经营与融资余额尚未披露。模型不按关联应收、在建、商誉及并购对价另加现值。",
+    "discount_and_terminal": "主方法为融资前归属净盈利的终态矩阵，用折现率反映客户认证、资本再投入、控制权和汇兑风险，再一次加减期末金融桥。辅方法按Y6-10新增利润与所需资本逐年折现。两者共享预测、股数和权益桥。"
   }
 }
