@@ -21,10 +21,8 @@
 仓库根目录：{repo_root}
 
 必读规范：
-AGENTS.md、playbooks/simple-research.md、
-prompts/company/standard-deep-research.md、
-prompts/company/research-verification.md、
-prompts/research-writing.md（港股及A/H另读 prompts/company/cross-market.md）。
+- 高效编译执行路径（推荐）：prompts/company/compiled-worker-spec.md（全批次固定前缀）+ 工作目录预制 dossier-facts.md / prior-review.json（两阶段防锚定），交付 input.json + meta.json + narrative.md 后执行 `trading_os research preflight --work-dir <目录> --pack`。
+- 完整底层规范（边界争议时回查）：AGENTS.md、playbooks/simple-research.md、prompts/company/standard-deep-research.md、prompts/company/research-verification.md、prompts/research-writing.md（港股及A/H另读 prompts/company/cross-market.md）。
 
 可选参考：
 - 对应中国行业最新报告及 research/industries/topic-routes.json

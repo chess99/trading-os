@@ -5,6 +5,7 @@ import json
 import math
 import os
 import re
+import secrets
 import tempfile
 import threading
 import time
@@ -257,6 +258,7 @@ class ResearchTask:
     name: str | None = None
     started_at: str | None = None
     financial_basis: Mapping[str, str] | None = None
+    lease_id: str | None = None
 
     @property
     def trigger_key(self) -> str:
@@ -992,6 +994,7 @@ def _task_from_row(row: Mapping[str, Any]) -> ResearchTask:
             name=_optional_name(row.get("name")),
             started_at=(_timestamp(row["started_at"]) if row.get("started_at") else None),
             financial_basis=_financial_basis(row.get("financial_basis"), cutoff=row["enqueued_at"]),
+            lease_id=(str(row["lease_id"]).strip() if row.get("lease_id") else None),
         )
     except KeyError as exc:
         raise StateCorruptionError(f"queue row is missing {exc.args[0]}") from exc
@@ -1014,6 +1017,7 @@ def _task_row(task: ResearchTask) -> dict[str, Any]:
         "report_period": task.report_period,
         "started_at": task.started_at,
         **({"financial_basis": task.financial_basis} if task.financial_basis else {}),
+        **({"lease_id": task.lease_id} if task.lease_id else {}),
     }
     return row
 
@@ -1255,12 +1259,22 @@ class ResearchFlow:
         ):
             states = self._states()
             tasks = self._tasks()
-            issuers = {}
+            issuers: dict[str, str] = {}
             for market in MARKETS:
                 pool_path = self.root / f"screening/{market}/value-quality/pool.json"
                 if pool_path.exists():
                     for company in json.loads(pool_path.read_text(encoding="utf-8"))["companies"]:
                         issuers[company["symbol"]] = company.get("issuer", company["symbol"])
+            bridge_path = self.root / "research/markets/ah-southbound-bridge.json"
+            if bridge_path.is_file():
+                bridge_data = json.loads(bridge_path.read_text(encoding="utf-8"))
+                for pair in bridge_data.get("ahPairs", []):
+                    issuer_id = pair.get("issuer") or pair.get("aSymbol")
+                    if issuer_id:
+                        if pair.get("aSymbol"):
+                            issuers[pair["aSymbol"]] = issuer_id
+                        if pair.get("hSymbol"):
+                            issuers[pair["hSymbol"]] = issuer_id
             other_issuers = set()
             for market in MARKETS:
                 if market != self.market:
@@ -1389,6 +1403,7 @@ class ResearchFlow:
                         report_period=task.report_period,
                         financial_basis=task.financial_basis,
                         started_at=timestamp,
+                        lease_id=secrets.token_hex(8),
                     )
                     running.append(task)
                 updated.append(task)
@@ -1419,6 +1434,7 @@ class ResearchFlow:
                 report_period=current.report_period,
                 financial_basis=current.financial_basis,
                 started_at=None,
+                lease_id=None,
             )
             self._write_tasks([restored if task.task_id == wanted else task for task in tasks])
             return restored
@@ -1439,7 +1455,7 @@ class ResearchFlow:
             if current is None:
                 raise ValidationError(f"task is not current: {wanted}")
             if current.status is TaskStatus.RUNNING:
-                return current
+                raise ValidationError(f"task is already running: {wanted}")
             if any(
                 task.symbol == current.symbol
                 and task.status is TaskStatus.RUNNING
@@ -1459,6 +1475,7 @@ class ResearchFlow:
                 report_period=current.report_period,
                 financial_basis=current.financial_basis,
                 started_at=timestamp,
+                lease_id=secrets.token_hex(8),
             )
             self._write_tasks([started if task.task_id == wanted else task for task in tasks])
             return started
@@ -1683,11 +1700,130 @@ class ResearchFlow:
         reports_directory = self._company_directory(symbol) / "reports"
         return reports_directory / f"{normalized_period}.md"
 
+    def _prepare_application(
+        self,
+        normalized: Mapping[str, Any],
+        *,
+        task_id: str,
+        lease_id: str | None,
+        require_lease: bool = False,
+        timestamp: str,
+        active_standard: Mapping[str, Any],
+        expected_spec_revision: str | None,
+        states: Mapping[str, dict[str, Any]],
+        tasks: Sequence[ResearchTask],
+    ) -> tuple[ResearchTask, Path]:
+        if (
+            expected_spec_revision is not None
+            and active_standard["spec_revision"] != expected_spec_revision
+        ):
+            raise ValidationError(
+                f"active spec_revision changed ({active_standard['spec_revision']} != {expected_spec_revision})"
+            )
+        task = next((item for item in tasks if item.task_id == task_id), None)
+        if task is None:
+            raise ValidationError(f"task is not current: {task_id}")
+        if task.status is not TaskStatus.RUNNING:
+            raise ValidationError("research task must be running before completion")
+        if require_lease and task.lease_id is not None and lease_id != task.lease_id:
+            raise ValidationError(f"stale task lease_id: {lease_id}")
+        if lease_id is not None and task.lease_id != lease_id:
+            raise ValidationError(f"stale task lease_id: {lease_id}")
+        if task.symbol != normalized["symbol"]:
+            raise ValidationError("research result symbol does not match task symbol")
+        if task.report_period != normalized["report_period"]:
+            raise ValidationError("research result period does not match task period")
+        if task.financial_basis and normalized["financial_basis"] != task.financial_basis:
+            raise ValidationError("result financial_basis does not match scheduled disclosure")
+        current_state = states.get(normalized["symbol"])
+        if (
+            current_state
+            and normalized["financial_basis"]
+            and current_state.get("financial_basis")
+        ):
+            old_end = current_state["financial_basis"]["period_end"]
+            new_end = normalized["financial_basis"]["period_end"]
+            if new_end < old_end or (
+                normalized["report_period"] != current_state["report_period"]
+                and new_end <= old_end
+            ):
+                raise ValidationError("new report period must advance the financial period end")
+        needs_comparison = isinstance((current_state or {}).get("basis_report_path"), str)
+        if needs_comparison and not _has_refresh_comparison_table(
+            normalized["report_markdown"]
+        ):
+            raise ValidationError(
+                "updated formal report must contain a populated comparison table for "
+                "prior assumptions, current actuals, judgment changes, and valuation impact"
+            )
+        report_path = self._report_path(normalized["symbol"], normalized["report_period"])
+        return task, report_path
+
+    def _mutate_state_record(
+        self,
+        states: dict[str, dict[str, Any]],
+        normalized: Mapping[str, Any],
+        *,
+        report_relative: str,
+        active_standard: Mapping[str, Any],
+        timestamp: str,
+    ) -> dict[str, Any]:
+        state = states.setdefault(
+            normalized["symbol"],
+            _empty_state(normalized["symbol"], normalized["name"], timestamp),
+        )
+        status = {
+            ResearchOutcome.IGNORE.value: CompanyStatus.IGNORE.value,
+            ResearchOutcome.COVERED.value: CompanyStatus.COVERED.value,
+        }[normalized["outcome"]]
+        state.update(
+            {
+                "schema_version": STATE_SCHEMA_VERSION,
+                "symbol": normalized["symbol"],
+                "name": normalized["name"] or state.get("name"),
+                "universe_status": UniverseStatus.ACTIVE.value,
+                "status": status,
+                "updated_at": timestamp,
+                "summary": normalized["summary"],
+                "key_logic": normalized["key_logic"],
+                "risks": normalized["risks"],
+                "value_range": normalized["value_range"],
+                "source_urls": normalized["source_urls"],
+                "last_research_at": timestamp,
+                "information_cutoff": normalized["information_cutoff"],
+                "report_period": normalized["report_period"],
+                **(
+                    {
+                        "financial_basis": normalized["financial_basis"],
+                        "security_basis": normalized["security_basis"],
+                    }
+                    if normalized["financial_basis"]
+                    else {}
+                ),
+                "basis_report_path": report_relative,
+                "valuation_note": normalized["valuation_note"],
+                "return_model": normalized["return_model"],
+                "return_model_note": normalized["return_model_note"],
+                "standard_id": active_standard["id"],
+                "spec_revision": active_standard["spec_revision"],
+                "accepted_at": timestamp,
+            }
+        )
+        for optional_field in ("decision_profile", "scenarios", "capital_return_profile"):
+            if normalized[optional_field] is not None:
+                state[optional_field] = normalized[optional_field]
+            else:
+                state.pop(optional_field, None)
+        return dict(state)
+
     def apply_result(
         self,
         result: ResearchResult,
         *,
         task_id: str,
+        lease_id: str | None = None,
+        require_lease: bool = False,
+        expected_spec_revision: str | None = None,
         at: str | datetime | None = None,
     ) -> dict[str, Any]:
         """Apply the worker's single final answer and remove its current task."""
@@ -1702,92 +1838,119 @@ class ResearchFlow:
             active_standard, _ = _standards_registry(self.root)
             states = self._states()
             tasks = self._tasks()
-            task = next((item for item in tasks if item.task_id == wanted), None)
-            if task is None:
-                raise ValidationError(f"task is not current: {wanted}")
-            if task.status is not TaskStatus.RUNNING:
-                raise ValidationError("research task must be running before completion")
-            if task.symbol != normalized["symbol"]:
-                raise ValidationError("research result symbol does not match task symbol")
-            if task.report_period != normalized["report_period"]:
-                raise ValidationError("research result period does not match task period")
-            if task.financial_basis and normalized["financial_basis"] != task.financial_basis:
-                raise ValidationError("result financial_basis does not match scheduled disclosure")
-            current_state = states.get(normalized["symbol"])
-            if (
-                current_state
-                and normalized["financial_basis"]
-                and current_state.get("financial_basis")
-            ):
-                old_end = current_state["financial_basis"]["period_end"]
-                new_end = normalized["financial_basis"]["period_end"]
-                if new_end < old_end or (
-                    normalized["report_period"] != current_state["report_period"]
-                    and new_end <= old_end
-                ):
-                    raise ValidationError("new report period must advance the financial period end")
-            needs_comparison = isinstance((current_state or {}).get("basis_report_path"), str)
-            if needs_comparison and not _has_refresh_comparison_table(
-                normalized["report_markdown"]
-            ):
-                raise ValidationError(
-                    "updated formal report must contain a populated comparison table for "
-                    "prior assumptions, current actuals, judgment changes, and valuation impact"
-                )
-            state = states.setdefault(
-                normalized["symbol"],
-                _empty_state(normalized["symbol"], normalized["name"], timestamp),
+            task, report_path = self._prepare_application(
+                normalized,
+                task_id=wanted,
+                lease_id=lease_id,
+                require_lease=require_lease,
+                timestamp=timestamp,
+                active_standard=active_standard,
+                expected_spec_revision=expected_spec_revision,
+                states=states,
+                tasks=tasks,
             )
-            status = {
-                ResearchOutcome.IGNORE.value: CompanyStatus.IGNORE.value,
-                ResearchOutcome.COVERED.value: CompanyStatus.COVERED.value,
-            }[normalized["outcome"]]
-            report_path = self._report_path(normalized["symbol"], normalized["report_period"])
             report_relative = report_path.relative_to(self.root).as_posix()
             report_content = normalized["report_markdown"].rstrip() + "\n"
             _atomic_write_text(report_path, report_content)
-            state.update(
-                {
-                    "schema_version": STATE_SCHEMA_VERSION,
-                    "symbol": normalized["symbol"],
-                    "name": normalized["name"] or state.get("name"),
-                    "universe_status": UniverseStatus.ACTIVE.value,
-                    "status": status,
-                    "updated_at": timestamp,
-                    "summary": normalized["summary"],
-                    "key_logic": normalized["key_logic"],
-                    "risks": normalized["risks"],
-                    "value_range": normalized["value_range"],
-                    "source_urls": normalized["source_urls"],
-                    "last_research_at": timestamp,
-                    "information_cutoff": normalized["information_cutoff"],
-                    "report_period": normalized["report_period"],
-                    **(
-                        {
-                            "financial_basis": normalized["financial_basis"],
-                            "security_basis": normalized["security_basis"],
-                        }
-                        if normalized["financial_basis"]
-                        else {}
-                    ),
-                    "basis_report_path": report_relative,
-                    "valuation_note": normalized["valuation_note"],
-                    "return_model": normalized["return_model"],
-                    "return_model_note": normalized["return_model_note"],
-                    "standard_id": active_standard["id"],
-                    "spec_revision": active_standard["spec_revision"],
-                    "accepted_at": timestamp,
-                }
+            updated_state = self._mutate_state_record(
+                states,
+                normalized,
+                report_relative=report_relative,
+                active_standard=active_standard,
+                timestamp=timestamp,
             )
-            for optional_field in ("decision_profile", "scenarios", "capital_return_profile"):
-                if normalized[optional_field] is not None:
-                    state[optional_field] = normalized[optional_field]
-                else:
-                    state.pop(optional_field, None)
             tasks = [item for item in tasks if item.task_id != task.task_id]
             self._write_states(states)
             self._write_tasks(tasks)
-            return dict(state)
+            return updated_state
+
+    def apply_results_batch(
+        self,
+        items: Sequence[tuple[ResearchResult, str, str | None]],
+        *,
+        at: str | datetime | None = None,
+        expected_spec_revision: str | None = None,
+    ) -> list[dict[str, Any]]:
+        """Validate and commit a batch of results atomically in a single state/queue rewrite."""
+        if not items:
+            return []
+        timestamp = _timestamp(at)
+        ts_dt = datetime.fromisoformat(timestamp)
+        prepared_inputs: list[tuple[dict[str, Any], str, str | None]] = []
+        seen_tasks: set[str] = set()
+        seen_symbols: set[str] = set()
+        for result, task_id, lease_id in items:
+            normalized = self._normalized_result(result)
+            self._market_symbol(normalized["symbol"])
+            wanted = _nonblank(task_id, "task_id")
+            if wanted in seen_tasks:
+                raise ValidationError(f"duplicate task_id in batch: {wanted}")
+            if normalized["symbol"] in seen_symbols:
+                raise ValidationError(f"duplicate symbol in batch: {normalized['symbol']}")
+            seen_tasks.add(wanted)
+            seen_symbols.add(normalized["symbol"])
+            if ts_dt < datetime.fromisoformat(normalized["information_cutoff"]):
+                raise ValidationError(f"research acceptance predates information cutoff: {normalized['symbol']}")
+            prepared_inputs.append((normalized, wanted, lease_id))
+
+        with _exclusive_lock(self.lock_path):
+            active_standard, _ = _standards_registry(self.root)
+            states = self._states()
+            tasks = self._tasks()
+            planned: list[tuple[dict[str, Any], ResearchTask, Path]] = []
+            for normalized, wanted, lease_id in prepared_inputs:
+                task, report_path = self._prepare_application(
+                    normalized,
+                    task_id=wanted,
+                    lease_id=lease_id,
+                    require_lease=True,
+                    timestamp=timestamp,
+                    active_standard=active_standard,
+                    expected_spec_revision=expected_spec_revision,
+                    states=states,
+                    tasks=tasks,
+                )
+                planned.append((normalized, task, report_path))
+
+            state_backup = self.state_path.read_text(encoding="utf-8") if self.state_path.is_file() else None
+            queue_backup = self.queue_path.read_text(encoding="utf-8") if self.queue_path.is_file() else None
+            backups: list[tuple[Path, str | None]] = []
+            committed: list[dict[str, Any]] = []
+            try:
+                for normalized, _task, report_path in planned:
+                    prior_text = report_path.read_text(encoding="utf-8") if report_path.is_file() else None
+                    backups.append((report_path, prior_text))
+                    _atomic_write_text(report_path, normalized["report_markdown"].rstrip() + "\n")
+                    report_relative = report_path.relative_to(self.root).as_posix()
+                    committed.append(
+                        self._mutate_state_record(
+                            states,
+                            normalized,
+                            report_relative=report_relative,
+                            active_standard=active_standard,
+                            timestamp=timestamp,
+                        )
+                    )
+                completed_ids = {task.task_id for _, task, _ in planned}
+                remaining_tasks = [item for item in tasks if item.task_id not in completed_ids]
+                self._write_states(states)
+                self._write_tasks(remaining_tasks)
+            except Exception:
+                if state_backup is None:
+                    self.state_path.unlink(missing_ok=True)
+                else:
+                    _atomic_write_text(self.state_path, state_backup)
+                if queue_backup is None:
+                    self.queue_path.unlink(missing_ok=True)
+                else:
+                    _atomic_write_text(self.queue_path, queue_backup)
+                for path, prior_text in reversed(backups):
+                    if prior_text is None:
+                        path.unlink(missing_ok=True)
+                    else:
+                        _atomic_write_text(path, prior_text)
+                raise
+            return committed
 
     def validate(self) -> ResearchFlowStatus:
         """Validate periodic research state and its current task queue."""

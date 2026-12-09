@@ -166,8 +166,109 @@ def build_parser() -> argparse.ArgumentParser:
     complete = research_commands.add_parser("complete", help="写入 worker 的一次最终结果")
     _add_input(complete)
     complete.add_argument("--task-id", help="覆盖输入文件中由 research next 返回的 task_id")
+    complete.add_argument("--lease-id", help="任务租约校验码，防止迟到 worker 覆盖")
+    complete.add_argument("--require-lease", action="store_true", help="强制要求匹配任务租约")
+    complete.add_argument("--expected-spec-revision", help="期望的规范修订哈希")
     _add_at(complete)
     complete.set_defaults(handler=_research_complete)
+
+    preflight_cmd = research_commands.add_parser("preflight", help="执行本地门禁校验、隔离复算并打包候选")
+    preflight_cmd.add_argument("--work-dir", required=True, help="单公司工作目录")
+    preflight_cmd.add_argument("--task-id", help="任务 ID")
+    preflight_cmd.add_argument("--lease-id", help="任务租约校验码")
+    _add_at(preflight_cmd)
+    preflight_cmd.add_argument("--pack", action="store_true", help="通过后打包 candidate.json 与 report.md")
+    preflight_cmd.add_argument("--strict-urls", action="store_true", help="要求 source_urls 全部在 Vault 登记")
+    preflight_cmd.add_argument("--no-recompute", action="store_true", help="跳过模型隔离复算")
+    preflight_cmd.add_argument("--refresh-model", action="store_true", help="重跑模型生成 output.json")
+    preflight_cmd.set_defaults(handler=_research_preflight)
+
+    compile_cmd = research_commands.add_parser("compile", help="将 narrative.md + meta.json + output.json 编译为正式报告")
+    compile_cmd.add_argument("--work-dir", required=True, help="单公司工作目录")
+    compile_cmd.set_defaults(handler=_research_compile)
+
+    complete_batch_cmd = research_commands.add_parser("complete-batch", help="单次锁内批量原子写入已验收结果")
+    _add_input(complete_batch_cmd)
+    complete_batch_cmd.add_argument("--expected-spec-revision", help="期望的规范修订哈希")
+    _add_at(complete_batch_cmd)
+    complete_batch_cmd.set_defaults(handler=_research_complete_batch)
+
+    vault_cmd = commands.add_parser("vault", help="查询时点感知本地财报与公告 Vault")
+    vault_sub = vault_cmd.add_subparsers(dest="vault_command", required=True)
+    vault_stats = vault_sub.add_parser("stats", help="查看 Vault 统计信息")
+    vault_stats.add_argument("--vault-dir", default=".cache/vault", help="Vault 目录")
+    vault_stats.set_defaults(handler=_vault_stats)
+    vault_query = vault_sub.add_parser("query", help="按章节或关键词检索带页码原页")
+    vault_query.add_argument("symbol", help="证券代码，例如 CN:002475")
+    vault_query.add_argument("--vault-dir", default=".cache/vault", help="Vault 目录")
+    vault_query.add_argument("--cutoff", required=True, help="信息截止 ISO 时间或日期")
+    vault_query.add_argument("--doc-type", help="文档类型，如 periodic_fy / periodic_h1 / periodic_q3")
+    vault_query.add_argument("--section", help="章节键或标题关键词")
+    vault_query.add_argument("--keywords", help="逗号分隔的检索关键词")
+    vault_query.add_argument("--pages", help="逗号分隔的指定页码")
+    vault_query.add_argument("--max-chars", type=int, default=6000, help="返回字符预算上限")
+    vault_query.add_argument("--no-neighbors", action="store_true", help="不附带相邻前后页")
+    vault_query.set_defaults(handler=_vault_query)
+
+    data_cmd = commands.add_parser("data", help="0-token 机构数据工程：抓取、入库、Dossier 与分诊")
+    data_sub = data_cmd.add_subparsers(dest="data_command", required=True)
+    data_sync = data_sub.add_parser("sync", help="同步交易所公告目录与定期报告至 Vault")
+    data_sync.add_argument("symbol")
+    data_sync.add_argument("--vault-dir", default=".cache/vault")
+    data_sync.add_argument("--start-date", required=True)
+    data_sync.add_argument("--cutoff", required=True)
+    data_sync.add_argument("--no-pdfs", action="store_true")
+    data_sync.set_defaults(handler=_data_sync)
+
+    data_ingest = data_sub.add_parser("ingest-local", help="零网络导入本地目录 PDF 至 Vault")
+    data_ingest.add_argument("symbol")
+    data_ingest.add_argument("--dir", required=True, help="本地 PDF 所在目录")
+    data_ingest.add_argument("--vault-dir", default=".cache/vault")
+    data_ingest.add_argument("--published-at", required=True, help="默认披露时间")
+    data_ingest.set_defaults(handler=_data_ingest_local)
+
+    data_dossier = data_sub.add_parser("dossier", help="生成两阶段防锚定单公司 Dossier")
+    data_dossier.add_argument("symbol")
+    data_dossier.add_argument("--period", required=True)
+    data_dossier.add_argument("--cutoff", required=True)
+    data_dossier.add_argument("--out-dir", required=True)
+    data_dossier.add_argument("--vault-dir", default=".cache/vault")
+    data_dossier.set_defaults(handler=_data_dossier)
+
+    data_sector = data_sub.add_parser("sector-pack", help="生成同赛道共享协作底稿")
+    data_sector.add_argument("topic", help="标准行业主题 ID")
+    data_sector.add_argument("--cutoff", required=True)
+    data_sector.add_argument("--out-dir", required=True)
+    data_sector.set_defaults(handler=_data_sector_pack)
+
+    data_triage = data_sub.add_parser("triage", help="0-token 全市场池与结构化缺口分诊")
+    data_triage.add_argument("--market", choices=("cn-a", "hk"), default="cn-a")
+    data_triage.add_argument("--period", help="目标财报周期")
+    data_triage.set_defaults(handler=_data_triage)
+
+    batch_cmd = commands.add_parser("batch", help="高并发赛道编排与批量门禁校验")
+    batch_sub = batch_cmd.add_subparsers(dest="batch_command", required=True)
+    batch_prep = batch_sub.add_parser("prepare", help="并发准备赛道 Pack 与单公司 Dossier")
+    batch_prep.add_argument("--market", choices=("cn-a", "hk"), default="cn-a")
+    batch_prep.add_argument("--period", required=True)
+    batch_prep.add_argument("--cutoff", required=True)
+    batch_prep.add_argument("--work-root", required=True)
+    batch_prep.add_argument("--vault-dir", default=".cache/vault")
+    batch_prep.add_argument("--symbols", help="逗号分隔证券列表；省略时用 --from-queue")
+    batch_prep.add_argument("--from-queue", action="store_true")
+    batch_prep.add_argument("--fetch-online", action="store_true")
+    batch_prep.add_argument("--fetch-liquidity", action="store_true")
+    batch_prep.add_argument("--local-source-root", help="本地已有按代码分目录的 PDF 根目录")
+    batch_prep.add_argument("--workers", type=int, default=8)
+    batch_prep.set_defaults(handler=_batch_prepare)
+
+    batch_ver = batch_sub.add_parser("verify", help="并发对工作目录执行 preflight 并生成 IC 汇总")
+    batch_ver.add_argument("--market", choices=("cn-a", "hk"), default="cn-a")
+    batch_ver.add_argument("--work-root", required=True)
+    batch_ver.add_argument("--workers", type=int, default=8)
+    batch_ver.add_argument("--no-pack", action="store_true")
+    batch_ver.add_argument("--strict-urls", action="store_true")
+    batch_ver.set_defaults(handler=_batch_verify)
 
     return parser
 
@@ -649,9 +750,14 @@ def _research_complete(args: argparse.Namespace, stdin: TextIO) -> dict[str, Any
     task_id = args.task_id or payload.get("task_id")
     if not task_id:
         raise ValueError("研究结果必须绑定 research next 返回的 task_id")
+    lease_id = args.lease_id or payload.get("lease_id")
+    expected_spec = args.expected_spec_revision or payload.get("expected_spec_revision")
     state = _flow(args).apply_result(
         _research_result(result_payload),
         task_id=task_id,
+        lease_id=lease_id,
+        require_lease=bool(args.require_lease or lease_id),
+        expected_spec_revision=expected_spec,
         at=args.at or payload.get("at"),
     )
     return {
@@ -673,6 +779,200 @@ def _research_complete(args: argparse.Namespace, stdin: TextIO) -> dict[str, Any
             else {}
         ),
     }
+
+
+def _research_preflight(args: argparse.Namespace, stdin: TextIO) -> dict[str, Any]:
+    del stdin
+    from .delivery.preflight import run_preflight
+
+    report = run_preflight(
+        Path(args.root),
+        Path(args.work_dir),
+        market=args.research_market,
+        task_id=args.task_id,
+        lease_id=args.lease_id,
+        at=args.at,
+        pack=args.pack,
+        strict_urls=args.strict_urls,
+        recompute=not args.no_recompute,
+        refresh_model=args.refresh_model,
+    )
+    if not report["ok"]:
+        raise ResearchFlowError("preflight failed: " + " | ".join(report["errors"]))
+    return report
+
+
+def _research_compile(args: argparse.Namespace, stdin: TextIO) -> dict[str, Any]:
+    del stdin
+    from .delivery.compiler import compile_report
+
+    wdir = Path(args.work_dir)
+    meta = json.loads((wdir / "meta.json").read_text(encoding="utf-8"))
+    narrative = (wdir / "narrative.md").read_text(encoding="utf-8")
+    period = meta["report_period"]
+    out_file = wdir / f"{period}-output.json"
+    model_out = json.loads(out_file.read_text(encoding="utf-8")) if out_file.is_file() else None
+    dossier = (
+        json.loads((wdir / "dossier-facts.json").read_text(encoding="utf-8"))
+        if (wdir / "dossier-facts.json").is_file()
+        else None
+    )
+    compiled = compile_report(
+        narrative,
+        meta,
+        model_out,
+        dossier=dossier,
+        has_model_files=(wdir / f"{period}.py").is_file(),
+    )
+    out_md = wdir / "report.md"
+    out_md.write_text(compiled, encoding="utf-8")
+    return {"ok": True, "report_path": str(out_md), "bytes": len(compiled.encode("utf-8"))}
+
+
+def _research_complete_batch(args: argparse.Namespace, stdin: TextIO) -> dict[str, Any]:
+    payload, _ = _load(args.input, stdin)
+    records = _records(payload, "items") if isinstance(payload, dict) else _records(payload, "items")
+    items: list[tuple[ResearchResult, str, str | None]] = []
+    for entry in records:
+        _reject_retired_dynamic_return_fields(entry)
+        res_payload = entry.get("result", entry)
+        task_id = entry.get("task_id")
+        if not task_id:
+            raise ValueError("批量提交中每个条目均须包含 task_id")
+        items.append((_research_result(res_payload), task_id, entry.get("lease_id")))
+    batch_at = args.at or (payload.get("at") if isinstance(payload, dict) else None)
+    states = _flow(args).apply_results_batch(
+        items, at=batch_at, expected_spec_revision=args.expected_spec_revision
+    )
+    return {
+        "ok": True,
+        "committed": len(states),
+        "symbols": [s["symbol"] for s in states],
+    }
+
+
+def _vault_stats(args: argparse.Namespace, stdin: TextIO) -> dict[str, Any]:
+    del stdin
+    from .data.vault import ResearchVault
+
+    return ResearchVault(Path(args.root) / args.vault_dir).stats()
+
+
+def _vault_query(args: argparse.Namespace, stdin: TextIO) -> dict[str, Any]:
+    del stdin
+    from .data.vault import ResearchVault
+
+    vault = ResearchVault(Path(args.root) / args.vault_dir)
+    keywords = [k.strip() for k in args.keywords.split(",") if k.strip()] if args.keywords else None
+    pages = [int(p.strip()) for p in args.pages.split(",") if p.strip()] if args.pages else None
+    return vault.query_pages(
+        args.symbol,
+        cutoff=args.cutoff,
+        doc_type=args.doc_type,
+        section=args.section,
+        keywords=keywords,
+        pages=pages,
+        include_neighbors=not args.no_neighbors,
+        max_chars=args.max_chars,
+    )
+
+
+def _data_sync(args: argparse.Namespace, stdin: TextIO) -> dict[str, Any]:
+    del stdin
+    from .data.fetchers import sync_symbol_to_vault
+    from .data.vault import ResearchVault
+
+    vault = ResearchVault(Path(args.root) / args.vault_dir)
+    return sync_symbol_to_vault(
+        vault,
+        args.symbol,
+        start_date=args.start_date,
+        cutoff=args.cutoff,
+        download_periodic=not args.no_pdfs,
+    )
+
+
+def _data_ingest_local(args: argparse.Namespace, stdin: TextIO) -> dict[str, Any]:
+    del stdin
+    from .data.vault import ResearchVault
+
+    vault = ResearchVault(Path(args.root) / args.vault_dir)
+    market = "hk" if args.symbol.startswith("HK:") else "cn-a"
+    items = vault.ingest_local_directory(
+        args.symbol,
+        Path(args.dir),
+        default_published_at=args.published_at,
+        market=market,
+    )
+    return {"symbol": args.symbol, "ingested": len(items), "items": items}
+
+
+def _data_dossier(args: argparse.Namespace, stdin: TextIO) -> dict[str, Any]:
+    del stdin
+    from .data.dossier import build_facts_dossier, build_prior_review_pack
+    from .data.vault import ResearchVault
+
+    root = Path(args.root)
+    vault = ResearchVault(root / args.vault_dir)
+    out_dir = Path(args.out_dir)
+    facts = build_facts_dossier(root, vault, args.symbol, args.period, cutoff=args.cutoff, out_dir=out_dir)
+    prior = build_prior_review_pack(
+        root, args.symbol, out_dir, current_period=args.period, cutoff=args.cutoff
+    )
+    return {**facts, "has_prior_review": prior is not None}
+
+
+def _data_sector_pack(args: argparse.Namespace, stdin: TextIO) -> dict[str, Any]:
+    del stdin
+    from .data.dossier import build_sector_pack
+
+    return build_sector_pack(Path(args.root), args.topic, cutoff=args.cutoff, out_dir=Path(args.out_dir))
+
+
+def _data_triage(args: argparse.Namespace, stdin: TextIO) -> dict[str, Any]:
+    del stdin
+    from .data.screener import screen_triage
+
+    return screen_triage(Path(args.root), market=args.market, period=args.period)
+
+
+def _batch_prepare(args: argparse.Namespace, stdin: TextIO) -> dict[str, Any]:
+    del stdin
+    from .orchestrator import prepare_batch
+
+    root = Path(args.root)
+    symbols = [s.strip() for s in args.symbols.split(",") if s.strip()] if args.symbols else None
+    return prepare_batch(
+        root,
+        market=args.market,
+        period=args.period,
+        cutoff=args.cutoff,
+        work_root=Path(args.work_root),
+        vault_dir=root / args.vault_dir,
+        symbols=symbols,
+        from_queue=args.from_queue,
+        fetch_online=args.fetch_online,
+        fetch_liquidity=args.fetch_liquidity,
+        local_source_root=Path(args.local_source_root) if args.local_source_root else None,
+        workers=args.workers,
+    )
+
+
+def _batch_verify(args: argparse.Namespace, stdin: TextIO) -> dict[str, Any]:
+    del stdin
+    from .orchestrator import verify_batch
+
+    rep = verify_batch(
+        Path(args.root),
+        work_root=Path(args.work_root),
+        market=args.market,
+        workers=args.workers,
+        pack=not args.no_pack,
+        strict_urls=args.strict_urls,
+    )
+    if not rep["ok"]:
+        raise ResearchFlowError(f"batch verify failed for {rep['failed']} companies; see {rep['summary_path']}")
+    return rep
 
 
 def main(
