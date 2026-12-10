@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 import { currentResults } from "../app/lib/display-policy.mjs";
 
@@ -60,8 +60,14 @@ test("industry and macro publish reports separately from methods and internal in
   assert.match(await industry.text(), /行业研究/); assert.match(await macro.text(), /宏观与市场/);
   const homeHtml = await home.text(); assert.match(homeHtml, /价值投资研究/); assert.doesNotMatch(homeHtml, /长期精选|长期企业研究/);
   const { documents, companyReportPaths } = JSON.parse(await readFile(new URL("../public/data/documents.json", import.meta.url), "utf8"));
-  const catalog = JSON.parse(await readFile(new URL("../public/data/research-catalog.json", import.meta.url), "utf8"));
-  assert.deepEqual(companyReportPaths, catalog.companies.flatMap((company) => company.reports.map((report) => report.sourcePath)).sort());
+  const reportsIndex = JSON.parse(await readFile(new URL("../public/data/reports-index.json", import.meta.url), "utf8"));
+  const shardPaths = [];
+  for (const item of reportsIndex.companies) {
+    const detail = JSON.parse(await readFile(new URL(`../public/data/companies/${item.ticker}.json`, import.meta.url), "utf8"));
+    assert.equal(detail.company.reports.length, item.reportCount);
+    for (const report of detail.company.reports) shardPaths.push(report.sourcePath);
+  }
+  assert.deepEqual(companyReportPaths, shardPaths.sort());
   assert.ok(documents.some((doc) => doc.id === "valuation-context" && doc.type === "reference"));
   assert.ok(documents.every((doc) => !doc.sourcePath.startsWith("prompts/") && !doc.sourcePath.includes("/sectors/") && !doc.sourcePath.endsWith("README.md")));
   for (const doc of documents) {
@@ -70,14 +76,36 @@ test("industry and macro publish reports separately from methods and internal in
     assert.equal(projection, original);
   }
 });
-test("production projection matches qualified state rows and redacts all unqualified values", async () => {
-  const catalog = JSON.parse(await readFile(new URL("../public/data/research-catalog.json", import.meta.url), "utf8"));
+test("sharded production projections match qualified state rows, stay normalized, and redact all unqualified values", async () => {
+  // Legacy monolithic research-catalog.json must no longer be emitted to public/data.
+  await assert.rejects(access(new URL("../public/data/research-catalog.json", import.meta.url)));
+
+  const [active, reportsIndex, universe, macroEtfs, versionMeta] = await Promise.all([
+    readFile(new URL("../public/data/dashboard-active.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../public/data/reports-index.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../public/data/market-universe.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../public/data/macro-etfs.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../public/data/data-version.json", import.meta.url), "utf8").then(JSON.parse),
+  ]);
+  assert.match(versionMeta.version, /^[0-9a-f]{12}$/u);
+  assert.ok(macroEtfs.domesticEtfs?.crossAssetBenchmarks?.length >= 10);
+
   const rows = (await Promise.all(["cn-a", "hk"].map(async (m) => (await readFile(new URL(`../../coverage/${m}/research_state.jsonl`, import.meta.url), "utf8")).split(/\r?\n/u).filter(Boolean).map(JSON.parse)))).flat();
   const sources = new Map(rows.map((row) => [row.symbol, row]));
   const pools = await Promise.all(["cn-a", "hk"].map(async (m) => JSON.parse(await readFile(new URL(`../../screening/${m}/value-quality/pool.json`, import.meta.url), "utf8"))));
-  assert.equal(catalog.stats.researchStateRows, rows.length);
-  assert.equal(catalog.scope.count, pools.reduce((n,p) => n + p.companies.length, 0));
-  for (const company of catalog.companies) {
+  assert.equal(active.stats.researchStateRows, rows.length);
+  assert.equal(active.scope.count, pools.reduce((n, p) => n + p.companies.length, 0));
+  assert.equal(universe.rows.length, active.stats.total);
+  assert.equal(reportsIndex.companies.length, active.stats.reports);
+
+  // Verify no duplicated industryState on normalized active rows.
+  for (const company of active.companies) {
+    assert.ok(!("industryState" in company), `Normalized active shard must not embed industryState: ${company.symbol}`);
+  }
+
+  // Verify every company detail shard and active company against source state & redaction rules.
+  const checkedSymbols = new Set();
+  const verifyCompany = (company) => {
     assert.ok(!JSON.stringify(company).includes("legacy/"));
     assert.ok(!("currentIrr" in company) && !("lastClose" in company));
     const source = sources.get(company.symbol);
@@ -94,13 +122,40 @@ test("production projection matches qualified state rows and redacts all unquali
     } else {
       assert.equal(company.valueRange, null); assert.equal(company.returnModel, null); assert.equal(company.returnModelNote, null); assert.equal(company.summary, "");
       assert.equal(company.decisionProfile, null); assert.equal(company.scenarios, null); assert.equal(company.capitalReturnProfile, null);
+      assert.deepEqual(company.reviewHighlights ?? [], []);
     }
     if (!source) assert.equal(company.hasResearchState, false);
+    checkedSymbols.add(company.symbol);
+  };
+
+  for (const company of active.companies) verifyCompany(company);
+  for (const item of reportsIndex.companies) {
+    const detail = JSON.parse(await readFile(new URL(`../public/data/companies/${item.ticker}.json`, import.meta.url), "utf8"));
+    assert.equal(detail.schemaVersion, 2);
+    assert.ok(!("industryState" in detail.company));
+    verifyCompany(detail.company);
   }
-  const current = currentResults(catalog.companies);
-  assert.equal(catalog.stats.current.completed, current.length);
+  assert.ok(checkedSymbols.size >= reportsIndex.companies.length);
+
+  // Verify sector shards stay normalized and redacted, and market-universe retains metadata.
+  const homeAppliances = JSON.parse(await readFile(new URL("../public/data/sectors/home-appliances.json", import.meta.url), "utf8"));
+  assert.equal(homeAppliances.schemaVersion, 2);
+  for (const company of [...homeAppliances.companies, ...(homeAppliances.independentCompanies ?? [])]) {
+    assert.ok(!("industryState" in company));
+    verifyCompany(company);
+  }
+  const cutoffIdx = universe.fields.indexOf("informationCutoff");
+  const ahPairIdx = universe.fields.indexOf("ahPairSymbol");
+  assert.ok(cutoffIdx >= 0 && ahPairIdx >= 0);
+  const zoomlion = universe.rows.find((row) => row[0] === "CN:000157");
+  if (zoomlion) {
+    assert.equal(zoomlion[ahPairIdx], "HK:01157");
+  }
+
+  const current = currentResults(active.companies);
+  assert.equal(active.stats.current.completed, current.length);
   const exported = JSON.parse(await readFile(new URL("../public/data/current-research.json", import.meta.url), "utf8"));
   assert.deepEqual(exported.companies.map((item) => item.symbol), current.map((item) => item.symbol));
   const all = JSON.parse(await readFile(new URL("../public/data/all-current-research.json", import.meta.url), "utf8"));
-  assert.equal(all.count, currentResults(catalog.companies, "all_standard").length);
+  assert.equal(all.count, currentResults(active.companies, "all_standard").length);
 });

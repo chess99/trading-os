@@ -43,13 +43,14 @@ export function ResearchChanges({ catalog }: { catalog: Catalog }) {
     return { anchors, stages: Object.fromEntries((industries ?? []).map(i => [i.topic!, i.cycleStage])) };
   }, [companies, industries]);
   useEffect(() => {
+    if (!companies.length || !industries?.length) return;
     if (!readBaseline()) {
       try {
         localStorage.setItem(KEY, JSON.stringify({ ...current, savedAt: new Date().toISOString() }));
         window.dispatchEvent(new Event(KEY));
       } catch { /* Explicit acknowledgement below also reports unavailable storage. */ }
     }
-  }, [current]);
+  }, [companies.length, industries?.length, current]);
   function acknowledge() {
     const next = { ...current, savedAt: new Date().toISOString() };
     try { localStorage.setItem(KEY, JSON.stringify(next)); window.dispatchEvent(new Event(KEY)); setError(""); }

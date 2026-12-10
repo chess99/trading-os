@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { loadCatalog, MARKET_LABELS, type DomesticEtfCatalog } from "../lib/research";
+import { useSearchParams } from "next/navigation";
+import { loadMacroEtfs, MARKET_LABELS, versionedDataUrl, type DomesticEtfCatalog } from "../lib/research";
 import { CYCLE_STAGE_LABELS, ETF_CATEGORY_LABELS, MACRO_ALIGN_LABELS } from "../lib/decision-metrics.mjs";
 import { loadPublicationDirectory, type PublishedDocument, type PublicationDirectory } from "../lib/publications";
 import { initialIndustryRegion, industryRegion, industryTopicChoices } from "../lib/industry-view.mjs";
@@ -14,6 +15,8 @@ type Region = "cn" | "archive";
 type TopicChoice = { topic: string; label: string; publishedOn?: string; status?: PublishedDocument["status"] };
 
 export function ResearchDocuments({ kind }: { kind: PublishedDocument["kind"] }) {
+  const searchParams = useSearchParams();
+  const searchKey = searchParams?.toString() ?? "";
   const [directory, setDirectory] = useState<PublicationDirectory | null>(null);
   const documents = directory?.documents;
   const catalog = kind === "industry" ? directory?.industryCatalog : null;
@@ -34,8 +37,8 @@ export function ResearchDocuments({ kind }: { kind: PublishedDocument["kind"] })
   useEffect(() => {
     if (kind !== "macro") return;
     const controller = new AbortController();
-    loadCatalog(controller.signal)
-      .then((cat) => setDomesticEtfs(cat.environment?.domesticEtfs ?? null))
+    loadMacroEtfs(controller.signal)
+      .then((etfs) => setDomesticEtfs(etfs))
       .catch(() => { /* Optional macro ETF toolbox */ });
     return () => controller.abort();
   }, [kind]);
@@ -44,9 +47,9 @@ export function ResearchDocuments({ kind }: { kind: PublishedDocument["kind"] })
     const controller = new AbortController();
     loadPublicationDirectory(controller.signal).then((data) => {
       setDirectory(data);
-      const params = new URLSearchParams(window.location.search);
+      const params = new URLSearchParams(searchKey || window.location.search);
       setTopic(params.get("topic") ?? ""); setVersion(params.get("version") ?? "");
-      if ((params.get("market") ?? "") in MARKET_LABELS) setMarket(params.get("market")!);
+      setMarket((params.get("market") ?? "") in MARKET_LABELS ? params.get("market")! : "all");
       const requestedPanel = params.get("panel") ?? "";
       setPanel(["indicators", "playbook", "report"].includes(requestedPanel) ? requestedPanel
         : params.has("version") || params.has("view") || window.location.hash ? "report" : "auto");
@@ -61,9 +64,10 @@ export function ResearchDocuments({ kind }: { kind: PublishedDocument["kind"] })
       if (wanted === "report" || wanted === "reference") setType(wanted);
       else if (!data.documents.some((d) => d.kind === kind && d.type === "report")
         && data.documents.some((d) => d.kind === kind && d.type === "reference")) setType("reference");
+      else setType("report");
     }).catch((reason: Error) => { if (reason.name !== "AbortError") setError(reason.message); });
     return () => controller.abort();
-  }, [kind]);
+  }, [kind, searchKey]);
 
   const available = (documents ?? []).filter((d) => d.kind === kind);
   const scoped = available.filter((d) => d.type === type
@@ -90,14 +94,14 @@ export function ResearchDocuments({ kind }: { kind: PublishedDocument["kind"] })
   const effectivePanel = (panel === "indicators" && indicatorPath) || (panel === "playbook" && playbookAvailable) ? panel
     : panel === "auto" && playbookAvailable && current?.industryState ? "playbook" : "report";
   useEffect(() => {
-    if (!path) return;
+    if (!path || effectivePanel !== "report") return;
     const controller = new AbortController();
-    fetch(path, { signal: controller.signal })
+    fetch(versionedDataUrl(path), { signal: controller.signal })
       .then((response) => { if (!response.ok) throw new Error("研究正文暂时无法读取"); return response.text(); })
       .then((text) => setBody({ path, text, error: "" }))
       .catch((reason: Error) => { if (reason.name !== "AbortError") setBody({ path, text: "", error: reason.message }); });
     return () => controller.abort();
-  }, [path]);
+  }, [path, effectivePanel]);
 
   function update(nextTopic: string, nextVersion = "", nextType = type, nextMarket = market, nextRegion = region, nextGroup = group) {
     setTopic(nextTopic); setVersion(nextVersion); setType(nextType); setMarket(nextMarket); setRegion(nextRegion); setGroup(nextGroup); setPanel(nextVersion ? "report" : "auto");

@@ -1,0 +1,55 @@
+# Versioned frontend shards fetched with ?v=<contentHash>
+/data/dashboard-active.json
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/reports-index.json
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/market-universe.json
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/macro-etfs.json
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/documents.json
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/companies/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/sectors/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/reports/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/documents/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/indicators/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Unversioned direct download & external export contracts stay revalidated
+/data/decision-index.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/data/global-benchmarks.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/data/screening-pools.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/data/research-progress.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/data/research-gaps.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/data/current-research*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/data/all-current-research*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/data/data-version.json
+  Cache-Control: public, max-age=0, must-revalidate

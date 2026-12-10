@@ -1,4 +1,4 @@
-import type { IndustryState, MacroBenchmark, MacroFactor } from "./research";
+import { versionedDataUrl, type IndustryState, type MacroBenchmark, type MacroFactor } from "./research";
 
 export interface PublishedDocument {
   id: string;
@@ -33,10 +33,33 @@ export interface PublicationDirectory {
   } | null;
 }
 
+let cachedDirectory: Promise<PublicationDirectory> | null = null;
+
 export async function loadPublicationDirectory(signal?: AbortSignal): Promise<PublicationDirectory> {
-  const response = await fetch("/data/documents.json", { signal });
-  if (!response.ok) throw new Error("研究目录暂时无法读取");
-  const data = await response.json();
-  if (data.schemaVersion !== 1 || !Array.isArray(data.documents)) throw new Error("研究目录格式不正确");
-  return { documents: data.documents, companyReportPaths: Array.isArray(data.companyReportPaths) ? data.companyReportPaths : [], industryCatalog: data.industryCatalog ?? null };
+  if (!cachedDirectory) {
+    cachedDirectory = (async () => {
+      const response = await fetch(versionedDataUrl("/data/documents.json"));
+      if (!response.ok) throw new Error("研究目录暂时无法读取");
+      const data = await response.json();
+      if (data.schemaVersion !== 1 || !Array.isArray(data.documents)) throw new Error("研究目录格式不正确");
+      return {
+        documents: data.documents,
+        companyReportPaths: Array.isArray(data.companyReportPaths) ? data.companyReportPaths : [],
+        industryCatalog: data.industryCatalog ?? null,
+      };
+    })().catch((error) => {
+      cachedDirectory = null;
+      throw error;
+    });
+  }
+  if (!signal) return cachedDirectory;
+  if (signal.aborted) throw new DOMException("Aborted", "AbortError");
+  return new Promise<PublicationDirectory>((resolve, reject) => {
+    const onAbort = () => reject(new DOMException("Aborted", "AbortError"));
+    signal.addEventListener("abort", onAbort, { once: true });
+    cachedDirectory!.then(
+      (value) => { signal.removeEventListener("abort", onAbort); resolve(value); },
+      (error) => { signal.removeEventListener("abort", onAbort); reject(error); },
+    );
+  });
 }

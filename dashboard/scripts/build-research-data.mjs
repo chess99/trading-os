@@ -1,4 +1,5 @@
-import { copyFile, lstat, mkdir, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { copyFile, lstat, mkdir, readFile, readdir, realpath, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadStandards, reportMetadata, displayEligibility } from "./lib/research-standards.mjs";
@@ -132,23 +133,25 @@ async function collectReports(root, output, symbol, policy, state) {
     return match ? Number(match[1]) * 10 + order[match[2]] : -1;
   };
   try { files = (await readdir(directory)).filter((name) => /^(?:20\d{2})-(?:FY|Q1|H1|Q3)\.md$/u.test(name)).sort((a, b) => periodKey(b) - periodKey(a)); }
-  catch (error) { if (error.code === "ENOENT") return { reports: [], basisMarkdown: null }; throw error; }
+  catch (error) { if (error.code === "ENOENT") return { reports: [], basisMarkdown: null, reportDigests: [] }; throw error; }
   const destination = join(output, "reports", route);
   assertInside(output, destination);
   await mkdir(destination, { recursive: true });
   let basisMarkdown = null;
+  const reportDigests = [];
   const reports = await Promise.all(files.map(async (filename) => {
     const sourcePath = `research/companies/${market}/${ticker}/reports/${filename}`;
     const body = await readFile(join(root, sourcePath));
     const text = body.toString("utf8");
     if (sourcePath === state?.basis_report_path) basisMarkdown = text;
+    reportDigests.push({ path: `reports/${route}/${filename}`, digest: createHash("sha256").update(body).digest("hex") });
     await copyFile(join(root, sourcePath), join(destination, filename));
     await exportModelArtifacts(root, output, market, ticker, filename.replace(/\.md$/u, ""), text, sourcePath);
     const title = /^#\s+(.+)$/mu.exec(text)?.[1] ?? ticker;
     return { period: filename.replace(/\.md$/u, ""), path: `/data/reports/${route}/${filename}`, title,
       ...reportMetadata(sourcePath, body, policy, state) };
   }));
-  return { reports, basisMarkdown };
+  return { reports, basisMarkdown, reportDigests };
 }
 async function readOptionalJson(root, relativePath) {
   try { return JSON.parse(await readFile(join(root, relativePath), "utf8")); }
@@ -252,10 +255,87 @@ async function exportCurrent(output, catalog, scope, basename) {
     company.valueRange?.currency, company.status, company.summary]);
   await writeFile(join(output, `${basename}.csv`), `\uFEFF${lines.map((line) => line.map(csvCell).join(",")).join("\r\n")}\r\n`, "utf8");
 }
+async function mapBounded(items, concurrency, mapper) {
+  const results = new Array(items.length);
+  let cursor = 0;
+  async function worker() {
+    while (cursor < items.length) {
+      const index = cursor++;
+      results[index] = await mapper(items[index], index);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length || 1) }, () => worker()));
+  return results;
+}
+
+function stripIndustryState(company) {
+  const copy = { ...company };
+  delete copy.industryState;
+  return copy;
+}
+
+const UNIVERSE_FIELDS = [
+  "symbol",
+  "ticker",
+  "code",
+  "market",
+  "name",
+  "industry",
+  "inQualityPool",
+  "qualityTier",
+  "status",
+  "universeStatus",
+  "hasResearchState",
+  "displayEligible",
+  "displayState",
+  "displayReason",
+  "industryTopic",
+  "latestReportPeriod",
+  "reportUpdatedAt",
+  "pendingReportPeriod",
+  "pendingTaskKind",
+  "reportCount",
+  "informationCutoff",
+  "ahPairSymbol",
+  "southboundUnavailableOn",
+];
+
+function encodeUniverseRow(company) {
+  return [
+    company.symbol,
+    company.ticker,
+    company.code,
+    company.market,
+    company.name,
+    company.industry,
+    company.inQualityPool ? 1 : 0,
+    company.qualityTier ?? null,
+    company.status,
+    company.universeStatus,
+    company.hasResearchState ? 1 : 0,
+    company.display.eligible ? 1 : 0,
+    company.display.state,
+    company.display.reason,
+    company.industryTopic ?? null,
+    company.latestReportPeriod ?? null,
+    company.reportUpdatedAt ?? null,
+    company.pendingReportPeriod ?? null,
+    company.pendingTaskKind ?? null,
+    company.reports.length,
+    company.informationCutoff ?? null,
+    company.ahBridge?.pairSymbol ?? null,
+    company.ahBridge?.southboundUnavailableOn ?? null,
+  ];
+}
+
 export async function buildResearchData(root = repositoryRoot) {
   const output = join(root, "dashboard/public/data");
+  const staging = join(root, `dashboard/public/data.__staging__.${process.pid}`);
+  const backup = join(root, `dashboard/public/data.__backup__.${process.pid}`);
   assertInside(join(root, "dashboard"), output);
-  // Validate policy before deleting the prior generated projection. Missing or
+  assertInside(join(root, "dashboard"), staging);
+  assertInside(join(root, "dashboard"), backup);
+  // Validate policy before touching any generated projection. Missing or
   // malformed policy is an error, never a reason to show the old full catalog.
   const policy = await loadStandards(root);
   const pool = JSON.parse(await readFile(join(root, policy.registry.scope_source), "utf8"));
@@ -276,14 +356,16 @@ export async function buildResearchData(root = repositoryRoot) {
   if (stateSymbols.size !== states.length) throw new Error("研究状态代码重复");
   const sourceStateCount = states.length;
   const archiveSymbols = [];
+  const existingCompanyDirs = new Set();
   for (const market of activeCompanyMarkets) {
     let directories;
     try { directories = await readdir(join(root, "research/companies", market), { withFileTypes: true }); }
     catch (error) { if (error.code === "ENOENT") continue; throw error; }
     for (const entry of directories) {
       const symbol = `${market}:${entry.name}`;
-      if (entry.isDirectory() && /^(?:CN:[0-9]{6}|HK:[0-9]{5})$/u.test(symbol)
-        && !stateSymbols.has(symbol) && !members.has(symbol)) archiveSymbols.push(symbol);
+      if (!entry.isDirectory() || !/^(?:CN:[0-9]{6}|HK:[0-9]{5})$/u.test(symbol)) continue;
+      existingCompanyDirs.add(symbol);
+      if (!stateSymbols.has(symbol) && !members.has(symbol)) archiveSymbols.push(symbol);
     }
   }
   // Pool-only identities are progress placeholders; archive-only identities
@@ -327,40 +409,201 @@ export async function buildResearchData(root = repositoryRoot) {
     }
   }
   const projectContext = { topicRoutes, industryStates, ahBridge };
-  await rm(output, { recursive: true, force: true });
-  await mkdir(output, { recursive: true });
-  await writeFile(join(output, "screening-pools.json"), JSON.stringify(screening, null, 2) + "\n", "utf8");
+  await rm(staging, { recursive: true, force: true });
+  await mkdir(staging, { recursive: true });
+  await writeFile(join(staging, "screening-pools.json"), JSON.stringify(screening, null, 2) + "\n", "utf8");
   const tasksBySymbol = new Map(queue.map((item) => [item.symbol, item]));
-  const companies = [];
   for (const row of rows) {
     if (!/^(?:CN:[0-9]{6}|HK:[0-9]{5})$/u.test(row.symbol)) throw new Error(`无效证券代码: ${row.symbol}`);
-    const { reports, basisMarkdown } = await collectReports(root, output, row.symbol, policy, row);
-    companies.push(projectCompany(row, reports, members.get(row.symbol), policy,
-      tasksBySymbol.get(row.symbol) ?? null, { ...projectContext, basisMarkdown }));
   }
-  await collectResearchDocuments(output, publications, companies, industryCatalog);
+  const allReportDigests = [];
+  const companies = await mapBounded(rows, 24, async (row) => {
+    const { reports, basisMarkdown, reportDigests } = existingCompanyDirs.has(row.symbol)
+      ? await collectReports(root, staging, row.symbol, policy, row)
+      : { reports: [], basisMarkdown: null, reportDigests: [] };
+    for (const digest of reportDigests) allReportDigests.push(digest);
+    return projectCompany(row, reports, members.get(row.symbol), policy,
+      tasksBySymbol.get(row.symbol) ?? null, { ...projectContext, basisMarkdown });
+  });
+  await collectResearchDocuments(staging, publications, companies, industryCatalog);
   const status = Object.fromEntries(["unseen", "ignore", "covered", "unregistered"]
     .map((name) => [name, companies.filter((company) => company.status === name).length]));
   const queued = queue.filter((item) => item.status === "queued").length;
   const running = queue.filter((item) => item.status === "running").length;
+  const generatedAt = new Date().toISOString();
+  const environment = {
+    macroRegime,
+    marketBenchmarks,
+    qdiiCatalog,
+    domesticEtfs,
+    industryStates: [...industryStates.values()],
+    ahPairs: ahBridge?.ahPairs ?? [],
+    globalBenchmarksCount: globalLeaders?.leaders?.length ?? 0,
+  };
+  const scope = {
+    id: "quality_pool",
+    label: "重点跟踪池",
+    asOf: screening.pools.map((p) => p.asOf).sort().at(-1),
+    count: members.size,
+  };
+  const stats = {
+    total: companies.length,
+    researchStateRows: sourceStateCount,
+    active: states.filter((row) => row.universe_status === "active").length,
+    reports: companies.filter((company) => company.reports.length).length,
+    status,
+    queue: { queued, running, total: queue.length },
+    current: progressCounts(companies),
+    allStandard: progressCounts(companies, "all_standard"),
+  };
   const catalog = {
-    schemaVersion: 2, generatedAt: new Date().toISOString(), standard: policy.active,
+    schemaVersion: 2,
+    generatedAt,
+    standard: policy.active,
     standards: policy.registry.standards,
-    scope: { id: "quality_pool", label: "重点跟踪池", asOf: screening.pools.map((p) => p.asOf).sort().at(-1), count: members.size },
-    environment: { macroRegime, marketBenchmarks, qdiiCatalog, domesticEtfs, industryStates: [...industryStates.values()], ahPairs: ahBridge?.ahPairs ?? [], globalBenchmarksCount: globalLeaders?.leaders?.length ?? 0 },
-    stats: { total: companies.length, researchStateRows: sourceStateCount,
-      active: states.filter((row) => row.universe_status === "active").length,
-      reports: companies.filter((company) => company.reports.length).length,
-      status, queue: { queued, running, total: queue.length },
-      current: progressCounts(companies), allStandard: progressCounts(companies, "all_standard") },
+    scope,
+    environment,
+    stats,
     companies,
   };
-  await writeFile(join(output, "research-catalog.json"), `${JSON.stringify(catalog)}\n`, "utf8");
-  await writeFile(join(output, "global-benchmarks.json"), JSON.stringify({
+
+  // Normalized sharded outputs for the web frontend (content-hashed, no generatedAt inside hash).
+  const versionHash = createHash("sha256");
+  async function writeVersionedJson(relPath, payload) {
+    const json = `${JSON.stringify(payload)}\n`;
+    versionHash.update(relPath);
+    versionHash.update("\0");
+    versionHash.update(json);
+    const fullPath = join(staging, relPath);
+    assertInside(staging, fullPath);
+    await writeFile(fullPath, json, "utf8");
+  }
+
+  const activeCompanies = companies
+    .filter((company) => company.inQualityPool || company.display.eligible)
+    .map(stripIndustryState);
+  await writeVersionedJson("dashboard-active.json", {
+    schemaVersion: 2,
+    standard: policy.active,
+    standards: policy.registry.standards,
+    scope,
+    environment,
+    stats,
+    companies: activeCompanies,
+  });
+
+  const reportCompanies = companies.filter((company) => company.reports.length > 0);
+  await writeVersionedJson("reports-index.json", {
+    schemaVersion: 2,
+    standard: policy.active,
+    scope,
+    stats: { reports: reportCompanies.length },
+    companies: reportCompanies.map((company) => ({
+      symbol: company.symbol,
+      ticker: company.ticker,
+      market: company.market,
+      name: company.name,
+      industry: company.industry,
+      inQualityPool: company.inQualityPool,
+      basisReportPath: company.basisReportPath,
+      standardId: company.standardId,
+      latestReportPeriod: company.latestReportPeriod,
+      reportUpdatedAt: company.reportUpdatedAt,
+      reportCount: company.reports.length,
+    })),
+  });
+
+  await mkdir(join(staging, "companies"), { recursive: true });
+  await mapBounded(reportCompanies, 24, async (company) => {
+    const payload = {
+      schemaVersion: 2,
+      standard: policy.active,
+      company: stripIndustryState(company),
+      industryState: company.industryState ?? null,
+    };
+    const json = `${JSON.stringify(payload)}\n`;
+    const filePath = join(staging, "companies", `${company.ticker}.json`);
+    assertInside(staging, filePath);
+    await writeFile(filePath, json, "utf8");
+  });
+  for (const company of [...reportCompanies].sort((a, b) => a.ticker.localeCompare(b.ticker))) {
+    versionHash.update(`companies/${company.ticker}.json\0`);
+    versionHash.update(JSON.stringify({ company: stripIndustryState(company), industryState: company.industryState ?? null }));
+  }
+
+  await mkdir(join(staging, "sectors"), { recursive: true });
+  const sectorTopicIds = [...new Set([
+    ...(industryCatalog?.topics ?? []).map((item) => item.id),
+    ...industryStates.keys(),
+  ])].sort();
+  const leadersList = globalLeaders?.leaders ?? [];
+  for (const topicId of sectorTopicIds) {
+    const topicCompanies = companies
+      .filter((company) => isActionableCompany(company) && company.industryTopic === topicId)
+      .sort((a, b) => {
+        const aQ = a.decisionProfile?.business_quality ?? "Z";
+        const bQ = b.decisionProfile?.business_quality ?? "Z";
+        return aQ.localeCompare(bQ) || a.ticker.localeCompare(b.ticker);
+      })
+      .map(stripIndustryState);
+    const independentCompanies = companies
+      .filter((company) => !isActionableCompany(company) && company.display.eligible && company.industryTopic === topicId)
+      .sort((a, b) => a.ticker.localeCompare(b.ticker))
+      .map(stripIndustryState);
+    await writeVersionedJson(`sectors/${topicId}.json`, {
+      schemaVersion: 2,
+      topic: topicId,
+      industryState: industryStates.get(topicId) ?? null,
+      sectorEtfs: domesticEtfs?.sectorEtfs?.[topicId] ?? [],
+      leaders: leadersList.filter((leader) => leader.industryTopic === topicId),
+      companies: topicCompanies,
+      independentCompanies,
+    });
+  }
+
+  await writeVersionedJson("macro-etfs.json", {
+    schemaVersion: 1,
+    domesticEtfs: domesticEtfs ? {
+      schemaVersion: domesticEtfs.schemaVersion,
+      updatedOn: domesticEtfs.updatedOn,
+      purpose: domesticEtfs.purpose,
+      crossAssetBenchmarks: domesticEtfs.crossAssetBenchmarks ?? [],
+      sectorEtfs: {},
+    } : null,
+  });
+
+  await writeVersionedJson("market-universe.json", {
+    schemaVersion: 2,
+    fields: UNIVERSE_FIELDS,
+    rows: companies.map(encodeUniverseRow),
+  });
+
+  versionHash.update("documents.json\0");
+  versionHash.update(await readFile(join(staging, "documents.json"), "utf8"));
+  for (const item of allReportDigests.sort((a, b) => a.path.localeCompare(b.path))) {
+    versionHash.update(`${item.path}\0${item.digest}\n`);
+  }
+  for (const doc of [...publications].sort((a, b) => a.id.localeCompare(b.id))) {
+    versionHash.update(`documents/${doc.id}.md\0`);
+    versionHash.update(doc.markdown ?? "");
+    if (doc.indicatorData) {
+      versionHash.update(`indicators/${doc.topic}.json\0`);
+      versionHash.update(JSON.stringify(doc.indicatorData));
+    }
+  }
+
+  const dataVersion = versionHash.digest("hex").slice(0, 12);
+  await writeFile(join(staging, "data-version.json"), `${JSON.stringify({
+    schemaVersion: 1,
+    version: dataVersion,
+    generatedAt,
+  }, null, 2)}\n`, "utf8");
+
+  await writeFile(join(staging, "global-benchmarks.json"), JSON.stringify({
     schemaVersion: 1,
     asOf: globalLeaders?.asOf ?? null,
     purpose: globalLeaders?.purpose ?? null,
-    leaders: globalLeaders?.leaders ?? [],
+    leaders: leadersList,
   }, null, 2) + "\n", "utf8");
   const decisionCompanies = currentResults(companies, "all_standard").map((company) => ({
     symbol: company.symbol,
@@ -397,7 +640,7 @@ export async function buildResearchData(root = repositoryRoot) {
   const actionableCount = decisionCompanies.filter(isActionableCompany).length;
   const independentResearchCount = decisionCompanies.filter((company) => !company.inQualityPool).length;
   const scenariosCount = decisionCompanies.filter((company) => hasCompleteScenarios(company.scenarios)).length;
-  await writeFile(join(output, "decision-index.json"), JSON.stringify({
+  await writeFile(join(staging, "decision-index.json"), JSON.stringify({
     schemaVersion: 1,
     generatedAt: catalog.generatedAt,
     activeStandard: policy.active.id,
@@ -423,7 +666,7 @@ export async function buildResearchData(root = repositoryRoot) {
       domesticEtfs,
     },
     industries: [...industryStates.values()].sort((a, b) => a.topic.localeCompare(b.topic)),
-    globalBenchmarks: globalLeaders?.leaders ?? [],
+    globalBenchmarks: leadersList,
     ahPairs: ahBridge?.ahPairs ?? [],
     sectorEtfs: domesticEtfs?.sectorEtfs ?? {},
     companies: decisionCompanies,
@@ -436,16 +679,16 @@ export async function buildResearchData(root = repositoryRoot) {
     needsVariantView: !c.decisionProfile?.variant_view,
     needsExecutionNotes: !c.decisionProfile?.execution_notes,
   })).filter(c => c.needsScenarios || c.reviewValuationFeasibility || c.needsVariantView || c.needsExecutionNotes);
-  await writeFile(join(output, "research-gaps.json"), JSON.stringify({
+  await writeFile(join(staging, "research-gaps.json"), JSON.stringify({
     standard: policy.active.id, companies: companyGaps,
     industries: [...industryStates.values()].filter(i => !i.playbookNote).map(i => ({ topic: i.topic, label: i.label, report: i.documentId })),
   }, null, 2) + "\n");
-  await exportCurrent(output, catalog, "quality_pool", "current-research");
-  await exportCurrent(output, catalog, "all_standard", "all-current-research");
+  await exportCurrent(staging, catalog, "quality_pool", "current-research");
+  await exportCurrent(staging, catalog, "all_standard", "all-current-research");
   for (const market of activeCompanyMarkets) {
     const subset = { ...catalog, companies: companies.filter((c) => c.market === market) };
-    await exportCurrent(output, subset, "quality_pool", `current-research-${market}`);
-    await exportCurrent(output, subset, "all_standard", `all-current-research-${market}`);
+    await exportCurrent(staging, subset, "quality_pool", `current-research-${market}`);
+    await exportCurrent(staging, subset, "all_standard", `all-current-research-${market}`);
   }
   const progress = companies.filter((company) => company.inQualityPool).map((company) => ({
     symbol: company.symbol, name: company.name, qualityTier: company.qualityTier,
@@ -453,9 +696,27 @@ export async function buildResearchData(root = repositoryRoot) {
     informationCutoff: company.informationCutoff, reportPeriod: company.reportPeriod,
     basisReportPath: company.basisReportPath, pendingReportPeriod: company.pendingReportPeriod,
   }));
-  await writeFile(join(output, "research-progress.json"), JSON.stringify({ scope: catalog.scope,
+  await writeFile(join(staging, "research-progress.json"), JSON.stringify({ scope: catalog.scope,
     standard: catalog.standard, stats: catalog.stats.current, companies: progress }), "utf8");
-  process.stdout.write(`Research catalog: ${sourceStateCount} state rows; ${members.size} pool companies; ${catalog.stats.current.completed} current-standard results\n`);
+
+  // Safely swap staging into output while keeping a rollback backup until rename succeeds.
+  await rm(backup, { recursive: true, force: true });
+  let hadOutput = false;
+  try {
+    await rename(output, backup);
+    hadOutput = true;
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+  try {
+    await rename(staging, output);
+  } catch (error) {
+    if (hadOutput) await rename(backup, output).catch(() => {});
+    throw error;
+  }
+  if (hadOutput) await rm(backup, { recursive: true, force: true });
+
+  process.stdout.write(`Research data (${dataVersion}): ${sourceStateCount} state rows; ${members.size} pool companies; ${catalog.stats.current.completed} current-standard results; ${reportCompanies.length} company shards\n`);
   return catalog;
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await buildResearchData();

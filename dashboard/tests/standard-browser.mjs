@@ -7,11 +7,14 @@ import { chromium } from "playwright";
 import { currentResults } from "../app/lib/display-policy.mjs";
 import { fragmentId, researchHeadings } from "../app/lib/research-headings.mjs";
 
-const catalog = JSON.parse(await readFile(new URL("../public/data/research-catalog.json", import.meta.url), "utf8"));
+const catalog = JSON.parse(await readFile(new URL("../public/data/dashboard-active.json", import.meta.url), "utf8"));
+const reportsIndex = JSON.parse(await readFile(new URL("../public/data/reports-index.json", import.meta.url), "utf8"));
 const qualified = currentResults(catalog.companies);
 const publicationDirectory = JSON.parse(await readFile(new URL("../public/data/documents.json", import.meta.url), "utf8"));
 const publications = publicationDirectory.documents;
-const history = catalog.companies.find((company) => !company.display.eligible && company.reports.length);
+const activeSymbols = new Set(catalog.companies.filter((c) => c.display.eligible).map((c) => c.symbol));
+const historyItem = reportsIndex.companies.find((item) => !activeSymbols.has(item.symbol));
+const history = historyItem ? JSON.parse(await readFile(new URL(`../public/data/companies/${historyItem.ticker}.json`, import.meta.url), "utf8")).company : null;
 const output = new URL("../outputs/standard-checks/", import.meta.url);
 await mkdir(output, { recursive: true });
 const baseURL = process.env.TRADING_OS_TEST_URL ?? "http://127.0.0.1:4173";
@@ -426,8 +429,8 @@ try {
   passed.push("360–1440px视图切换导航稳定、首屏可见公司；手机筛选、研报入口、弹层与键盘操作通过");
   const reportPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const snapshots=["2026-09-30","2026-10-28"].map((date,index)=>({id:`test-${date}`,kind:"industry",type:"report",topic:"test",title:`测试判断 ${index}`,summary:"测试数据",publishedOn:date,revision:1,version:date,informationCutoff:date,markets:["CN"],regions:["中国"],status:index?"withdrawn":"published",withdrawalReason:index?"测试更正":null,sourcePath:`research/industries/test/reports/${date}.md`,path:`/data/documents/test-${date}.md`}));
-  await reportPage.route("**/data/documents.json",r=>r.fulfill({json:{schemaVersion:1,documents:snapshots}}));
-  await reportPage.route("**/data/documents/test-*.md",r=>r.fulfill({contentType:"text/plain",body:`# ${r.request().url().includes("09-30")?"前期判断":"后期判断"}\n\n测试正文。`}));
+  await reportPage.route("**/data/documents.json*",r=>r.fulfill({json:{schemaVersion:1,documents:snapshots}}));
+  await reportPage.route("**/data/documents/test-*.md*",r=>r.fulfill({contentType:"text/plain",body:`# ${r.request().url().includes("09-30")?"前期判断":"后期判断"}\n\n测试正文。`}));
   await reportPage.goto(`${baseURL}/industries`);
   await reportPage.getByText("本报告已撤回：测试更正").waitFor();
   await reportPage.getByLabel("报告版本").selectOption("2026-09-30");
@@ -452,10 +455,11 @@ try {
     { ...snapshots[0], id: "catalog-restaurants-old", topic: "restaurants", title: "海外餐饮旧文", sourcePath: "research/industries/restaurants/reports/2026-09-30.md", path: "/data/documents/catalog-restaurants-old.md" },
   ];
   const taxonomyRequests = [];
-  await taxonomyPage.route("**/data/documents.json", (route) => route.fulfill({ json: { schemaVersion: 1, documents: taxonomyDocuments, industryCatalog: taxonomy } }));
-  await taxonomyPage.route("**/data/documents/catalog-*.md", (route) => {
+  await taxonomyPage.route("**/data/documents.json*", (route) => route.fulfill({ json: { schemaVersion: 1, documents: taxonomyDocuments, industryCatalog: taxonomy } }));
+  await taxonomyPage.route("**/data/documents/catalog-*.md*", (route) => {
     taxonomyRequests.push(route.request().url());
-    const document = taxonomyDocuments.find((item) => route.request().url().endsWith(item.path));
+    const pathname = new URL(route.request().url()).pathname;
+    const document = taxonomyDocuments.find((item) => pathname.endsWith(item.path));
     return route.fulfill({ contentType: "text/plain", body: `# ${document.title}\n\n## 需求\n\n独立研究正文。\n\n[中国零售](../${document.topic === "retail" ? "reports" : "../retail/reports"}/2026-11-16.md#需求)\n` });
   });
   await taxonomyPage.goto(`${baseURL}/industries`);
@@ -464,7 +468,7 @@ try {
   await taxonomyPage.getByRole("navigation", { name: "研究主题", exact: true }).getByRole("button", { name: "餐饮", exact: true }).click();
   await taxonomyPage.getByText("暂无已发布研究。", { exact: true }).waitFor();
   assert.equal(await taxonomyPage.locator(".markdown-document").count(), 0);
-  assert.ok(!taxonomyRequests.some((url) => url.endsWith("catalog-restaurants-old.md")), "中国空主题不能借用海外旧文");
+  assert.ok(!taxonomyRequests.some((url) => new URL(url).pathname.endsWith("catalog-restaurants-old.md")), "中国空主题不能借用海外旧文");
   await taxonomyPage.getByRole("navigation", { name: "行业大类", exact: true }).getByRole("button", { name: "金融", exact: true }).click();
   await taxonomyPage.getByText("中国存款、借贷与资本。", { exact: true }).waitFor();
   assert.equal(await taxonomyPage.getByRole("navigation", { name: "研究主题", exact: true }).locator("button").count(), 1);
@@ -509,18 +513,18 @@ try {
       ...snapshots[0], id: "test-credit", kind: "macro", topic: "test-credit", title: "信用与地产链",
       sourcePath: "research/macro/test-credit/reports/2026-09-30.md", path: "/data/documents/test-credit.md",
     };
-    await linkedPage.route("**/data/documents.json", (route) => route.fulfill({ json: {
+    await linkedPage.route("**/data/documents.json*", (route) => route.fulfill({ json: {
       schemaVersion: 1, documents: [industryFixture, snapshots[1], macroFixture],
       companyReportPaths: [companyReport.sourcePath],
     } }));
     const padding = "这一段只用于检验章节在正文加载后的位置。\n\n".repeat(30);
     // Leave room below the target so native scrolling is not clamped at the
     // document bottom before the heading can reach the requested top margin.
-    await linkedPage.route("**/data/documents/test-2026-09-30.md", (route) => route.fulfill({ contentType: "text/plain", body:
+    await linkedPage.route("**/data/documents/test-2026-09-30.md*", (route) => route.fulfill({ contentType: "text/plain", body:
       `# 前期地产判断\n\n${padding}## 需求与回款\n\n[信用传导](../../../macro/test-credit/reports/2026-09-30.md#信用传导)\n\n[内部说明](../../../industries/sectors/private.md)\n\n${padding}` }));
-    await linkedPage.route("**/data/documents/test-credit.md", (route) => route.fulfill({ contentType: "text/plain", body:
+    await linkedPage.route("**/data/documents/test-credit.md*", (route) => route.fulfill({ contentType: "text/plain", body:
       `# 信用与地产链\n\n${padding}## 信用传导\n\n[公司现金流](../../../${companyReport.sourcePath.slice("research/".length)}#${companyChapter.id})\n\n${padding}` }));
-    await linkedPage.route(`**${companyReport.path}`, (route) => route.fulfill({ contentType: "text/plain", body:
+    await linkedPage.route(`**${companyReport.path}*`, (route) => route.fulfill({ contentType: "text/plain", body:
       `${companyBody}\n\n[回到行业需求](../../../../industries/test/reports/2026-09-30.md#需求与回款)\n` }));
     async function expectChapter(id) {
       await linkedPage.waitForFunction((chapter) => {

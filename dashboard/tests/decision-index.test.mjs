@@ -79,7 +79,7 @@ function makeQualifiedCompany(overrides = {}) {
 test("decision-index.json follows schema v1, covers active A+H only, and stays decoupled from live prices", async () => {
   const [index, catalog] = await Promise.all([
     readFile(new URL("../public/data/decision-index.json", import.meta.url), "utf8").then(JSON.parse),
-    readFile(new URL("../public/data/research-catalog.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../public/data/dashboard-active.json", import.meta.url), "utf8").then(JSON.parse),
   ]);
   assert.equal(index.schemaVersion, 1);
   assert.deepEqual(index.tradingProfile.activeMarkets, ["CN", "HK"]);

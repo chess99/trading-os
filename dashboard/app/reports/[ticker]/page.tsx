@@ -16,7 +16,7 @@ export default async function ReportDetailPage({
   return (
     <>
       <AppHeader active="reports" />
-      <ReportWorkspace initialTicker={ticker} />
+      <ReportWorkspace key={ticker} initialTicker={ticker} />
     </>
   );
 }

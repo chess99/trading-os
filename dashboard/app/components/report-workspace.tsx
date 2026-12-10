@@ -1,20 +1,47 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { loadCatalog, loadQuotes, formatDate, formatIrr, formatPrice, returnIrr, STATUS_META,
-  EQUITY_MARKET_LABELS, currencyLabel, type Catalog, type Company, type Quote, type ReportVersion } from "../lib/research";
-import { CYCLE_STAGE_LABELS, LIQUIDITY_TIER_LABELS, MACRO_ALIGN_LABELS, QUALITY_LABELS, TRACK_LABELS,
-  hasCompleteScenarios, scenarioAsymmetry, scenarioRulerPositions, southboundAfterTaxIrr } from "../lib/decision-metrics.mjs";
+import { useSearchParams } from "next/navigation";
+import {
+  loadCompanyDetail,
+  loadMarketUniverse,
+  loadQuotes,
+  loadReportsIndex,
+  formatDate,
+  formatIrr,
+  formatPrice,
+  returnIrr,
+  versionedDataUrl,
+  STATUS_META,
+  EQUITY_MARKET_LABELS,
+  currencyLabel,
+  type Company,
+  type Quote,
+  type ReportIndexItem,
+  type ReportsIndex,
+  type ReportVersion,
+} from "../lib/research";
+import {
+  CYCLE_STAGE_LABELS,
+  LIQUIDITY_TIER_LABELS,
+  MACRO_ALIGN_LABELS,
+  QUALITY_LABELS,
+  TRACK_LABELS,
+  hasCompleteScenarios,
+  scenarioAsymmetry,
+  scenarioRulerPositions,
+  southboundAfterTaxIrr,
+} from "../lib/decision-metrics.mjs";
 import { checkedEvents, checkedTurnover, loadExecutionSnapshot } from "../lib/execution-snapshot.mjs";
 import { matchingQuoteCurrency } from "../lib/market-quotes.mjs";
 import { readingContext } from "../lib/display-policy.mjs";
 import { loadPublicationDirectory, type PublicationDirectory } from "../lib/publications";
-import { researchHeadings, researchLinkDefinitions } from "../lib/research-headings.mjs";
+import { fragmentId, researchHeadings, researchLinkDefinitions } from "../lib/research-headings.mjs";
 import { ResearchMarkdown } from "./research-markdown";
 import "../standards.css";
 
 type Scope = "quality_pool" | "independent" | "all_standard";
-function matchesScope(company: Company, scope: Scope) {
-  if (!company.reports.length) return false;
+function matchesScope(company: Pick<ReportIndexItem, "reportCount" | "inQualityPool" | "basisReportPath" | "standardId">, scope: Scope) {
+  if (!company.reportCount) return false;
   if (scope === "independent") return !company.inQualityPool && !!company.basisReportPath && !!company.standardId;
   return scope === "all_standard" || company.inQualityPool;
 }
@@ -28,16 +55,55 @@ function splitAuditSections(markdown: string, headings: ReturnType<typeof resear
     const end = starts[index + 1] ?? lines.length;
     const entries = headings.filter(h => h.line > start && h.line <= end);
     const title = entries.find(h => h.line === start + 1 && h.depth === 2)?.label ?? "";
-    return { title, body: lines.slice(start, end).join("\n") + (definitions ? "\n\n" + definitions : ""), isAudit: AUDIT_SECTION_RE.test(title),
-      headings: entries.map(h => ({ ...h, line: h.line - start })) };
+    return {
+      title,
+      body: lines.slice(start, end).join("\n") + (definitions ? "\n\n" + definitions : ""),
+      isAudit: AUDIT_SECTION_RE.test(title),
+      headings: entries.map(h => ({ ...h, line: h.line - start })),
+    };
   });
 }
 
+function LazyAuditSection({
+  title,
+  body,
+  sourcePath,
+  headings,
+  links,
+  forceOpen,
+}: {
+  title: string;
+  body: string;
+  sourcePath: string;
+  headings: ReturnType<typeof researchHeadings>;
+  links: PublicationDirectory;
+  forceOpen: boolean;
+}) {
+  const [opened, setOpened] = useState(false);
+  const isOpen = opened || forceOpen;
+  return (
+    <details
+      className="ic-audit-details"
+      open={forceOpen || undefined}
+      onToggle={(event) => {
+        if (event.currentTarget.open && !opened) setOpened(true);
+      }}
+    >
+      <summary>展开审计底稿：{title}</summary>
+      {isOpen && <ResearchMarkdown markdown={body} sourcePath={sourcePath} headings={headings} links={links} />}
+    </details>
+  );
+}
+
 export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
-  const [catalog, setCatalog] = useState<Catalog | null>(null);
+  const searchParams = useSearchParams();
+  const searchKey = searchParams?.toString() ?? "";
+  const [reportsIndex, setReportsIndex] = useState<ReportsIndex | null>(null);
+  const [selectedDetail, setSelectedDetail] = useState<{ ticker: string; company: Company | null } | null>(null);
   const [publications, setPublications] = useState<PublicationDirectory>({ documents: [], companyReportPaths: [] });
   const [plannedAmount, setPlannedAmount] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [indexError, setIndexError] = useState<string | null>(null);
+  const [detailError, setDetailError] = useState<{ ticker: string; message: string } | null>(null);
   const [scope, setScope] = useState<Scope>(initialTicker ? "all_standard" : "quality_pool");
   const [selectedTicker, setSelectedTicker] = useState(initialTicker ?? "");
   const [version, setVersion] = useState<string | null>(null);
@@ -48,52 +114,104 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
   const [content, setContent] = useState<{ path: string; body: string } | null>(null);
   const [bodyError, setBodyError] = useState<{ path: string; message: string } | null>(null);
   const [quoteSnapshot, setQuoteSnapshot] = useState<{ ticker: string; quote: Quote } | null>(null);
+  const [expandedAudit, setExpandedAudit] = useState<{ path: string; indices: number[] }>({ path: "", indices: [] });
+  const [pendingAnchor, setPendingAnchor] = useState<string | null>(null);
+
   useEffect(() => {
     const controller = new AbortController();
     loadPublicationDirectory(controller.signal).then(setPublications).catch(() => { /* Unverified cross-report links stay disabled. */ });
     return () => controller.abort();
   }, []);
+
+  // Load lightweight 906-company report search index in parallel with detail shard.
   useEffect(() => {
     const controller = new AbortController();
-    loadCatalog(controller.signal).then((data) => {
-      const params = new URLSearchParams(window.location.search);
+    loadReportsIndex(controller.signal).then((data) => {
+      const params = new URLSearchParams(searchKey || window.location.search);
       const requestedVersion = params.get("version");
       const requestedScope = params.get("scope");
-      setCatalog(data); setVersion(requestedVersion);
-      if (!initialTicker && (requestedScope === "quality_pool" || requestedScope === "independent" || requestedScope === "all_standard")) {
-        setScope(requestedScope);
-      }
+      setReportsIndex(data);
+      setIndexError(null);
+      setVersion(requestedVersion);
       if (!initialTicker) {
-        const scope = requestedScope === "independent" || requestedScope === "all_standard" ? requestedScope : "quality_pool";
-        const rows = data.companies.filter((company) => matchesScope(company, scope));
-        setSelectedTicker(rows.sort((a, b) => a.ticker.localeCompare(b.ticker))[0]?.ticker ?? "");
+        const nextScope: Scope = requestedScope === "independent" || requestedScope === "all_standard" ? requestedScope : "quality_pool";
+        setScope(nextScope);
+        const matching = data.companies.filter((company) => matchesScope(company, nextScope));
+        setSelectedTicker((prev) => {
+          if (prev && matching.some((company) => company.ticker === prev)) return prev;
+          return matching.sort((a, b) => a.ticker.localeCompare(b.ticker))[0]?.ticker || "";
+        });
       }
-    }).catch((e: Error) => { if (e.name !== "AbortError") setError(e.message); });
+    }).catch((e: Error) => { if (e.name !== "AbortError") setIndexError(e.message); });
     return () => controller.abort();
-  }, [initialTicker]);
-  const selected = useMemo(() => catalog?.companies.find((company) => company.ticker === selectedTicker && (market === "all" || company.market === market)) ?? null, [catalog, selectedTicker, market]);
+  }, [initialTicker, searchKey]);
+
+  // Fetch single-company detail shard directly (~1.6 KB raw) without waiting for sidebar index.
+  useEffect(() => {
+    if (!selectedTicker) return;
+    const controller = new AbortController();
+    loadCompanyDetail(selectedTicker, controller.signal).then(async (payload) => {
+      if (controller.signal.aborted) return;
+      const requestedVersion = new URLSearchParams(searchKey || window.location.search).get("version");
+      setVersion((prev) => prev ?? requestedVersion);
+      setDetailError(null);
+      if (payload) {
+        setSelectedDetail({ ticker: selectedTicker, company: payload.company });
+        return;
+      }
+      // 404 fallback: check compact market-universe to distinguish known security with no reports.
+      try {
+        const universe = await loadMarketUniverse(controller.signal);
+        if (controller.signal.aborted) return;
+        const known = universe.find((item) => item.ticker === selectedTicker) ?? null;
+        setSelectedDetail({ ticker: selectedTicker, company: known });
+      } catch (e) {
+        if (controller.signal.aborted) return;
+        if (!(e instanceof Error && e.name === "AbortError")) setSelectedDetail({ ticker: selectedTicker, company: null });
+      }
+    }).catch((e: Error) => {
+      if (e.name !== "AbortError") setDetailError({ ticker: selectedTicker, message: e.message });
+    });
+    return () => controller.abort();
+  }, [selectedTicker, searchKey]);
+
+  const activeDetailError = detailError?.ticker === selectedTicker ? detailError.message : null;
+  const detailLoading = Boolean(selectedTicker) && selectedDetail?.ticker !== selectedTicker && !activeDetailError;
+
+  const selected = useMemo(() => {
+    if (!selectedDetail || selectedDetail.ticker !== selectedTicker || !selectedDetail.company) return null;
+    if (market !== "all" && selectedDetail.company.market !== market) return null;
+    return selectedDetail.company;
+  }, [selectedDetail, selectedTicker, market]);
+
   const context = readingContext(selected, version) as { report: ReportVersion | null; live: boolean; historical: boolean };
   const readingMode = mode ?? (context.live ? "concise" : "full");
   const path = context.report?.path ?? "";
+
   useEffect(() => {
     if (!path) return;
     const controller = new AbortController();
-    fetch(path, { signal: controller.signal }).then((response) => {
+    fetch(versionedDataUrl(path), { signal: controller.signal }).then((response) => {
       if (!response.ok) throw new Error("所选研报暂时不可用；没有回退到其他周期。");
       return response.text();
     }).then((body) => { setContent({ path, body }); setBodyError(null); })
       .catch((e: Error) => { if (e.name !== "AbortError") setBodyError({ path, message: e.message }); });
     return () => controller.abort();
   }, [path]);
+
   useEffect(() => {
     if (!selected || !context.live) return;
     const controller = new AbortController();
     const ticker = selected.ticker;
     loadExecutionSnapshot(controller.signal).then(data => { if (!controller.signal.aborted) setExecution(data); }).catch(() => {});
-    loadQuotes([ticker], controller.signal).then((quotes) => setQuoteSnapshot(quotes[0] ? { ticker, quote: quotes[0] } : null))
-      .catch((e: Error) => { if (e.name !== "AbortError") setQuoteSnapshot(null); });
+    loadQuotes([ticker], controller.signal).then((quotes) => {
+      if (!controller.signal.aborted) setQuoteSnapshot(quotes[0] ? { ticker, quote: quotes[0] } : null);
+    }).catch((e: Error) => {
+      if (e.name !== "AbortError" && !controller.signal.aborted) setQuoteSnapshot(null);
+    });
     return () => controller.abort();
   }, [selected, context.live]);
+
   const markdown = content?.path === path ? content.body : "";
   const quote = context.live && quoteSnapshot?.ticker === selectedTicker ? quoteSnapshot.quote : undefined;
   const asym = context.live && selected ? scenarioAsymmetry(selected, quote) : null;
@@ -104,27 +222,93 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
   const events = selected && context.live ? checkedEvents(execution, selected) : [];
   const headings = useMemo(() => researchHeadings(markdown), [markdown]);
   const conciseSections = useMemo(() => (readingMode === "concise" && markdown ? splitAuditSections(markdown, headings) : []), [readingMode, markdown, headings]);
-  const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
-  const rows = (catalog?.companies ?? []).filter((company) => matchesScope(company, scope) && (market === "all" || company.market === market))
-    .filter((company) => [company.name, company.ticker, company.industry].join(" ").toLowerCase().includes(query.trim().toLowerCase()))
-    .sort((a, b) => a.ticker.localeCompare(b.ticker));
-  const independentCount = useMemo(() => (catalog?.companies ?? []).filter((company) => matchesScope(company, "independent")).length, [catalog]);
-  function choose(company: Company) {
-    setPlannedAmount(""); setSelectedTicker(company.ticker); setVersion(null); setQuoteSnapshot(null);
+  const toc = useMemo(() => headings.filter((heading) => heading.depth === 2 || heading.depth === 3), [headings]);
+  const rows = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return (reportsIndex?.companies ?? [])
+      .filter((company) => matchesScope(company, scope) && (market === "all" || company.market === market))
+      .filter((company) => !q || [company.name, company.ticker, company.industry].join(" ").toLowerCase().includes(q))
+      .sort((a, b) => a.ticker.localeCompare(b.ticker));
+  }, [reportsIndex, scope, market, query]);
+  const independentCount = useMemo(() => (reportsIndex?.companies ?? []).filter((company) => matchesScope(company, "independent")).length, [reportsIndex]);
+
+  // Expand collapsed lazy audit sections when deep-linking or clicking a TOC anchor.
+  useEffect(() => {
+    if (readingMode !== "concise" || !conciseSections.length) return;
+    const revealHash = () => {
+      const id = fragmentId(window.location.hash);
+      if (!id) return;
+      const matchIdx = conciseSections.findIndex((section) => section.isAudit && section.headings.some((heading) => heading.id === id || heading.aliases.includes(id)));
+      if (matchIdx === -1) return;
+      setExpandedAudit((prev) => {
+        const base = prev.path === path ? prev.indices : [];
+        return base.includes(matchIdx) ? prev : { path, indices: [...base, matchIdx] };
+      });
+      setPendingAnchor(id);
+    };
+    const frame = window.requestAnimationFrame(revealHash);
+    window.addEventListener("hashchange", revealHash);
+    return () => { window.cancelAnimationFrame(frame); window.removeEventListener("hashchange", revealHash); };
+  }, [readingMode, conciseSections, path]);
+
+  useEffect(() => {
+    if (!pendingAnchor) return;
+    const frame = window.requestAnimationFrame(() => {
+      const target = document.getElementById(pendingAnchor);
+      if (target) {
+        const section = target.closest("details");
+        if (section) section.open = true;
+        target.scrollIntoView({ block: "start" });
+        setPendingAnchor(null);
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [pendingAnchor, expandedAudit]);
+
+  function choose(company: ReportIndexItem) {
+    setPlannedAmount("");
+    setDetailError(null);
+    setSelectedTicker(company.ticker);
+    setVersion(null);
+    setQuoteSnapshot(null);
     window.history.replaceState({}, "", `/reports/${company.ticker}`);
   }
-  if (error) return <main className="standards-workspace"><h1>研报库</h1><p role="alert">{error}</p></main>;
+
+  function navigateToc(id: string) {
+    if (readingMode === "concise" && conciseSections.length) {
+      const matchIdx = conciseSections.findIndex((section) => section.isAudit && section.headings.some((heading) => heading.id === id || heading.aliases.includes(id)));
+      if (matchIdx !== -1) {
+        setExpandedAudit((prev) => {
+          const base = prev.path === path ? prev.indices : [];
+          return base.includes(matchIdx) ? prev : { path, indices: [...base, matchIdx] };
+        });
+        setPendingAnchor(id);
+      }
+    }
+  }
+
+  const expandedIndices = expandedAudit.path === path ? expandedAudit.indices : [];
   return <main className="standards-workspace standards-reader">
     <aside className="standards-library"><h1>研报库</h1><p>每个财报周期保留一份完整研究，同周期重写直接更新原文件。</p>
-      <label>市场<select aria-label="研报市场" disabled={!catalog} value={market} onChange={(e) => { setMarket(e.target.value); setSelectedTicker(""); setVersion(null); setQuoteSnapshot(null); }}>{Object.entries(EQUITY_MARKET_LABELS).map(([id,label]) => <option key={id} value={id}>{label}</option>)}</select></label>
-      <label>公司范围<select aria-label="研报公司范围" disabled={!catalog} value={scope} onChange={(event) => { const next = event.target.value as Scope; setScope(next); if (selected && !matchesScope(selected, next)) { setSelectedTicker(""); setVersion(null); setQuoteSnapshot(null); window.history.replaceState({}, "", `/reports?scope=${next}`); } }}><option value="quality_pool">重点跟踪池 · {catalog?.scope.count ?? "—"}家</option><option value="independent">独立研究与非池 · {independentCount}家</option><option value="all_standard">全部归档</option></select></label>
+      {indexError && <p role="alert">{indexError}</p>}
+      <label>市场<select aria-label="研报市场" disabled={!reportsIndex} value={market} onChange={(e) => { setMarket(e.target.value); setSelectedTicker(""); setVersion(null); setQuoteSnapshot(null); }}>{Object.entries(EQUITY_MARKET_LABELS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
+      <label>公司范围<select aria-label="研报公司范围" disabled={!reportsIndex} value={scope} onChange={(event) => {
+        const next = event.target.value as Scope;
+        setScope(next);
+        const indexRow = reportsIndex?.companies.find((item) => item.ticker === selectedTicker);
+        const checkTarget = indexRow ?? (selected ? { reportCount: selected.reports.length, inQualityPool: selected.inQualityPool, basisReportPath: selected.basisReportPath, standardId: selected.standardId } : null);
+        if (checkTarget && !matchesScope(checkTarget, next)) {
+          setSelectedTicker(""); setVersion(null); setQuoteSnapshot(null); setDetailError(null);
+          window.history.replaceState({}, "", `/reports?scope=${next}`);
+        }
+      }}><option value="quality_pool">重点跟踪池 · {reportsIndex?.scope.count ?? "—"}家</option><option value="independent">独立研究与非池 · {independentCount}家</option><option value="all_standard">全部归档</option></select></label>
       <input aria-label="搜索研报" placeholder="公司、代码、行业" value={query} onChange={(event) => setQuery(event.target.value)} />
       <p>{rows.length} 家有研究报告</p>
-      {catalog && !rows.length && <p>该范围尚无已完成研报。</p>}
-      <div className="standards-library-list">{rows.map((company) => <button key={company.symbol} aria-pressed={selectedTicker === company.ticker} onClick={() => choose(company)}><strong>{company.name}</strong><small>{company.ticker} · {company.industry}{!company.inQualityPool ? " · 独立研究" : ""}</small><span>最新 {company.latestReportPeriod}{company.reportUpdatedAt ? ` · 更新 ${formatDate(company.reportUpdatedAt)}` : ""} · 共 {company.reports.length} 个周期</span></button>)}</div>
+      {reportsIndex && !rows.length && <p>该范围尚无已完成研报。</p>}
+      <div className="standards-library-list">{rows.map((company) => <button key={company.symbol} aria-pressed={selectedTicker === company.ticker} onClick={() => choose(company)}><strong>{company.name}</strong><small>{company.ticker} · {company.industry}{!company.inQualityPool ? " · 独立研究" : ""}</small><span>最新 {company.latestReportPeriod}{company.reportUpdatedAt ? ` · 更新 ${formatDate(company.reportUpdatedAt)}` : ""} · 共 {company.reportCount} 个周期</span></button>)}</div>
     </aside>
     <section className="standards-reading" aria-label="所选报告">
-      {selected ? <><header><span className="section-eyebrow">{context.live ? "1-PAGE IC MEMO · CURRENT STANDARD" : "RESEARCH ARCHIVE"}</span><h2>{selected.name}</h2>
+      {activeDetailError ? <p role="alert">{activeDetailError}</p> : selected ? <><header><span className="section-eyebrow">{context.live ? "1-PAGE IC MEMO · CURRENT STANDARD" : "RESEARCH ARCHIVE"}</span><h2>{selected.name}</h2>
         {context.report ? <><p className="standards-meta">研究周期 {context.report.period}{context.report.periodEnd ? ` · 财务期末 ${context.report.periodEnd}` : ""} · 资料截止 {formatDate(context.report.informationCutoff)} · {context.report.standardLabel}</p>
           {context.report.sourcePath === selected.basisReportPath && <p className="standards-meta">报告更新 {formatDate(selected.reportUpdatedAt, true)} · 完成入库 {formatDate(context.report.acceptedAt, true)}</p>}</> : <p>{selected.reports.length ? "该研究周期不存在" : "尚无已完成研报"}</p>}
         {context.live && <div className="standards-reader-price ic-memo-card" data-testid="live-research-panel">
@@ -250,18 +434,23 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
               <article className="markdown-document" data-testid="concise-report-body">
                 {conciseSections.map((section, idx) =>
                   section.isAudit ? (
-                    <details key={`${section.title}-${idx}`} className="ic-audit-details">
-                      <summary>展开审计底稿：{section.title}</summary>
-                      <ResearchMarkdown markdown={section.body} sourcePath={context.report!.sourcePath} headings={section.headings} links={publications} />
-                    </details>
+                    <LazyAuditSection
+                      key={`${context.report!.sourcePath}-${section.title}-${idx}`}
+                      title={section.title}
+                      body={section.body}
+                      sourcePath={context.report!.sourcePath}
+                      headings={section.headings}
+                      links={publications}
+                      forceOpen={expandedIndices.includes(idx)}
+                    />
                   ) : (
                     <ResearchMarkdown key={`${section.title}-${idx}`} markdown={section.body} sourcePath={context.report!.sourcePath} headings={section.headings} links={publications} />
                   ),
                 )}
               </article>
             ) : <article className="markdown-document"><ResearchMarkdown markdown={markdown} sourcePath={context.report.sourcePath} headings={headings} links={publications} /></article>}
-      </> : <div className="standards-empty"><h2>{catalog ? "从左侧选择报告" : "正在读取研报库…"}</h2></div>}
+      </> : <div className="standards-empty"><h2>{detailLoading || (!reportsIndex && !selectedTicker && !indexError) ? "正在读取研报库…" : "从左侧选择报告"}</h2></div>}
     </section>
-    <aside className="standards-toc"><h3>本期目录</h3><nav aria-label="本期目录">{toc.map((item, index) => <a key={`${item.id}-${index}`} href={`#${item.id}`} style={{ paddingLeft: item.depth === 3 ? 12 : 0 }}>{item.label}</a>)}</nav></aside>
+    <aside className="standards-toc"><h3>本期目录</h3><nav aria-label="本期目录">{toc.map((item, index) => <a key={`${item.id}-${index}`} href={`#${item.id}`} onClick={() => navigateToc(item.id)} style={{ paddingLeft: item.depth === 3 ? 12 : 0 }}>{item.label}</a>)}</nav></aside>
   </main>;
 }

@@ -5,19 +5,17 @@ import {
   currencyLabel,
   formatIrr,
   formatPrice,
-  loadCatalog,
   loadQuotes,
-  type Catalog,
-  type GlobalLeader,
+  loadSectorPlaybookData,
   type IndustryState,
   type Quote,
+  type SectorPlaybookPayload,
 } from "../lib/research";
 import { IndustryIndicators } from "./industry-indicators";
 import { checkedTurnover, loadExecutionSnapshot, recentQuote } from "../lib/execution-snapshot.mjs";
 import {
   CYCLE_STAGE_LABELS,
   effectiveAnnualIrr,
-  isActionableCompany,
   MACRO_ALIGN_LABELS,
   PREDICTABILITY_LABELS,
   PROFIT_TREND_LABELS,
@@ -35,61 +33,34 @@ interface SectorPlaybookProps {
 }
 
 export function SectorPlaybook({ topic, label, scopeText, industryState, indicatorPath }: SectorPlaybookProps) {
-  const [catalog, setCatalog] = useState<Catalog | null>(null);
+  const [payload, setPayload] = useState<SectorPlaybookPayload | null>(null);
   const [allTopic, setAllTopic] = useState("");
-  const [leaders, setLeaders] = useState<GlobalLeader[]>([]);
   const [execution, setExecution] = useState<Awaited<ReturnType<typeof loadExecutionSnapshot>>>(null);
   const [quotes, setQuotes] = useState<Map<string, Quote>>(new Map());
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
-    Promise.all([
-      loadCatalog(controller.signal),
-      fetch("/data/global-benchmarks.json", { signal: controller.signal })
-        .then((res) => (res.ok ? res.json() : { leaders: [] }))
-        .catch(() => ({ leaders: [] })),
-    ])
-      .then(([cat, bench]) => {
-        setCatalog(cat);
-        setLeaders(Array.isArray(bench?.leaders) ? bench.leaders : []);
+    loadSectorPlaybookData(topic, controller.signal)
+      .then((data) => {
+        setPayload(data);
+        setError(null);
       })
       .catch((reason: Error) => {
         if (reason.name !== "AbortError") setError(reason.message);
       });
     return () => controller.abort();
-  }, []);
+  }, [topic]);
 
-  const sectorCompanies = useMemo(() => {
-    if (!catalog) return [];
-    return catalog.companies
-      .filter((company) => isActionableCompany(company) && company.industryTopic === topic)
-      .sort((a, b) => {
-        const aQ = a.decisionProfile?.business_quality ?? "Z";
-        const bQ = b.decisionProfile?.business_quality ?? "Z";
-        return aQ.localeCompare(bQ) || a.ticker.localeCompare(b.ticker);
-      });
-  }, [catalog, topic]);
-
-  const independentCompanies = useMemo(() => {
-    if (!catalog) return [];
-    return catalog.companies
-      .filter((company) => !isActionableCompany(company) && company.display.eligible && company.industryTopic === topic)
-      .sort((a, b) => a.ticker.localeCompare(b.ticker));
-  }, [catalog, topic]);
-
-  const topicEtfs = useMemo(
-    () => catalog?.environment?.domesticEtfs?.sectorEtfs?.[topic] ?? [],
-    [catalog, topic],
-  );
-
-  const topicLeaders = useMemo(
-    () => leaders.filter((item) => item.industryTopic === topic),
-    [leaders, topic],
-  );
+  const activePayload = payload?.topic === topic ? payload : null;
+  const sectorCompanies = useMemo(() => activePayload?.companies ?? [], [activePayload]);
+  const independentCompanies = useMemo(() => activePayload?.independentCompanies ?? [], [activePayload]);
+  const topicEtfs = useMemo(() => activePayload?.sectorEtfs ?? [], [activePayload]);
+  const topicLeaders = useMemo(() => activePayload?.leaders ?? [], [activePayload]);
+  const effectiveIndustryState = industryState ?? activePayload?.industryState ?? null;
 
   useEffect(() => {
-    if (!catalog) return;
+    if (!activePayload) return;
     const tickers = [
       ...new Set([
         ...sectorCompanies.map((company) => company.ticker),
@@ -105,7 +76,7 @@ export function SectorPlaybook({ topic, label, scopeText, industryState, indicat
         if (reason.name !== "AbortError") setQuotes(new Map());
       });
     return () => controller.abort();
-  }, [catalog, sectorCompanies, topicEtfs]);
+  }, [activePayload, sectorCompanies, topicEtfs]);
 
   const horseRaceSummary = useMemo(() => {
     if (!sectorCompanies.length) return null;
@@ -134,7 +105,7 @@ export function SectorPlaybook({ topic, label, scopeText, industryState, indicat
   }, [sectorCompanies, quotes]);
 
   if (error) return <p role="alert">{error}</p>;
-  if (!catalog) return <p aria-busy="true">正在装载同赛道赛马对比卡…</p>;
+  if (!activePayload) return <p aria-busy="true">正在装载同赛道赛马对比卡…</p>;
 
   return (
     <section className="sector-playbook" aria-label="赛道赛马对比卡" data-testid="sector-playbook">
@@ -144,17 +115,17 @@ export function SectorPlaybook({ topic, label, scopeText, industryState, indicat
           <h2>{label} · 赛道赛马对比卡</h2>
           {scopeText && <p>{scopeText}</p>}
         </div>
-        {industryState && (
+        {effectiveIndustryState && (
           <div className="playbook-state-card">
             <div className="war-tag-list">
-              <span className={`decision-pill align-${industryState.macroAlignment}`}>
-                {CYCLE_STAGE_LABELS[industryState.cycleStage]} · {PROFIT_TREND_LABELS[industryState.profitPoolTrend]} · {MACRO_ALIGN_LABELS[industryState.macroAlignment]}
+              <span className={`decision-pill align-${effectiveIndustryState.macroAlignment}`}>
+                {CYCLE_STAGE_LABELS[effectiveIndustryState.cycleStage]} · {PROFIT_TREND_LABELS[effectiveIndustryState.profitPoolTrend]} · {MACRO_ALIGN_LABELS[effectiveIndustryState.macroAlignment]}
               </span>
-              {industryState.inflectionCandidate && <span className="decision-pill align-tailwind">拐点候选雷达</span>}
+              {effectiveIndustryState.inflectionCandidate && <span className="decision-pill align-tailwind">拐点候选雷达</span>}
             </div>
-            <p>{industryState.macroTransmission}</p>
-            <small>关键驱动：{industryState.keyDrivers.join(" / ")}</small>
-            {industryState.playbookNote && <small className="playbook-note">赛马要点：{industryState.playbookNote}</small>}
+            <p>{effectiveIndustryState.macroTransmission}</p>
+            <small>关键驱动：{effectiveIndustryState.keyDrivers.join(" / ")}</small>
+            {effectiveIndustryState.playbookNote && <small className="playbook-note">赛马要点：{effectiveIndustryState.playbookNote}</small>}
           </div>
         )}
       </header>

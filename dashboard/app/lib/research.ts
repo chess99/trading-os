@@ -243,24 +243,259 @@ export const STATUS_META: Record<ResearchStatus, { label: string; shortLabel: st
   unseen: { label: "尚无公司研究", shortLabel: "待研究", description: "尚未完成首次完整公司研究。" },
   unregistered: { label: "待衔接研究状态", shortLabel: "待登记", description: "已在质量池，尚无研究状态记录；此占位不修改状态。" },
 };
-export async function loadCatalog(signal?: AbortSignal): Promise<Catalog> {
-  const response = await fetch("/data/research-catalog.json", { signal, cache: "no-store" });
-  if (!response.ok) throw new Error("研究目录暂时无法读取");
-  const catalog = (await response.json()) as Catalog;
-  if (catalog.schemaVersion !== 2 || !catalog.standard || !catalog.scope || !Array.isArray(catalog.companies)) {
-    throw new Error("目录尚未按现行展示标准构建，已停止混用旧估值。请重新生成并发布研究目录。");
+export const DATA_VERSION = process.env.NEXT_PUBLIC_DATA_VERSION ?? "";
+
+export function versionedDataUrl(path: string): string {
+  if (!DATA_VERSION || !path.startsWith("/data/")) return path;
+  return `${path}${path.includes("?") ? "&" : "?"}v=${encodeURIComponent(DATA_VERSION)}`;
+}
+
+export interface ReportIndexItem {
+  symbol: string;
+  ticker: string;
+  market: "CN" | "HK";
+  name: string;
+  industry: string;
+  inQualityPool: boolean;
+  basisReportPath: string | null;
+  standardId: string | null;
+  latestReportPeriod: string | null;
+  reportUpdatedAt: string | null;
+  reportCount: number;
+}
+
+export interface ReportsIndex {
+  schemaVersion: 2;
+  standard: ResearchStandard;
+  scope: { id: string; label: string; asOf: string; count: number };
+  stats: { reports: number };
+  companies: ReportIndexItem[];
+}
+
+export interface CompanyDetailPayload {
+  schemaVersion: 2;
+  standard: ResearchStandard;
+  company: Company;
+  industryState: IndustryState | null;
+}
+
+export interface SectorPlaybookPayload {
+  schemaVersion: 2;
+  topic: string;
+  industryState: IndustryState | null;
+  sectorEtfs: SectorEtf[];
+  leaders: GlobalLeader[];
+  companies: Company[];
+  independentCompanies: Company[];
+}
+
+function redactCompany(company: Company, industryState?: IndustryState | null): Company {
+  const eligible = isCurrentResult(company, "all_standard");
+  return {
+    ...company,
+    industryState: industryState !== undefined ? industryState : company.industryState ?? null,
+    summary: eligible ? company.summary : "",
+    valueRange: eligible ? company.valueRange ?? null : null,
+    returnModel: eligible ? company.returnModel ?? null : null,
+    returnModelNote: eligible ? company.returnModelNote ?? null : null,
+    decisionProfile: eligible ? company.decisionProfile ?? null : null,
+    scenarios: eligible ? company.scenarios ?? null : null,
+    capitalReturnProfile: eligible ? company.capitalReturnProfile ?? null : null,
+    reviewHighlights: eligible ? company.reviewHighlights ?? [] : [],
+  };
+}
+
+const memoryCache = new Map<string, Promise<unknown>>();
+
+function withAbort<T>(promise: Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (!signal) return promise;
+  if (signal.aborted) return Promise.reject(new DOMException("Aborted", "AbortError"));
+  return new Promise<T>((resolve, reject) => {
+    const onAbort = () => reject(new DOMException("Aborted", "AbortError"));
+    signal.addEventListener("abort", onAbort, { once: true });
+    promise.then(
+      (value) => { signal.removeEventListener("abort", onAbort); resolve(value); },
+      (error) => { signal.removeEventListener("abort", onAbort); reject(error); },
+    );
+  });
+}
+
+function loadCached<T>(key: string, fetcher: () => Promise<T>, signal?: AbortSignal): Promise<T> {
+  let entry = memoryCache.get(key) as Promise<T> | undefined;
+  if (!entry) {
+    entry = fetcher().catch((error) => {
+      memoryCache.delete(key);
+      throw error;
+    });
+    memoryCache.set(key, entry);
   }
-  return { ...catalog, companies: catalog.companies.map((company) => {
-    const eligible = isCurrentResult(company, "all_standard");
-    return { ...company, summary: eligible ? company.summary : "",
-      valueRange: eligible ? company.valueRange ?? null : null,
-      returnModel: eligible ? company.returnModel ?? null : null,
-      returnModelNote: eligible ? company.returnModelNote ?? null : null,
-      decisionProfile: eligible ? company.decisionProfile ?? null : null,
-      scenarios: eligible ? company.scenarios ?? null : null,
-      capitalReturnProfile: eligible ? company.capitalReturnProfile ?? null : null,
-      reviewHighlights: eligible ? company.reviewHighlights ?? [] : [] };
-  }) };
+  return withAbort(entry, signal);
+}
+
+export function loadDashboardActive(signal?: AbortSignal): Promise<Catalog> {
+  return loadCached("dashboard-active", async () => {
+    const response = await fetch(versionedDataUrl("/data/dashboard-active.json"));
+    if (!response.ok) throw new Error("研究目录暂时无法读取");
+    const catalog = (await response.json()) as Catalog;
+    if (catalog.schemaVersion !== 2 || !catalog.standard || !catalog.scope || !Array.isArray(catalog.companies)) {
+      throw new Error("目录尚未按现行展示标准构建，已停止混用旧估值。请重新生成并发布研究目录。");
+    }
+    const statesByTopic = new Map(
+      (catalog.environment?.industryStates ?? [])
+        .filter((item): item is IndustryState & { topic: string } => Boolean(item.topic))
+        .map((item) => [item.topic, item]),
+    );
+    return {
+      ...catalog,
+      companies: catalog.companies.map((company) =>
+        redactCompany(company, company.industryTopic ? statesByTopic.get(company.industryTopic) ?? null : null),
+      ),
+    };
+  }, signal);
+}
+
+interface MarketUniversePayload {
+  schemaVersion: 2;
+  fields: string[];
+  rows: (string | number | null)[][];
+}
+
+export function loadMarketUniverse(signal?: AbortSignal): Promise<Company[]> {
+  return loadCached("market-universe", async () => {
+    const response = await fetch(versionedDataUrl("/data/market-universe.json"));
+    if (!response.ok) throw new Error("全市场索引暂时无法读取");
+    const payload = (await response.json()) as MarketUniversePayload;
+    if (payload.schemaVersion !== 2 || !Array.isArray(payload.rows)) {
+      throw new Error("全市场索引格式不正确");
+    }
+    return payload.rows.map((row) => {
+      const symbol = String(row[0]);
+      const market = (row[3] === "HK" ? "HK" : "CN") as "CN" | "HK";
+      const reportCount = Number(row[19] ?? 0);
+      const latestReportPeriod = row[15] ? String(row[15]) : null;
+      const placeholderReports: ReportVersion[] = reportCount > 0
+        ? Array.from({ length: reportCount }, (_, idx) => ({
+          period: idx === 0 && latestReportPeriod ? latestReportPeriod : "",
+          path: "",
+          sourcePath: "",
+          informationCutoff: null,
+          standardId: null,
+          standardLabel: "未验收",
+          valueDefinition: null,
+          acceptedAt: null,
+          compatible: false,
+        }))
+        : [];
+      return redactCompany({
+        symbol,
+        ticker: String(row[1]),
+        code: String(row[2]),
+        market,
+        issuer: symbol,
+        quoteCurrency: market === "HK" ? "HKD" : "CNY",
+        financialBasis: null,
+        securityBasis: null,
+        name: String(row[4]),
+        exchange: "—",
+        industry: String(row[5]),
+        inQualityPool: Boolean(row[6]),
+        qualityTier: row[7] ? String(row[7]) : null,
+        status: String(row[8]) as ResearchStatus,
+        universeStatus: String(row[9]) as Company["universeStatus"],
+        hasResearchState: Boolean(row[10]),
+        display: {
+          eligible: Boolean(row[11]),
+          state: String(row[12]) as DisplayState,
+          reason: String(row[13] ?? ""),
+        },
+        industryTopic: row[14] ? String(row[14]) : null,
+        industryState: null,
+        ahBridge: (row[21] || row[22]) ? {
+          role: market === "HK" ? (row[21] ? "H" : "HK_ONLY") : "A",
+          pairSymbol: row[21] ? String(row[21]) : null,
+          pairName: null,
+          issuer: symbol,
+          sharesRatio: null,
+          hShareStructure: "hk_general",
+          aDividendTaxRateOver1Y: null,
+          southboundDividendTaxRate: null,
+          ...(row[22] ? { southboundUnavailableOn: String(row[22]) } : {}),
+          taxNote: "",
+        } : null,
+        updatedAt: null,
+        informationCutoff: row[20] ? String(row[20]) : null,
+        standardId: null,
+        standardLabel: "未验收",
+        acceptedAt: null,
+        summary: "",
+        valueRange: null,
+        valuationNote: null,
+        returnModel: null,
+        returnModelNote: null,
+        reportPeriod: null,
+        basisReportPath: null,
+        reportUpdatedAt: row[16] ? String(row[16]) : null,
+        latestReportPeriod,
+        pendingReportPeriod: row[17] ? String(row[17]) : null,
+        pendingTaskKind: (row[18] ? String(row[18]) : null) as Company["pendingTaskKind"],
+        reports: placeholderReports,
+      });
+    });
+  }, signal);
+}
+
+export function loadReportsIndex(signal?: AbortSignal): Promise<ReportsIndex> {
+  return loadCached("reports-index", async () => {
+    const response = await fetch(versionedDataUrl("/data/reports-index.json"));
+    if (!response.ok) throw new Error("研报索引暂时无法读取");
+    const data = (await response.json()) as ReportsIndex;
+    if (data.schemaVersion !== 2 || !data.standard || !data.scope || !Array.isArray(data.companies)) {
+      throw new Error("研报索引尚未按现行展示标准构建，请重新生成并发布。");
+    }
+    return data;
+  }, signal);
+}
+
+export function loadCompanyDetail(ticker: string, signal?: AbortSignal): Promise<CompanyDetailPayload | null> {
+  if (!ticker) return Promise.resolve(null);
+  return loadCached(`company:${ticker}`, async () => {
+    const response = await fetch(versionedDataUrl(`/data/companies/${encodeURIComponent(ticker)}.json`));
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error("公司研报详情暂时无法读取");
+    const payload = (await response.json()) as CompanyDetailPayload;
+    if (payload.schemaVersion !== 2 || !payload.standard || !payload.company) {
+      throw new Error("公司研报详情格式不正确");
+    }
+    return {
+      ...payload,
+      company: redactCompany(payload.company, payload.industryState ?? null),
+    };
+  }, signal);
+}
+
+export function loadSectorPlaybookData(topic: string, signal?: AbortSignal): Promise<SectorPlaybookPayload> {
+  return loadCached(`sector:${topic}`, async () => {
+    const response = await fetch(versionedDataUrl(`/data/sectors/${encodeURIComponent(topic)}.json`));
+    if (!response.ok) throw new Error("赛道赛马数据暂时无法读取");
+    const payload = (await response.json()) as SectorPlaybookPayload;
+    if (payload.schemaVersion !== 2 || !Array.isArray(payload.companies)) {
+      throw new Error("赛道赛马数据格式不正确");
+    }
+    return {
+      ...payload,
+      companies: payload.companies.map((company) => redactCompany(company, payload.industryState ?? null)),
+      independentCompanies: (payload.independentCompanies ?? []).map((company) => redactCompany(company, payload.industryState ?? null)),
+    };
+  }, signal);
+}
+
+export function loadMacroEtfs(signal?: AbortSignal): Promise<DomesticEtfCatalog | null> {
+  return loadCached("macro-etfs", async () => {
+    const response = await fetch(versionedDataUrl("/data/macro-etfs.json"));
+    if (!response.ok) return null;
+    const payload = (await response.json()) as { schemaVersion: number; domesticEtfs: DomesticEtfCatalog | null };
+    return payload.schemaVersion === 1 ? payload.domesticEtfs ?? null : null;
+  }, signal);
 }
 export async function loadQuotes(tickers: string[], signal?: AbortSignal): Promise<Quote[]> {
   if (!tickers.length) return [];

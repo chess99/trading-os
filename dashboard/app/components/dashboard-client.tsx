@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { cleanCompanyName, formatDate, formatIrr, formatPrice, loadCatalog, loadQuotes,
+import { useSearchParams } from "next/navigation";
+import { cleanCompanyName, formatDate, formatIrr, formatPrice, loadDashboardActive, loadMarketUniverse, loadQuotes,
   pricePosition, returnIrr, dashboardFunds, STATUS_META, EQUITY_MARKET_LABELS, currencyLabel,
   type Catalog, type Company, type Quote } from "../lib/research";
 import { currentResults, scopedCompanies, progressCounts, DISPLAY_LABELS } from "../lib/display-policy.mjs";
@@ -26,8 +27,14 @@ function returnModelTitle(company: Company) {
   return [company.returnModel?.model_as_of, company.returnModelNote, company.returnModelDisplayIssue?.reason].filter(Boolean).join("\n");
 }
 export function DashboardClient() {
-  const [catalog, setCatalog] = useState<Catalog | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const searchParams = useSearchParams();
+  const searchKey = searchParams?.toString() ?? "";
+  const [activeCatalog, setActiveCatalog] = useState<Catalog | null>(null);
+  const [universeCompanies, setUniverseCompanies] = useState<Company[] | null>(null);
+  const [universeRequested, setUniverseRequested] = useState(false);
+  const [paramsReady, setParamsReady] = useState(false);
+  const [activeError, setActiveError] = useState<string | null>(null);
+  const [universeError, setUniverseError] = useState<string | null>(null);
   const [view, setView] = useState<View>("war_room");
   const [market, setMarket] = useState("all");
   const [scope, setScope] = useState<Scope>("quality_pool");
@@ -49,17 +56,83 @@ export function DashboardClient() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const quoteGeneration = useRef(0);
   const lastRequest = useRef(0);
+
+  // Sync URL query params on initial mount, soft navigation (<Link href="/">), and Back/Forward.
   useEffect(() => {
     const controller = new AbortController();
-    loadCatalog(controller.signal).then((data) => {
-      setCatalog(data);
-      const params = new URLSearchParams(window.location.search);
-      const requestedMarket = ({ "cn-a": "CN", hk: "HK" } as Record<string,string>)[params.get("market") ?? ""] ?? params.get("market");
-      if (requestedMarket && requestedMarket in EQUITY_MARKET_LABELS) setMarket(requestedMarket);
-      if (["war_room", "pool", "current", "progress", "market"].includes(params.get("view") ?? "")) setView(params.get("view") as View);
-    }).catch((e: Error) => { if (e.name !== "AbortError") setError(e.message); });
+    const params = new URLSearchParams(searchKey || window.location.search);
+    const requestedMarket = ({ "cn-a": "CN", hk: "HK" } as Record<string, string>)[params.get("market") ?? ""] ?? params.get("market");
+    const requestedView = params.get("view") ?? "";
+    const resolvedView: View = ["war_room", "pool", "current", "progress", "market"].includes(requestedView)
+      ? (requestedView as View)
+      : "war_room";
+    const resolvedMarket = requestedMarket && requestedMarket in EQUITY_MARKET_LABELS ? requestedMarket : "all";
+
+    if (resolvedView === "pool") {
+      Promise.resolve().then(() => {
+        if (controller.signal.aborted) return;
+        setMarket(resolvedMarket);
+        setView("pool");
+        setParamsReady(true);
+      });
+      return () => controller.abort();
+    }
+
+    loadDashboardActive(controller.signal)
+      .then((data) => {
+        setMarket(resolvedMarket);
+        setView(resolvedView);
+        setActiveCatalog(data);
+        setActiveError(null);
+        setParamsReady(true);
+      })
+      .catch((e: Error) => { if (e.name !== "AbortError") { setView(resolvedView); setActiveError(e.message); setParamsReady(true); } });
     return () => controller.abort();
+  }, [searchKey]);
+
+  useEffect(() => {
+    if (!paramsReady || view === "pool" || activeCatalog) return;
+    const controller = new AbortController();
+    loadDashboardActive(controller.signal)
+      .then((data) => { setActiveCatalog(data); setActiveError(null); })
+      .catch((e: Error) => { if (e.name !== "AbortError") setActiveError(e.message); });
+    return () => controller.abort();
+  }, [paramsReady, view, activeCatalog]);
+
+  const needsUniverse = view === "market" || (view === "progress" && scope === "all_standard") || universeRequested;
+
+  useEffect(() => {
+    if (!needsUniverse || universeCompanies) return;
+    const controller = new AbortController();
+    loadMarketUniverse(controller.signal)
+      .then((rows) => { setUniverseCompanies(rows); setUniverseError(null); })
+      .catch((e: Error) => { if (e.name !== "AbortError") setUniverseError(e.message); });
+    return () => controller.abort();
+  }, [needsUniverse, universeCompanies]);
+
+  const requestUniverse = useCallback(() => {
+    setUniverseRequested(true);
   }, []);
+
+  // Merge active detailed companies with lazily loaded full-market universe rows.
+  const catalog = useMemo<Catalog | null>(() => {
+    if (!activeCatalog) return null;
+    if (!universeCompanies) return activeCatalog;
+    const activeBySymbol = new Map(activeCatalog.companies.map((company) => [company.symbol, company]));
+    const statesByTopic = new Map(
+      (activeCatalog.environment?.industryStates ?? [])
+        .filter((item) => Boolean(item.topic))
+        .map((item) => [item.topic!, item]),
+    );
+    const merged = universeCompanies.map((row) => {
+      const detailed = activeBySymbol.get(row.symbol);
+      if (detailed) return detailed;
+      const state = row.industryTopic ? statesByTopic.get(row.industryTopic) ?? null : null;
+      return state ? { ...row, industryState: state } : row;
+    });
+    return { ...activeCatalog, companies: merged };
+  }, [activeCatalog, universeCompanies]);
+
   const marketCompanies = useMemo(() => (catalog?.companies ?? []).filter((c) => market === "all" || c.market === market), [catalog, market]);
   const accepted: Company[] = useMemo(() => currentResults(marketCompanies, scope), [marketCompanies, scope]);
   const scoped: Company[] = useMemo(() => scopedCompanies(marketCompanies, scope), [marketCompanies, scope]);
@@ -100,36 +173,60 @@ export function DashboardClient() {
     const keydown = (event: KeyboardEvent) => { if (event.key === "/" && document.activeElement?.tagName !== "INPUT") { event.preventDefault(); search.current?.focus(); } };
     window.addEventListener("keydown", keydown); return () => window.removeEventListener("keydown", keydown);
   }, []);
-  const candidates: Company[] = view === "current" ? accepted : view === "progress" ? scoped : marketCompanies;
-  const industries = [...new Set(candidates.map((company) => company.industry))].sort((a, b) => a.localeCompare(b, "zh-CN"));
-  const filtered = candidates.filter((company) => {
-    const quote = quotes.get(company.ticker);
-    if (industry !== "all" && company.industry !== industry) return false;
-    if (progress !== "all" && view === "progress" && company.display.state !== progress) return false;
-    if (view === "current") {
-      if (track !== "all" && (company.track ?? "compounder") !== track) return false;
-      if (cycle !== "all" && company.industryState?.cycleStage !== cycle) return false;
-      if (macroAlign !== "all" && company.industryState?.macroAlignment !== macroAlign) return false;
-      if (!matchesDecisionLens(company, quote, lens)) return false;
-    }
-    return [company.name, company.ticker, company.industry, view === "current" ? company.summary : "",
-      ...(view === "current" ? (company.decisionProfile?.exposure_tags ?? []) : [])]
-      .join(" ").toLowerCase().includes(query.trim().toLowerCase());
-  });
-  const ordered = filtered.map((company) => {
-    const quote = quotes.get(company.ticker);
-    const asym = view === "current" ? scenarioAsymmetry(company, quote) : null;
-    return {
-      company,
-      ticker: company.ticker,
-      updatedAt: company.updatedAt,
-      midpointIrr: view === "current" ? returnIrr(company, quote, 5)?.midpoint ?? null : null,
-      lowRatio: view === "current" ? pricePosition(company, quote).lowRatio : null,
-      oddsRatio: asym?.oddsRatio ?? null,
-      cycleStage: company.industryState?.cycleStage ?? null,
-    };
-  }).sort((a, b) => compareResearchMapRows(a, b, view === "current" ? sort : "ticker")).map(({ company }) => company);
-  const compared = view === "current" ? filtered.filter((company) => pricePosition(company, quotes.get(company.ticker)).lowRatio !== null) : [];
+
+  const showTable = view !== "pool" && view !== "war_room";
+  const candidates: Company[] = useMemo(() => {
+    if (!showTable) return [];
+    return view === "current" ? accepted : view === "progress" ? scoped : marketCompanies;
+  }, [showTable, view, accepted, scoped, marketCompanies]);
+
+  const industries = useMemo(() => {
+    if (!showTable) return [];
+    return [...new Set(candidates.map((company) => company.industry))].sort((a, b) => a.localeCompare(b, "zh-CN"));
+  }, [showTable, candidates]);
+
+  const filtered = useMemo(() => {
+    if (!showTable) return [];
+    const normalizedQuery = query.trim().toLowerCase();
+    return candidates.filter((company) => {
+      const quote = quotes.get(company.ticker);
+      if (industry !== "all" && company.industry !== industry) return false;
+      if (progress !== "all" && view === "progress" && company.display.state !== progress) return false;
+      if (view === "current") {
+        if (track !== "all" && (company.track ?? "compounder") !== track) return false;
+        if (cycle !== "all" && company.industryState?.cycleStage !== cycle) return false;
+        if (macroAlign !== "all" && company.industryState?.macroAlignment !== macroAlign) return false;
+        if (!matchesDecisionLens(company, quote, lens)) return false;
+      }
+      if (!normalizedQuery) return true;
+      return [company.name, company.ticker, company.industry, view === "current" ? company.summary : "",
+        ...(view === "current" ? (company.decisionProfile?.exposure_tags ?? []) : [])]
+        .join(" ").toLowerCase().includes(normalizedQuery);
+    });
+  }, [showTable, candidates, quotes, industry, progress, view, track, cycle, macroAlign, lens, query]);
+
+  const ordered = useMemo(() => {
+    if (!showTable) return [];
+    return filtered.map((company) => {
+      const quote = quotes.get(company.ticker);
+      const asym = view === "current" ? scenarioAsymmetry(company, quote) : null;
+      return {
+        company,
+        ticker: company.ticker,
+        updatedAt: company.updatedAt,
+        midpointIrr: view === "current" ? returnIrr(company, quote, 5)?.midpoint ?? null : null,
+        lowRatio: view === "current" ? pricePosition(company, quote).lowRatio : null,
+        oddsRatio: asym?.oddsRatio ?? null,
+        cycleStage: company.industryState?.cycleStage ?? null,
+      };
+    }).sort((a, b) => compareResearchMapRows(a, b, view === "current" ? sort : "ticker")).map(({ company }) => company);
+  }, [showTable, filtered, quotes, view, sort]);
+
+  const compared = useMemo(
+    () => (view === "current" ? filtered.filter((company) => pricePosition(company, quotes.get(company.ticker)).lowRatio !== null) : []),
+    [view, filtered, quotes],
+  );
+
   function changeView(next: View, presetLens?: string) {
     setView(next); setIndustry("all"); setProgress("all"); setTrack("all"); setCycle("all"); setMacroAlign("all"); setLens(presetLens ?? "all"); setLimit(80);
     const params = new URLSearchParams({ view: next });
@@ -138,9 +235,11 @@ export function DashboardClient() {
   }
   const hasActiveFilters = industry !== "all" || progress !== "all" || scope !== "quality_pool" || sort !== "ticker"
     || track !== "all" || cycle !== "all" || macroAlign !== "all" || lens !== "all";
-  if (error) return <main className="standards-workspace"><h1>研究决策台</h1><p role="alert">{error}</p></main>;
-  if (!catalog) return <main className="standards-workspace"><h1>研究决策台</h1><p>正在读取现行标准及验收结果…</p></main>;
+  if (activeError && view !== "pool") return <main className="standards-workspace"><h1>研究决策台</h1><p role="alert">{activeError}</p></main>;
+  if (!paramsReady || (view !== "pool" && !catalog)) return <main className="standards-workspace"><h1>研究决策台</h1><p>正在读取现行标准及验收结果…</p></main>;
   const exportName = (scope === "quality_pool" ? "current-research" : "all-current-research") + (market === "all" ? "" : `-${market}`);
+  const needsUniverseForTable = view === "market" || (view === "progress" && scope === "all_standard");
+  const waitingForUniverse = needsUniverseForTable && !universeCompanies && !universeError;
   return <main className="standards-workspace research-console">
     <h1 className="sr-only">研究决策台</h1>
     <div className="research-viewbar"><div className="standards-tabs" role="tablist" aria-label="研究视图">
@@ -188,7 +287,7 @@ export function DashboardClient() {
           {view === "progress" && <select aria-label="周期进度筛选" value={progress} onChange={(event) => setProgress(event.target.value)}><option value="all">全部进度</option>{Object.entries(DISPLAY_LABELS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>}
         </div>
       </div>}
-      {view === "current" && (catalog.environment?.macroRegime || catalog.environment?.qdiiCatalog) && <details className="decision-context-bar">
+      {view === "current" && catalog && (catalog.environment?.macroRegime || catalog.environment?.qdiiCatalog) && <details className="decision-context-bar">
         <summary>宏观与宽基 · {catalog.environment?.macroRegime?.regimeSummary ?? "跨市场环境与指数基准"}（指数 {catalog.environment?.marketBenchmarks?.benchmarks?.length ?? 0} · 美股宽基 QDII {catalog.environment?.qdiiCatalog?.etfs?.length ?? 0}）</summary>
         <div className="decision-context-body">
           {catalog.environment?.macroRegime?.factors && <section className="decision-context-section">
@@ -218,7 +317,7 @@ export function DashboardClient() {
           </div>
         </div>
       </details>}
-      {view === "war_room" ? (
+      {view === "war_room" && catalog ? (
         <WarRoomPanel
           catalog={catalog}
           quotes={quotes}
@@ -227,8 +326,9 @@ export function DashboardClient() {
           quoteRefreshing={quoteRefreshing}
           onRefreshQuotes={() => void refreshQuotes()}
           onOpenCurrentTable={(presetLens) => changeView("current", presetLens)}
+          onNeedUniverse={requestUniverse}
         />
-      ) : view === "pool" ? <ScreeningClient embedded initialMarket={({ CN: "cn-a", HK: "hk" } as Record<string,string>)[market] ?? "all"} onMarketChange={(value) => setMarket(({ "cn-a": "CN", hk: "HK" } as Record<string,string>)[value] ?? "all")} /> : <>
+      ) : view === "pool" ? <ScreeningClient embedded initialMarket={({ CN: "cn-a", HK: "hk" } as Record<string,string>)[market] ?? "all"} onMarketChange={(value) => setMarket(({ "cn-a": "CN", hk: "HK" } as Record<string,string>)[value] ?? "all")} /> : needsUniverseForTable && universeError ? <p role="alert">{universeError}</p> : waitingForUniverse ? <p aria-busy="true">正在读取全市场证券索引…</p> : <>
       {view === "progress" && <div className="research-progress-summary" aria-label="选定范围研究进度">
         <span>跟踪 <strong>{counts.total}</strong></span><span>已研究 <strong>{counts.completed}</strong></span><span>待研究 <strong>{counts.pending}</strong></span>
         {counts.unpriced > 0 && <span>暂无法估值 <strong>{counts.unpriced}</strong></span>}{counts.review > 0 && <span>需复核 <strong>{counts.review}</strong></span>}
@@ -260,7 +360,7 @@ export function DashboardClient() {
       {!ordered.length && <div className="standards-empty"><strong>{view === "current" ? "暂无符合条件的现行研究" : "没有符合条件的公司"}</strong><p>调整筛选条件，或到研报库阅读已有周期。</p></div>}
       {ordered.length > limit && <button className="load-more" onClick={() => setLimit((value) => value + 100)}>继续显示</button>}</>}
     </section>
-    <dialog ref={methodology} className="research-method-dialog" aria-labelledby="research-method-title">
+    {catalog && <dialog ref={methodology} className="research-method-dialog" aria-labelledby="research-method-title">
       <div className="research-method-body"><header><h2 id="research-method-title">研究口径</h2><button aria-label="关闭研究口径" onClick={() => methodology.current?.close()}>关闭</button></header>
         <h3>{catalog.standard.label}</h3><p>{catalog.standard.value_label}。</p>
         <p>活跃研究覆盖 A 股、港股通及单列的港股独立研究标的；美股通过国内可投纳指 100 / 标普 500 宽基 QDII ETF 与 25 家全球产业龙头参照衔接。</p>
@@ -268,6 +368,6 @@ export function DashboardClient() {
         <p>双轨筛选并行维护复利质量（<code>compounder</code>）与产业拐点（<code>inflection_growth</code>）；AI 决策可直接消费导出的 <code>decision-index.json</code>。</p>
         <details><summary>标准与兼容版本</summary><p>发布于 {formatDate(catalog.standard.published_at)}。{catalog.standard.compatibility_note}</p><p>兼容版本：{catalog.standard.compatible_with.join("、")}。{catalog.standard.change_note}</p></details>
       </div>
-    </dialog>
+    </dialog>}
   </main>;
 }

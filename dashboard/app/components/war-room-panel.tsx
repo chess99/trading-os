@@ -2,7 +2,7 @@
 
 import { checkedEvents, checkedTurnover, recentQuote, fundExecution, observedFx, DEFAULT_IRR_HURDLE, loadExecutionSnapshot } from "../lib/execution-snapshot.mjs";
 import { ResearchChanges } from "./research-changes";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   currencyLabel,
   dashboardFunds,
@@ -91,6 +91,7 @@ interface WarRoomPanelProps {
   quoteRefreshing: boolean;
   onRefreshQuotes: () => void;
   onOpenCurrentTable: (lens?: string) => void;
+  onNeedUniverse?: () => void;
 }
 
 const ZONE_LABELS: Record<string, string> = {
@@ -119,6 +120,7 @@ export function WarRoomPanel({
   quoteRefreshing,
   onRefreshQuotes,
   onOpenCurrentTable,
+  onNeedUniverse,
 }: WarRoomPanelProps) {
   const rawHoldings = useSyncExternalStore(
     subscribePortfolio,
@@ -189,6 +191,15 @@ export function WarRoomPanel({
     for (const fund of crossAssetBenchmarks) etfs.set(fund.symbol, fund);
     return etfs;
   }, [crossAssetBenchmarks, domesticEtfs, catalog.environment]);
+
+  useEffect(() => {
+    if (!onNeedUniverse) return;
+    const watchSymbols = watch.split(",").filter(Boolean);
+    const needed = [...holdings.map((item) => item.symbol), ...watchSymbols];
+    if (needed.some((symbol) => !companiesBySymbol.has(symbol) && !etfsBySymbol.has(symbol))) {
+      onNeedUniverse();
+    }
+  }, [holdings, watch, companiesBySymbol, etfsBySymbol, onNeedUniverse]);
 
   const portfolioAnalysis = useMemo(
     () => analyzePortfolioExposure(holdings, companiesBySymbol, etfsBySymbol, quotes),

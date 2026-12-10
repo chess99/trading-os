@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-html-link-for-pages */
+import Link from "next/link";
 
 interface AppHeaderProps {
   active: "screening" | "dashboard" | "reports" | "industries" | "macro";
@@ -7,7 +7,7 @@ interface AppHeaderProps {
 export function AppHeader({ active }: AppHeaderProps) {
   return (
     <header className="app-header">
-      <a className="brand" href="/" aria-label="Trading OS 研究决策台首页">
+      <Link className="brand" href="/" prefetch={false} aria-label="Trading OS 研究决策台首页">
         <span className="brand-mark" aria-hidden="true">
           TO
         </span>
@@ -15,20 +15,20 @@ export function AppHeader({ active }: AppHeaderProps) {
           <strong>Trading OS</strong>
           <span>价值投资研究</span>
         </span>
-      </a>
+      </Link>
       <nav className="primary-nav" aria-label="主导航">
-        <a className={(active === "dashboard" || active === "screening") ? "is-active" : ""} href="/">
+        <Link className={(active === "dashboard" || active === "screening") ? "is-active" : ""} href="/" prefetch={false}>
           个股研究
-        </a>
-        <a className={active === "reports" ? "is-active" : ""} href="/reports">
+        </Link>
+        <Link className={active === "reports" ? "is-active" : ""} href="/reports" prefetch={false}>
           研报库
-        </a>
-        <a className={active === "industries" ? "is-active" : ""} href="/industries">
+        </Link>
+        <Link className={active === "industries" ? "is-active" : ""} href="/industries" prefetch={false}>
           行业研究
-        </a>
-        <a className={active === "macro" ? "is-active" : ""} href="/macro">
+        </Link>
+        <Link className={active === "macro" ? "is-active" : ""} href="/macro" prefetch={false}>
           宏观与市场
-        </a>
+        </Link>
       </nav>
     </header>
   );

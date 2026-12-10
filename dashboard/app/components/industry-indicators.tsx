@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { versionedDataUrl } from "../lib/research";
 
 type Point = { period: string; value: number | null; sourceId: string; note?: string };
 type Series = { id: string; label: string; unit: string; frequency: string; definition: string; interpretation: string; points: Point[] };
@@ -41,7 +42,7 @@ export function IndustryIndicators({ path, compact = false }: { path: string; co
   const [rankingId, setRankingId] = useState("");
   useEffect(() => {
     const controller = new AbortController();
-    fetch(path, { signal: controller.signal }).then((r) => { if (!r.ok) throw new Error("行业指标暂时无法读取"); return r.json(); })
+    fetch(versionedDataUrl(path), { signal: controller.signal }).then((r) => { if (!r.ok) throw new Error("行业指标暂时无法读取"); return r.json(); })
       .then((data: Indicators) => { if (data.schemaVersion !== 1 || !Array.isArray(data.series)) throw new Error("行业指标格式错误"); setResult({path, data}); })
       .catch((e: Error) => { if (e.name !== "AbortError") setResult({path, error:e.message}); });
     return () => controller.abort();

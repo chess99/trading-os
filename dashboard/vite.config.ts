@@ -1,8 +1,20 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import vinext from "vinext";
 import { defineConfig } from "vite";
 
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
+
+function readDataVersion() {
+  try {
+    const raw = readFileSync(resolve(process.cwd(), "public/data/data-version.json"), "utf8");
+    const parsed = JSON.parse(raw);
+    return typeof parsed?.version === "string" ? parsed.version : "";
+  } catch {
+    return "";
+  }
+}
 
 const workerConfig = {
   name: "trading-os-dashboard",
@@ -25,8 +37,15 @@ export default defineConfig(async ({ command }) => {
   const activeWorkerConfig = command === "serve"
     ? { ...workerConfig, compatibility_date: "2026-05-22" }
     : workerConfig;
+  const dataVersion = readDataVersion();
+  if (command === "build" && !dataVersion) {
+    throw new Error("Missing public/data/data-version.json; run `npm run data` before building.");
+  }
 
   return {
+    define: {
+      "process.env.NEXT_PUBLIC_DATA_VERSION": JSON.stringify(dataVersion),
+    },
     server: {
       host: "127.0.0.1",
       watch: isCodexSeatbeltSandbox
