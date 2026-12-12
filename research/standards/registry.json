@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "active_standard": "owner-value-1.1",
+  "active_standard": "owner-value-1.2",
   "default_scope": "quality_pool",
   "scope_source": "screening/cn-a/value-quality/pool.json",
   "standards": [
@@ -33,6 +33,21 @@
       "compatibility_note": "价值含义、普通股归属、五年模型与周期合同保持不变；强化原有长期判断和原证要求的执行，并增加独立上下文、成品编辑和流程泄漏拦截。1.0报告保留原标签及截止，不自动获得1.1验收，不触发批量重写。",
       "change_kind": "minor",
       "change_note": "统一独立派发、关键假设的证据与模型传导、现金留存核验和独立读者成品验收；不增加审批角色或重定义价值。"
+    },
+    {
+      "id": "owner-value-1.2",
+      "label": "长期股东价值研究 1.2",
+      "status": "released",
+      "published_at": "2026-12-13T00:00:00+08:00",
+      "spec_revision": "069cf07c80668c6d007939ba552a397917676f65",
+      "spec_path": "prompts/company/standard-deep-research.md",
+      "verification_path": "prompts/company/research-verification.md",
+      "value_definition": "current-common-equity-base-v1",
+      "value_label": "基准经营路径下普通股经济利益的当前价值",
+      "compatible_with": ["owner-value-1.2", "owner-value-1.1", "owner-value-1.0"],
+      "compatibility_note": "价值定义、普通股归属、五年模型与周期合同保持不变；新增下一财季启用的中期折现率审计锚、维持性与进攻性资本支出对照、重大框架路由护栏及有证据的现金回收桥。既有 1.0/1.1 报告保留原标签与截止时点继续展示，不触发批量重写。",
+      "change_kind": "minor",
+      "change_note": "在内核与门禁中加入折现率参考带审计、正常化所有者盈余对照、重大框架路由提醒及可回收性现金桥，并修正母公司可分配利润滚存。"
     }
   ]
 }
