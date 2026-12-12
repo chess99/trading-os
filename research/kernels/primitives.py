@@ -2,10 +2,128 @@
 
 from __future__ import annotations
 
+import math
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any, Mapping, Sequence
 
 SCENARIO_NAMES = ("structural_bear", "cyclical_bear", "base_low", "base_high", "bull")
+DISCOUNT_RATE_SCHEDULE_AS_OF = "2026-12-12"
+CURRENCY_RF_ANCHORS: dict[str, float] = {
+    "CNY": 0.025,
+    "HKD": 0.040,
+    "USD": 0.042,
+}
+_ERP_BANDS: dict[tuple[str, str], tuple[float, float]] = {
+    ("A", "low"): (0.045, 0.055),
+    ("A", "medium"): (0.055, 0.065),
+    ("A", "high"): (0.065, 0.080),
+    ("B", "low"): (0.055, 0.065),
+    ("B", "medium"): (0.065, 0.075),
+    ("B", "high"): (0.075, 0.090),
+    ("C", "low"): (0.065, 0.075),
+    ("C", "medium"): (0.075, 0.085),
+    ("C", "high"): (0.085, 0.100),
+}
+_LEVERAGED_FINANCIAL_TOPICS = frozenset({"banking", "insurance"})
+
+
+def reference_discount_rate_band(
+    currency: str,
+    business_quality: str,
+    downside_risk: str,
+    industry_topic: str | None = None,
+) -> dict[str, Any]:
+    """Return a dated medium-term cost-of-equity reference band by currency and quality/risk tier."""
+    curr = str(currency or "CNY").upper()
+    provisional = curr not in {"CNY", "HKD"}
+    rf = CURRENCY_RF_ANCHORS.get(curr, 0.040)
+    q = str(business_quality or "B").upper()
+    dr = str(downside_risk or "medium").lower()
+    if (q, dr) not in _ERP_BANDS:
+        raise ValueError(f"unsupported quality/downside tier for discount rate band: {(q, dr)!r}")
+    erp_lo, erp_hi = _ERP_BANDS[(q, dr)]
+    leverage_adjusted = str(industry_topic or "").strip() in _LEVERAGED_FINANCIAL_TOPICS
+    if leverage_adjusted:
+        erp_lo = max(erp_lo, 0.060)
+        erp_hi = max(erp_hi, 0.075)
+    low = round(rf + erp_lo, 4)
+    high = round(rf + erp_hi, 4)
+    return {
+        "currency": curr,
+        "rf_anchor": rf,
+        "erp_low": erp_lo,
+        "erp_high": erp_hi,
+        "low": low,
+        "high": high,
+        "mid": round((low + high) / 2.0, 4),
+        "leverage_adjusted": leverage_adjusted,
+        "provisional": provisional,
+        "as_of": DISCOUNT_RATE_SCHEDULE_AS_OF,
+    }
+
+
+def audit_discount_rate(
+    actual_low: float,
+    actual_high: float,
+    *,
+    currency: str,
+    business_quality: str | None = None,
+    downside_risk: str | None = None,
+    industry_topic: str | None = None,
+    rate_basis: str = "cost_of_equity",
+    discount_rate_note: str | None = None,
+    tolerance_bps: float = 150.0,
+) -> dict[str, Any]:
+    """Compare model discount rates against the dated reference band without silently altering numbers."""
+    raw_low = float(actual_low)
+    raw_high = float(actual_high)
+    if not (math.isfinite(raw_low) and math.isfinite(raw_high)):
+        raise ValueError(f"discount rates must be finite, got {(actual_low, actual_high)!r}")
+    lo_raw = min(raw_low, raw_high)
+    hi_raw = max(raw_low, raw_high)
+    lo = round(lo_raw, 4)
+    hi = round(hi_raw, 4)
+    curr = str(currency or "CNY").upper()
+    note = (
+        str(discount_rate_note).strip()
+        if isinstance(discount_rate_note, str) and discount_rate_note.strip()
+        else None
+    )
+    if not business_quality or not downside_risk:
+        return {
+            "currency": curr,
+            "actual_low": lo,
+            "actual_high": hi,
+            "rate_basis": rate_basis,
+            "reference_band": None,
+            "deviation_bps": None,
+            "tolerance_bps": float(tolerance_bps),
+            "status": "unclassified",
+            "note": note,
+        }
+    band = reference_discount_rate_band(
+        curr, business_quality, downside_risk, industry_topic=industry_topic
+    )
+    dist_lo = max(0.0, band["low"] - lo_raw, lo_raw - band["high"])
+    dist_hi = max(0.0, band["low"] - hi_raw, hi_raw - band["high"])
+    deviation_bps = round(max(dist_lo, dist_hi) * 10000.0, 2)
+    if deviation_bps <= float(tolerance_bps) + 1e-9:
+        status = "within_band"
+    elif note:
+        status = "explained_deviation"
+    else:
+        status = "outside_band"
+    return {
+        "currency": curr,
+        "actual_low": lo,
+        "actual_high": hi,
+        "rate_basis": rate_basis,
+        "reference_band": band,
+        "deviation_bps": deviation_bps,
+        "tolerance_bps": float(tolerance_bps),
+        "status": status,
+        "note": note,
+    }
 
 
 def cents(value: float | int) -> float:

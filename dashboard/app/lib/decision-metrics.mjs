@@ -61,6 +61,16 @@ export const PREDICTABILITY_LABELS = {
   low: "低可预见",
 };
 
+/** @type {Record<string, string>} */
+export const VALUATION_ZONE_LABELS = {
+  below_structural_bear: "低于结构受损底",
+  below_cyclical_bear: "低于周期底锚点",
+  below_base: "低于合理区间下沿",
+  in_base: "处于合理区间内",
+  above_base: "高于合理区间",
+  above_bull: "涨破乐观锚点",
+};
+
 /** @type {Record<string, number>} */
 export const CYCLE_ORDER = {
   inflection_bottom: 0,
@@ -164,6 +174,23 @@ export function matchesDecisionLens(company, quote, lens = "all") {
   if (lens === "ah_southbound") {
     return !company.ahBridge?.southboundUnavailableOn && (company.market === "HK" || Boolean(company.ahBridge?.pairSymbol));
   }
+  if (lens === "a_grade_watch") {
+    const qualityOk = company.decisionProfile
+      ? company.decisionProfile.business_quality === "A"
+      : company.qualityTier === "core_moat";
+    if (!qualityOk) return false;
+    const price = quote?.price;
+    if (typeof price === "number" && Number.isFinite(price) && price > 0) {
+      if (hasCompleteScenarios(company?.scenarios) && matchingQuoteCurrency(quote, company.scenarios.currency)) {
+        return price <= company.scenarios.base_high && price > company.scenarios.structural_bear;
+      }
+      if (company.valueRange && matchingQuoteCurrency(quote, company.valueRange.currency)
+          && typeof company.valueRange.high === "number" && Number.isFinite(company.valueRange.high)) {
+        return price <= company.valueRange.high;
+      }
+    }
+    return true;
+  }
   return true;
 }
 
@@ -215,12 +242,98 @@ export function effectiveAnnualIrr(company, quote, horizonYears = 5) {
   };
 }
 
+/**
+ * Compute reverse-DCF implied entry price range for a target annual return hurdle,
+ * holding the model's 5Y distributions and terminal equity value fixed.
+ * @param {any} company
+ * @param {number} hurdleRate
+ * @param {{ horizonYears?: 3 | 5, quote?: any, allowNonSouthboundPretax?: boolean }} [options]
+ */
+export function hurdleEntryPrice(company, hurdleRate, options = {}) {
+  const { horizonYears = 5, quote = null, allowNonSouthboundPretax = false } = options;
+  if (!company || !isCurrentResult(company, "all_standard") || company.returnModelDisplayIssue) return null;
+  if (!company.returnModel || company.returnModel.model_as_of !== company.informationCutoff) return null;
+  if (typeof hurdleRate !== "number" || !Number.isFinite(hurdleRate) || hurdleRate <= -0.99) return null;
+  const rm = company.returnModel;
+  if (!Array.isArray(rm.base_case_distributions_per_share) || rm.base_case_distributions_per_share.length < horizonYears) {
+    return null;
+  }
+  const termRange = horizonYears === 5
+    ? rm.base_case_terminal_equity_value_range_per_share?.year_5
+    : horizonYears === 3
+      ? rm.base_case_terminal_equity_value_range_per_share?.year_3
+      : null;
+  if (
+    !termRange
+    || typeof termRange.low !== "number"
+    || !Number.isFinite(termRange.low)
+    || termRange.low < 0
+    || typeof termRange.high !== "number"
+    || !Number.isFinite(termRange.high)
+    || termRange.high < termRange.low
+  ) return null;
+
+  const isNonSouthbound = company.market === "HK" && (
+    company.tradability?.eligible === false
+    || Boolean(company.ahBridge?.southboundUnavailableOn)
+    || company.decisionProfile?.execution_notes?.southbound_inclusion_risk === "unavailable"
+  );
+  if (isNonSouthbound && !allowNonSouthboundPretax) return null;
+
+  let afterTax = false;
+  let taxRate = company.market === "CN" ? 0 : null;
+  let pretaxReference = false;
+  let dists = rm.base_case_distributions_per_share.slice(0, horizonYears);
+  if (!dists.every((d) => typeof d === "number" && Number.isFinite(d) && d >= 0)) return null;
+
+  if (company.market === "HK") {
+    if (isNonSouthbound) {
+      pretaxReference = true;
+      taxRate = null;
+    } else {
+      const rate = company.capitalReturnProfile?.southbound_dividend_tax_rate ?? company.ahBridge?.southboundDividendTaxRate ?? null;
+      if (typeof rate !== "number" || !Number.isFinite(rate) || rate <= 0 || rate >= 1) return null;
+      taxRate = rate;
+      afterTax = true;
+      dists = dists.map((d) => d * (1 - rate));
+    }
+  }
+
+  const pvDist = dists.reduce((sum, d, idx) => sum + d / ((1 + hurdleRate) ** (idx + 1)), 0);
+  const discFactor = (1 + hurdleRate) ** horizonYears;
+  const low = pvDist + termRange.low / discFactor;
+  const midTerm = termRange.low + (termRange.high - termRange.low) / 2;
+  const midpoint = pvDist + midTerm / discFactor;
+  const high = pvDist + termRange.high / discFactor;
+
+  const validPrice = quote && matchingQuoteCurrency(quote, rm.currency)
+    && typeof quote.price === "number" && Number.isFinite(quote.price) && quote.price > 0
+    ? quote.price
+    : null;
+  const priceGapPct = validPrice != null && midpoint > 0 ? (validPrice - midpoint) / midpoint : null;
+  const underHurdle = validPrice != null ? validPrice <= midpoint : null;
+
+  return {
+    currency: rm.currency,
+    hurdleRate,
+    horizonYears,
+    low,
+    midpoint,
+    high,
+    afterTax,
+    taxRate,
+    pretaxReference,
+    priceGapPct,
+    underHurdle,
+  };
+}
+
 function quoteForCompany(company, quotesMap) {
   if (!quotesMap || !company) return undefined;
   return quotesMap instanceof Map ? quotesMap.get(company.ticker) : quotesMap[company.ticker];
 }
 
-function priceValuationZone(company, price) {
+export function priceValuationZone(company, price) {
   if (typeof price !== "number" || !Number.isFinite(price) || price <= 0) return null;
   const sc = company?.scenarios;
   if (sc) {

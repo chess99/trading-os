@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import math
 import os
@@ -28,6 +29,20 @@ from .compiler import build_ic_packet, compile_report
 _PSEUDO_PRECISION_RE = re.compile(r"\d+\.\d{6,}")
 _FILE_BUDGET = 1024**2
 _PERIOD_BUDGET = 2 * _FILE_BUDGET
+
+
+def _load_audit_discount_rate(root: Path) -> Any | None:
+    for cand in (
+        root / "research/kernels/primitives.py",
+        Path(__file__).resolve().parents[3] / "research/kernels/primitives.py",
+    ):
+        if cand.is_file():
+            spec = importlib.util.spec_from_file_location("_trading_os_kernel_primitives", cand)
+            if spec and spec.loader:
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                return getattr(mod, "audit_discount_rate", None)
+    return None
 
 
 def _read_json(path: Path) -> Any:
@@ -252,6 +267,15 @@ def _isolated_recompute(
                     or not _same(actual[opt], saved_output[opt])
                 ):
                     raise ValueError(f"隔离复算 {opt} 与 {period}-output.json 不一致")
+        s_diag = saved_output.get("diagnostics")
+        a_diag = actual.get("diagnostics")
+        if isinstance(s_diag, Mapping) and isinstance(a_diag, Mapping):
+            for diag_key in ("discount_rate_audit", "owner_earnings_audit", "cash_release_audit"):
+                if diag_key in s_diag:
+                    if diag_key not in a_diag or not _same(a_diag[diag_key], s_diag[diag_key]):
+                        raise ValueError(
+                            f"隔离复算 diagnostics.{diag_key} 与 {period}-output.json 不一致"
+                        )
 
 
 def _ensure_thin_entry_if_declarative(
@@ -322,10 +346,12 @@ def run_preflight(
         if (work_dir / "dossier-facts.json").is_file()
         else None
     )
+    task_spec_revision: str | None = None
     if (work_dir / "task.json").is_file():
         task_info = _read_json(work_dir / "task.json")
         task_id = task_id or task_info.get("task_id")
         lease_id = lease_id or task_info.get("lease_id")
+        task_spec_revision = task_info.get("expected_spec_revision")
 
     # Load hybrid (meta.json + narrative.md) or legacy candidate.json
     meta: dict[str, Any]
@@ -480,6 +506,88 @@ def run_preflight(
     if pseudo_matches:
         warnings.append(f"正文主干出现超过5位小数的伪精确数字：{pseudo_matches[:5]}")
 
+    # 5b. Owner-value 1.2 valuation governance warnings (non-blocking)
+    diag = (model_output or {}).get("diagnostics") if isinstance(model_output, Mapping) else None
+    dp_dict = (normalized or {}).get("decision_profile") or merged.get("decision_profile") or {}
+    resolved_dra: dict[str, Any] | None = None
+    if isinstance(diag, Mapping) and isinstance(diag.get("discount_rate_audit"), Mapping):
+        raw_dra = dict(diag["discount_rate_audit"])
+        if (
+            raw_dra.get("status") == "unclassified"
+            and isinstance(dp_dict, Mapping)
+            and dp_dict.get("business_quality")
+            and dp_dict.get("downside_risk")
+            and raw_dra.get("actual_low") is not None
+            and raw_dra.get("actual_high") is not None
+        ):
+            auditor = _load_audit_discount_rate(root)
+            if auditor is not None:
+                ref_band = raw_dra.get("reference_band")
+                dra_curr = (
+                    raw_dra.get("currency")
+                    or (ref_band.get("currency") if isinstance(ref_band, Mapping) else None)
+                    or ("CNY" if str(raw_dra.get("inherited_from", "")).startswith("CN:") else None)
+                    or (merged.get("value_range") or {}).get("currency")
+                    or (merged.get("scenarios") or {}).get("currency")
+                    or ("HKD" if symbol.startswith("HK:") else "CNY")
+                )
+                raw_dra = auditor(
+                    raw_dra["actual_low"],
+                    raw_dra["actual_high"],
+                    currency=dra_curr,
+                    business_quality=dp_dict.get("business_quality"),
+                    downside_risk=dp_dict.get("downside_risk"),
+                    industry_topic=dp_dict.get("industry_topic"),
+                    rate_basis=raw_dra.get("rate_basis", "cost_of_equity"),
+                    discount_rate_note=raw_dra.get("note") or meta.get("discount_rate_note"),
+                )
+        resolved_dra = raw_dra
+        if resolved_dra.get("status") == "outside_band":
+            warnings.append(
+                f"折现率偏离参考带 {resolved_dra.get('deviation_bps')} bps 且未提供 discount_rate_note 解释理由"
+            )
+
+    if isinstance(dp_dict, Mapping) and dp_dict.get("valuation_framework") == "dividend_dcf_v1":
+        oe_audit = diag.get("owner_earnings_audit") if isinstance(diag, Mapping) else None
+        crp_dict = merged.get("capital_return_profile") or {}
+        rm_dict = merged.get("return_model") or {}
+        dists = rm_dict.get("base_case_distributions_per_share") or []
+        y1_dps = float(dists[0]) if dists else 0.0
+        net_bb = float(crp_dict.get("annual_net_buyback_per_share") or 0.0)
+        if (
+            isinstance(oe_audit, Mapping)
+            and oe_audit.get("growth_capex_share") is not None
+            and float(oe_audit["growth_capex_share"]) >= 0.40
+        ):
+            warnings.append(
+                "扩张性Capex占总资本支出比例达40%以上，建议核对是否应改用 growth_terminal_matrix 或在正文并列正常化所有者盈余对照"
+            )
+        if net_bb > 0 and (y1_dps <= 0 or net_bb > 0.25 * y1_dps):
+            warnings.append(
+                "扣除股权激励后的年度净注销回购占首年分红25%以上，建议核对是否应改用 buyback_total_yield 框架"
+            )
+        if len(dists) >= 3 and sum(float(x) for x in dists[:3]) <= 1e-9:
+            warnings.append(
+                "前3年现金分配为零却采用 dividend_dcf_v1，建议核对是否应改用 growth_terminal_matrix"
+            )
+
+    if isinstance(diag, Mapping) and isinstance(diag.get("cash_release_audit"), Mapping):
+        cra = diag["cash_release_audit"]
+        raw_crf = cra.get("cash_release_factor")
+        raw_utr = cra.get("upstream_transfer_ratio")
+        crf = float(raw_crf) if isinstance(raw_crf, (int, float)) and not isinstance(raw_crf, bool) and math.isfinite(raw_crf) else 1.0
+        utr = float(raw_utr) if isinstance(raw_utr, (int, float)) and not isinstance(raw_utr, bool) and math.isfinite(raw_utr) else 1.0
+        has_note = bool(cra.get("note"))
+        cap_alloc = dp_dict.get("capital_allocation") if isinstance(dp_dict, Mapping) else None
+        if (crf < 0.85 or utr < 0.70) and cap_alloc == "high" and not has_note:
+            warnings.append(
+                "capital_allocation=high 但施加了明显现金折价或上划受限，须补充 cash_release_note 治理/受限原证"
+            )
+        elif crf >= 0.98 and utr >= 0.98 and cap_alloc == "low" and not has_note:
+            warnings.append(
+                "capital_allocation=low 且未设现金回收折价或上划折减，建议核验留存资金实际可回收性"
+            )
+
     # 6. Source URL verification against dossier registered URLs
     if dossier and dossier.get("registered_urls"):
         reg = set(dossier["registered_urls"])
@@ -530,13 +638,19 @@ def run_preflight(
     (work_dir / "preflight-report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    ic_md = build_ic_packet(merged, model_output, prior_state=prior_state, preflight_report=report)
+    ic_md = build_ic_packet(
+        merged,
+        model_output,
+        prior_state=prior_state,
+        preflight_report=report,
+        discount_rate_audit=resolved_dra,
+    )
     (work_dir / "ic-packet.md").write_text(ic_md, encoding="utf-8")
 
     if pack and not errors:
-        expected_spec_revision = None
+        expected_spec_revision = task_spec_revision
         reg_path = root / "research/standards/registry.json"
-        if reg_path.is_file():
+        if not expected_spec_revision and reg_path.is_file():
             reg_data = _read_json(reg_path)
             active_id = reg_data.get("active_standard")
             active_std = next(

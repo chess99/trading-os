@@ -2,7 +2,18 @@
 
 from __future__ import annotations
 
+import math
 from typing import Any, Mapping
+
+
+def _as_float(val: Any) -> float | None:
+    if val is None or isinstance(val, bool) or val == "":
+        return None
+    try:
+        num = float(val)
+    except (TypeError, ValueError):
+        return None
+    return num if math.isfinite(num) else None
 
 
 def _fmt_num(val: float | int) -> str:
@@ -113,6 +124,43 @@ def _render_model_links(period: str) -> str:
     )
 
 
+def _render_owner_earnings_table(
+    meta: Mapping[str, Any], model_output: Mapping[str, Any] | None
+) -> str:
+    diag = (model_output or {}).get("diagnostics") if isinstance(model_output, Mapping) else None
+    oe = diag.get("owner_earnings_audit") if isinstance(diag, Mapping) else None
+    if not isinstance(oe, Mapping):
+        return ""
+    unit = _currency_label(str(oe.get("currency") or (meta.get("value_range") or {}).get("currency") or "CNY"))
+    y1_oe = _as_float(oe.get("y1_owner_earnings_per_share"))
+    y5_oe = _as_float(oe.get("y5_owner_earnings_per_share"))
+    term_year = oe.get("terminal_year")
+    term_nopat = _as_float(oe.get("terminal_nopat_per_share"))
+    y1_fcfe = _as_float(oe.get("y1_fcff_per_share"))
+    y1_dps = _as_float(oe.get("y1_dps"))
+    g_share = _as_float(oe.get("growth_capex_share"))
+    ratio = _as_float(oe.get("distributable_vs_owner_earnings_ratio"))
+    end_ref = (
+        f"第 5 年所有者盈余参考：{y5_oe:.2f} {unit}"
+        if y5_oe is not None
+        else (
+            f"第 {term_year} 年终态税后净利参考：{term_nopat:.2f} {unit}"
+            if term_nopat is not None and term_year is not None
+            else "—"
+        )
+    )
+    lines = [
+        "| 口径对照（普通股每股） | 数值 | 口径说明 |",
+        "|---|---:|---|",
+        f"| 第 1 年正常化所有者盈余 | {f'{y1_oe:.2f} {unit}' if y1_oe is not None else '—'} | 经营现金流扣维持性 Capex（不扣可核实进攻性扩产） |",
+        f"| 第 1 年扣扩产后普通股自由现金流 | {f'{y1_fcfe:.2f} {unit}' if y1_fcfe is not None else '—'} | 所有者盈余再扣扩张性 Capex（已扣税后利息） |",
+        f"| 第 1 年实际现金分配（DPS） | {f'{y1_dps:.2f} {unit}' if y1_dps is not None else '—'} | 受母公司资金与法定利润约束的实际预算派息 |",
+        f"| 5 年扩张性 Capex 占比 | {f'{g_share * 100:.1f}%' if g_share is not None else '—'} | 扩张性投入 / (维持性 + 扩张性总资本支出) |",
+        f"| 实发分配 / 所有者盈余 | {f'{ratio * 100:.1f}%' if ratio is not None else '—'} | {end_ref} |",
+    ]
+    return "\n".join(lines)
+
+
 def compile_report(
     narrative_md: str,
     meta: Mapping[str, Any],
@@ -128,6 +176,11 @@ def compile_report(
         "{{value_range_phrase}}": _render_value_range_phrase(meta, model_output),
         "{{table:scenarios}}": _render_scenarios_table(meta, model_output),
         "{{table:return_model}}": _render_return_model(meta, model_output),
+        "{{table:owner_earnings}}": (
+            _render_owner_earnings_table(meta, model_output)
+            if "{{table:owner_earnings}}" in narrative_md
+            else ""
+        ),
         "{{table:sources}}": _render_sources(meta, dossier),
         "{{links:models}}": _render_model_links(period) if has_model_files and period else "",
     }
@@ -147,6 +200,7 @@ def build_ic_packet(
     *,
     prior_state: Mapping[str, Any] | None = None,
     preflight_report: Mapping[str, Any] | None = None,
+    discount_rate_audit: Mapping[str, Any] | None = None,
 ) -> str:
     """Build a compact ~2 KB IC review packet for risk-tiered coordinator review."""
     vr = (model_output or {}).get("value_range") if model_output else meta.get("value_range")
@@ -196,6 +250,50 @@ def build_ic_packet(
         )
     if dp.get("variant_view"):
         lines.append(f"- **预期差**: {dp['variant_view']}")
+    diag = (model_output or {}).get("diagnostics") if isinstance(model_output, Mapping) else None
+    dra = discount_rate_audit or (diag.get("discount_rate_audit") if isinstance(diag, Mapping) else None)
+    if isinstance(dra, Mapping):
+        act_lo = _as_float(dra.get("actual_low"))
+        act_hi = _as_float(dra.get("actual_high"))
+        if act_lo is not None and act_hi is not None:
+            band = dra.get("reference_band") if isinstance(dra.get("reference_band"), Mapping) else None
+            b_lo = _as_float(band.get("low")) if band else None
+            b_hi = _as_float(band.get("high")) if band else None
+            band_str = (
+                f" | 参考带 {b_lo * 100:.1f}%–{b_hi * 100:.1f}%"
+                if b_lo is not None and b_hi is not None
+                else ""
+            )
+            dev_val = _as_float(dra.get("deviation_bps"))
+            dev_str = (
+                f" ({dev_val:+.0f} bps)"
+                if dev_val is not None and dra.get("status") != "within_band"
+                else ""
+            )
+            lines.append(
+                f"- **折现率审计**: `{act_lo * 100:.2f}%–{act_hi * 100:.2f}%`"
+                f"{band_str} | `{dra.get('status')}`{dev_str}"
+            )
+    oe = diag.get("owner_earnings_audit") if isinstance(diag, Mapping) else None
+    if isinstance(oe, Mapping):
+        unit = _currency_label(str(oe.get("currency") or "CNY"))
+        y1_oe = _as_float(oe.get("y1_owner_earnings_per_share"))
+        y1_dps = _as_float(oe.get("y1_dps"))
+        g_share = _as_float(oe.get("growth_capex_share"))
+        lines.append(
+            f"- **所有者盈余**: Y1 `{f'{y1_oe:.2f}' if y1_oe is not None else '—'}` vs 实发分配 "
+            f"`{f'{y1_dps:.2f}' if y1_dps is not None else '—'}` {unit}"
+            + (f" | 扩张Capex占比 `{g_share * 100:.1f}%`" if g_share is not None else "")
+        )
+    cra = diag.get("cash_release_audit") if isinstance(diag, Mapping) else None
+    if isinstance(cra, Mapping):
+        crf = _as_float(cra.get("cash_release_factor"))
+        utr = _as_float(cra.get("upstream_transfer_ratio"))
+        if (crf is not None and crf < 0.99) or (utr is not None and utr < 0.99):
+            lines.append(
+                f"- **现金回收折价**: release=`{crf if crf is not None else '—'}` | upstream=`{utr if utr is not None else '—'}`"
+                + (f" | {cra['note']}" if cra.get("note") else "")
+            )
     lines.append(f"- **一句话总结**: {meta.get('summary', '')}")
     if meta.get("key_logic"):
         lines.append("- **核心逻辑**: " + "；".join(str(x) for x in meta["key_logic"]))

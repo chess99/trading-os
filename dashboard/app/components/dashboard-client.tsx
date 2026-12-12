@@ -6,8 +6,8 @@ import { cleanCompanyName, formatDate, formatIrr, formatPrice, loadDashboardActi
   type Catalog, type Company, type Quote } from "../lib/research";
 import { currentResults, scopedCompanies, progressCounts, DISPLAY_LABELS } from "../lib/display-policy.mjs";
 import { compareResearchMapRows } from "../lib/opportunity-sort.mjs";
-import { CYCLE_STAGE_LABELS, MACRO_ALIGN_LABELS, QUALITY_LABELS, TRACK_LABELS,
-  matchesDecisionLens, scenarioAsymmetry, southboundAfterTaxIrr } from "../lib/decision-metrics.mjs";
+import { CYCLE_STAGE_LABELS, MACRO_ALIGN_LABELS, QUALITY_LABELS, TRACK_LABELS, VALUATION_ZONE_LABELS,
+  hasCompleteScenarios, hurdleEntryPrice, matchesDecisionLens, priceValuationZone, scenarioAsymmetry, southboundAfterTaxIrr } from "../lib/decision-metrics.mjs";
 import "../standards.css";
 import { ScreeningClient } from "./screening-client";
 import { loadExecutionSnapshot } from "../lib/execution-snapshot.mjs";
@@ -45,6 +45,7 @@ export function DashboardClient() {
   const [cycle, setCycle] = useState("all");
   const [macroAlign, setMacroAlign] = useState("all");
   const [lens, setLens] = useState("all");
+  const [hurdlePct, setHurdlePct] = useState("10");
   const [sort, setSort] = useState<Sort>("ticker");
   const [limit, setLimit] = useState(80);
   const [quotes, setQuotes] = useState<Map<string, Quote>>(new Map());
@@ -234,7 +235,7 @@ export function DashboardClient() {
     window.history.replaceState(null, "", `/?${params}`);
   }
   const hasActiveFilters = industry !== "all" || progress !== "all" || scope !== "quality_pool" || sort !== "ticker"
-    || track !== "all" || cycle !== "all" || macroAlign !== "all" || lens !== "all";
+    || track !== "all" || cycle !== "all" || macroAlign !== "all" || lens !== "all" || hurdlePct !== "10";
   if (activeError && view !== "pool") return <main className="standards-workspace"><h1>研究决策台</h1><p role="alert">{activeError}</p></main>;
   if (!paramsReady || (view !== "pool" && !catalog)) return <main className="standards-workspace"><h1>研究决策台</h1><p>正在读取现行标准及验收结果…</p></main>;
   const exportName = (scope === "quality_pool" ? "current-research" : "all-current-research") + (market === "all" ? "" : `-${market}`);
@@ -263,8 +264,15 @@ export function DashboardClient() {
             <select aria-label="决策视角" value={lens} onChange={(event) => setLens(event.target.value)}>
               <option value="all">全部视角</option>
               <option value="core_defense">核心防御</option>
+              <option value="a_grade_watch">A级基准观察</option>
               <option value="inflection_odds">产业拐点</option>
               <option value="ah_southbound">港股通/A-H</option>
+            </select>
+            <select aria-label="目标年化回报门槛" value={hurdlePct} onChange={(event) => setHurdlePct(event.target.value)}>
+              <option value="8">门槛 8%</option>
+              <option value="10">门槛 10%</option>
+              <option value="12">门槛 12%</option>
+              <option value="15">门槛 15%</option>
             </select>
             <select aria-label="筛选轨道" value={track} onChange={(event) => setTrack(event.target.value)}>
               <option value="all">全部轨道</option>
@@ -348,11 +356,13 @@ export function DashboardClient() {
           const quote = quotes.get(company.ticker); const position = pricePosition(company, quote); const irr = returnIrr(company, quote, 5);
           const afterTax = southboundAfterTaxIrr(company, quote, 5);
           const asym = scenarioAsymmetry(company, quote);
+          const zone = priceValuationZone(company, position.price);
+          const entry = hurdleEntryPrice(company, Number(hurdlePct) / 100, { quote, allowNonSouthboundPretax: true });
           return <tr key={company.symbol} data-symbol={company.symbol}><td>{company.reports.length ? <a className="research-company-link" href={`/reports/${company.ticker}`}><strong>{cleanCompanyName(company.name)}</strong></a> : <strong>{cleanCompanyName(company.name)}</strong>}<small className="research-company-sector">{company.industry}{company.industryState ? ` · ${CYCLE_STAGE_LABELS[company.industryState.cycleStage]}` : ""}</small><small>{company.ticker}{company.inQualityPool ? ` · ${company.qualityTier === "core_moat" ? "A" : "B"}` : ""}{company.track === "inflection_growth" ? " · 拐点" : ""}{company.ahBridge?.pairSymbol ? ` · A/H` : ""}{company.ahBridge?.southboundUnavailableOn && <span title={`沪深交易所名单核对日 ${company.ahBridge.southboundUnavailableOn}`}> · 港股通不可买</span>}</small></td><td className="research-secondary-column">{company.industry}{company.industryState && <small className={`decision-pill align-${company.industryState.macroAlignment}`}>{CYCLE_STAGE_LABELS[company.industryState.cycleStage]} · {MACRO_ALIGN_LABELS[company.industryState.macroAlignment]}{company.industryState.inflectionCandidate ? " · 拐点" : ""}</small>}</td>
             {view === "current" ? <><td className="research-secondary-column">{currencyLabel(company.quoteCurrency)}{formatPrice(position.price)}</td><td>{company.valueRange ? <strong>{currencyLabel(company.valueRange.currency)}{formatPrice(company.valueRange.low)}–{formatPrice(company.valueRange.high)}</strong> : <span>暂无法估值</span>}<small className="research-mobile-price">现价 {position.price == null ? "—" : `${currencyLabel(company.quoteCurrency)}${formatPrice(position.price)}`}</small></td>
-              <td title={returnModelTitle(company)}><strong>{formatIrr(irr?.midpoint)}</strong><small>{irr?.midpoint != null ? `低 ${formatIrr(irr.low)} · 高 ${formatIrr(irr.high)}` : company.returnModelDisplayIssue ? "现金路径待更新" : company.returnModel ? "行情暂缺或模型暂不可用" : company.returnModelNote ? "暂无法可靠建模" : "待后续完整研究补充"}</small>{afterTax?.irr?.midpoint != null && <small className="decision-aftertax-note">港股通税后({Math.round(afterTax.taxRate * 100)}%) ≈ {formatIrr(afterTax.irr.midpoint)}</small>}</td>
+              <td title={returnModelTitle(company)}><strong>{formatIrr(irr?.midpoint)}</strong><small>{irr?.midpoint != null ? `低 ${formatIrr(irr.low)} · 高 ${formatIrr(irr.high)}` : company.returnModelDisplayIssue ? "现金路径待更新" : company.returnModel ? "行情暂缺或模型暂不可用" : company.returnModelNote ? "暂无法可靠建模" : "待后续完整研究补充"}</small>{afterTax?.irr?.midpoint != null && <small className="decision-aftertax-note">港股通税后({Math.round(afterTax.taxRate * 100)}%) ≈ {formatIrr(afterTax.irr.midpoint)}</small>}{entry && <small title="固定本模型5年分配与终值反推的门槛买价（未重算终值隐含折现率）">门槛价({hurdlePct}%{entry.afterTax && entry.taxRate != null ? ` · 税后${Math.round(entry.taxRate * 100)}%` : ""}) {currencyLabel(entry.currency)}{formatPrice(entry.midpoint)}{entry.pretaxReference ? " 税前参考" : ""}{entry.priceGapPct != null ? ` (${entry.priceGapPct >= 0 ? "+" : ""}${(entry.priceGapPct * 100).toFixed(0)}%)` : ""}</small>}</td>
               <td>{position.lowRatio == null ? "—" : `${position.lowRatio.toFixed(2)}×`}<small>{position.label}</small></td><td>{position.midpointRatio == null ? "—" : `${position.midpointRatio.toFixed(2)}×`}</td>
-              <td className="research-secondary-column">{asym ? <><strong>{asym.downsideCovered ? "周期底已覆盖" : `赔率 ${asym.oddsRatio.toFixed(1)}×`}</strong><small>乐观 {asym.bullUpside >= 0 ? "+" : ""}{(asym.bullUpside * 100).toFixed(0)}% · 周期底 {asym.cyclicalDownside >= 0 ? "+" : ""}{(asym.cyclicalDownside * 100).toFixed(0)}%</small></> : company.decisionProfile ? <><strong>{QUALITY_LABELS[company.decisionProfile.business_quality]}</strong><small>{TRACK_LABELS[company.decisionProfile.track]} · 四情景已建锚</small></> : <><span>{TRACK_LABELS[company.track ?? "compounder"]}</span><small>四情景待下期补全</small></>}</td>
+              <td className="research-secondary-column">{asym ? <><strong>{asym.downsideCovered ? "周期底已覆盖" : `赔率 ${asym.oddsRatio.toFixed(1)}×`}</strong><small>{zone ? `${VALUATION_ZONE_LABELS[zone]} · ` : ""}乐观 {asym.bullUpside >= 0 ? "+" : ""}{(asym.bullUpside * 100).toFixed(0)}% · 周期底 {asym.cyclicalDownside >= 0 ? "+" : ""}{(asym.cyclicalDownside * 100).toFixed(0)}% · 结构底 {asym.structuralDownside >= 0 ? "+" : ""}{(asym.structuralDownside * 100).toFixed(0)}%</small></> : company.decisionProfile ? <><strong>{QUALITY_LABELS[company.decisionProfile.business_quality]}</strong><small>{TRACK_LABELS[company.decisionProfile.track]} · {hasCompleteScenarios(company.scenarios) ? "四情景已建锚" : "四情景待下期补全"}</small></> : <><span>{TRACK_LABELS[company.track ?? "compounder"]}</span><small>四情景待下期补全</small></>}</td>
               <td className="summary-cell"><p>{company.summary}</p>{company.status === "ignore" && <small>研究后暂不持续覆盖</small>}</td><td>{formatDate(company.informationCutoff)}<small>验收 {formatDate(company.acceptedAt)}</small></td></>
               : <><td>{company.pendingReportPeriod ? `${company.pendingReportPeriod} · 待研究` : DISPLAY_LABELS[company.display.state]}</td><td>{company.status === "unseen" ? "尚无公司研究" : STATUS_META[company.status].label}</td><td className="summary-cell">{company.pendingReportPeriod ? `${company.pendingTaskKind === "manual_rewrite" ? "人工重写" : "财报周期"}任务已排队` : company.hasResearchState ? company.display.reason : "等待已披露财报的首次完整研究。"}</td><td>{company.latestReportPeriod ? `${company.latestReportPeriod}${company.reportUpdatedAt ? ` · ${formatDate(company.reportUpdatedAt)}` : ""}` : "尚无报告"}</td></>}
             <td>{company.reports.length ? <a href={`/reports/${company.ticker}`}>阅读最新</a> : "—"}</td></tr>;

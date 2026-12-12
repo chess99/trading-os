@@ -220,3 +220,100 @@ def test_preflight_clears_stale_candidate_and_rejects_missing_model_files(tmp_pa
     fail_rep = run_preflight(tmp_path, work, pack=True, strict_urls=True)
     assert fail_rep["ok"] is False
     assert not (work / "candidate.json").exists()
+
+
+def test_preflight_1_2_governance_warnings_owner_earnings_table_and_spec_rev(tmp_path):
+    _flow, task_id, lease_id = _setup_repo(tmp_path)
+    work = tmp_path / "work/000001"
+    _write_hybrid_work_dir(
+        work,
+        extra_prose="### 所有者盈余对照\n\n{{table:owner_earnings}}\n",
+    )
+    (work / "task.json").write_text(
+        json.dumps(
+            {
+                "task_id": task_id,
+                "lease_id": lease_id,
+                "expected_spec_revision": SPEC_REV,
+            }
+        ),
+        encoding="utf-8",
+    )
+    # Trigger all 3 governance warnings:
+    # 1) Discount rate outside CNY A+low band (0.07..0.08 + 150bps -> >0.095, use 0.12)
+    # 2) growth_capex_share >= 0.40 on dividend_dcf_v1 + net buyback > 25% y1_dps
+    # 3) cash_release_factor < 0.85 on capital_allocation == "high" without cash_release_note
+    inp = json.loads((work / "2026-Q3-input.json").read_text(encoding="utf-8"))
+    inp["opening"]["unrestricted_cash"] = 30.0
+    for k in ("structural_bear", "cyclical_bear", "base_low", "base_high", "bull"):
+        inp["paths"][k]["discount_rate"] = 0.12
+        inp["paths"][k]["expansion_capex"] = [4.5] * 5
+        inp["paths"][k]["cash_release_factor"] = 0.65
+    (work / "2026-Q3-input.json").write_text(json.dumps(inp), encoding="utf-8")
+
+    meta = json.loads((work / "meta.json").read_text(encoding="utf-8"))
+    meta["capital_return_profile"]["annual_net_buyback_per_share"] = 0.3
+    (work / "meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+
+    rep = run_preflight(tmp_path, work, pack=True, strict_urls=True)
+    assert rep["ok"] is True, rep["errors"]
+    assert any("折现率偏离参考带" in w for w in rep["warnings"])
+    assert any("扩张性Capex占总资本支出比例" in w for w in rep["warnings"])
+    assert any("净注销回购占首年分红25%以上" in w for w in rep["warnings"])
+    assert any("cash_release_note" in w for w in rep["warnings"])
+
+    report_md = (work / "report.md").read_text(encoding="utf-8")
+    assert "第 1 年正常化所有者盈余" in report_md
+    assert "5 年扩张性 Capex 占比" in report_md
+
+    ic_md = (work / "ic-packet.md").read_text(encoding="utf-8")
+    assert "折现率审计" in ic_md
+    assert "所有者盈余" in ic_md
+    assert "现金回收折价" in ic_md
+
+    cand = json.loads((work / "candidate.json").read_text(encoding="utf-8"))
+    assert cand["expected_spec_revision"] == SPEC_REV
+
+    # Adding discount_rate_note and cash_release_note silences those two warnings
+    inp["discount_rate_note"] = "海外项目高折现要求。"
+    inp["cash_release_note"] = "子公司跨境资金存在两年审批期。"
+    (work / "2026-Q3-input.json").write_text(json.dumps(inp), encoding="utf-8")
+    rep2 = run_preflight(tmp_path, work, pack=True, strict_urls=True, refresh_model=True)
+    assert rep2["ok"] is True
+    assert not any("折现率偏离参考带" in w for w in rep2["warnings"])
+    assert not any("cash_release_note" in w for w in rep2["warnings"])
+
+
+def test_preflight_legacy_diagnostics_compat_and_compiler_null_safety(tmp_path):
+    from trading_os.delivery.compiler import build_ic_packet, compile_report
+
+    # Compiler handles null/empty optional diagnostics without crashing
+    meta = {"symbol": "CN:000001", "name": "样本", "report_period": "2026-Q3", "information_cutoff": AT}
+    bad_diag_out = {
+        "diagnostics": {
+            "discount_rate_audit": {"actual_low": None, "actual_high": ""},
+            "owner_earnings_audit": {"y1_owner_earnings_per_share": "", "y1_dps": None},
+            "cash_release_audit": {"cash_release_factor": None, "upstream_transfer_ratio": ""},
+        }
+    }
+    compiled = compile_report("# Title\n\n{{table:owner_earnings}}\n", meta, bad_diag_out)
+    assert "第 1 年正常化所有者盈余" in compiled
+    ic = build_ic_packet(meta, bad_diag_out)
+    assert "IC Review Packet" in ic
+
+    # Legacy 1.0 output JSON lacking 1.2 diagnostics keys passes isolated recompute cleanly
+    _setup_repo(tmp_path)
+    work = tmp_path / "work/000001"
+    _write_hybrid_work_dir(work)
+    rep = run_preflight(tmp_path, work, pack=False, strict_urls=True)
+    assert rep["ok"] is True
+    out_path = work / "2026-Q3-output.json"
+    saved = json.loads(out_path.read_text(encoding="utf-8"))
+    saved["diagnostics"] = {
+        k: v
+        for k, v in saved["diagnostics"].items()
+        if k not in {"discount_rate_audit", "owner_earnings_audit", "cash_release_audit"}
+    }
+    out_path.write_text(json.dumps(saved), encoding="utf-8")
+    rep_legacy = run_preflight(tmp_path, work, pack=False, strict_urls=True, refresh_model=False)
+    assert rep_legacy["ok"] is True, rep_legacy["errors"]

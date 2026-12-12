@@ -57,6 +57,16 @@ def prepare_batch(
         raise ValueError("prepare_batch requires symbols or from_queue=True")
 
     states = {r["symbol"]: r for r in _read_jsonl(root / f"coverage/{market}/research_state.jsonl")}
+    active_spec_revision: str | None = None
+    reg_path = root / "research/standards/registry.json"
+    if reg_path.is_file():
+        reg_data = json.loads(reg_path.read_text(encoding="utf-8"))
+        active_id = reg_data.get("active_standard")
+        active_std = next(
+            (s for s in reg_data.get("standards", []) if s.get("id") == active_id), None
+        )
+        if active_std:
+            active_spec_revision = active_std.get("spec_revision")
 
     # Group companies by industry_topic (Sector-First Batching)
     sector_groups: dict[str, list[str]] = defaultdict(list)
@@ -122,8 +132,11 @@ def prepare_batch(
         )
         task_info = task_map.get(sym)
         if task_info:
+            payload = dict(task_info)
+            if active_spec_revision and not payload.get("expected_spec_revision"):
+                payload["expected_spec_revision"] = active_spec_revision
             (out_dir / "task.json").write_text(
-                json.dumps(task_info, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+                json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
             )
         return {
             "symbol": sym,

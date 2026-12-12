@@ -832,17 +832,27 @@ def _research_compile(args: argparse.Namespace, stdin: TextIO) -> dict[str, Any]
 def _research_complete_batch(args: argparse.Namespace, stdin: TextIO) -> dict[str, Any]:
     payload, _ = _load(args.input, stdin)
     records = _records(payload, "items") if isinstance(payload, dict) else _records(payload, "items")
-    items: list[tuple[ResearchResult, str, str | None]] = []
+    items: list[tuple[ResearchResult, str, str | None, str | None]] = []
     for entry in records:
         _reject_retired_dynamic_return_fields(entry)
         res_payload = entry.get("result", entry)
         task_id = entry.get("task_id")
         if not task_id:
             raise ValueError("批量提交中每个条目均须包含 task_id")
-        items.append((_research_result(res_payload), task_id, entry.get("lease_id")))
+        items.append(
+            (
+                _research_result(res_payload),
+                task_id,
+                entry.get("lease_id"),
+                entry.get("expected_spec_revision"),
+            )
+        )
     batch_at = args.at or (payload.get("at") if isinstance(payload, dict) else None)
+    batch_spec = args.expected_spec_revision or (
+        payload.get("expected_spec_revision") if isinstance(payload, dict) else None
+    )
     states = _flow(args).apply_results_batch(
-        items, at=batch_at, expected_spec_revision=args.expected_spec_revision
+        items, at=batch_at, expected_spec_revision=batch_spec
     )
     return {
         "ok": True,

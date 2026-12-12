@@ -16,6 +16,7 @@ from . import KERNEL_VERSION
 from .primitives import (
     SCENARIO_NAMES,
     assert_scenario_monotonicity,
+    audit_discount_rate,
     build_standard_output,
     cents,
     diluted_shares,
@@ -49,6 +50,39 @@ def _method_divergence(primary_mid: float, secondary_mid: float | None) -> float
     return round(abs(secondary_mid - primary_mid) / primary_mid, 4)
 
 
+def _discount_rate_audit_for_data(
+    data: Mapping[str, Any],
+    actual_low: float,
+    actual_high: float,
+    *,
+    currency: str,
+    rate_basis: str = "cost_of_equity",
+) -> dict[str, Any]:
+    ctx = data.get("discount_rate_context") or data.get("decision_profile") or {}
+    common = data.get("assumptions") or {}
+    note = (
+        data.get("discount_rate_note")
+        or common.get("discount_rate_note")
+        or (ctx.get("discount_rate_note") if isinstance(ctx, Mapping) else None)
+    )
+    return audit_discount_rate(
+        actual_low,
+        actual_high,
+        currency=currency,
+        business_quality=ctx.get("business_quality") if isinstance(ctx, Mapping) else None,
+        downside_risk=ctx.get("downside_risk") if isinstance(ctx, Mapping) else None,
+        industry_topic=ctx.get("industry_topic") if isinstance(ctx, Mapping) else None,
+        rate_basis=rate_basis,
+        discount_rate_note=note,
+    )
+
+
+def _clean_note(value: Any) -> str | None:
+    if isinstance(value, str) and value.strip():
+        return value.strip()
+    return None
+
+
 def _run_dcf_path(
     opening: Mapping[str, Any],
     common: Mapping[str, Any],
@@ -73,6 +107,7 @@ def _run_dcf_path(
         common.get("common_equity_share", 1.0)
     )
     parent_cash = float(opening.get("parent_discretionary_cash", free_cash))
+    has_explicit_parent_retained = "parent_retained_earnings" in opening
     parent_dist = float(opening.get("parent_retained_earnings", 1e12))
     bank = float(opening.get("interest_bearing_debt", 0.0))
     eq_share = float(common.get("common_equity_share", 1.0))
@@ -98,10 +133,18 @@ def _run_dcf_path(
     upstream_ratio = float(
         path_cfg.get("upstream_transfer_ratio", common.get("upstream_transfer_ratio", 1.0))
     )
+    parent_profit_share = float(
+        path_cfg.get("parent_profit_share", common.get("parent_profit_share", upstream_ratio))
+    )
+    statutory_reserve_rate = float(
+        path_cfg.get("statutory_reserve_rate", common.get("statutory_reserve_rate", 0.0))
+    )
     constrain_div = bool(path_cfg.get("constrain_dividends", True))
 
     distributions: list[float] = []
     annual: list[dict[str, Any]] = []
+    maint_sum = 0.0
+    exp_sum = 0.0
     for i in range(horizon):
         ebit = revenues[i] * op_margins[i] * eq_share
         borrowing = borrow_list[i]
@@ -116,11 +159,22 @@ def _run_dcf_path(
         exp = exp_list[i] * eq_share
         wc = wc_list[i] * eq_share
         cfo = owner_profit + da - wc
-        fcff_common = cfo - maint - exp
+        owner_earnings = cfo - maint
+        fcff_common = owner_earnings - exp
+        maint_sum += maint
+        exp_sum += exp
         repay = redemption if i == 0 else 0.0
         cash_before_div = free_cash + fcff_common + borrowing - repay
         upstream = max(0.0, fcff_common * upstream_ratio)
         parent_cash = min(cash_before_div, parent_cash + upstream + borrowing - repay)
+        if has_explicit_parent_retained:
+            if owner_profit >= 0:
+                parent_profit_inflow = (
+                    owner_profit * parent_profit_share * (1.0 - statutory_reserve_rate)
+                )
+            else:
+                parent_profit_inflow = owner_profit * parent_profit_share
+            parent_dist = parent_dist + parent_profit_inflow
         max_dist = max(0.0, min(cash_before_div, parent_cash, parent_dist))
 
         dps = div_budgets[i]
@@ -140,7 +194,7 @@ def _run_dcf_path(
                 "specify net_borrowing or equity dilution"
             )
         parent_cash = max(0.0, parent_cash - dist_amt)
-        parent_dist = max(0.0, parent_dist - dist_amt)
+        parent_dist = parent_dist - dist_amt if has_explicit_parent_retained else max(0.0, parent_dist - dist_amt)
         # Cash conservation invariant
         if not math.isclose(
             prev_cash + cfo + borrowing,
@@ -157,7 +211,10 @@ def _run_dcf_path(
                 "ebit_common": round(ebit, 6),
                 "nopat_common": round(ebit * tax_frac, 6),
                 "owner_profit": round(owner_profit, 6),
+                "owner_earnings": round(owner_earnings, 6),
                 "fcff_common": round(fcff_common, 6),
+                "maint_capex": round(maint, 6),
+                "exp_capex": round(exp, 6),
                 "dps": round(dps, 6),
                 "end_cash": round(free_cash, 6),
                 "end_debt": round(end_bank, 6),
@@ -210,6 +267,8 @@ def _run_dcf_path(
         "year5_value_per_share": terminal_per_share,
         "current_value_per_share": pv_per_share,
         "pv_terminal_share": round(pv_terminal_share, 4),
+        "maintenance_capex_sum": maint_sum,
+        "expansion_capex_sum": exp_sum,
         "annual": annual,
     }
 
@@ -274,6 +333,47 @@ def run_dividend_dcf_v1(data: Mapping[str, Any]) -> dict[str, Any]:
 
     # Ensure base distributions align
     base_dists = [round(x, 4) for x in low_res["distributions"]]
+    shares = low_res["shares"]
+    total_maint = low_res["maintenance_capex_sum"]
+    total_exp = low_res["expansion_capex_sum"]
+    total_capex = total_maint + total_exp
+    y1_oe_ps = round(low_res["annual"][0]["owner_earnings"] * unit_mult / shares, 4)
+    y5_oe_ps = round(low_res["annual"][-1]["owner_earnings"] * unit_mult / shares, 4)
+    y1_fcff_ps = round(low_res["annual"][0]["fcff_common"] * unit_mult / shares, 4)
+    y1_dps = round(low_res["distributions"][0], 4)
+    owner_earnings_audit = {
+        "currency": currency,
+        "y1_owner_earnings_per_share": y1_oe_ps,
+        "y5_owner_earnings_per_share": y5_oe_ps,
+        "y1_fcff_per_share": y1_fcff_ps,
+        "y1_dps": y1_dps,
+        "distributable_vs_owner_earnings_ratio": (
+            round(y1_dps / y1_oe_ps, 4) if y1_oe_ps > 0 else None
+        ),
+        "maintenance_capex_5y": round(total_maint, 4),
+        "expansion_capex_5y": round(total_exp, 4),
+        "growth_capex_share": round(total_exp / total_capex, 4) if total_capex > 0 else 0.0,
+    }
+    base_low_cfg = paths["base_low"]
+    cash_release_audit = {
+        "cash_release_factor": round(
+            float(base_low_cfg.get("cash_release_factor", common.get("cash_release_factor", 1.0))),
+            4,
+        ),
+        "upstream_transfer_ratio": round(
+            float(
+                base_low_cfg.get("upstream_transfer_ratio", common.get("upstream_transfer_ratio", 1.0))
+            ),
+            4,
+        ),
+        "note": _clean_note(data.get("cash_release_note") or common.get("cash_release_note")),
+    }
+    discount_rate_audit = _discount_rate_audit_for_data(
+        data,
+        low_res["discount_rate"],
+        high_res["discount_rate"],
+        currency=currency,
+    )
     return_model = {
         "schema_version": 1,
         "method": "annual_common_equity_irr_v1",
@@ -308,6 +408,9 @@ def run_dividend_dcf_v1(data: Mapping[str, Any]) -> dict[str, Any]:
             "method_divergence_pct": divergence,
             "hand_check_passed": True,
             "hand_check_identity_value": hand_check_val,
+            "discount_rate_audit": discount_rate_audit,
+            "owner_earnings_audit": owner_earnings_audit,
+            "cash_release_audit": cash_release_audit,
         },
     )
 
@@ -329,6 +432,21 @@ def _run_buyback_path(
     buyback_ratio = [float(x) for x in path_cfg.get("buyback_of_fcf", [0.45] * horizon)]
     sbc_dilution = [float(x) for x in path_cfg.get("annual_sbc_dilution_shares", [0.0] * horizon)]
     buyback_prices = [float(x) for x in path_cfg["assumed_buyback_prices"]]
+    has_capex_split = "expansion_capex" in path_cfg or "maintenance_capex" in path_cfg
+    maint_list = (
+        [float(x) * eq_share for x in path_cfg.get("maintenance_capex", [0.0] * horizon)]
+        if has_capex_split
+        else None
+    )
+    exp_list = (
+        [float(x) * eq_share for x in path_cfg.get("expansion_capex", [0.0] * horizon)]
+        if has_capex_split
+        else None
+    )
+    owner_earnings_list = (
+        [fcf_list[i] + exp_list[i] for i in range(horizon)] if exp_list is not None else list(fcf_list)
+    )
+    initial_shares = shares
 
     cash_pool = float(opening.get("net_cash_and_investments", 0.0)) * eq_share
     distributions: list[float] = []
@@ -359,7 +477,9 @@ def _run_buyback_path(
     roic = float(path_cfg.get("terminal_roic", 0.20))
     term_equity = gordon_terminal_value(
         last_fcf * (1.0 + growth), growth, roic, rate
-    ) + cash_pool * float(path_cfg.get("cash_release_factor", 1.0))
+    ) + cash_pool * float(
+        path_cfg.get("cash_release_factor", common.get("cash_release_factor", 1.0))
+    )
     term_per_share = term_equity * unit_mult / shares
     pv = present_value(distributions, term_per_share, rate)
     avg_net_buyback_ps = sum(
@@ -368,11 +488,17 @@ def _run_buyback_path(
     avg_net_buyback_ps = (avg_net_buyback_ps * unit_mult / shares) / horizon
 
     return {
+        "discount_rate": rate,
+        "initial_shares": initial_shares,
         "end_shares": shares,
         "distributions": distributions,
         "year5_value_per_share": term_per_share,
         "current_value_per_share": pv,
         "avg_net_buyback_per_share": round(avg_net_buyback_ps, 4),
+        "owner_earnings_list": owner_earnings_list,
+        "fcf_list": fcf_list,
+        "maintenance_capex_sum": sum(maint_list) if maint_list is not None else None,
+        "expansion_capex_sum": sum(exp_list) if exp_list is not None else None,
         "pv_terminal_share": round((term_per_share / ((1.0 + rate) ** horizon)) / pv, 4)
         if pv > 0
         else 0.0,
@@ -426,6 +552,46 @@ def run_buyback_total_yield(data: Mapping[str, Any]) -> dict[str, Any]:
     if crp.get("annual_net_buyback_per_share") is None:
         crp["annual_net_buyback_per_share"] = low_res["avg_net_buyback_per_share"]
 
+    shares0 = low_res["initial_shares"]
+    y1_oe_ps = round(low_res["owner_earnings_list"][0] * unit_mult / shares0, 4)
+    y5_oe_ps = round(low_res["owner_earnings_list"][-1] * unit_mult / low_res["end_shares"], 4)
+    y1_fcff_ps = round(low_res["fcf_list"][0] * unit_mult / shares0, 4)
+    y1_dps = round(low_res["distributions"][0], 4)
+    maint_sum = low_res["maintenance_capex_sum"]
+    exp_sum = low_res["expansion_capex_sum"]
+    growth_share = None
+    if maint_sum is not None and exp_sum is not None:
+        tot_cap = maint_sum + exp_sum
+        growth_share = round(exp_sum / tot_cap, 4) if tot_cap > 0 else 0.0
+    owner_earnings_audit = {
+        "currency": currency,
+        "y1_owner_earnings_per_share": y1_oe_ps,
+        "y5_owner_earnings_per_share": y5_oe_ps,
+        "y1_fcff_per_share": y1_fcff_ps,
+        "y1_dps": y1_dps,
+        "distributable_vs_owner_earnings_ratio": (
+            round(y1_dps / y1_oe_ps, 4) if y1_oe_ps > 0 else None
+        ),
+        "maintenance_capex_5y": round(maint_sum, 4) if maint_sum is not None else None,
+        "expansion_capex_5y": round(exp_sum, 4) if exp_sum is not None else None,
+        "growth_capex_share": growth_share,
+    }
+    base_low_cfg = paths["base_low"]
+    cash_release_audit = {
+        "cash_release_factor": round(
+            float(base_low_cfg.get("cash_release_factor", common.get("cash_release_factor", 1.0))),
+            4,
+        ),
+        "upstream_transfer_ratio": 1.0,
+        "note": _clean_note(data.get("cash_release_note") or common.get("cash_release_note")),
+    }
+    discount_rate_audit = _discount_rate_audit_for_data(
+        data,
+        low_res["discount_rate"],
+        high_res["discount_rate"],
+        currency=currency,
+    )
+
     return_model = {
         "schema_version": 1,
         "method": "annual_common_equity_irr_v1",
@@ -457,6 +623,9 @@ def run_buyback_total_yield(data: Mapping[str, Any]) -> dict[str, Any]:
             "pv_terminal_share_low": low_res["pv_terminal_share"],
             "pv_terminal_share_high": high_res["pv_terminal_share"],
             "hand_check_passed": True,
+            "discount_rate_audit": discount_rate_audit,
+            "owner_earnings_audit": owner_earnings_audit,
+            "cash_release_audit": cash_release_audit,
         },
     )
 
@@ -492,10 +661,17 @@ def run_growth_terminal_matrix(data: Mapping[str, Any]) -> dict[str, Any]:
         per_share = pv_equity * unit_mult / end_shares + pv_dists
         term_per_share = terminal_equity * unit_mult / end_shares
         return {
+            "discount_rate": rate,
             "terminal_year": years,
             "current_value_per_share": per_share,
             "terminal_per_share": term_per_share,
+            "terminal_nopat_per_share": round((rev * margin) * unit_mult / end_shares, 4),
             "distributions": dists,
+            "normalized_owner_earnings": cfg.get(
+                "normalized_owner_earnings", common.get("normalized_owner_earnings")
+            ),
+            "maintenance_capex": cfg.get("maintenance_capex", common.get("maintenance_capex")),
+            "expansion_capex": cfg.get("expansion_capex", common.get("expansion_capex")),
         }
 
     calculated = {name: eval_path(paths[name]) for name in SCENARIO_NAMES}
@@ -545,6 +721,45 @@ def run_growth_terminal_matrix(data: Mapping[str, Any]) -> dict[str, Any]:
     # Analytical hand check
     assert math.isclose(100.0 * 0.2 * 20.0 / (1.1**5), 400.0 / (1.1**5), rel_tol=1e-9)
 
+    gr_low = calculated["base_low"]
+    gr_high = calculated["base_high"]
+    discount_rate_audit = _discount_rate_audit_for_data(
+        data,
+        gr_low["discount_rate"],
+        gr_high["discount_rate"],
+        currency=currency,
+    )
+    norm_oe = gr_low.get("normalized_owner_earnings")
+    y1_oe_ps = round(float(norm_oe) * unit_mult / base_shares, 4) if norm_oe is not None else None
+    maint_v = gr_low.get("maintenance_capex")
+    exp_v = gr_low.get("expansion_capex")
+    growth_share = None
+    if maint_v is not None and exp_v is not None:
+        m_sum = sum(maint_v) if isinstance(maint_v, list) else float(maint_v)
+        e_sum = sum(exp_v) if isinstance(exp_v, list) else float(exp_v)
+        growth_share = round(e_sum / (m_sum + e_sum), 4) if (m_sum + e_sum) > 0 else 0.0
+    else:
+        m_sum = None
+        e_sum = None
+    y1_dps = round(gr_low["distributions"][0], 4) if gr_low["distributions"] else 0.0
+    owner_earnings_audit = {
+        "currency": currency,
+        "y1_owner_earnings_per_share": y1_oe_ps,
+        "y5_owner_earnings_per_share": (
+            gr_low["terminal_nopat_per_share"] if gr_low["terminal_year"] == 5 else None
+        ),
+        "terminal_year": gr_low["terminal_year"],
+        "terminal_nopat_per_share": gr_low["terminal_nopat_per_share"],
+        "y1_fcff_per_share": None,
+        "y1_dps": y1_dps,
+        "distributable_vs_owner_earnings_ratio": (
+            round(y1_dps / y1_oe_ps, 4) if y1_oe_ps and y1_oe_ps > 0 else None
+        ),
+        "maintenance_capex_5y": round(m_sum, 4) if m_sum is not None else None,
+        "expansion_capex_5y": round(e_sum, 4) if e_sum is not None else None,
+        "growth_capex_share": growth_share,
+    }
+
     return build_standard_output(
         symbol=data["symbol"],
         report_period=data["report_period"],
@@ -558,7 +773,11 @@ def run_growth_terminal_matrix(data: Mapping[str, Any]) -> dict[str, Any]:
         capital_return_profile=data.get("capital_return_profile"),
         kernel_id="growth_terminal_matrix",
         kernel_version=KERNEL_VERSION,
-        diagnostics={"hand_check_passed": True},
+        diagnostics={
+            "hand_check_passed": True,
+            "discount_rate_audit": discount_rate_audit,
+            "owner_earnings_audit": owner_earnings_audit,
+        },
     )
 
 
@@ -589,10 +808,19 @@ def run_cyclical_cost_curve(data: Mapping[str, Any]) -> dict[str, Any]:
         decom = float(opening.get("decommissioning_liability", 0.0)) * eq_share
         distributions: list[float] = []
         annual_fcf: list[float] = []
+        annual_oe: list[float] = []
+        sust_sum = 0.0
+        exp_sum = 0.0
         for i in range(horizon):
             unit_spread = prices[i] - all_in_costs[i]
             nopat = volumes[i] * unit_spread * eq_share * tax_frac
-            fcf = nopat - sust_capex[i] * eq_share - exp_capex[i] * eq_share
+            sust = sust_capex[i] * eq_share
+            exp_c = exp_capex[i] * eq_share
+            oe = nopat - sust
+            fcf = oe - exp_c
+            sust_sum += sust
+            exp_sum += exp_c
+            annual_oe.append(oe)
             annual_fcf.append(fcf)
             div_amt = max(0.0, fcf * payout_ratio)
             net_cash = net_cash + fcf - div_amt
@@ -610,10 +838,15 @@ def run_cyclical_cost_curve(data: Mapping[str, Any]) -> dict[str, Any]:
         term_per_share = max(0.0, term_equity * unit_mult / shares)
         pv = max(0.0, present_value(distributions, term_per_share, rate))
         return {
+            "discount_rate": rate,
             "horizon_years": horizon,
             "current_value_per_share": pv,
             "year5_value_per_share": term_per_share,
             "distributions": distributions,
+            "annual_oe": annual_oe,
+            "annual_fcf": annual_fcf,
+            "sust_sum": sust_sum,
+            "exp_sum": exp_sum,
         }
 
     calculated = {name: eval_path(paths[name]) for name in SCENARIO_NAMES}
@@ -654,6 +887,31 @@ def run_cyclical_cost_curve(data: Mapping[str, Any]) -> dict[str, Any]:
             },
         }
 
+    cyc_tot_cap = low_res["sust_sum"] + low_res["exp_sum"]
+    y1_oe_ps = round(low_res["annual_oe"][0] * unit_mult / shares, 4)
+    y5_oe_ps = round(low_res["annual_oe"][-1] * unit_mult / shares, 4)
+    y1_fcff_ps = round(low_res["annual_fcf"][0] * unit_mult / shares, 4)
+    y1_dps = round(low_res["distributions"][0], 4)
+    owner_earnings_audit = {
+        "currency": currency,
+        "y1_owner_earnings_per_share": y1_oe_ps,
+        "y5_owner_earnings_per_share": y5_oe_ps,
+        "y1_fcff_per_share": y1_fcff_ps,
+        "y1_dps": y1_dps,
+        "distributable_vs_owner_earnings_ratio": (
+            round(y1_dps / y1_oe_ps, 4) if y1_oe_ps > 0 else None
+        ),
+        "maintenance_capex_5y": round(low_res["sust_sum"], 4),
+        "expansion_capex_5y": round(low_res["exp_sum"], 4),
+        "growth_capex_share": round(low_res["exp_sum"] / cyc_tot_cap, 4) if cyc_tot_cap > 0 else 0.0,
+    }
+    discount_rate_audit = _discount_rate_audit_for_data(
+        data,
+        low_res["discount_rate"],
+        high_res["discount_rate"],
+        currency=currency,
+    )
+
     return build_standard_output(
         symbol=data["symbol"],
         report_period=data["report_period"],
@@ -667,7 +925,11 @@ def run_cyclical_cost_curve(data: Mapping[str, Any]) -> dict[str, Any]:
         capital_return_profile=data.get("capital_return_profile"),
         kernel_id="cyclical_cost_curve",
         kernel_version=KERNEL_VERSION,
-        diagnostics={"hand_check_passed": True},
+        diagnostics={
+            "hand_check_passed": True,
+            "discount_rate_audit": discount_rate_audit,
+            "owner_earnings_audit": owner_earnings_audit,
+        },
     )
 
 
@@ -802,6 +1064,60 @@ def run_ah_fx_adapter(data: Mapping[str, Any], *, root: Path) -> dict[str, Any]:
             ],
         }
 
+    a_diag = a_out.get("diagnostics") or {}
+    inherited_diag: dict[str, Any] = {
+        "issuer_model_symbol": issuer_symbol,
+        "cny_per_hkd": cny_per_hkd,
+        "fx_sensitivity": fx_sens,
+    }
+    if isinstance(a_diag.get("discount_rate_audit"), Mapping):
+        inherited_diag["discount_rate_audit"] = {
+            **dict(a_diag["discount_rate_audit"]),
+            "inherited_from": issuer_symbol,
+        }
+    if isinstance(a_diag.get("owner_earnings_audit"), Mapping):
+        a_oe = a_diag["owner_earnings_audit"]
+        inherited_diag["owner_earnings_audit"] = {
+            "currency": currency,
+            "y1_owner_earnings_per_share": (
+                round(float(a_oe["y1_owner_earnings_per_share"]) * fx, 4)
+                if a_oe.get("y1_owner_earnings_per_share") is not None
+                else None
+            ),
+            "y5_owner_earnings_per_share": (
+                round(float(a_oe["y5_owner_earnings_per_share"]) * fx, 4)
+                if a_oe.get("y5_owner_earnings_per_share") is not None
+                else None
+            ),
+            "y1_fcff_per_share": (
+                round(float(a_oe["y1_fcff_per_share"]) * fx, 4)
+                if a_oe.get("y1_fcff_per_share") is not None
+                else None
+            ),
+            "y1_dps": (
+                round(float(a_oe["y1_dps"]) * fx, 4)
+                if a_oe.get("y1_dps") is not None
+                else None
+            ),
+            "distributable_vs_owner_earnings_ratio": a_oe.get(
+                "distributable_vs_owner_earnings_ratio"
+            ),
+            "maintenance_capex_5y": (
+                round(float(a_oe["maintenance_capex_5y"]) / cny_per_hkd, 4)
+                if a_oe.get("maintenance_capex_5y") is not None
+                else None
+            ),
+            "expansion_capex_5y": (
+                round(float(a_oe["expansion_capex_5y"]) / cny_per_hkd, 4)
+                if a_oe.get("expansion_capex_5y") is not None
+                else None
+            ),
+            "growth_capex_share": a_oe.get("growth_capex_share"),
+            "inherited_from": issuer_symbol,
+        }
+    if isinstance(a_diag.get("cash_release_audit"), Mapping):
+        inherited_diag["cash_release_audit"] = dict(a_diag["cash_release_audit"])
+
     return build_standard_output(
         symbol=symbol,
         report_period=period,
@@ -815,11 +1131,7 @@ def run_ah_fx_adapter(data: Mapping[str, Any], *, root: Path) -> dict[str, Any]:
         capital_return_profile=crp,
         kernel_id="ah_fx_adapter",
         kernel_version=KERNEL_VERSION,
-        diagnostics={
-            "issuer_model_symbol": issuer_symbol,
-            "cny_per_hkd": cny_per_hkd,
-            "fx_sensitivity": fx_sens,
-        },
+        diagnostics=inherited_diag,
     )
 
 

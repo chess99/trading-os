@@ -24,6 +24,7 @@
 - **可复算交付**：凡可数值建模的公司，交付可读 Python 模型与必要输入（`YYYY-XX.py`、`YYYY-XX-input.json`、`YYYY-XX-output.json`），含守恒断言与至少一项经同一正式计算函数跑通的简化手算特例。
 - **四情景联动核验**：`structural_bear`、`cyclical_bear`、`base_low`/`base_high`、`bull` 须满足非负且单调非递减关系（`structural_bear <= cyclical_bear <= base_low <= base_high <= bull`），且 `base_low`/`base_high` 与 `value_range` 一致（允许 0.01 舍入容差）。重大情景须同时调整对应盈利、资本投入、融资成本与付款约束，不以单一折扣代替结构受损路径。
 - **终值与过渡期**：五年是持有人接口而非护城河终点；高成长/拐点期企业可用第 6–10 年显性过渡再收敛至稳态，同时扣除匹配增长所需的再投资资本；披露终值在主估值中的现值占比。
+- **1.2 口径审计复核**：模型输出经 `research/kernels/` 生成或记录 `diagnostics.discount_rate_audit`、`owner_earnings_audit` 与 `cash_release_audit` 时，隔离复算须保证核心诊断字段一致；折现率偏离参考带超 150 bps、重投/回购公司错套分红框架、或高/低资本配置评级与现金释放折价显著背离且缺少原证说明的，须在交付前补齐依据或说明。
 
 ## 四、V1 持有人模型合同与港股通扩展
 

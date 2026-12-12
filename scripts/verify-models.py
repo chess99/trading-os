@@ -258,6 +258,17 @@ def _verify_one_row(args: tuple[str, dict, str, bool, int]) -> dict:
                                 "status": "recompute_mismatch",
                                 "error": f"{symbol}: 模型实际复算的 {opt_key} 不一致",
                             }
+                s_diag = data.get("diagnostics")
+                a_diag = actual.get("diagnostics")
+                if isinstance(s_diag, dict) and isinstance(a_diag, dict):
+                    for diag_key in ("discount_rate_audit", "owner_earnings_audit", "cash_release_audit"):
+                        if diag_key in s_diag:
+                            if diag_key not in a_diag or not same(a_diag[diag_key], s_diag[diag_key]):
+                                return {
+                                    "symbol": symbol,
+                                    "status": "recompute_mismatch",
+                                    "error": f"{symbol}: 模型实际复算的 diagnostics.{diag_key} 不一致",
+                                }
                 status = "recomputed"
         except (
             ValueError,

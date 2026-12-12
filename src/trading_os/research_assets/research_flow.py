@@ -259,6 +259,7 @@ class ResearchTask:
     started_at: str | None = None
     financial_basis: Mapping[str, str] | None = None
     lease_id: str | None = None
+    expected_spec_revision: str | None = None
 
     @property
     def trigger_key(self) -> str:
@@ -995,6 +996,11 @@ def _task_from_row(row: Mapping[str, Any]) -> ResearchTask:
             started_at=(_timestamp(row["started_at"]) if row.get("started_at") else None),
             financial_basis=_financial_basis(row.get("financial_basis"), cutoff=row["enqueued_at"]),
             lease_id=(str(row["lease_id"]).strip() if row.get("lease_id") else None),
+            expected_spec_revision=(
+                str(row["expected_spec_revision"]).strip()
+                if row.get("expected_spec_revision")
+                else None
+            ),
         )
     except KeyError as exc:
         raise StateCorruptionError(f"queue row is missing {exc.args[0]}") from exc
@@ -1018,6 +1024,11 @@ def _task_row(task: ResearchTask) -> dict[str, Any]:
         "started_at": task.started_at,
         **({"financial_basis": task.financial_basis} if task.financial_basis else {}),
         **({"lease_id": task.lease_id} if task.lease_id else {}),
+        **(
+            {"expected_spec_revision": task.expected_spec_revision}
+            if task.expected_spec_revision
+            else {}
+        ),
     }
     return row
 
@@ -1355,6 +1366,15 @@ class ResearchFlow:
             tasks = self._tasks()
         return tuple(task for task in tasks if wanted is None or task.status.value == wanted)
 
+    def _active_spec_revision(self) -> str | None:
+        if (self.root / STANDARDS_REGISTRY_PATH).is_file():
+            try:
+                active_std, _ = _standards_registry(self.root)
+                return active_std.get("spec_revision")
+            except ValidationError:
+                return None
+        return None
+
     def dispatch_tasks(
         self,
         *,
@@ -1372,6 +1392,7 @@ class ResearchFlow:
             _nonblank(trigger_kind, "trigger_kind") if trigger_kind is not None else None
         )
         with _exclusive_lock(self.lock_path):
+            expected_spec = self._active_spec_revision()
             tasks = self._tasks()
             active_symbols = {task.symbol for task in tasks if task.status is TaskStatus.RUNNING}
             selected_ids: set[str] = set()
@@ -1404,6 +1425,7 @@ class ResearchFlow:
                         financial_basis=task.financial_basis,
                         started_at=timestamp,
                         lease_id=secrets.token_hex(8),
+                        expected_spec_revision=expected_spec,
                     )
                     running.append(task)
                 updated.append(task)
@@ -1435,6 +1457,7 @@ class ResearchFlow:
                 financial_basis=current.financial_basis,
                 started_at=None,
                 lease_id=None,
+                expected_spec_revision=None,
             )
             self._write_tasks([restored if task.task_id == wanted else task for task in tasks])
             return restored
@@ -1463,6 +1486,7 @@ class ResearchFlow:
                 for task in tasks
             ):
                 raise ValidationError(f"company already has a running task: {current.symbol}")
+            expected_spec = self._active_spec_revision()
             started = ResearchTask(
                 task_id=current.task_id,
                 symbol=current.symbol,
@@ -1476,6 +1500,7 @@ class ResearchFlow:
                 financial_basis=current.financial_basis,
                 started_at=timestamp,
                 lease_id=secrets.token_hex(8),
+                expected_spec_revision=expected_spec,
             )
             self._write_tasks([started if task.task_id == wanted else task for task in tasks])
             return started
@@ -1723,6 +1748,13 @@ class ResearchFlow:
         task = next((item for item in tasks if item.task_id == task_id), None)
         if task is None:
             raise ValidationError(f"task is not current: {task_id}")
+        if (
+            task.expected_spec_revision is not None
+            and active_standard["spec_revision"] != task.expected_spec_revision
+        ):
+            raise ValidationError(
+                f"active spec_revision changed ({active_standard['spec_revision']} != {task.expected_spec_revision})"
+            )
         if task.status is not TaskStatus.RUNNING:
             raise ValidationError("research task must be running before completion")
         if require_lease and task.lease_id is not None and lease_id != task.lease_id:
@@ -1866,7 +1898,10 @@ class ResearchFlow:
 
     def apply_results_batch(
         self,
-        items: Sequence[tuple[ResearchResult, str, str | None]],
+        items: Sequence[
+            tuple[ResearchResult, str, str | None]
+            | tuple[ResearchResult, str, str | None, str | None]
+        ],
         *,
         at: str | datetime | None = None,
         expected_spec_revision: str | None = None,
@@ -1876,10 +1911,17 @@ class ResearchFlow:
             return []
         timestamp = _timestamp(at)
         ts_dt = datetime.fromisoformat(timestamp)
-        prepared_inputs: list[tuple[dict[str, Any], str, str | None]] = []
+        prepared_inputs: list[tuple[dict[str, Any], str, str | None, str | None]] = []
         seen_tasks: set[str] = set()
         seen_symbols: set[str] = set()
-        for result, task_id, lease_id in items:
+        for entry in items:
+            if len(entry) == 4:
+                result, task_id, lease_id, item_spec = entry
+            elif len(entry) == 3:
+                result, task_id, lease_id = entry
+                item_spec = None
+            else:
+                raise ValidationError("batch item must have 3 or 4 elements")
             normalized = self._normalized_result(result)
             self._market_symbol(normalized["symbol"])
             wanted = _nonblank(task_id, "task_id")
@@ -1891,14 +1933,23 @@ class ResearchFlow:
             seen_symbols.add(normalized["symbol"])
             if ts_dt < datetime.fromisoformat(normalized["information_cutoff"]):
                 raise ValidationError(f"research acceptance predates information cutoff: {normalized['symbol']}")
-            prepared_inputs.append((normalized, wanted, lease_id))
+            prepared_inputs.append((normalized, wanted, lease_id, item_spec))
 
         with _exclusive_lock(self.lock_path):
             active_standard, _ = _standards_registry(self.root)
             states = self._states()
             tasks = self._tasks()
             planned: list[tuple[dict[str, Any], ResearchTask, Path]] = []
-            for normalized, wanted, lease_id in prepared_inputs:
+            for normalized, wanted, lease_id, item_spec in prepared_inputs:
+                eff_spec = expected_spec_revision or item_spec
+                if (
+                    expected_spec_revision is not None
+                    and item_spec is not None
+                    and item_spec != expected_spec_revision
+                ):
+                    raise ValidationError(
+                        f"item expected_spec_revision ({item_spec}) conflicts with batch ({expected_spec_revision})"
+                    )
                 task, report_path = self._prepare_application(
                     normalized,
                     task_id=wanted,
@@ -1906,7 +1957,7 @@ class ResearchFlow:
                     require_lease=True,
                     timestamp=timestamp,
                     active_standard=active_standard,
-                    expected_spec_revision=expected_spec_revision,
+                    expected_spec_revision=eff_spec,
                     states=states,
                     tasks=tasks,
                 )

@@ -9,8 +9,10 @@ import {
   analyzePortfolioExposure,
   classifyWarRoomBuckets,
   effectiveAnnualIrr,
+  hurdleEntryPrice,
   isActionableCompany,
   matchesDecisionLens,
+  priceValuationZone,
   scenarioAsymmetry,
   scenarioRulerPositions,
   southboundAfterTaxIrr,
@@ -486,4 +488,80 @@ test("execution observations match the quote time, currency, source and specific
   assert.deepEqual(checkedEvents(data, { ...company, informationCutoff: "2026-12-01T14:00:00+08:00" }, now), [notice]);
   assert.deepEqual(checkedEvents(data, { ...company, informationCutoff: observedAt }, now), []);
   assert.equal(checkedTurnover({ turnover: { [company.symbol]: { amount: 8000000, currency: "CNY", periodEnd: "2026-11-30", observedAt, source } } }, company, now), null);
+});
+
+test("hurdleEntryPrice round-trips IRR accurately, honors southbound tax rules, and pairs with priceValuationZone and a_grade_watch", () => {
+  const hk20 = makeQualifiedCompany();
+  const cnStock = makeQualifiedCompany({
+    symbol: "CN:300750",
+    ticker: "300750",
+    market: "CN",
+    quoteCurrency: "CNY",
+    returnModel: { ...hk20.returnModel, currency: "CNY" },
+    scenarios: { ...hk20.scenarios, currency: "CNY" },
+  });
+  const nonSb = makeQualifiedCompany({
+    symbol: "HK:09618",
+    ticker: "HK-09618",
+    tradability: { eligible: false },
+    ahBridge: { southboundUnavailableOn: "2026-11-27", southboundDividendTaxRate: null },
+  });
+
+  // 1. Round-trip verification against effectiveAnnualIrr for CN and HK (20% and 28% tax)
+  for (const targetRate of [0.08, 0.10, 0.12, 0.15]) {
+    const cnEp = hurdleEntryPrice(cnStock, targetRate, { quote: { ticker: "300750", currency: "CNY", price: 420 } });
+    assert.ok(cnEp && cnEp.afterTax === false && cnEp.taxRate === 0);
+    const cnIrr = effectiveAnnualIrr(cnStock, { ticker: "300750", currency: "CNY", price: cnEp.midpoint }, 5);
+    assert.ok(cnIrr && Math.abs(cnIrr.midpoint - targetRate) < 1e-6);
+
+    const hkEp = hurdleEntryPrice(hk20, targetRate, { quote: { ticker: "HK-00700", currency: "HKD", price: 347.6 } });
+    assert.ok(hkEp && hkEp.afterTax === true && hkEp.taxRate === 0.2);
+    const hkIrr = effectiveAnnualIrr(hk20, { ticker: "HK-00700", currency: "HKD", price: hkEp.midpoint }, 5);
+    assert.ok(hkIrr && Math.abs(hkIrr.midpoint - targetRate) < 1e-6);
+  }
+
+  const redChip28 = makeQualifiedCompany({
+    symbol: "HK:00941",
+    ticker: "HK-00941",
+    capitalReturnProfile: { annual_net_buyback_per_share: null, southbound_dividend_tax_rate: 0.28, note: "红筹28%" },
+  });
+  const ep28 = hurdleEntryPrice(redChip28, 0.10);
+  const irr28 = effectiveAnnualIrr(redChip28, { ticker: "HK-00941", currency: "HKD", price: ep28.midpoint }, 5);
+  assert.ok(ep28 && ep28.taxRate === 0.28 && Math.abs(irr28.midpoint - 0.10) < 1e-6);
+
+  // 2. Non-southbound HK stock: null in actionable mode, pretaxReference when explicitly allowed
+  assert.equal(hurdleEntryPrice(nonSb, 0.10), null);
+  const nonSbPretax = hurdleEntryPrice(nonSb, 0.10, { allowNonSouthboundPretax: true });
+  assert.ok(nonSbPretax && nonSbPretax.pretaxReference === true && nonSbPretax.afterTax === false);
+
+  // 3. All 6 valuation zones
+  assert.equal(priceValuationZone(hk20, 250), "below_structural_bear");
+  assert.equal(priceValuationZone(hk20, 300), "below_cyclical_bear");
+  assert.equal(priceValuationZone(hk20, 360), "below_base");
+  assert.equal(priceValuationZone(hk20, 450), "in_base");
+  assert.equal(priceValuationZone(hk20, 580), "above_base");
+  assert.equal(priceValuationZone(hk20, 700), "above_bull");
+
+  // 4. a_grade_watch lens: A quality within (structural_bear, base_high]
+  assert.equal(matchesDecisionLens(hk20, { ticker: "HK-00700", currency: "HKD", price: 450 }, "a_grade_watch"), true);
+  assert.equal(matchesDecisionLens(hk20, { ticker: "HK-00700", currency: "HKD", price: 250 }, "a_grade_watch"), false);
+  assert.equal(matchesDecisionLens(hk20, { ticker: "HK-00700", currency: "HKD", price: 520 }, "a_grade_watch"), false);
+  const bQuality = makeQualifiedCompany({
+    qualityTier: "quality_research",
+    decisionProfile: { ...hk20.decisionProfile, business_quality: "B" },
+  });
+  assert.equal(matchesDecisionLens(bQuality, { ticker: "HK-00700", currency: "HKD", price: 450 }, "a_grade_watch"), false);
+
+  // 5. Edge guards: fallback to valueRange.high when scenarios missing, and reject invalid hurdle/terminal ranges
+  const noScenariosA = makeQualifiedCompany({ scenarios: null, valueRange: { low: 400, high: 500, currency: "HKD" } });
+  assert.equal(matchesDecisionLens(noScenariosA, { ticker: "HK-00700", currency: "HKD", price: 480 }, "a_grade_watch"), true);
+  assert.equal(matchesDecisionLens(noScenariosA, { ticker: "HK-00700", currency: "HKD", price: 520 }, "a_grade_watch"), false);
+  assert.equal(hurdleEntryPrice(hk20, -0.995), null);
+  const badTerm = makeQualifiedCompany({
+    returnModel: {
+      ...hk20.returnModel,
+      base_case_terminal_equity_value_range_per_share: { year_5: { low: 600, high: 500 } },
+    },
+  });
+  assert.equal(hurdleEntryPrice(badTerm, 0.10), null);
 });

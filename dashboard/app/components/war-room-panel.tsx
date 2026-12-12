@@ -17,7 +17,7 @@ import {
   classifyWarRoomBuckets,
   CYCLE_STAGE_LABELS,
   ETF_CATEGORY_LABELS,
-
+  hurdleEntryPrice,
   QUALITY_LABELS,
   isActionableCompany,
   hasCompleteScenarios,
@@ -638,9 +638,14 @@ export function WarRoomPanel({
           <article className="war-bucket-col" data-testid="bucket-core-defense">
             <div className="war-bucket-head">
               <h3>底仓复利击球区</h3>
-              <button type="button" className="war-link-btn" onClick={() => onOpenCurrentTable("core_defense")}>
-                在全表筛选 →
-              </button>
+              <div className="war-bucket-links">
+                <button type="button" className="war-link-btn" onClick={() => onOpenCurrentTable("core_defense")}>
+                  在全表筛选 →
+                </button>
+                <button type="button" className="war-link-btn" onClick={() => onOpenCurrentTable("a_grade_watch")}>
+                  A 级基准观察 →
+                </button>
+              </div>
             </div>
             <div className="war-bucket-list">
               {(comparableHoldings.length > 0 || referenceSymbol) && <label>回报基准 <select value={referenceSymbol} onChange={e => setReferenceSymbol(e.target.value)}>
@@ -650,7 +655,9 @@ export function WarRoomPanel({
               </select></label>}
               {!referenceSymbol && <label>5 年基准 IRR 门槛（%） <input aria-label="底仓 IRR 门槛" type="number" min="0" max="100" step="0.5" value={hurdlePct} onChange={e => setHurdlePct(e.target.value)} /></label>}
               {!buckets.coreDefense.length && <p>暂无满足 A 级质地、高于结构底且低于基准下沿及回报门槛的标的。</p>}
-              {buckets.coreDefense.map(({ company, price, asym, irr, turnoverPending }) => (
+              {buckets.coreDefense.map(({ company, quote, price, asym, irr, turnoverPending }) => {
+                const entry = Number.isFinite(hurdle) ? hurdleEntryPrice(company, hurdle, { quote }) : null;
+                return (
                 <a key={company.symbol} className="war-idea-card" href={`/reports/${company.ticker}`}>
                   <div className="war-card-top">
                     <strong>{company.name}</strong>
@@ -667,6 +674,11 @@ export function WarRoomPanel({
                     <span>
                       区间 {company.valueRange ? `${formatPrice(company.valueRange.low)}–${formatPrice(company.valueRange.high)}` : "—"}
                     </span>
+                    {entry && (
+                      <span title="固定本模型5年分配与终值反推的门槛买价（未重算终值隐含折现率）">
+                        门槛价 {currencyLabel(entry.currency)}{formatPrice(entry.midpoint)}
+                      </span>
+                    )}
                     <strong>
                       {irr?.afterTax ? "税后IRR " : "IRR "}
                       {formatIrr(irr?.midpoint)}
@@ -681,7 +693,8 @@ export function WarRoomPanel({
                   {irr && reference?.irr != null && <small>相对{reference.name} {((irr.midpoint - reference.irr) * 100).toFixed(1)} 个百分点</small>}
                   <p>{company.decisionProfile?.variant_view ?? company.summary}</p>
                 </a>
-              ))}
+                );
+              })}
             </div>
           </article>
 
@@ -695,8 +708,9 @@ export function WarRoomPanel({
             </div>
             <div className="war-bucket-list">
               {!buckets.inflectionOdds.length && <p>暂无通过交易体检且四情景赔率超过 3 倍的拐点标的。</p>}
-              {buckets.inflectionOdds.map(({ company, price, asym, irr, turnoverPending }) => {
+              {buckets.inflectionOdds.map(({ company, quote, price, asym, irr, turnoverPending }) => {
                 const topicEtfs = company.industryTopic ? sectorEtfs[company.industryTopic] ?? [] : [];
+                const entry = Number.isFinite(hurdle) ? hurdleEntryPrice(company, hurdle, { quote }) : null;
                 return (
                   <div key={company.symbol} className="war-idea-card">
                     <div className="war-card-top">
@@ -713,6 +727,11 @@ export function WarRoomPanel({
                         现价 {currencyLabel(company.quoteCurrency)}
                         {formatPrice(price)}
                       </span>
+                      {entry && (
+                        <span title="固定本模型5年分配与终值反推的门槛买价（未重算终值隐含折现率）">
+                          门槛价 {currencyLabel(entry.currency)}{formatPrice(entry.midpoint)}
+                        </span>
+                      )}
                       <strong>
                         {asym ? (asym.downsideCovered ? "覆盖周期底" : `赔率 ${asym.oddsRatio.toFixed(1)}×`) : "四情景待补"}
                       </strong>

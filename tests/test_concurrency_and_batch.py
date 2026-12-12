@@ -218,3 +218,98 @@ def test_orchestrator_prepare_and_verify_batch(tmp_path):
     assert vrep["ok"] is False
     assert vrep["failed"] == 1
     assert (work_root / "batch-ic-summary.md").is_file()
+
+
+def test_start_task_binds_expected_spec_revision_and_requeue_clears(tmp_path):
+    _write_registry(tmp_path)
+    flow = ResearchFlow(tmp_path)
+    flow.register_universe([CompanyRef("CN:000001", "甲")], at=AT)
+    batch = flow.enqueue_research(
+        [ResearchRequest("CN:000001", "研究甲")],
+        report_period="2026-H1",
+        trigger_kind=PERIODIC_TRIGGER,
+        at=AT,
+    )
+    started = flow.start_task(batch.enqueued_tasks[0].task_id, at=AT)
+    assert started.expected_spec_revision == SPEC_REV_FROM_TEST(tmp_path)
+
+    # Simulate registry spec_revision drift before completion -> must fail closed even if caller omits arg
+    reg_path = tmp_path / "research/standards/registry.json"
+    reg = json.loads(reg_path.read_text(encoding="utf-8"))
+    reg["standards"][0]["spec_revision"] = "f" * 40
+    reg_path.write_text(json.dumps(reg), encoding="utf-8")
+    with pytest.raises(ValidationError, match="active spec_revision changed"):
+        flow.apply_result(
+            _result("CN:000001"),
+            task_id=started.task_id,
+            lease_id=started.lease_id,
+            at=AT,
+        )
+
+    requeued = flow.requeue_task(started.task_id)
+    assert requeued.expected_spec_revision is None
+    restarted = flow.start_task(requeued.task_id, at=LATER)
+    assert restarted.expected_spec_revision == "f" * 40
+    flow.apply_result(
+        _result("CN:000001"),
+        task_id=restarted.task_id,
+        lease_id=restarted.lease_id,
+        at=LATER,
+    )
+    assert flow.status().covered == 1
+
+
+def test_dispatch_tasks_and_complete_batch_enforce_expected_spec_revision(tmp_path, capsys):
+    _write_registry(tmp_path)
+    flow = ResearchFlow(tmp_path)
+    flow.register_universe([CompanyRef("CN:000002", "乙")], at=AT)
+    flow.enqueue_research(
+        [ResearchRequest("CN:000002", "研究乙")],
+        report_period="2026-H1",
+        trigger_kind=PERIODIC_TRIGGER,
+        at=AT,
+    )
+    dispatched = flow.dispatch_tasks(limit=1, at=AT)[0]
+    assert dispatched.expected_spec_revision == SPEC_REV_FROM_TEST(tmp_path)
+
+    # Per-item CLI complete-batch rejects spec_revision drift
+    from trading_os.cli import main
+
+    batch_file = tmp_path / "batch.json"
+    res = _result("CN:000002")
+    batch_file.write_text(
+        json.dumps(
+            {
+                "at": LATER,
+                "items": [
+                    {
+                        "task_id": dispatched.task_id,
+                        "lease_id": dispatched.lease_id,
+                        "expected_spec_revision": "0" * 40,
+                        "result": {
+                            "symbol": res.symbol,
+                            "name": res.name,
+                            "outcome": res.outcome,
+                            "summary": res.summary,
+                            "key_logic": list(res.key_logic),
+                            "risks": list(res.risks),
+                            "value_range": {
+                                "low": res.value_range.low,
+                                "high": res.value_range.high,
+                                "currency": res.value_range.currency,
+                            },
+                            "return_model_note": res.return_model_note,
+                            "source_urls": list(res.source_urls),
+                            "information_cutoff": res.information_cutoff,
+                            "report_period": res.report_period,
+                            "report_markdown": res.report_markdown,
+                        },
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    rc = main(["--root", str(tmp_path), "research", "complete-batch", "--input", str(batch_file)])
+    assert rc == 1
+    assert "active spec_revision changed" in capsys.readouterr().err

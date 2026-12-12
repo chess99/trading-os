@@ -13,7 +13,7 @@
    - 在工作目录并行写出 3 个精简文件（无需手写 `candidate.json` 与重复表格）：
      - `{report_period}-input.json`：声明式估值输入（选 `dividend_dcf_v1` / `buyback_total_yield` / `growth_terminal_matrix` / `cyclical_cost_curve` / `ah_fx_adapter`；极少数综合金融或特殊结构允许在 `{report_period}.py` 中调用 `research.kernels.primitives` 编写定制计算）；
      - `meta.json`：含 `symbol`、`name`、`outcome`（`covered | ignore`）、`report_period`、`information_cutoff`、`summary`、`key_logic`、`risks`、`valuation_note`、`return_model_note`、`decision_profile`、`capital_return_profile`、`source_urls`（及港股 `financial_basis` / `security_basis`）；
-     - `narrative.md`：高密度商业论证正文，使用编译占位符（`{{meta:header}}`、`{{value_range_phrase}}`、`{{table:scenarios}}`、`{{table:return_model}}`、`{{table:sources}}`、`{{links:models}}`）并保留必需标题（`## 一句话结论`、`## 财务质量`、`## 估值`、`### 基准持有人回报模型输入`、`## 风险`、`## 来源`）与方法一/二及主次说明；非首次研究必须填写 `前次假设 | 本期实际 | 判断变化 | 估值影响` 复盘表。
+     - `narrative.md`：高密度商业论证正文，使用编译占位符（`{{meta:header}}`、`{{value_range_phrase}}`、`{{table:scenarios}}`、`{{table:return_model}}`、可选 `{{table:owner_earnings}}`、`{{table:sources}}`、`{{links:models}}`）并保留必需标题（`## 一句话结论`、`## 财务质量`、`## 估值`、`### 基准持有人回报模型输入`、`## 风险`、`## 来源`）与方法一/二及主次说明；非首次研究必须填写 `前次假设 | 本期实际 | 判断变化 | 估值影响` 复盘表。
 3. **Turn 3（本地门禁自检）**：
    - 运行 `python -m trading_os research preflight --work-dir <工作目录> --pack`（自动完成内核执行、隔离复算、数字一致性、契约与体积校验并生成 `candidate.json` 与 `ic-packet.md`）；若报错，针对性修复至全绿。
 4. **Turn 4（收尾交付）**：输出简明交付回执，不改动仓库共享 JSONL、正式报告或 Git。
@@ -28,4 +28,8 @@
 - **经济重要性门槛（3%–5%）**：精力放在能改变核心价值 5% 以上的关键变量；影响低于 3%–5% 的次要科目只交代量级并保守处理，**正文禁止输出 6–9 位小数伪精确数字**。复杂权益/衍生品明细统一归入文末 `## 财务法医与模型审计附录`。
 - **Q1/Q3 附注继承**：季报缺完整附注时，正文显式声明**承接最近一期完整 H1/FY 已核实权益桥与资产结构**（`dossier-facts.md` 已给出纯事实承接快照），集中更新本期新披露收入、利润、现金、库存与融资变化；严禁凭空捏造细拆，也严禁主模型已更新而情景/敏感到旧状态。
 - **普通股归属与四情景联动**：核对库存股、期权/可转债稀释、少数权益、永续债、母公司法定可分配利润与港股通分红税率（H 股/非居民 20%、红筹居民企业 28%）；两法中枢差 >25% 须解释经营口径分歧；`structural_bear <= cyclical_bear <= base_low <= base_high <= bull` 必须同步调整销量、利润率、资本投入与融资约束。
+- **折现率审计与框架/现金分级（`owner-value-1.2`）**：
+  - `YYYY-XX-input.json` 传入 `discount_rate_context`（复用 `business_quality`、`downside_risk`、`industry_topic`）；偏离 CNY/HKD 中期利率参考带超 150 bps 须写 `discount_rate_note`（金融高杠杆不因 A 级质地抵消杠杆，不重复扣减已进现金流的风险）；
+  - **维持 vs 进攻 Capex**：重投期企业正文须用 `{{table:owner_earnings}}` 或文字并列“实发分配”与“剔除可核实扩张 Capex 的正常化所有者盈余”，不得将进攻性扩产当永续失血，也不得免除未来增长投入；
+  - **框架护栏与现金回收**：净回购超首年分红 25% 优先用 `buyback_total_yield`，扩张 Capex ≥40% 或前 3 年零分红优先用 `growth_terminal_matrix`（重投期保留原框架须显式补所有者盈余对照，同时触发按主导价值驱动选其一）；现金折价先扣经营底线与监管/契约占用，高评级施加大幅折价或低评级给满分回收均须在 `cash_release_note` 说明原证。
 - **写作要求**：结论先行、因果连贯、平实具体；写清主体与动作，禁用“详见前序报告”、空洞套话、反复自我否定与工作过程旁白。

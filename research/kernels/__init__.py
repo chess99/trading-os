@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-KERNEL_VERSION = "1.0.0"
+KERNEL_VERSION = "1.2.0"
 
 _KERNEL_FILES = ("__init__.py", "primitives.py", "runners.py")
 
@@ -25,13 +25,17 @@ def kernel_manifest_sha256() -> str:
 
 
 from .primitives import (  # noqa: E402
+    CURRENCY_RF_ANCHORS,
+    DISCOUNT_RATE_SCHEDULE_AS_OF,
     SCENARIO_NAMES,
     assert_scenario_monotonicity,
+    audit_discount_rate,
     build_standard_output,
     cents,
     diluted_shares,
     gordon_terminal_value,
     present_value,
+    reference_discount_rate_band,
     two_stage_terminal_value,
 )
 from .runners import (  # noqa: E402
@@ -45,9 +49,12 @@ from .runners import (  # noqa: E402
 )
 
 __all__ = [
+    "CURRENCY_RF_ANCHORS",
+    "DISCOUNT_RATE_SCHEDULE_AS_OF",
     "KERNEL_VERSION",
     "SCENARIO_NAMES",
     "assert_scenario_monotonicity",
+    "audit_discount_rate",
     "build_standard_output",
     "cents",
     "diluted_shares",
@@ -55,6 +62,7 @@ __all__ = [
     "gordon_terminal_value",
     "kernel_manifest_sha256",
     "present_value",
+    "reference_discount_rate_band",
     "run_ah_fx_adapter",
     "run_buyback_total_yield",
     "run_cyclical_cost_curve",

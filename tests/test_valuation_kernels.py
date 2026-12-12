@@ -12,10 +12,12 @@ import pytest
 from research.kernels import (
     KERNEL_VERSION,
     assert_scenario_monotonicity,
+    audit_discount_rate,
     dispatch_kernel,
     gordon_terminal_value,
     kernel_manifest_sha256,
     present_value,
+    reference_discount_rate_band,
     two_stage_terminal_value,
 )
 
@@ -83,7 +85,7 @@ def test_primitives_and_two_stage_terminal_value():
     )
     assert stage2["terminal_value_at_horizon"] > gordon_terminal_value(102.0, 0.02, 0.18, 0.10)
     assert len(kernel_manifest_sha256()) == 64
-    assert KERNEL_VERSION == "1.0.0"
+    assert KERNEL_VERSION == "1.2.0"
 
 
 def test_monotonicity_rejects_violations_without_sorting():
@@ -354,3 +356,142 @@ def test_kernel_rejects_unfunded_cash_deficit_and_horizon_mismatch():
     }
     with pytest.raises(ValueError, match="terminal_year == 5"):
         dispatch_kernel(bad_growth)
+
+
+def test_discount_rate_reference_band_and_audit():
+    cny_a_low = reference_discount_rate_band("CNY", "A", "low")
+    hkd_a_low = reference_discount_rate_band("HKD", "A", "low")
+    assert cny_a_low["rf_anchor"] == 0.025
+    assert hkd_a_low["rf_anchor"] == 0.040
+    assert cny_a_low["low"] == 0.07 and cny_a_low["high"] == 0.08
+    assert hkd_a_low["low"] == 0.085 and hkd_a_low["high"] == 0.095
+
+    # Financial leverage floor applies even when business_quality == "A"
+    bank_a_low = reference_discount_rate_band("CNY", "A", "low", industry_topic="banking")
+    assert bank_a_low["leverage_adjusted"] is True
+    assert bank_a_low["low"] == 0.085 and bank_a_low["high"] == 0.10
+
+    within = audit_discount_rate(0.085, 0.095, currency="CNY", business_quality="A", downside_risk="low")
+    assert within["status"] == "within_band"
+    assert within["deviation_bps"] <= 150.0
+
+    outside = audit_discount_rate(0.115, 0.125, currency="CNY", business_quality="A", downside_risk="low")
+    assert outside["status"] == "outside_band"
+    assert outside["deviation_bps"] == 450.0
+
+    explained = audit_discount_rate(
+        0.115,
+        0.125,
+        currency="CNY",
+        business_quality="A",
+        downside_risk="low",
+        discount_rate_note="境外高利率负债与扩张资本成本较高。",
+    )
+    assert explained["status"] == "explained_deviation"
+    assert explained["deviation_bps"] == 450.0
+
+    unclassified = audit_discount_rate(0.09, 0.10, currency="CNY")
+    assert unclassified["status"] == "unclassified"
+    assert unclassified["currency"] == "CNY"
+
+    # Non-finite discount rates must fail closed, and unrounded 150.49 bps must exceed 150 bps band
+    with pytest.raises(ValueError, match="finite"):
+        audit_discount_rate(float("nan"), 0.10, currency="CNY", business_quality="A", downside_risk="low")
+    edge_out = audit_discount_rate(
+        0.08, 0.095049, currency="CNY", business_quality="A", downside_risk="low"
+    )
+    assert edge_out["status"] == "outside_band"
+    assert edge_out["deviation_bps"] > 150.0
+
+
+def test_parent_retained_earnings_rollover_and_owner_earnings_audit(tmp_path):
+    # Explicit tight opening parent_retained_earnings (0.5) should roll in annual profits after statutory reserve
+    dcf = _base_dcf_input()
+    dcf["opening"]["parent_retained_earnings"] = 0.5
+    dcf["opening"]["unrestricted_cash"] = 30.0
+    dcf["opening"]["parent_discretionary_cash"] = 30.0
+    dcf["assumptions"]["statutory_reserve_rate"] = 0.10
+    dcf["assumptions"]["parent_profit_share"] = 1.0
+    dcf["discount_rate_context"] = {
+        "business_quality": "A",
+        "downside_risk": "low",
+        "industry_topic": "machinery-automation-services",
+    }
+    for k in ("base_low", "base_high"):
+        dcf["paths"][k]["distributions_per_share"] = [0.15] * 5
+    out = dispatch_kernel(dcf)
+    # 5 years * 0.15 * 1e8 / 1e8 = 0.75 > 0.5 opening, only possible because annual profit rolls in
+    assert sum(out["return_model"]["base_case_distributions_per_share"]) > 0.5
+    oe = out["diagnostics"]["owner_earnings_audit"]
+    assert oe["y1_owner_earnings_per_share"] > oe["y1_fcff_per_share"]
+    assert math.isclose(oe["growth_capex_share"], 10.0 / 35.0, abs_tol=1e-4)
+    assert out["diagnostics"]["discount_rate_audit"]["status"] == "outside_band"
+
+    # Buyback runner with explicit expansion_capex split
+    bb_in = {
+        "kernel": "buyback_total_yield",
+        "symbol": "HK:00700",
+        "report_period": "2026-Q3",
+        "information_cutoff": "2026-11-27T16:00:00+08:00",
+        "currency": "HKD",
+        "valuation_note": "净回购叠加分红",
+        "return_model_note": "扣SBC净注销",
+        "discount_rate_context": {"business_quality": "A", "downside_risk": "medium"},
+        "opening": {"diluted_shares": 100_000_000, "net_cash_and_investments": 20.0},
+        "paths": {
+            k: {
+                "discount_rate": r,
+                "owner_fcf": [v] * 5,
+                "maintenance_capex": [2.0] * 5,
+                "expansion_capex": [6.0] * 5,
+                "assumed_buyback_prices": [p] * 5,
+                "terminal_growth": 0.03,
+            }
+            for k, r, v, p in [
+                ("structural_bear", 0.115, 8.0, 120.0),
+                ("cyclical_bear", 0.11, 11.0, 150.0),
+                ("base_low", 0.105, 14.0, 180.0),
+                ("base_high", 0.095, 16.0, 200.0),
+                ("bull", 0.09, 20.0, 220.0),
+            ]
+        },
+    }
+    bb_out = dispatch_kernel(bb_in)
+    assert bb_out["diagnostics"]["owner_earnings_audit"]["y1_owner_earnings_per_share"] == 20.0
+    assert bb_out["diagnostics"]["owner_earnings_audit"]["growth_capex_share"] == 0.75
+    assert bb_out["diagnostics"]["discount_rate_audit"]["status"] == "within_band"
+
+
+def test_parent_cumulative_deficit_blocks_dividends_until_recovered():
+    dcf = _base_dcf_input()
+    dcf["opening"]["parent_retained_earnings"] = -3.0
+    dcf["opening"]["unrestricted_cash"] = 30.0
+    dcf["opening"]["parent_discretionary_cash"] = 30.0
+    for k in ("structural_bear", "cyclical_bear", "base_low", "base_high", "bull"):
+        dcf["paths"][k]["revenues"] = [10.0] * 5
+        dcf["paths"][k]["operating_margins"] = [0.15] * 5  # ~1.275/yr after 15% tax -> takes >2 yrs to cover -3.0
+        dcf["paths"][k]["depreciation_amortization"] = [2.0] * 5
+        dcf["paths"][k]["maintenance_capex"] = [1.0] * 5
+        dcf["paths"][k]["expansion_capex"] = [0.0] * 5
+        dcf["paths"][k]["working_capital_change"] = [0.0] * 5
+        dcf["paths"][k]["distributions_per_share"] = [0.02] * 5
+    out = dispatch_kernel(dcf)
+    dists = out["return_model"]["base_case_distributions_per_share"]
+    assert dists[0] == 0.0 and dists[1] == 0.0 and dists[2] > 0.0
+
+    # Loss year must reduce positive retained earnings rather than being ignored
+    dcf2 = _base_dcf_input()
+    dcf2["opening"]["parent_retained_earnings"] = 2.0
+    dcf2["opening"]["unrestricted_cash"] = 50.0
+    dcf2["opening"]["parent_discretionary_cash"] = 50.0
+    for k in ("structural_bear", "cyclical_bear", "base_low", "base_high", "bull"):
+        dcf2["paths"][k]["revenues"] = [20.0, 20.0, 20.0, 20.0, 20.0]
+        dcf2["paths"][k]["operating_margins"] = [-0.075, 0.05, 0.05, 0.05, 0.05]  # Y1 profit = -1.5 -> retained 0.5
+        dcf2["paths"][k]["depreciation_amortization"] = [5.0] * 5
+        dcf2["paths"][k]["maintenance_capex"] = [1.0] * 5
+        dcf2["paths"][k]["expansion_capex"] = [0.0] * 5
+        dcf2["paths"][k]["working_capital_change"] = [0.0] * 5
+        dcf2["paths"][k]["distributions_per_share"] = [1.0] * 5  # requires 1.0/yr with 1.0*unit_mult shares
+    out2 = dispatch_kernel(dcf2)
+    # In Y1, ebit = -1.5 -> owner_profit = -1.5 * (1 - 0.15) = -1.275 -> retained = 2.0 - 1.275 = 0.725
+    assert math.isclose(out2["return_model"]["base_case_distributions_per_share"][0], 0.725, abs_tol=1e-4)
