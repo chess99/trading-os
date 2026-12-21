@@ -257,7 +257,11 @@ def _isolated_recompute(
             out_path.read_text(encoding="utf-8") if out_path.is_file() else proc.stdout
         )
         for key in ("symbol", "report_period", "value_range", "return_model"):
-            if key not in actual or not _same(actual[key], saved_output[key]):
+            if (
+                key not in saved_output
+                or key not in actual
+                or not _same(actual[key], saved_output[key])
+            ):
                 raise ValueError(f"隔离复算 {key} 与 {period}-output.json 不一致")
         for opt in ("scenarios", "capital_return_profile", "information_cutoff"):
             if opt in saved_output or opt in actual:
@@ -416,7 +420,18 @@ def run_preflight(
 
     # Merge model numeric fields into candidate payload (single computation truth)
     merged = dict(meta)
-    if model_output:
+    if model_output is not None:
+        # The archived output must satisfy verify-models.py on its own, before merging meta.
+        for key, expected in (("symbol", symbol), ("report_period", period)):
+            if model_output.get(key) != expected:
+                errors.append(f"模型输出 {key} 与 meta 不一致，应为 {expected}")
+        for key in ("value_range", "return_model"):
+            if key not in model_output:
+                errors.append(f"模型输出缺少 {key}，无数值时须显式填 null")
+        if not model_output.get("return_model_note"):
+            errors.append("模型输出缺少 return_model_note，须说明持有人回报口径")
+        if model_output.get("value_range") is None and not model_output.get("valuation_note"):
+            errors.append("模型输出为空估值，须在 valuation_note 说明原因")
         if model_output.get("information_cutoff") and model_output[
             "information_cutoff"
         ] != merged.get("information_cutoff"):

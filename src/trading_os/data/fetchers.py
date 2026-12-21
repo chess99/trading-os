@@ -42,8 +42,12 @@ def classify_filing_title(title: str) -> tuple[str, bool]:
     """Classify filing title into canonical doc_type and whether it is likely summary/noise."""
     text = title.strip()
     is_noise = bool(_NOISE_RE.search(text))
-    if re.search(r"更正公告|补充公告|澄清公告|更正說明|更正说明", text):
+    if re.search(r"更正公告|[补補]充公告|澄清公告|更正說明|更正说明", text):
         return "correction", False
+    # 港交所先发业绩公告，再发同一期间的完整报告。避免把董事会通知等当成财报。
+    results = re.search(r"(中期|半年度|全年|年度)[业業][绩績]公告(?=$|[；;])", text)
+    if results and not re.search(r"延[遲迟]|延期|董事[會会]|更正|澄清|[补補]充", text):
+        return ("periodic_h1" if results[1] in {"中期", "半年度"} else "periodic_fy"), is_noise
     if re.search(r"第三季度[报報]告|三季[报報]|Third\s+Quarter", text, re.I):
         return "periodic_q3", is_noise
     if re.search(r"半年度[报報]告|中[报報]|中期[报報]告|Interim\s+Report|Half[- ]Year", text, re.I):
@@ -52,6 +56,8 @@ def classify_filing_title(title: str) -> tuple[str, bool]:
         return "periodic_q1", is_noise
     if re.search(r"年度[报報]告|年[报報]|Annual\s+Report", text, re.I):
         return "periodic_fy", is_noise
+    if re.search(r"可[转轉]?[换換]股?(?:[债債]券|借款|[貸贷]款)", text):
+        return "convertible_financing", is_noise
     if re.search(r"更正|修訂|修订|補充|补充", text):
         return "correction", False
     if re.search(r"分[红紅]|派息|[权權]益分派|股息|[红紅]利|Dividend", text, re.I):

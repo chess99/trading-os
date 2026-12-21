@@ -171,6 +171,7 @@ def test_hybrid_compile_preflight_pack_and_flow_accept(tmp_path):
     assert (work / "2026-Q3.py").is_file()
     assert (work / "2026-Q3-output.json").is_file()
     assert (work / "ic-packet.md").is_file()
+    assert "首次覆盖" in (work / "ic-packet.md").read_text()
     assert (work / "candidate.json").is_file()
 
     cand = json.loads((work / "candidate.json").read_text(encoding="utf-8"))
@@ -220,6 +221,26 @@ def test_preflight_clears_stale_candidate_and_rejects_missing_model_files(tmp_pa
     fail_rep = run_preflight(tmp_path, work, pack=True, strict_urls=True)
     assert fail_rep["ok"] is False
     assert not (work / "candidate.json").exists()
+
+
+def test_preflight_checks_standalone_model_before_meta_merge(tmp_path):
+    _setup_repo(tmp_path)
+    work = tmp_path / "work/000001"
+    _write_hybrid_work_dir(work)
+    assert run_preflight(tmp_path, work, pack=True)["ok"]
+    meta_file = work / "meta.json"
+    meta = json.loads(meta_file.read_text())
+    meta["return_model_note"] = "仅写在元数据中的说明"
+    meta_file.write_text(json.dumps(meta))
+    output = work / "2026-Q3-output.json"
+    saved = json.loads(output.read_text())
+    saved.update(symbol="CN:000002", report_period="2026-H1")
+    del saved["return_model_note"], saved["return_model"]
+    output.write_text(json.dumps(saved))
+    result = run_preflight(tmp_path, work, pack=True, recompute=False)
+    assert not result["ok"] and not (work / "candidate.json").exists()
+    for key in ("symbol", "report_period", "return_model_note", "return_model，"):
+        assert any(key in e for e in result["errors"])
 
 
 def test_preflight_1_2_governance_warnings_owner_earnings_table_and_spec_rev(tmp_path):
@@ -300,6 +321,9 @@ def test_preflight_legacy_diagnostics_compat_and_compiler_null_safety(tmp_path):
     assert "第 1 年正常化所有者盈余" in compiled
     ic = build_ic_packet(meta, bad_diag_out)
     assert "IC Review Packet" in ic
+    notes = {"unlock_or_overhang_note": "转债明年到期"}
+    meta["decision_profile"] = {"execution_notes": notes}
+    assert "- **交易摩擦**: 转债明年到期" in build_ic_packet(meta, bad_diag_out).splitlines()
 
     # Legacy 1.0 output JSON lacking 1.2 diagnostics keys passes isolated recompute cleanly
     _setup_repo(tmp_path)

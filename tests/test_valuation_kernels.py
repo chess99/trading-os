@@ -85,7 +85,7 @@ def test_primitives_and_two_stage_terminal_value():
     )
     assert stage2["terminal_value_at_horizon"] > gordon_terminal_value(102.0, 0.02, 0.18, 0.10)
     assert len(kernel_manifest_sha256()) == 64
-    assert KERNEL_VERSION == "1.2.0"
+    assert KERNEL_VERSION == "1.2.1"
 
 
 def test_monotonicity_rejects_violations_without_sorting():
@@ -318,6 +318,58 @@ def test_ah_fx_adapter_and_parallel_isolated_verifier(tmp_path):
     h_in["information_cutoff"] = "2026-12-01T16:00:00+08:00"
     with pytest.raises(ValueError, match="信息截止"):
         dispatch_kernel(h_in, root=tmp_path)
+
+
+def test_growth_cash_is_retained_until_exit_and_distributions_are_paid_once():
+    data = {
+        "kernel": "growth_terminal_matrix",
+        "symbol": "HK:09660",
+        "report_period": "2026-H1",
+        "information_cutoff": "2026-12-21T16:00:00+08:00",
+        "currency": "HKD",
+        "valuation_note": "test",
+        "return_model_note": "test",
+        "opening": {"diluted_shares": 160_000_000, "net_cash": 10},
+        "assumptions": {"emit_return_model": True},
+        "paths": {
+            key: {
+                "discount_rate": 0.10,
+                "terminal_revenue": revenue,
+                "terminal_net_margin": 0.20,
+                "terminal_pe": 10,
+                "cumulative_dilution_factor": 1.25,
+                "cumulative_reinvestment_cash_deficit": 4,
+                "distributions_per_share": [0, 0, 0, 1, 1],
+            }
+            for key, revenue in zip(
+                ("structural_bear", "cyclical_bear", "base_low", "base_high", "bull"),
+                (1, 5, 9, 11, 13),
+                strict=True,
+            )
+        },
+    }
+    # 2 亿股，剩余净现金 10 - 4 - 2 × 2 = 2 亿元，经营价值 18 或 22 亿元。
+    result = dispatch_kernel(data)
+    rm = result["return_model"]
+    assert rm["base_case_terminal_equity_value_range_per_share"]["year_5"] == {
+        "low": 10,
+        "high": 12,
+    }
+    for key, terminal in (("low", 10), ("high", 12)):
+        assert result["value_range"][key] == round(1 / 1.1**4 + (1 + terminal) / 1.1**5, 2)
+    assert result["diagnostics"]["owner_earnings_audit"]["y5_owner_earnings_per_share"] is None
+
+    data["paths"]["base_low"]["terminal_excess_cash"] = 2
+    with pytest.raises(ValueError, match="terminal_excess_cash"):
+        dispatch_kernel(data)
+    del data["opening"]["net_cash"]
+    for path in data["paths"].values():
+        del path["cumulative_reinvestment_cash_deficit"]
+        path["terminal_excess_cash"] = 2
+    assert dispatch_kernel(data)["return_model"] == rm
+    data["paths"]["base_high"]["distributions_per_share"] = [0, 0, 0, 0, 1]
+    with pytest.raises(ValueError, match="same distributions_per_share"):
+        dispatch_kernel(data)
 
 
 def test_kernel_rejects_unfunded_cash_deficit_and_horizon_mismatch():

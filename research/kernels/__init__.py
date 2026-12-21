@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-KERNEL_VERSION = "1.2.0"
+KERNEL_VERSION = "1.2.1"
 
 _KERNEL_FILES = ("__init__.py", "primitives.py", "runners.py")
 

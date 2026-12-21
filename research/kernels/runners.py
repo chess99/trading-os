@@ -630,6 +630,18 @@ def run_buyback_total_yield(data: Mapping[str, Any]) -> dict[str, Any]:
     )
 
 
+def _growth_equity(
+    operating_value: float,
+    terminal_cash: float,
+    shares_in_units: float,
+    distributions: list[float],
+    rate: float,
+) -> tuple[float, float]:
+    """Value retained cash once, on the same date as the operating business."""
+    terminal = max(0.0, operating_value + terminal_cash) / shares_in_units
+    return terminal, present_value(distributions, terminal, rate)
+
+
 def run_growth_terminal_matrix(data: Mapping[str, Any]) -> dict[str, Any]:
     """Run 3-5Y terminal profitability matrix for inflection/early growth companies."""
     opening = data["opening"]
@@ -638,6 +650,12 @@ def run_growth_terminal_matrix(data: Mapping[str, Any]) -> dict[str, Any]:
     unit_mult = float(common.get("unit_multiplier", DEFAULT_VALUE_UNIT_MULTIPLIER))
     currency = data.get("currency", "CNY")
     base_shares = _share_count(opening)
+    emit_return_model = bool(common.get("emit_return_model", False))
+    if emit_return_model and any(
+        int(paths[key].get("terminal_year", common.get("terminal_year", 5))) != 5
+        for key in ("base_low", "base_high")
+    ):
+        raise ValueError("emit_return_model=True requires terminal_year == 5 for both base paths")
 
     def eval_path(cfg: Mapping[str, Any]) -> dict[str, Any]:
         years = int(cfg.get("terminal_year", common.get("terminal_year", 5)))
@@ -653,13 +671,20 @@ def run_growth_terminal_matrix(data: Mapping[str, Any]) -> dict[str, Any]:
         end_shares = base_shares * dilution_factor
         cum_burn = float(cfg.get("cumulative_reinvestment_cash_deficit", 0.0))
         net_cash_t0 = float(opening.get("net_cash", 0.0))
-        terminal_equity = rev * margin * multiple + float(cfg.get("terminal_excess_cash", 0.0))
-        pv_equity = terminal_equity / ((1.0 + rate) ** years) + net_cash_t0 - cum_burn
-        pv_equity = max(0.0, pv_equity)
         dists = [float(x) for x in cfg.get("distributions_per_share", [0.0] * years)]
-        pv_dists = sum(d / ((1.0 + rate) ** idx) for idx, d in enumerate(dists, start=1))
-        per_share = pv_equity * unit_mult / end_shares + pv_dists
-        term_per_share = terminal_equity * unit_mult / end_shares
+        if len(dists) != years or any(not math.isfinite(d) or d < 0 for d in dists):
+            raise ValueError("distributions_per_share must match terminal_year and be non-negative")
+        shares_in_units = end_shares / unit_mult
+        # A fully modelled closing balance already includes funding, burn and distributions.
+        if "terminal_excess_cash" in cfg:
+            if net_cash_t0 or cum_burn:
+                raise ValueError("terminal_excess_cash cannot be combined with net_cash or burn")
+            terminal_cash = float(cfg["terminal_excess_cash"])
+        else:
+            terminal_cash = net_cash_t0 - cum_burn - sum(dists) * shares_in_units
+        term_per_share, per_share = _growth_equity(
+            rev * margin * multiple, terminal_cash, shares_in_units, dists, rate
+        )
         return {
             "discount_rate": rate,
             "terminal_year": years,
@@ -692,18 +717,15 @@ def run_growth_terminal_matrix(data: Mapping[str, Any]) -> dict[str, Any]:
         "currency": currency,
     }
 
-    emit_return_model = bool(common.get("emit_return_model", False))
     return_model = None
     if emit_return_model:
         low_res = calculated["base_low"]
         high_res = calculated["base_high"]
-        if low_res["terminal_year"] != 5 or high_res["terminal_year"] != 5:
-            raise ValueError(
-                "emit_return_model=True requires terminal_year == 5 for both base paths"
-            )
         dists = low_res["distributions"]
-        if len(dists) != 5:
-            raise ValueError("emit_return_model=True requires 5-year distributions_per_share")
+        if dists != high_res["distributions"]:
+            raise ValueError("both base paths must use the same distributions_per_share")
+        if low_res["terminal_per_share"] > high_res["terminal_per_share"]:
+            raise ValueError("base terminal values are reversed")
         return_model = {
             "schema_version": 1,
             "method": "annual_common_equity_irr_v1",
@@ -718,8 +740,9 @@ def run_growth_terminal_matrix(data: Mapping[str, Any]) -> dict[str, Any]:
             },
         }
 
-    # Analytical hand check
-    assert math.isclose(100.0 * 0.2 * 20.0 / (1.1**5), 400.0 / (1.1**5), rel_tol=1e-9)
+    # At year end each of two shares receives 1 and owns half of 18 + 2.
+    check_term, check_pv = _growth_equity(18, 2, 2, [1], 0.1)
+    assert check_term == 10 and math.isclose(check_pv, 10)
 
     gr_low = calculated["base_low"]
     gr_high = calculated["base_high"]
@@ -745,9 +768,7 @@ def run_growth_terminal_matrix(data: Mapping[str, Any]) -> dict[str, Any]:
     owner_earnings_audit = {
         "currency": currency,
         "y1_owner_earnings_per_share": y1_oe_ps,
-        "y5_owner_earnings_per_share": (
-            gr_low["terminal_nopat_per_share"] if gr_low["terminal_year"] == 5 else None
-        ),
+        "y5_owner_earnings_per_share": None,
         "terminal_year": gr_low["terminal_year"],
         "terminal_nopat_per_share": gr_low["terminal_nopat_per_share"],
         "y1_fcff_per_share": None,

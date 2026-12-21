@@ -13,6 +13,7 @@ from trading_os.data import (
     build_prior_review_pack,
     build_sector_pack,
     classify_filing_title,
+    detect_sections,
     screen_triage,
 )
 
@@ -263,6 +264,47 @@ def test_two_stage_anti_anchoring_dossier_and_sector_pack(tmp_path):
     triage = screen_triage(tmp_path, market="cn-a", period="2026-Q3")
     assert triage["missing_target_period"] == ["CN:002475"]
     assert triage["inflection_topics"][0]["topic"] == "electronics-manufacturing"
+
+
+def test_independent_research_has_no_presumed_track(tmp_path):
+    build_facts_dossier(
+        tmp_path, None, "HK:09660", "2026-H1", cutoff="2026-12-21", out_dir=tmp_path
+    )
+    assert json.loads((tmp_path / "dossier-facts.json").read_text())["track"] is None
+    assert "筛选轨道：`待定`" in (tmp_path / "dossier-facts.md").read_text()
+
+
+def test_hkex_statement_sections_skip_contents():
+    pages = [
+        "目 錄\n財務業績摘要\n管理層討論與分析\n合併損益表\n合併財務狀況表\n合併現金流量表",
+        "財務業績摘要",
+        "管理層討論與分析",
+        "中期簡明合併損益表",
+        "中期簡明合併財務狀況表",
+        "簡明綜合現金流量表",
+        "附註30 關聯方交易",
+        "審閱範圍包括中期簡明合併財務狀況表及合併現金流量表。",
+    ]
+    assert [(s["section_key"], s["start_page"]) for s in detect_sections(pages)] == [
+        ("headline_metrics", 2),
+        ("mda_guidance", 3),
+        ("income_statement", 4),
+        ("balance_sheet", 5),
+        ("cashflow_statement", 6),
+        ("related_party", 7),
+    ]
+
+
+def test_hkex_results_and_convertibles():
+    interim = "截至2026年6月30日止六個月的中期業績公告"
+    assert classify_filing_title(interim) == ("periodic_h1", False)
+    assert classify_filing_title("2025年度业绩公告") == ("periodic_fy", False)
+    annual = "(1)截至2025年12月31日止年度的年度業績公告；及(2)內幕消息"
+    assert classify_filing_title(annual) == ("periodic_fy", False)
+    for prefix in ("延遲刊發", "董事會會議通告及", "補充公告有關"):
+        assert classify_filing_title(prefix + interim)[0] != "periodic_h1"
+    for title in ("完成發行2027年到期之零息可轉換債券", "修訂可轉換借款協議", "建议发行可换股债券"):
+        assert classify_filing_title(title) == ("convertible_financing", False)
 
 
 def test_classify_filing_title():

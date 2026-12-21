@@ -378,7 +378,7 @@ def build_facts_dossier(
         "market": market,
         "report_period": report_period,
         "cutoff": cutoff,
-        "track": (pool_entry or {}).get("track") or "compounder",
+        "track": pool_entry.get("track", "compounder") if pool_entry else None,
         "tier": (pool_entry or {}).get("tier"),
         "industry_topic": topic,
         "liquidity": dict(liquidity) if liquidity else None,
@@ -398,7 +398,8 @@ def build_facts_dossier(
 
     md_lines = [
         f"# 事实底座：{symbol} {name}（{report_period}）",
-        f"- 信息截止：`{cutoff}` | 筛选轨道：`{payload['track']}` | 质量层：`{payload['tier'] or '独立研究'}` | 行业主题：`{topic or '待定'}`",
+        f"- 信息截止：`{cutoff}` | 筛选轨道：`{payload['track'] or '待定'}`"
+        f" | 质量层：`{payload['tier'] or '独立研究'}` | 行业主题：`{topic or '待定'}`",
         "- **反锚定声明**：本阶段刻意隐藏上期估值与旧结论；请先用下方原证完成独立商业判断与初步建模，再打开 `prior-review.json` 填写假设复盘表。",
         "",
     ]

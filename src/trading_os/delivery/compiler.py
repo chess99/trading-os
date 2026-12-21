@@ -222,7 +222,7 @@ def build_ic_packet(
         if p_mid > 0:
             shift_pct = (c_mid - p_mid) / p_mid * 100.0
             shift_str = f"{p_mid:.2f} -> {c_mid:.2f} ({shift_pct:+.1f}%)"
-    elif prior_state:
+    elif prior_state and prior_state.get("report_period"):
         shift_str = f"上期 {prior_state.get('report_period')} ({prior_state.get('status')})"
 
     risk_tier = "STANDARD"
@@ -300,9 +300,18 @@ def build_ic_packet(
     if dp.get("thesis_breakers"):
         lines.append("- **改判红线**: " + " | ".join(str(x) for x in dp["thesis_breakers"]))
     if exec_notes:
-        lines.append(
-            f"- **交易摩擦**: 流动性=`{exec_notes.get('liquidity_tier')}` | 南向风险=`{exec_notes.get('southbound_inclusion_risk')}` | {exec_notes.get('unlock_or_overhang_note', '')}"
-        )
+        details = [
+            f"{label}=`{exec_notes[key]}`"
+            for label, key in (
+                ("流动性", "liquidity_tier"),
+                ("南向风险", "southbound_inclusion_risk"),
+            )
+            if exec_notes.get(key)
+        ]
+        if exec_notes.get("unlock_or_overhang_note"):
+            details.append(exec_notes["unlock_or_overhang_note"])
+        if details:
+            lines.append("- **交易摩擦**: " + " | ".join(details))
     if preflight_report:
         lines.append(
             f"- **Preflight**: ok=`{preflight_report.get('ok')}` | errors={len(preflight_report.get('errors') or [])} | warnings={len(preflight_report.get('warnings') or [])}"

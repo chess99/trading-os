@@ -6,34 +6,51 @@ import re
 from pathlib import Path
 from typing import Any, Sequence
 
+# Match HK statement headings, excluding references in review opinions and notes.
+_HK_STATEMENT = r"(?m:^[ ]*(?:中期)?(?:簡明)?(?:合併|綜合){}(?:（續）)?[ ]*$)"
+
 _SECTION_RULES: tuple[tuple[str, str, re.Pattern[str]], ...] = (
     (
         "headline_metrics",
         "主要会计数据和财务指标",
-        re.compile(r"主要会计数据|主要财务指标|主要财务数据|Financial\s+Highlights", re.I),
+        re.compile(
+            r"主要会计数据|主要财务指标|主要财务数据|財務業績摘要|Financial\s+Highlights", re.I
+        ),
     ),
     (
         "mda_guidance",
         "管理层讨论与分析/经营情况",
         re.compile(
-            r"管理层讨论与分析|董事会报告|经营情况讨论与分析|Management\s+Discussion",
+            r"管理层讨论与分析|管理層討論與分析|董事会报告|经营情况讨论与分析|Management\s+Discussion",
             re.I,
         ),
     ),
     (
         "income_statement",
         "合并利润表",
-        re.compile(r"合并利润表|合并损益表|Consolidated\s+Statement\s+of\s+Profit", re.I),
+        re.compile(
+            r"合并利润表|合并损益表|Consolidated\s+Statement\s+of\s+Profit|"
+            + _HK_STATEMENT.format("損益表"),
+            re.I,
+        ),
     ),
     (
         "balance_sheet",
         "合并资产负债表",
-        re.compile(r"合并资产负债表|合并财务状况表|Consolidated\s+Balance\s+Sheet", re.I),
+        re.compile(
+            r"合并资产负债表|合并财务状况表|Consolidated\s+Balance\s+Sheet|"
+            + _HK_STATEMENT.format("財務狀況表"),
+            re.I,
+        ),
     ),
     (
         "cashflow_statement",
         "合并现金流量表",
-        re.compile(r"合并现金流量表|Consolidated\s+Statement\s+of\s+Cash\s+Flows", re.I),
+        re.compile(
+            r"合并现金流量表|Consolidated\s+Statement\s+of\s+Cash\s+Flows|"
+            + _HK_STATEMENT.format("現金流量表"),
+            re.I,
+        ),
     ),
     (
         "parent_statements",
@@ -74,7 +91,9 @@ _SECTION_RULES: tuple[tuple[str, str, re.Pattern[str]], ...] = (
     (
         "related_party",
         "关联方及关联交易",
-        re.compile(r"关联方及关联交易|重大关联交易|关联交易|Related\s+Party", re.I),
+        re.compile(
+            r"关联方及关联交易|重大关联交易|关联交易|關聯方交易|Related\s+Party", re.I
+        ),
     ),
     (
         "dividend_tax",
@@ -148,7 +167,9 @@ def detect_sections(pages: Sequence[str]) -> list[dict[str, Any]]:
         for key, _title, pattern in _SECTION_RULES:
             if pattern.search(compact):
                 matched_keys.append(key)
-        is_toc_like = len(matched_keys) >= 6 and page_no <= 8
+        is_toc_like = page_no <= 8 and (
+            len(matched_keys) >= 6 or re.match(r"\s*目\s*[錄录]", compact)
+        )
         if is_toc_like:
             continue
         for key in matched_keys:
