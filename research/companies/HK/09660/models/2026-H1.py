@@ -12,8 +12,8 @@ from research.kernels.primitives import (  # noqa: E402
     audit_discount_rate,
     cents,
     diluted_shares,
+    gordon_terminal_value,
     present_value,
-    two_stage_terminal_value,
 )
 
 
@@ -37,6 +37,24 @@ def finance(open_cash, flows, hurdle):
     required = sum(g * (1 + hurdle) ** i for i, g in enumerate(reversed(injections)))
     assert math.isclose(open_cash + sum(flows) + sum(injections), cash, abs_tol=1e-8)
     return cash, injections, required
+
+
+def transition(sales, profit, path, common, rate):
+    """2031年末经营价值。过渡期利润率逐年收敛，营运资本和净长期投入随新增收入计提。"""
+    growth = path["transition_sales_growth"]
+    assert len(growth) == 5
+    start = max(0, profit) / sales
+    reinvest = path["nwc"] + common["transition_net_capex_per_incremental_sales"]
+    cash_flows = []
+    for year, g in enumerate(growth, 1):
+        incremental = sales * g
+        sales += incremental
+        margin = start + (path["margin_2036"] - start) * year / len(growth)
+        profit = sales * margin
+        cash_flows.append(profit - incremental * reinvest)
+    tail = common["tail_growth"]
+    steady = gordon_terminal_value(profit * (1 + tail), tail, common["tail_roic"], rate)
+    return present_value(cash_flows, steady, rate), sales, profit
 
 
 def run(d, path, convert=False, discount_shift=0):
@@ -107,25 +125,17 @@ def run(d, path, convert=False, discount_shift=0):
     if fraction:
         assert math.isclose(equity / (shares / fraction), retained / shares)
     # 辅法固定相同的模拟增发股数及售资回款，以相同股份口径检验经营终值。
-    alt = two_stage_terminal_value(
-        max(0, profits[-1]),
-        c["transition_growths"],
-        c["transition_roics"],
-        c["tail_growth"],
-        c["tail_roic"],
-        rate,
-    )
-    secondary = (
-        (alt["terminal_value_at_horizon"] + released + path.get("associate_net_exit", 0))
-        * fraction
-        / scale
-    )
+    alt, sales_2036, profit_2036 = transition(revenue[-1], profits[-1], path, c, rate)
+    secondary = (alt + released + path.get("associate_net_exit", 0)) * fraction / scale
     y5 = retained / scale
     return {
         "pv": present_value([0] * 5, y5, rate),
         "y5": y5,
         "secondary_pv": present_value([0] * 5, secondary, rate),
-        "secondary_ev": alt["terminal_value_at_horizon"],
+        "secondary_ev": alt,
+        "secondary_multiple": alt / profits[-1] if profits[-1] > 0 else None,
+        "sales_2036": sales_2036,
+        "nopat_2036": profit_2036,
         "existing_shares_100m": shares,
         "funds_before_h2": funds,
         "h2_flow": h2_flow,
@@ -149,6 +159,10 @@ def build(d):
     assert operating(2, 500, 0.4, 10, 0.8, 2, 0.2) == (20, 8)
     # 手算期初1，首年支出3后补2，次年收4，新增股东所占终值为2.2。
     assert finance(1, [-3, 4], 0.1) == (4, [2, 0], 2.2)
+    # 零增长、每年10亿元经营现金流，折现率10%，第五年末经营价值100亿元。
+    flat = dict(transition_sales_growth=[0] * 5, margin_2036=0.1, nwc=0)
+    no_growth = dict(d["common"], tail_growth=0)
+    assert math.isclose(transition(100, 10, flat, no_growth, 0.1)[0], 100)
     cases = d["cases"]
     paths = {k: run(d, cases[k]) for k in SCENARIO_NAMES}
     scenario = {k: cents(p["pv"]) for k, p in paths.items()}
@@ -156,6 +170,37 @@ def build(d):
     assert min(scenario.values()) >= 0
     lower, upper = paths["base_low"], paths["base_high"]
     assert 0 < lower["y5"] <= upper["y5"]
+    assert lower["secondary_pv"] <= upper["secondary_pv"]
+    # 额外条件用于展示复用程度和成熟时间的影响，不参与基准加权。
+    conditional = {}
+    for name, path in d["conditional"].items():
+        result = run(d, path)
+        conditional[name] = {
+            key: result[key]
+            for key in (
+                "sales",
+                "nopat",
+                "fcf",
+                "released",
+                "funding_claim",
+                "pv",
+                "secondary_multiple",
+                "secondary_pv",
+                "sales_2036",
+                "nopat_2036",
+            )
+        }
+    early = d["conditional"]["early_scale"]
+    stress = d["platform_multiple_stress"]
+    platform = run(d, dict(early, multiple=stress))
+    conditional["platform_multiple_only_hkd"] = platform["pv"]
+    # 固定收入和投入，现金流对终点利润率为线性关系，求支撑远期倍数的必要利润率。
+    m0 = early["margin_2036"]
+    k0 = platform["secondary_multiple"]
+    k1 = run(d, dict(early, margin_2036=m0 + 0.01))["secondary_multiple"]
+    required = m0 + (stress - k0) * 0.01 / (k1 - k0)
+    assert math.isclose(run(d, dict(early, margin_2036=required))["secondary_multiple"], stress)
+    conditional["platform_required_margin_2036"] = required
     rating = audit_discount_rate(
         d["discount_rate"], d["discount_rate"], **d["discount_rate_context"]
     )
@@ -163,6 +208,7 @@ def build(d):
     for key in ["base_low", "base_high"]:
         p = cases[key]
         sensitivity[key] = {
+            "prior_multiple": run(d, dict(p, multiple=d["prior_multiples"][key]))["pv"],
             "d_robotics_exit_y5": run(
                 d, dict(p, associate_net_exit=d["facts"]["d_robotics_deconsolidation_fv"])
             )["pv"],
@@ -173,6 +219,8 @@ def build(d):
             "rd_plus_10pct": run(d, dict(p, rd=[s * 1.1 for s in p["rd"]]))["pv"],
             "nwc_50pct": run(d, dict(p, nwc=0.5))["pv"],
             "gm_minus_3pp": run(d, dict(p, gm=[s - 0.03 for s in p["gm"]]))["pv"],
+            "gm_plus_3pp": run(d, dict(p, gm=[s + 0.03 for s in p["gm"]]))["pv"],
+            "license_plus_15pct": run(d, dict(p, license=[s * 1.15 for s in p["license"]]))["pv"],
             "rate_plus_1pp": run(d, p, discount_shift=0.01)["pv"],
             "no_private_sale": run(d, dict(p, private_recovery=0))["pv"],
         }
@@ -221,6 +269,7 @@ def build(d):
                 "note": d["common"]["cash_release_note"],
             },
             "paths": paths,
+            "conditional": conditional,
             "sensitivity_hkd": sensitivity,
             "note": (
                 "所有者盈余按既有摊薄股本列示，以现金等价薪酬计新授激励。"

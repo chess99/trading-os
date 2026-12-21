@@ -23,6 +23,7 @@
 对每家候选同时计算以下综合决策指标（不可只排一个 IRR）：
 1. **基准赔率与年化回报**：当前价相对 `valueRange` 的折溢价、5 年基准情景税前 IRR；港股按 `ahBridge.southboundDividendTaxRate`（20% 或 28%）扣减股息税后重算**港股通税后 IRR**（资本利得不扣税）；回购型结合 `annual_net_buyback_per_share` 说明广义股东回报。
 2. **上下档不对称性（基于四情景 `scenarios`）**：
+   - 关键分歧涉及成长或盈利拐点时，可沿用原模型的投入、稀释与折现口径，反推支持当前价格需要的销量、利润率或增长持续期。用客户和经营证据判断哪项预期可能偏离实际，标明固定的假设。价格可由多种路径解释，不据此改写公司基准。
    - `周期性下档` = `(cyclical_bear - price) / price`
    - `结构受损底线` = `(structural_bear - price) / price`
    - `乐观上档` = `(bull - price) / price`
