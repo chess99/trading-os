@@ -50,7 +50,7 @@ export function ScreeningClient({ embedded = false, initialMarket = "all", onMar
       setQuery(params.get("q") ?? "");
       if (Object.keys(groupNames).includes(params.get("group") ?? "")) setGroup(params.get("group")!);
       if (params.get("industry")) setIndustry(params.get("industry")!);
-      if (params.get("view") === "excluded" && result.pools.some((pool) => pool.hasExclusions
+      if ((params.get("mode") === "excluded" || params.get("view") === "excluded") && result.pools.some((pool) => pool.hasExclusions
         && (!params.get("market") || params.get("market") === "all" || pool.market === params.get("market")))) setMode("excluded");
       setSelected(params.get("company"));
     }).catch((reason: Error) => { if (reason.name !== "AbortError") setError(reason.message); });
@@ -69,7 +69,7 @@ export function ScreeningClient({ embedded = false, initialMarket = "all", onMar
     if (query) params.set("q", query);
     if (group !== "all") params.set("group", group);
     if (industry !== "all") params.set("industry", industry);
-    if (mode === "excluded") params.set("view", mode);
+    if (mode === "excluded") params.set(embedded ? "mode" : "view", mode);
     if (selected) params.set("company", selected);
     window.history.replaceState(null, "", `${embedded ? "/" : "/screening"}${params.size ? "?" + params.toString() : ""}`);
   }, [data, market, tier, track, query, selected, group, industry, mode, embedded]);

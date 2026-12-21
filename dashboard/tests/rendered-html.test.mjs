@@ -118,10 +118,13 @@ test("sharded production projections match qualified state rows, stay normalized
       assert.deepEqual(company.scenarios, source.scenarios ?? null);
       assert.deepEqual(company.capitalReturnProfile, source.capital_return_profile ?? null);
       assert.equal(company.summary, source.summary);
+      assert.deepEqual(company.keyLogic, source.key_logic ?? []);
+      assert.deepEqual(company.risks, source.risks ?? []);
       assert.ok(company.reports.some((report) => report.sourcePath === company.basisReportPath && report.compatible));
     } else {
       assert.equal(company.valueRange, null); assert.equal(company.returnModel, null); assert.equal(company.returnModelNote, null); assert.equal(company.summary, "");
       assert.equal(company.decisionProfile, null); assert.equal(company.scenarios, null); assert.equal(company.capitalReturnProfile, null);
+      assert.deepEqual(company.keyLogic, []); assert.deepEqual(company.risks, []);
       assert.deepEqual(company.reviewHighlights ?? [], []);
     }
     if (!source) assert.equal(company.hasResearchState, false);

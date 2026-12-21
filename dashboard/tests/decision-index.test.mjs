@@ -113,8 +113,13 @@ test("decision-index.json follows schema v1, covers active A+H only, and stays d
   for (const company of index.companies) {
     assert.ok(["CN", "HK"].includes(company.market));
     assert.ok(company.tradability && typeof company.tradability.eligible === "boolean");
+    assert.ok(Array.isArray(company.keyLogic) && Array.isArray(company.risks));
     assert.ok(!("currentIrr" in company) && !("lastClose" in company) && !("price" in company));
     assert.ok(!JSON.stringify(company).includes("legacy/"));
+  }
+  const horizon = index.companies.find((company) => company.symbol === "HK:09660");
+  if (horizon) {
+    assert.ok(horizon.keyLogic.length > 0 && horizon.risks.length > 0);
   }
 });
 

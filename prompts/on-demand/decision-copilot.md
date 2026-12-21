@@ -10,7 +10,7 @@
    - `macro`（跨市场宏观状态、宽基估值锚点、`qdiiCatalog` 及国内跨资产/防守锚 `domesticEtfs`）
    - `industries`（各中国行业 `cycleStage`、`profitPoolTrend`、`macroAlignment`、`inflectionCandidate`）
    - `sectorEtfs`（各行业对应的国内场内赛道 ETF 备选）
-   - `companies`（所有现行合格 A+H 标的的 `decisionProfile`（含可选 `variant_view` 与 `execution_notes`）、`scenarios`、`valueRange`、`returnModel`、`thesisBreakers`、`exposureTags`、`tradability`）
+   - `companies`（所有现行合格 A+H 标的的 `summary`、`keyLogic`、`risks`、`decisionProfile`（含可选 `variant_view`、`execution_notes`、`predictability`、`thesis_breakers`）、`scenarios`（含 `horizon_note`）、`valueRange`、`returnModel`、`exposureTags`、`tradability`）
    - `ahPairs`。
    - **过滤实盘可买边界**：执行决策筛选时优先按 `tradability.eligible !== false` 与 `inQualityPool` 过滤，自动剔除仅作独立研究存档的非港股通标的。
 
@@ -20,7 +20,8 @@
 3. 结合 `qdii-etf-check.md` 口径核对当日纳指 100 / 标普 500 最新估值与代表性场内 QDII ETF 溢价率（作为跨资产机会成本参照）。
 
 ### 第 3 步：四维实时合成与筛选
-对每家候选同时计算以下综合决策指标（不可只排一个 IRR）：
+对每家候选同时计算以下综合决策指标（不可只排一个 `valueRange` 或 5 年 IRR）：
+0. **先读立体商业画像（尤其对 `inflection_growth` 或 `predictability === "low"` 标的）**：先结合 `summary`、`keyLogic`、`risks` 与 `decisionProfile.variant_view` 理解生意本质、真壁垒与商业硬伤、演化方向与核心分歧，识别高终值依赖与低估值置信度边界，再结合现价做反向预期拆解与赔率判断。
 1. **基准赔率与年化回报**：当前价相对 `valueRange` 的折溢价、5 年基准情景税前 IRR；港股按 `ahBridge.southboundDividendTaxRate`（20% 或 28%）扣减股息税后重算**港股通税后 IRR**（资本利得不扣税）；回购型结合 `annual_net_buyback_per_share` 说明广义股东回报。
 2. **上下档不对称性（基于四情景 `scenarios`）**：
    - 关键分歧涉及成长或盈利拐点时，可沿用原模型的投入、稀释与折现口径，反推支持当前价格需要的销量、利润率或增长持续期。用客户和经营证据判断哪项预期可能偏离实际，标明固定的假设。价格可由多种路径解释，不据此改写公司基准。

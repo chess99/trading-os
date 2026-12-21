@@ -70,6 +70,7 @@ test("a completed state without a standard stamp remains historical", () => {
   const output = projected(row);
   assert.equal(output.display.state, "pending_standard");
   assert.equal(output.valueRange, null); assert.equal(output.returnModelNote, null); assert.equal(output.summary, "");
+  assert.deepEqual(output.keyLogic, []); assert.deepEqual(output.risks, []);
 });
 
 test("only the basis period receives the state standard metadata", () => {

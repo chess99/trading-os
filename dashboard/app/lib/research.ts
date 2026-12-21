@@ -204,7 +204,8 @@ export interface Company {
   updatedAt: string | null; informationCutoff: string | null;
   display: { eligible: boolean; state: DisplayState; reason: string };
   standardId: string | null; standardLabel: string; acceptedAt: string | null;
-  summary: string; valueRange: { currency: string; low: number; high: number } | null; valuationNote: string | null;
+  summary: string; keyLogic?: string[]; risks?: string[];
+  valueRange: { currency: string; low: number; high: number } | null; valuationNote: string | null;
   returnModel: ReturnModel | null; returnModelNote: string | null;
   returnModelDisplayIssue?: { event_date: string; reason: string; source_url: string } | null;
   decisionProfile?: DecisionProfile | null;
@@ -295,6 +296,8 @@ function redactCompany(company: Company, industryState?: IndustryState | null): 
     ...company,
     industryState: industryState !== undefined ? industryState : company.industryState ?? null,
     summary: eligible ? company.summary : "",
+    keyLogic: eligible ? company.keyLogic ?? [] : [],
+    risks: eligible ? company.risks ?? [] : [],
     valueRange: eligible ? company.valueRange ?? null : null,
     returnModel: eligible ? company.returnModel ?? null : null,
     returnModelNote: eligible ? company.returnModelNote ?? null : null,
@@ -428,6 +431,8 @@ export function loadMarketUniverse(signal?: AbortSignal): Promise<Company[]> {
         standardLabel: "未验收",
         acceptedAt: null,
         summary: "",
+        keyLogic: [],
+        risks: [],
         valueRange: null,
         valuationNote: null,
         returnModel: null,

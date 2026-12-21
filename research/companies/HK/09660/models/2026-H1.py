@@ -43,7 +43,9 @@ def transition(sales, profit, path, common, rate):
     """2031年末经营价值。过渡期利润率逐年收敛，营运资本和净长期投入随新增收入计提。"""
     growth = path["transition_sales_growth"]
     assert len(growth) == 5
-    start = max(0, profit) / sales
+    start_sales = sales
+    start_profit = max(0, profit)
+    start = start_profit / sales
     reinvest = path["nwc"] + common["transition_net_capex_per_incremental_sales"]
     cash_flows = []
     for year, g in enumerate(growth, 1):
@@ -54,7 +56,14 @@ def transition(sales, profit, path, common, rate):
         cash_flows.append(profit - incremental * reinvest)
     tail = common["tail_growth"]
     steady = gordon_terminal_value(profit * (1 + tail), tail, common["tail_roic"], rate)
-    return present_value(cash_flows, steady, rate), sales, profit
+    ev_2031 = present_value(cash_flows, steady, rate)
+    incremental_capital = (sales - start_sales) * reinvest
+    transition_roic = (
+        (profit - start_profit) / incremental_capital if incremental_capital > 0 else None
+    )
+    steady_pv_2031 = steady / ((1 + rate) ** len(growth))
+    terminal_pv_share = (steady_pv_2031 / ev_2031) if ev_2031 > 0 else None
+    return ev_2031, sales, profit, transition_roic, terminal_pv_share
 
 
 def run(d, path, convert=False, discount_shift=0):
@@ -125,8 +134,16 @@ def run(d, path, convert=False, discount_shift=0):
     if fraction:
         assert math.isclose(equity / (shares / fraction), retained / shares)
     # 辅法固定相同的模拟增发股数及售资回款，以相同股份口径检验经营终值。
-    alt, sales_2036, profit_2036 = transition(revenue[-1], profits[-1], path, c, rate)
-    secondary = (alt + released + path.get("associate_net_exit", 0)) * fraction / scale
+    alt, sales_2036, profit_2036, transition_roic, terminal_pv_share = transition(
+        revenue[-1], profits[-1], path, c, rate
+    )
+    secondary_equity_y5 = alt + released + path.get("associate_net_exit", 0)
+    secondary = secondary_equity_y5 * fraction / scale
+    post_2036_equity_share = (
+        (terminal_pv_share * alt / secondary_equity_y5)
+        if terminal_pv_share is not None and secondary_equity_y5 > 0
+        else None
+    )
     y5 = retained / scale
     return {
         "pv": present_value([0] * 5, y5, rate),
@@ -136,6 +153,10 @@ def run(d, path, convert=False, discount_shift=0):
         "secondary_multiple": alt / profits[-1] if profits[-1] > 0 else None,
         "sales_2036": sales_2036,
         "nopat_2036": profit_2036,
+        "transition_incremental_roic": transition_roic,
+        "tail_roic": c["tail_roic"],
+        "post_2036_terminal_pv_share": terminal_pv_share,
+        "post_2036_in_equity_pv_share": post_2036_equity_share,
         "existing_shares_100m": shares,
         "funds_before_h2": funds,
         "h2_flow": h2_flow,
@@ -171,6 +192,10 @@ def build(d):
     lower, upper = paths["base_low"], paths["base_high"]
     assert 0 < lower["y5"] <= upper["y5"]
     assert lower["secondary_pv"] <= upper["secondary_pv"]
+    assert d["common"]["tail_roic"] <= 0.25
+    for key in ("base_low", "base_high"):
+        share = paths[key]["post_2036_terminal_pv_share"]
+        assert share is not None and 0 <= share <= 1
     # 额外条件用于展示复用程度和成熟时间的影响，不参与基准加权。
     conditional = {}
     for name, path in d["conditional"].items():
@@ -188,6 +213,10 @@ def build(d):
                 "secondary_pv",
                 "sales_2036",
                 "nopat_2036",
+                "transition_incremental_roic",
+                "tail_roic",
+                "post_2036_terminal_pv_share",
+                "post_2036_in_equity_pv_share",
             )
         }
     early = d["conditional"]["early_scale"]

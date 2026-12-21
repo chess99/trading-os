@@ -414,6 +414,28 @@ export function ReportWorkspace({ initialTicker }: { initialTicker?: string }) {
               </ul>
             </details>
           ) : null}
+
+          {(selected.keyLogic?.length || selected.risks?.length) ? (
+            <details className="ic-review-highlights" data-testid="ic-stereo-summary">
+              <summary>核心商业判断与主要风险（{selected.keyLogic?.length ?? 0} 条逻辑 · {selected.risks?.length ?? 0} 项风险）</summary>
+              {selected.keyLogic?.length ? (
+                <>
+                  <strong>核心商业逻辑</strong>
+                  <ul>
+                    {selected.keyLogic.map((item, idx) => <li key={`logic-${idx}`}>{item}</li>)}
+                  </ul>
+                </>
+              ) : null}
+              {selected.risks?.length ? (
+                <>
+                  <strong>主要长期风险</strong>
+                  <ul>
+                    {selected.risks.map((item, idx) => <li key={`risk-${idx}`}>{item}</li>)}
+                  </ul>
+                </>
+              ) : null}
+            </details>
+          ) : null}
         </div>}
         <div className="ic-toolbar-row">
           {selected.reports.length > 0 && <label>研究周期<select aria-label="研究周期" value={context.report?.period ?? ""} onChange={(event) => { setVersion(event.target.value); setQuoteSnapshot(null); window.history.replaceState({}, "", `/reports/${selected.ticker}?version=${event.target.value}`); }}>

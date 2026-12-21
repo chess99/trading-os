@@ -209,6 +209,8 @@ export function projectCompany(row, reports, member, policy, task = null, contex
     // No old number or conclusion enters the current machine-readable catalog.
     // Historical text remains available only via the explicit report reader.
     summary: display.eligible ? row.summary || "暂无结论摘要。" : "",
+    keyLogic: display.eligible && Array.isArray(row.key_logic) ? row.key_logic : [],
+    risks: display.eligible && Array.isArray(row.risks) ? row.risks : [],
     valueRange: display.eligible ? row.value_range ?? null : null,
     valuationNote: display.eligible ? row.valuation_note ?? null : null,
     returnModel: display.eligible ? row.return_model ?? null : null,
@@ -627,6 +629,8 @@ export async function buildResearchData(root = repositoryRoot) {
     acceptedAt: company.acceptedAt,
     basisReportPath: company.basisReportPath,
     summary: company.summary,
+    keyLogic: company.keyLogic,
+    risks: company.risks,
     valueRange: company.valueRange,
     valuationNote: company.valuationNote,
     returnModel: company.returnModel,
